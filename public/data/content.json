@@ -1212,6 +1212,20 @@
           "fx": ""
         },
         {
+          "id": "261129e5cf433179",
+          "src": "uploads/261129e5cf433179.jpg",
+          "mid": "uploads/261129e5cf433179_m.avif",
+          "thumb": "uploads/261129e5cf433179_s.jpg",
+          "w": 5120,
+          "h": 3413,
+          "caption": "秋天的胡同，一个背着相机的人走过\nA hutong in autumn; someone walks by with a camera",
+          "focus": [
+            50,
+            50
+          ],
+          "layout": "fit"
+        },
+        {
           "id": "bj0verse0002",
           "type": "text",
           "style": "",
@@ -1271,6 +1285,20 @@
             50
           ],
           "layout": "fill"
+        },
+        {
+          "id": "26112957195fa488",
+          "src": "uploads/26112957195fa488.jpg",
+          "mid": "uploads/26112957195fa488_m.avif",
+          "thumb": "uploads/26112957195fa488_s.jpg",
+          "w": 3838,
+          "h": 5120,
+          "caption": "白花开在彩绘的牌楼边\nWhite blossom beside a painted archway",
+          "focus": [
+            50,
+            50
+          ],
+          "layout": "fit"
         },
         {
           "id": "2611198c811ea150",
@@ -1460,6 +1488,20 @@
             50
           ],
           "layout": "fill"
+        },
+        {
+          "id": "26112969dcf7d45e",
+          "src": "uploads/26112969dcf7d45e.jpg",
+          "mid": "uploads/26112969dcf7d45e_m.avif",
+          "thumb": "uploads/26112969dcf7d45e_s.jpg",
+          "w": 5120,
+          "h": 3415,
+          "caption": "抬头看国贸的楼，夜里全亮着\nLooking up at the towers of the business district, all lit at night",
+          "focus": [
+            50,
+            50
+          ],
+          "layout": "fit"
         },
         {
           "id": "261119787767ba6e",
@@ -4667,6 +4709,1475 @@
       "place": "Yunnan",
       "placeEn": "Southwest China",
       "coords": "26.87°N · 100.23°E"
+    },
+    {
+      "id": "mx1aiv98wnz2c",
+      "slug": "london",
+      "title": "London",
+      "subtitle": "London",
+      "description": "河上的蓝调，玻璃和混凝土的楼，雨夜里的红色巴士，钟楼与穹顶，和城外的草坡。\nBlue hour on the river, towers of glass and concrete, red buses on rainy nights, a clock tower and a dome, and the open grass beyond.",
+      "cover": "261129d8ce4c7dc4",
+      "published": true,
+      "photos": [
+        {
+          "type": "text",
+          "id": "ln0ch1river0",
+          "style": "chapter",
+          "title": "河",
+          "kicker": "The River",
+          "caption": "天黑以后，河对岸的楼一层一层亮起来，灯光落进水里，被长曝光拉成一条一条。\nAfter dark the towers across the river light up floor by floor; their lights fall into the water and the long exposure draws them out into lines.",
+          "tone": "lnriver",
+          "ornament": "glint",
+          "align": "left",
+          "height": "",
+          "size": "",
+          "csize": "",
+          "font": "",
+          "color": ""
+        },
+        {
+          "id": "2611295751f66197",
+          "src": "uploads/2611295751f66197.jpg",
+          "mid": "uploads/2611295751f66197_m.avif",
+          "thumb": "uploads/2611295751f66197_s.jpg",
+          "w": 5120,
+          "h": 3840,
+          "caption": "对岸的灯，被长曝光拉进水里\nLights across the water, drawn into the river by a long exposure",
+          "focus": [
+            50,
+            50
+          ],
+          "layout": "fill"
+        },
+        {
+          "id": "261129da97f060b1",
+          "src": "uploads/261129da97f060b1.jpg",
+          "mid": "uploads/261129da97f060b1_m.avif",
+          "thumb": "uploads/261129da97f060b1_s.jpg",
+          "w": 5120,
+          "h": 3840,
+          "caption": "金丝雀码头倒在水里\nCanary Wharf, upside down in the water",
+          "focus": [
+            50,
+            50
+          ],
+          "layout": "fit",
+          "note": "水很静，整片楼都倒了过来，石头露在水面上。\nThe water is so still the whole skyline turns upside down, the stones just breaking the surface."
+        },
+        {
+          "id": "261129fe1dad4161",
+          "src": "uploads/261129fe1dad4161.jpg",
+          "mid": "uploads/261129fe1dad4161_m.avif",
+          "thumb": "uploads/261129fe1dad4161_s.jpg",
+          "w": 5120,
+          "h": 3840,
+          "caption": "芦苇后面的金丝雀码头\nCanary Wharf beyond the reeds",
+          "focus": [
+            50,
+            50
+          ],
+          "layout": "pair"
+        },
+        {
+          "id": "2611295bed1c4eb6",
+          "src": "uploads/2611295bed1c4eb6.jpg",
+          "mid": "uploads/2611295bed1c4eb6_m.avif",
+          "thumb": "uploads/2611295bed1c4eb6_s.jpg",
+          "w": 5120,
+          "h": 3840,
+          "caption": "河岸的芦苇，对面亮着灯\nReeds on the bank, lights coming on across the river",
+          "focus": [
+            50,
+            50
+          ],
+          "layout": "auto"
+        },
+        {
+          "id": "261129c3565021a0",
+          "src": "uploads/261129c3565021a0.jpg",
+          "mid": "uploads/261129c3565021a0_m.avif",
+          "thumb": "uploads/261129c3565021a0_s.jpg",
+          "w": 5120,
+          "h": 3415,
+          "caption": "黄昏的伦敦金融城\nThe City of London at dusk",
+          "focus": [
+            50,
+            50
+          ],
+          "layout": "fill"
+        },
+        {
+          "type": "text",
+          "id": "ln0ch2glass0",
+          "style": "chapter",
+          "title": "楼",
+          "kicker": "Glass and Concrete",
+          "caption": "玻璃楼和混凝土楼挨在一起。蓝调的时候，窗一扇一扇亮了，天还没有完全黑。\nGlass towers stand beside concrete ones. At blue hour the windows light up one by one before the sky has quite gone dark.",
+          "tone": "lnglass",
+          "ornament": "bokeh",
+          "align": "left",
+          "height": "",
+          "size": "",
+          "csize": "",
+          "font": "",
+          "color": ""
+        },
+        {
+          "id": "26112959c9b1decf",
+          "src": "uploads/26112959c9b1decf.jpg",
+          "mid": "uploads/26112959c9b1decf_m.avif",
+          "thumb": "uploads/26112959c9b1decf_s.jpg",
+          "w": 5120,
+          "h": 3840,
+          "caption": "蓝调时分的玻璃楼\nGlass towers at blue hour",
+          "focus": [
+            50,
+            50
+          ],
+          "layout": "fill"
+        },
+        {
+          "id": "261129fb5fc95e63",
+          "src": "uploads/261129fb5fc95e63.jpg",
+          "mid": "uploads/261129fb5fc95e63_m.avif",
+          "thumb": "uploads/261129fb5fc95e63_s.jpg",
+          "w": 5120,
+          "h": 3840,
+          "caption": "橙色的钢架，后面是玻璃幕墙\nAn orange steel lattice against walls of glass",
+          "focus": [
+            50,
+            50
+          ],
+          "layout": "fit",
+          "note": "钢架是暖的橙色，玻璃是冷的蓝。天黑之前，两种颜色挨得最近。\nThe steel is a warm orange, the glass a cold blue; just before dark the two colours sit closest together."
+        },
+        {
+          "id": "2611295a3ec420e1",
+          "src": "uploads/2611295a3ec420e1.jpg",
+          "mid": "uploads/2611295a3ec420e1_m.avif",
+          "thumb": "uploads/2611295a3ec420e1_s.jpg",
+          "w": 5120,
+          "h": 2560,
+          "caption": "混凝土的楼，夜里亮着几扇窗\nConcrete towers, a few windows lit at night",
+          "focus": [
+            50,
+            50
+          ],
+          "layout": "wide"
+        },
+        {
+          "id": "261129d8ce4c7dc4",
+          "src": "uploads/261129d8ce4c7dc4.jpg",
+          "mid": "uploads/261129d8ce4c7dc4_m.avif",
+          "thumb": "uploads/261129d8ce4c7dc4_s.jpg",
+          "w": 5120,
+          "h": 3840,
+          "caption": "混凝土走廊，尽头是夜色里的楼\nA concrete walkway, towers in the night beyond",
+          "focus": [
+            50,
+            50
+          ],
+          "layout": "fit",
+          "note": "走廊很长，灯很低，楼在走廊尽头亮着。\nThe walkway is long and the lights are low; the towers glow at its far end."
+        },
+        {
+          "id": "2611290e116ee41e",
+          "src": "uploads/2611290e116ee41e.jpg",
+          "mid": "uploads/2611290e116ee41e_m.avif",
+          "thumb": "uploads/2611290e116ee41e_s.jpg",
+          "w": 3840,
+          "h": 5120,
+          "caption": "高楼下面，是一片铁轨\nBeneath the towers, a field of railway tracks",
+          "focus": [
+            50,
+            50
+          ],
+          "layout": "pair"
+        },
+        {
+          "id": "2611295c989391cb",
+          "src": "uploads/2611295c989391cb.jpg",
+          "mid": "uploads/2611295c989391cb_m.avif",
+          "thumb": "uploads/2611295c989391cb_s.jpg",
+          "w": 5120,
+          "h": 3840,
+          "caption": "天黑了，车站还亮着\nNightfall, and the station still lit",
+          "focus": [
+            50,
+            50
+          ],
+          "layout": "auto"
+        },
+        {
+          "id": "2611290567ad2ddb",
+          "src": "uploads/2611290567ad2ddb.jpg",
+          "mid": "uploads/2611290567ad2ddb_m.avif",
+          "thumb": "uploads/2611290567ad2ddb_s.jpg",
+          "w": 5120,
+          "h": 3840,
+          "caption": "抬头，一整面玻璃\nLooking up: a whole wall of glass",
+          "focus": [
+            50,
+            50
+          ],
+          "layout": "pair"
+        },
+        {
+          "id": "261129c29a4c8522",
+          "src": "uploads/261129c29a4c8522.jpg",
+          "mid": "uploads/261129c29a4c8522_m.avif",
+          "thumb": "uploads/261129c29a4c8522_s.jpg",
+          "w": 3840,
+          "h": 5120,
+          "caption": "夜里的楼，从下往上看\nTowers at night, seen from below",
+          "focus": [
+            50,
+            50
+          ],
+          "layout": "auto"
+        },
+        {
+          "type": "text",
+          "id": "ln0ch3street",
+          "style": "chapter",
+          "title": "街",
+          "kicker": "The Streets",
+          "caption": "红色的巴士开过去，只剩一道光。下雨的晚上，地面把每一盏灯都映了两遍。\nA red bus goes by and leaves only a streak of light. On a rainy night the pavement shows every lamp twice.",
+          "tone": "lnstreet",
+          "ornament": "rain",
+          "align": "left",
+          "height": "",
+          "size": "",
+          "csize": "",
+          "font": "",
+          "color": ""
+        },
+        {
+          "id": "2611296d27dcce8f",
+          "src": "uploads/2611296d27dcce8f.jpg",
+          "mid": "uploads/2611296d27dcce8f_m.avif",
+          "thumb": "uploads/2611296d27dcce8f_s.jpg",
+          "w": 5120,
+          "h": 3415,
+          "caption": "街上，一辆黑色出租车开过\nA black cab passing down the street",
+          "focus": [
+            50,
+            50
+          ],
+          "layout": "fill"
+        },
+        {
+          "id": "2611290fe1c4bf0c",
+          "src": "uploads/2611290fe1c4bf0c.jpg",
+          "mid": "uploads/2611290fe1c4bf0c_m.avif",
+          "thumb": "uploads/2611290fe1c4bf0c_s.jpg",
+          "w": 3292,
+          "h": 4938,
+          "caption": "老楼下的黑色出租车\nA black cab beneath an old building",
+          "focus": [
+            50,
+            50
+          ],
+          "layout": "pair"
+        },
+        {
+          "id": "2611297ff118c12e",
+          "src": "uploads/2611297ff118c12e.jpg",
+          "mid": "uploads/2611297ff118c12e_m.avif",
+          "thumb": "uploads/2611297ff118c12e_s.jpg",
+          "w": 3257,
+          "h": 4886,
+          "caption": "拱门下，一辆自行车\nA bicycle beneath an archway",
+          "focus": [
+            50,
+            50
+          ],
+          "layout": "auto"
+        },
+        {
+          "id": "26112935baf795e2",
+          "src": "uploads/26112935baf795e2.jpg",
+          "mid": "uploads/26112935baf795e2_m.avif",
+          "thumb": "uploads/26112935baf795e2_s.jpg",
+          "w": 5120,
+          "h": 3415,
+          "caption": "地铁车厢\nInside a Tube carriage",
+          "focus": [
+            50,
+            50
+          ],
+          "layout": "fit",
+          "note": "镜头一弯，整节车厢都卷了起来。\nBend the lens and the whole carriage curls round."
+        },
+        {
+          "id": "261129af3baa6352",
+          "src": "uploads/261129af3baa6352.jpg",
+          "mid": "uploads/261129af3baa6352_m.avif",
+          "thumb": "uploads/261129af3baa6352_s.jpg",
+          "w": 5120,
+          "h": 3415,
+          "caption": "红色巴士，开成了一道光\nA red bus turned into a streak of light",
+          "focus": [
+            50,
+            50
+          ],
+          "layout": "fill"
+        },
+        {
+          "id": "26112999d2cc1857",
+          "src": "uploads/26112999d2cc1857.jpg",
+          "mid": "uploads/26112999d2cc1857_m.avif",
+          "thumb": "uploads/26112999d2cc1857_s.jpg",
+          "w": 5120,
+          "h": 3415,
+          "caption": "雨夜，一把伞走过\nA rainy night, an umbrella passing",
+          "focus": [
+            50,
+            50
+          ],
+          "layout": "pair"
+        },
+        {
+          "id": "2611297218aa05cf",
+          "src": "uploads/2611297218aa05cf.jpg",
+          "mid": "uploads/2611297218aa05cf_m.avif",
+          "thumb": "uploads/2611297218aa05cf_s.jpg",
+          "w": 5120,
+          "h": 3415,
+          "caption": "雨里的店面，灯映在地上\nShopfronts in the rain, their lights on the pavement",
+          "focus": [
+            50,
+            50
+          ],
+          "layout": "auto"
+        },
+        {
+          "id": "261129d2bc43c16e",
+          "src": "uploads/261129d2bc43c16e.jpg",
+          "mid": "uploads/261129d2bc43c16e_m.avif",
+          "thumb": "uploads/261129d2bc43c16e_s.jpg",
+          "w": 5120,
+          "h": 3415,
+          "caption": "圣诞灯下的双层巴士\nA double-decker beneath the Christmas lights",
+          "focus": [
+            50,
+            50
+          ],
+          "layout": "fill"
+        },
+        {
+          "type": "text",
+          "id": "ln0ch4stone0",
+          "style": "chapter",
+          "title": "钟",
+          "kicker": "Bells and Stone",
+          "caption": "钟楼、穹顶、一面画满红心的墙。这座城的石头里，记着很多事。\nA clock tower, a dome, a wall covered in red hearts. The stone of this city remembers a great deal.",
+          "tone": "lnstone",
+          "ornament": "motes",
+          "align": "left",
+          "height": "",
+          "size": "",
+          "csize": "",
+          "font": "",
+          "color": ""
+        },
+        {
+          "id": "26112949c8e424f1",
+          "src": "uploads/26112949c8e424f1.jpg",
+          "mid": "uploads/26112949c8e424f1_m.avif",
+          "thumb": "uploads/26112949c8e424f1_s.jpg",
+          "w": 5088,
+          "h": 3392,
+          "caption": "河边的国会大厦和大本钟\nThe Houses of Parliament and Big Ben by the river",
+          "focus": [
+            50,
+            50
+          ],
+          "layout": "fill"
+        },
+        {
+          "id": "2611292c84d03b55",
+          "src": "uploads/2611292c84d03b55.jpg",
+          "mid": "uploads/2611292c84d03b55_m.avif",
+          "thumb": "uploads/2611292c84d03b55_s.jpg",
+          "w": 4968,
+          "h": 3312,
+          "caption": "一面画满红心的墙\nA wall covered in red hearts",
+          "focus": [
+            50,
+            50
+          ],
+          "layout": "fill"
+        },
+        {
+          "id": "26112978d2063395",
+          "src": "uploads/26112978d2063395.jpg",
+          "mid": "uploads/26112978d2063395_m.avif",
+          "thumb": "uploads/26112978d2063395_s.jpg",
+          "w": 5120,
+          "h": 3840,
+          "caption": "圣保罗大教堂\nSt Paul’s Cathedral",
+          "focus": [
+            50,
+            50
+          ],
+          "layout": "fit",
+          "note": "白色的石头，两座钟楼，蓝得很干净的天。\nWhite stone, two bell towers, a very clean blue sky."
+        },
+        {
+          "id": "261129a2c886a4db",
+          "src": "uploads/261129a2c886a4db.jpg",
+          "mid": "uploads/261129a2c886a4db_m.avif",
+          "thumb": "uploads/261129a2c886a4db_s.jpg",
+          "w": 5120,
+          "h": 3415,
+          "caption": "考文特花园\nCovent Garden",
+          "focus": [
+            50,
+            50
+          ],
+          "layout": "pair"
+        },
+        {
+          "id": "2611293659a1c220",
+          "src": "uploads/2611293659a1c220.jpg",
+          "mid": "uploads/2611293659a1c220_m.avif",
+          "thumb": "uploads/2611293659a1c220_s.jpg",
+          "w": 5120,
+          "h": 3415,
+          "caption": "市场里的花和人\nFlowers and people in the market hall",
+          "focus": [
+            50,
+            50
+          ],
+          "layout": "auto"
+        },
+        {
+          "type": "text",
+          "id": "ln0ch5park00",
+          "style": "chapter",
+          "title": "园",
+          "kicker": "The Parks",
+          "caption": "走出街道，草地很宽，树很大，云走得很慢。\nStep out of the streets and the grass is wide, the trees are big, and the clouds move slowly.",
+          "tone": "lnpark",
+          "ornament": "leaves",
+          "align": "left",
+          "height": "",
+          "size": "",
+          "csize": "",
+          "font": "",
+          "color": ""
+        },
+        {
+          "id": "261129415f0bef30",
+          "src": "uploads/261129415f0bef30.jpg",
+          "mid": "uploads/261129415f0bef30_m.avif",
+          "thumb": "uploads/261129415f0bef30_s.jpg",
+          "w": 5120,
+          "h": 3413,
+          "caption": "大树和白云\nBig trees and white clouds",
+          "focus": [
+            50,
+            50
+          ],
+          "layout": "fill"
+        },
+        {
+          "id": "2611291601a0cb6e",
+          "src": "uploads/2611291601a0cb6e.jpg",
+          "mid": "uploads/2611291601a0cb6e_m.avif",
+          "thumb": "uploads/2611291601a0cb6e_s.jpg",
+          "w": 5120,
+          "h": 3415,
+          "caption": "草坡和树篱\nA grassy slope and a hedge",
+          "focus": [
+            50,
+            50
+          ],
+          "layout": "fit",
+          "note": "城外的草坡，树篱，一大片天。\nA grassy slope beyond the city, a hedge, a great deal of sky."
+        },
+        {
+          "id": "26112983cc80311e",
+          "src": "uploads/26112983cc80311e.jpg",
+          "mid": "uploads/26112983cc80311e_m.avif",
+          "thumb": "uploads/26112983cc80311e_s.jpg",
+          "w": 5120,
+          "h": 3415,
+          "caption": "山坡上的云\nClouds over the hill",
+          "focus": [
+            50,
+            50
+          ],
+          "layout": "fill"
+        },
+        {
+          "id": "26112972660260c7",
+          "src": "uploads/26112972660260c7.jpg",
+          "mid": "uploads/26112972660260c7_m.avif",
+          "thumb": "uploads/26112972660260c7_s.jpg",
+          "w": 3144,
+          "h": 4716,
+          "caption": "暮色里的大本钟\nBig Ben at dusk",
+          "focus": [
+            50,
+            50
+          ],
+          "layout": "pair"
+        },
+        {
+          "id": "2611292e662cbf51",
+          "src": "uploads/2611292e662cbf51.jpg",
+          "mid": "uploads/2611292e662cbf51_m.avif",
+          "thumb": "uploads/2611292e662cbf51_s.jpg",
+          "w": 3989,
+          "h": 2659,
+          "caption": "取景器里的大本钟 —— 按下快门的人\nBig Ben in the viewfinder — the one behind the camera",
+          "focus": [
+            50,
+            50
+          ],
+          "layout": "auto"
+        }
+      ],
+      "theme": "london",
+      "place": "伦敦",
+      "placeEn": "London",
+      "coords": "51.51°N · 0.13°W"
+    },
+    {
+      "id": "mx1aljpgudyrp",
+      "slug": "south-downs",
+      "title": "South Downs",
+      "subtitle": "",
+      "description": "白垩的悬崖，海里的石门，一片林子，傍晚的布莱顿，和一轮月亮。\nChalk cliffs, a stone door in the sea, the woods, an evening in Brighton, and a bright moon.",
+      "cover": "261129b8b50385ce",
+      "published": true,
+      "photos": [
+        {
+          "type": "text",
+          "id": "dw0ch1chalk0",
+          "style": "chapter",
+          "title": "白崖",
+          "kicker": "Chalk",
+          "caption": "草地走到尽头，就是白色的悬崖，下面是海。\nThe grass runs out at a white cliff, and below it is the sea.",
+          "tone": "dwchalk",
+          "ornament": "motes",
+          "align": "left",
+          "height": "",
+          "size": "",
+          "csize": "",
+          "font": "",
+          "color": ""
+        },
+        {
+          "id": "261129b8b50385ce",
+          "src": "uploads/261129b8b50385ce.jpg",
+          "mid": "uploads/261129b8b50385ce_m.avif",
+          "thumb": "uploads/261129b8b50385ce_s.jpg",
+          "w": 3068,
+          "h": 4091,
+          "caption": "白垩的悬崖，木栅栏，一条小路\nChalk cliffs, a wooden fence, a footpath",
+          "focus": [
+            50,
+            50
+          ],
+          "layout": "pair"
+        },
+        {
+          "id": "261129f43d37923b",
+          "src": "uploads/261129f43d37923b.jpg",
+          "mid": "uploads/261129f43d37923b_m.avif",
+          "thumb": "uploads/261129f43d37923b_s.jpg",
+          "w": 4868,
+          "h": 2071,
+          "caption": "白色悬崖下的海滩，有人在走\nA beach beneath the white cliffs, people walking",
+          "focus": [
+            50,
+            50
+          ],
+          "layout": "auto"
+        },
+        {
+          "id": "2611290f1393e64f",
+          "src": "uploads/2611290f1393e64f.jpg",
+          "mid": "uploads/2611290f1393e64f_m.avif",
+          "thumb": "uploads/2611290f1393e64f_s.jpg",
+          "w": 1523,
+          "h": 1523,
+          "caption": "一整面白垩\nA whole wall of chalk",
+          "focus": [
+            50,
+            50
+          ],
+          "layout": "pair"
+        },
+        {
+          "id": "261129f6534e9712",
+          "src": "uploads/261129f6534e9712.jpg",
+          "mid": "uploads/261129f6534e9712_m.avif",
+          "thumb": "uploads/261129f6534e9712_s.jpg",
+          "w": 1523,
+          "h": 1523,
+          "caption": "悬崖边，草和白石\nAt the cliff edge, grass and white stone",
+          "focus": [
+            50,
+            50
+          ],
+          "layout": "auto"
+        },
+        {
+          "id": "26112907cf215fef",
+          "src": "uploads/26112907cf215fef.jpg",
+          "mid": "uploads/26112907cf215fef_m.avif",
+          "thumb": "uploads/26112907cf215fef_s.jpg",
+          "w": 1523,
+          "h": 1523,
+          "caption": "海岸线，一层一层往远处去\nThe coastline, fold after fold into the distance",
+          "focus": [
+            50,
+            50
+          ],
+          "layout": "pair"
+        },
+        {
+          "id": "2611299b9a9c0995",
+          "src": "uploads/2611299b9a9c0995.jpg",
+          "mid": "uploads/2611299b9a9c0995_m.avif",
+          "thumb": "uploads/2611299b9a9c0995_s.jpg",
+          "w": 1523,
+          "h": 1523,
+          "caption": "悬崖顶上，两个人走着\nTwo people walking along the clifftop",
+          "focus": [
+            50,
+            50
+          ],
+          "layout": "auto"
+        },
+        {
+          "id": "26112995cbfa87ee",
+          "src": "uploads/26112995cbfa87ee.jpg",
+          "mid": "uploads/26112995cbfa87ee_m.avif",
+          "thumb": "uploads/26112995cbfa87ee_s.jpg",
+          "w": 1523,
+          "h": 1523,
+          "caption": "退潮后的岩滩，和白色的崖\nThe rocks at low tide, and the white cliff",
+          "focus": [
+            50,
+            50
+          ],
+          "layout": "fit",
+          "note": "潮水退下去，岩石一块一块露出来，悬崖还是那么白。\nAs the tide goes out the rocks come up one by one; the cliff is as white as ever."
+        },
+        {
+          "id": "261129d8fa57316c",
+          "src": "uploads/261129d8fa57316c.jpg",
+          "mid": "uploads/261129d8fa57316c_m.avif",
+          "thumb": "uploads/261129d8fa57316c_s.jpg",
+          "w": 1523,
+          "h": 1523,
+          "caption": "河在谷里绕了几道弯，流进海里\nA river loops through the valley to the sea",
+          "focus": [
+            50,
+            50
+          ],
+          "layout": "pair"
+        },
+        {
+          "id": "261129aab931e834",
+          "src": "uploads/261129aab931e834.jpg",
+          "mid": "uploads/261129aab931e834_m.avif",
+          "thumb": "uploads/261129aab931e834_s.jpg",
+          "w": 1523,
+          "h": 1523,
+          "caption": "水面上的云和草坡\nClouds and downland in still water",
+          "focus": [
+            50,
+            50
+          ],
+          "layout": "auto"
+        },
+        {
+          "type": "text",
+          "id": "dw0ch2door00",
+          "style": "chapter",
+          "title": "石门",
+          "kicker": "Durdle Door",
+          "caption": "海水在石头上开了一扇门。两个人坐在草坡上，看了很久。\nThe sea has opened a door in the rock. Two people sit on the grassy slope and look at it for a long time.",
+          "tone": "dwsea",
+          "ornament": "glint",
+          "align": "left",
+          "height": "",
+          "size": "",
+          "csize": "",
+          "font": "",
+          "color": ""
+        },
+        {
+          "id": "2611297a26504bdc",
+          "src": "uploads/2611297a26504bdc.jpg",
+          "mid": "uploads/2611297a26504bdc_m.avif",
+          "thumb": "uploads/2611297a26504bdc_s.jpg",
+          "w": 5120,
+          "h": 3413,
+          "caption": "石门前，两个人坐在草坡上\nTwo people on the grass before the stone arch",
+          "focus": [
+            50,
+            50
+          ],
+          "layout": "fill"
+        },
+        {
+          "id": "26112938a41c4dd2",
+          "src": "uploads/26112938a41c4dd2.jpg",
+          "mid": "uploads/26112938a41c4dd2_m.avif",
+          "thumb": "uploads/26112938a41c4dd2_s.jpg",
+          "w": 5120,
+          "h": 3413,
+          "caption": "礁石立在海里，有人沿着坡走下去\nRocks standing in the sea, people walking down the slope",
+          "focus": [
+            50,
+            50
+          ],
+          "layout": "fill"
+        },
+        {
+          "id": "261129f03ab0737d",
+          "src": "uploads/261129f03ab0737d.jpg",
+          "mid": "uploads/261129f03ab0737d_m.avif",
+          "thumb": "uploads/261129f03ab0737d_s.jpg",
+          "w": 3840,
+          "h": 5120,
+          "caption": "从坡上看下去，海湾和礁石\nLooking down at the cove and its rocks",
+          "focus": [
+            50,
+            50
+          ],
+          "layout": "pair"
+        },
+        {
+          "id": "261129d4337d929d",
+          "src": "uploads/261129d4337d929d.jpg",
+          "mid": "uploads/261129d4337d929d_m.avif",
+          "thumb": "uploads/261129d4337d929d_s.jpg",
+          "w": 3840,
+          "h": 5120,
+          "caption": "金雀花开在坡上，下面是海\nGorse in flower on the slope, the sea below",
+          "focus": [
+            50,
+            50
+          ],
+          "layout": "auto"
+        },
+        {
+          "id": "2611294b17215fcd",
+          "src": "uploads/2611294b17215fcd.jpg",
+          "mid": "uploads/2611294b17215fcd_m.avif",
+          "thumb": "uploads/2611294b17215fcd_s.jpg",
+          "w": 5120,
+          "h": 3413,
+          "caption": "黄色的花，碧蓝的海\nYellow flowers, a blue-green sea",
+          "focus": [
+            50,
+            50
+          ],
+          "layout": "pair"
+        },
+        {
+          "id": "261129313e69ee47",
+          "src": "uploads/261129313e69ee47.jpg",
+          "mid": "uploads/261129313e69ee47_m.avif",
+          "thumb": "uploads/261129313e69ee47_s.jpg",
+          "w": 5120,
+          "h": 3413,
+          "caption": "坡上的小路，一直通到海边\nA path down the slope, all the way to the sea",
+          "focus": [
+            50,
+            50
+          ],
+          "layout": "auto"
+        },
+        {
+          "id": "261129f61207daa5",
+          "src": "uploads/261129f61207daa5.jpg",
+          "mid": "uploads/261129f61207daa5_m.avif",
+          "thumb": "uploads/261129f61207daa5_s.jpg",
+          "w": 2747,
+          "h": 3663,
+          "caption": "沿着小路往沙滩走\nWalking down the path towards the beach",
+          "focus": [
+            50,
+            50
+          ],
+          "layout": "fit",
+          "note": "路很陡，走到下面，海就在脚边了。\nThe path is steep; at the bottom the sea is right at your feet."
+        },
+        {
+          "type": "text",
+          "id": "dw0ch3cove00",
+          "style": "chapter",
+          "title": "海湾",
+          "kicker": "The Cove",
+          "caption": "小路一直通到沙滩，海水从碧绿变成深蓝。\nThe path runs all the way down to the beach, and the water turns from green to deep blue.",
+          "tone": "dwsand",
+          "ornament": "sand",
+          "align": "left",
+          "height": "",
+          "size": "",
+          "csize": "",
+          "font": "",
+          "color": ""
+        },
+        {
+          "id": "261129eb30142a1a",
+          "src": "uploads/261129eb30142a1a.jpg",
+          "mid": "uploads/261129eb30142a1a_m.avif",
+          "thumb": "uploads/261129eb30142a1a_s.jpg",
+          "w": 5120,
+          "h": 3413,
+          "caption": "弯弯的沙滩，碧绿的水\nA curving beach, green water",
+          "focus": [
+            50,
+            50
+          ],
+          "layout": "fill"
+        },
+        {
+          "id": "2611291738109b6c",
+          "src": "uploads/2611291738109b6c.jpg",
+          "mid": "uploads/2611291738109b6c_m.avif",
+          "thumb": "uploads/2611291738109b6c_s.jpg",
+          "w": 3120,
+          "h": 4160,
+          "caption": "从高处看海湾\nThe cove from above",
+          "focus": [
+            50,
+            50
+          ],
+          "layout": "fit",
+          "note": "从这么高的地方看，水是一层一层的颜色。\nFrom this high up, the water is colour laid over colour."
+        },
+        {
+          "id": "2611293cd421dfae",
+          "src": "uploads/2611293cd421dfae.jpg",
+          "mid": "uploads/2611293cd421dfae_m.avif",
+          "thumb": "uploads/2611293cd421dfae_s.jpg",
+          "w": 5120,
+          "h": 3413,
+          "caption": "雾里的白崖，和崖下的小海滩\nWhite cliffs in haze, a small beach below",
+          "focus": [
+            50,
+            50
+          ],
+          "layout": "fill"
+        },
+        {
+          "id": "26112919d1fd8ca1",
+          "src": "uploads/26112919d1fd8ca1.jpg",
+          "mid": "uploads/26112919d1fd8ca1_m.avif",
+          "thumb": "uploads/26112919d1fd8ca1_s.jpg",
+          "w": 5120,
+          "h": 3413,
+          "caption": "只有海和天\nOnly sea and sky",
+          "focus": [
+            50,
+            50
+          ],
+          "layout": "fill"
+        },
+        {
+          "type": "text",
+          "id": "dw0ch4wood00",
+          "style": "chapter",
+          "title": "林",
+          "kicker": "The Woods",
+          "caption": "林子里很静，阳光从树叶间漏下来，落在蕨草上。有人在长椅上睡着了。\nThe woods are quiet; sunlight slips through the leaves onto the ferns. Someone has fallen asleep on a bench.",
+          "tone": "dwwood",
+          "ornament": "leaves",
+          "align": "left",
+          "height": "",
+          "size": "",
+          "csize": "",
+          "font": "",
+          "color": ""
+        },
+        {
+          "id": "2611292e7fc0fd2b",
+          "src": "uploads/2611292e7fc0fd2b.jpg",
+          "mid": "uploads/2611292e7fc0fd2b_m.avif",
+          "thumb": "uploads/2611292e7fc0fd2b_s.jpg",
+          "w": 3415,
+          "h": 5120,
+          "caption": "林子里的光\nLight in the woods",
+          "focus": [
+            50,
+            50
+          ],
+          "layout": "pair"
+        },
+        {
+          "id": "261129d2a2436e94",
+          "src": "uploads/261129d2a2436e94.jpg",
+          "mid": "uploads/261129d2a2436e94_m.avif",
+          "thumb": "uploads/261129d2a2436e94_s.jpg",
+          "w": 3415,
+          "h": 5120,
+          "caption": "落叶和蕨草\nFallen leaves and bracken",
+          "focus": [
+            50,
+            50
+          ],
+          "layout": "auto"
+        },
+        {
+          "id": "2611294ba4f1560f",
+          "src": "uploads/2611294ba4f1560f.jpg",
+          "mid": "uploads/2611294ba4f1560f_m.avif",
+          "thumb": "uploads/2611294ba4f1560f_s.jpg",
+          "w": 3415,
+          "h": 5120,
+          "caption": "阳光照在蕨草上\nSunlight on the ferns",
+          "focus": [
+            50,
+            50
+          ],
+          "layout": "pair"
+        },
+        {
+          "id": "261129e510f72a1d",
+          "src": "uploads/261129e510f72a1d.jpg",
+          "mid": "uploads/261129e510f72a1d_m.avif",
+          "thumb": "uploads/261129e510f72a1d_s.jpg",
+          "w": 998,
+          "h": 998,
+          "caption": "大树下的长椅上，有人睡着了\nSomeone asleep on a bench beneath the big trees",
+          "focus": [
+            50,
+            50
+          ],
+          "layout": "auto"
+        },
+        {
+          "id": "261129642f3e2076",
+          "src": "uploads/261129642f3e2076.jpg",
+          "mid": "uploads/261129642f3e2076_m.avif",
+          "thumb": "uploads/261129642f3e2076_s.jpg",
+          "w": 5120,
+          "h": 3840,
+          "caption": "傍晚的天\nThe evening sky",
+          "focus": [
+            50,
+            50
+          ],
+          "layout": "fill"
+        },
+        {
+          "type": "text",
+          "id": "dw0ch5sea000",
+          "style": "chapter",
+          "title": "海边",
+          "kicker": "By the Sea",
+          "caption": "傍晚的海边，船回到港里，太阳落进海里，木桩站成一排。\nEvening by the sea: the boats are back in harbour, the sun goes down into the water, and the posts stand in a row.",
+          "tone": "dwdusk",
+          "ornament": "glint",
+          "align": "left",
+          "height": "",
+          "size": "",
+          "csize": "",
+          "font": "",
+          "color": ""
+        },
+        {
+          "id": "261129948adba88c",
+          "src": "uploads/261129948adba88c.jpg",
+          "mid": "uploads/261129948adba88c_m.avif",
+          "thumb": "uploads/261129948adba88c_s.jpg",
+          "w": 5120,
+          "h": 3200,
+          "caption": "港口边的彩色房子和船\nColoured houses and boats by the harbour",
+          "focus": [
+            50,
+            50
+          ],
+          "layout": "fill"
+        },
+        {
+          "id": "26112904ff808648",
+          "src": "uploads/26112904ff808648.jpg",
+          "mid": "uploads/26112904ff808648_m.avif",
+          "thumb": "uploads/26112904ff808648_s.jpg",
+          "w": 5120,
+          "h": 3413,
+          "caption": "泊满帆船的码头\nA marina full of masts",
+          "focus": [
+            50,
+            50
+          ],
+          "layout": "fit",
+          "note": "桅杆一根挨着一根，像一片没有叶子的林子。\nMast after mast, like a forest without leaves."
+        },
+        {
+          "id": "2611290e77ce21b8",
+          "src": "uploads/2611290e77ce21b8.jpg",
+          "mid": "uploads/2611290e77ce21b8_m.avif",
+          "thumb": "uploads/2611290e77ce21b8_s.jpg",
+          "w": 5120,
+          "h": 2000,
+          "caption": "布莱顿，日落时海里的木桩\nBrighton: posts in the sea at sunset",
+          "focus": [
+            50,
+            50
+          ],
+          "layout": "wide"
+        },
+        {
+          "id": "261129e246f226b6",
+          "src": "uploads/261129e246f226b6.jpg",
+          "mid": "uploads/261129e246f226b6_m.avif",
+          "thumb": "uploads/261129e246f226b6_s.jpg",
+          "w": 5120,
+          "h": 3415,
+          "caption": "布莱顿，慢门下的海浪\nBrighton: a wave at a slow shutter",
+          "focus": [
+            50,
+            50
+          ],
+          "layout": "fill"
+        },
+        {
+          "type": "text",
+          "id": "dw0ch6moon00",
+          "style": "chapter",
+          "title": "月",
+          "kicker": "Moonlight",
+          "caption": "月亮很亮，草地上一棵树。有人举着一盏灯，站在树下。\nThe moon is bright and a single tree stands in the field. Someone holds up a light beneath it.",
+          "tone": "dwmoon",
+          "ornament": "stars",
+          "align": "left",
+          "height": "",
+          "size": "",
+          "csize": "",
+          "font": "",
+          "color": ""
+        },
+        {
+          "id": "dw0stackmoon",
+          "type": "stack",
+          "layers": [
+            {
+              "id": "2611294b53e89f75",
+              "src": "uploads/2611294b53e89f75.jpg",
+              "thumb": "uploads/2611294b53e89f75_s.jpg",
+              "w": 5120,
+              "h": 3415,
+              "mid": "uploads/2611294b53e89f75_m.avif",
+              "label": "月下 Moon"
+            },
+            {
+              "id": "2611299db08399b7",
+              "src": "uploads/2611299db08399b7.jpg",
+              "thumb": "uploads/2611299db08399b7_s.jpg",
+              "w": 5120,
+              "h": 3415,
+              "mid": "uploads/2611299db08399b7_m.avif",
+              "label": "一盏灯 A light"
+            }
+          ],
+          "caption": "同一棵树，同一轮月亮 —— 然后有人举起了一盏灯\nThe same tree, the same moon — and then someone holds up a light",
+          "focus": [
+            50,
+            50
+          ],
+          "layout": "auto",
+          "src": "uploads/2611294b53e89f75.jpg",
+          "thumb": "uploads/2611294b53e89f75_s.jpg",
+          "w": 5120,
+          "h": 3415,
+          "mid": "uploads/2611294b53e89f75_m.avif"
+        },
+        {
+          "id": "mx1bdbbvxjyh7",
+          "type": "youtube",
+          "yt": "OB-JT3Xt20M",
+          "url": "https://youtu.be/OB-JT3Xt20M",
+          "thumb": "https://i.ytimg.com/vi/OB-JT3Xt20M/hqdefault.jpg",
+          "w": 16,
+          "h": 9,
+          "caption": "",
+          "layout": "auto"
+        }
+      ],
+      "theme": "downs",
+      "place": "South Downs",
+      "placeEn": "Sussex · the Dorset coast"
+    },
+    {
+      "id": "mx1aw49k9rgmj",
+      "slug": "project-rgmj",
+      "title": "苏州",
+      "subtitle": "下江南",
+      "description": "黑白照片里的苏州：水巷、花窗、太湖石，和老房子里的光。\nSuzhou in black and white: canals, lattice windows, lake rocks, and the light inside old rooms.",
+      "cover": "261129b66e3597f7",
+      "published": true,
+      "photos": [
+        {
+          "type": "text",
+          "id": "sz0ch1water0",
+          "style": "chapter",
+          "title": "水巷",
+          "kicker": "Canals",
+          "caption": "水从门前流过，房子的影子落在水里，一动也不动。\nThe water runs past the doors, and the houses’ shadows lie on it without moving.",
+          "tone": "szwater",
+          "ornament": "rain",
+          "align": "left",
+          "height": "",
+          "size": "",
+          "csize": "",
+          "font": "",
+          "color": ""
+        },
+        {
+          "id": "261129b66e3597f7",
+          "src": "uploads/261129b66e3597f7.jpg",
+          "mid": "uploads/261129b66e3597f7_m.avif",
+          "thumb": "uploads/261129b66e3597f7_s.jpg",
+          "w": 1818,
+          "h": 1228,
+          "caption": "水巷两边的老房子，倒在水里\nOld houses on either side of the canal, reflected in it",
+          "focus": [
+            50,
+            50
+          ],
+          "layout": "fill"
+        },
+        {
+          "type": "text",
+          "id": "sz0ch2window",
+          "style": "chapter",
+          "title": "窗",
+          "kicker": "Windows",
+          "caption": "冰裂、六角、雕花，每一扇窗，都把外面的园子剪成一幅画。\nCracked ice, hexagons, carved flowers: each window cuts the garden outside into a picture.",
+          "tone": "szwindow",
+          "ornament": "motes",
+          "align": "left",
+          "height": "",
+          "size": "",
+          "csize": "",
+          "font": "",
+          "color": ""
+        },
+        {
+          "id": "26112971d299cd93",
+          "src": "uploads/26112971d299cd93.jpg",
+          "mid": "uploads/26112971d299cd93_m.avif",
+          "thumb": "uploads/26112971d299cd93_s.jpg",
+          "w": 1818,
+          "h": 1228,
+          "caption": "冰裂纹的花窗\nA window latticed like cracked ice",
+          "focus": [
+            50,
+            50
+          ],
+          "layout": "pair"
+        },
+        {
+          "id": "2611290c40a1fd17",
+          "src": "uploads/2611290c40a1fd17.jpg",
+          "mid": "uploads/2611290c40a1fd17_m.avif",
+          "thumb": "uploads/2611290c40a1fd17_s.jpg",
+          "w": 1818,
+          "h": 1228,
+          "caption": "雕花的窗格，后面透着光\nCarved lattice with light behind it",
+          "focus": [
+            50,
+            50
+          ],
+          "layout": "auto"
+        },
+        {
+          "id": "2611297450e23549",
+          "src": "uploads/2611297450e23549.jpg",
+          "mid": "uploads/2611297450e23549_m.avif",
+          "thumb": "uploads/2611297450e23549_s.jpg",
+          "w": 1818,
+          "h": 1228,
+          "caption": "六角窗，窗下两把椅子\nA hexagonal window, two chairs beneath it",
+          "focus": [
+            50,
+            50
+          ],
+          "layout": "fill"
+        },
+        {
+          "id": "26112908d49bd9e1",
+          "src": "uploads/26112908d49bd9e1.jpg",
+          "mid": "uploads/26112908d49bd9e1_m.avif",
+          "thumb": "uploads/26112908d49bd9e1_s.jpg",
+          "w": 1818,
+          "h": 1228,
+          "caption": "窗格里框着一幅园景\nThe lattice framing a view of the garden",
+          "focus": [
+            50,
+            50
+          ],
+          "layout": "fit",
+          "note": "园林的窗不只是窗，每一扇都框着一幅画。\nA garden window is never only a window; each one frames a picture."
+        },
+        {
+          "type": "text",
+          "id": "sz0ch3garden",
+          "style": "chapter",
+          "title": "园",
+          "kicker": "The Garden",
+          "caption": "石头立在白墙前，荷叶铺满了池子。园子很小，却总也走不完。\nRocks stand against white walls and lotus leaves cover the pond. The garden is small, yet you never reach the end of it.",
+          "tone": "szgarden",
+          "ornament": "leaves",
+          "align": "left",
+          "height": "",
+          "size": "",
+          "csize": "",
+          "font": "",
+          "color": ""
+        },
+        {
+          "id": "261129ecad407dd2",
+          "src": "uploads/261129ecad407dd2.jpg",
+          "mid": "uploads/261129ecad407dd2_m.avif",
+          "thumb": "uploads/261129ecad407dd2_s.jpg",
+          "w": 1818,
+          "h": 1228,
+          "caption": "太湖石和树\nA lake rock and the trees",
+          "focus": [
+            50,
+            50
+          ],
+          "layout": "fill"
+        },
+        {
+          "id": "26112920258f396d",
+          "src": "uploads/26112920258f396d.jpg",
+          "mid": "uploads/26112920258f396d_m.avif",
+          "thumb": "uploads/26112920258f396d_s.jpg",
+          "w": 1818,
+          "h": 1228,
+          "caption": "白墙前的几块石头\nA few rocks before a white wall",
+          "focus": [
+            50,
+            50
+          ],
+          "layout": "pair"
+        },
+        {
+          "id": "261129f37d8770e9",
+          "src": "uploads/261129f37d8770e9.jpg",
+          "mid": "uploads/261129f37d8770e9_m.avif",
+          "thumb": "uploads/261129f37d8770e9_s.jpg",
+          "w": 1818,
+          "h": 1228,
+          "caption": "满池的荷叶\nA pond full of lotus leaves",
+          "focus": [
+            50,
+            50
+          ],
+          "layout": "auto"
+        },
+        {
+          "id": "26112917b2e31b1b",
+          "src": "uploads/26112917b2e31b1b.jpg",
+          "mid": "uploads/26112917b2e31b1b_m.avif",
+          "thumb": "uploads/26112917b2e31b1b_s.jpg",
+          "w": 1818,
+          "h": 1228,
+          "caption": "树影里的一盏竹灯笼\nA bamboo lantern among the leaves",
+          "focus": [
+            50,
+            50
+          ],
+          "layout": "fit",
+          "note": "灯笼挂在枝叶之间，白天没有点亮。\nThe lantern hangs among the branches, unlit in daylight."
+        },
+        {
+          "type": "text",
+          "id": "sz0ch4room00",
+          "style": "chapter",
+          "title": "室",
+          "kicker": "Rooms",
+          "caption": "老屋里光线很暗：花瓶、窗格，还有窗边的一个人。\nThe old rooms are dim: a vase, a lattice, and someone by the window.",
+          "tone": "szroom",
+          "ornament": "bokeh",
+          "align": "left",
+          "height": "",
+          "size": "",
+          "csize": "",
+          "font": "",
+          "color": ""
+        },
+        {
+          "id": "2611295a63dcf8cb",
+          "src": "uploads/2611295a63dcf8cb.jpg",
+          "mid": "uploads/2611295a63dcf8cb_m.avif",
+          "thumb": "uploads/2611295a63dcf8cb_s.jpg",
+          "w": 1818,
+          "h": 1228,
+          "caption": "老屋里的花瓶和窗\nA vase and a window in an old room",
+          "focus": [
+            50,
+            50
+          ],
+          "layout": "pair"
+        },
+        {
+          "id": "26112961c6a79d47",
+          "src": "uploads/26112961c6a79d47.jpg",
+          "mid": "uploads/26112961c6a79d47_m.avif",
+          "thumb": "uploads/26112961c6a79d47_s.jpg",
+          "w": 1818,
+          "h": 1228,
+          "caption": "窗边的人\nSomeone by the window",
+          "focus": [
+            50,
+            50
+          ],
+          "layout": "auto"
+        }
+      ],
+      "theme": "suzhou",
+      "place": "苏州",
+      "placeEn": "Suzhou",
+      "coords": "31.30°N · 120.59°E"
+    },
+    {
+      "id": "mx1b8uc98y0gi",
+      "slug": "astra",
+      "title": "Astra",
+      "subtitle": "北京密云天文台",
+      "description": "北京密云，夜里的射电望远镜。一口口巨大的天线朝着天，听星星的声音。\nThe radio telescopes at Miyun, outside Beijing, at night: great dishes turned to the sky, listening to the stars.",
+      "cover": "2611290973c23400",
+      "published": true,
+      "photos": [
+        {
+          "type": "text",
+          "id": "as0ch1dish00",
+          "style": "chapter",
+          "title": "天线",
+          "kicker": "The Dishes",
+          "caption": "天黑以后，一口口白色的天线立在山坡上，全都朝着同一片天。\nAfter dark the white dishes stand on the hillside, all of them turned towards the same piece of sky.",
+          "tone": "asdusk",
+          "ornament": "stars",
+          "align": "left",
+          "height": "",
+          "size": "",
+          "csize": "",
+          "font": "",
+          "color": ""
+        },
+        {
+          "id": "26112962ea0cb0db",
+          "src": "uploads/26112962ea0cb0db.jpg",
+          "mid": "uploads/26112962ea0cb0db_m.avif",
+          "thumb": "uploads/26112962ea0cb0db_s.jpg",
+          "w": 5120,
+          "h": 2880,
+          "caption": "钢架撑起的天线，背后是星空\nA dish on its steel frame, the stars behind it",
+          "focus": [
+            50,
+            50
+          ],
+          "layout": "fill"
+        },
+        {
+          "id": "2611290973c23400",
+          "src": "uploads/2611290973c23400.jpg",
+          "mid": "uploads/2611290973c23400_m.avif",
+          "thumb": "uploads/2611290973c23400_s.jpg",
+          "w": 2880,
+          "h": 5120,
+          "caption": "山坡上的一口天线\nA dish on the hillside",
+          "focus": [
+            50,
+            50
+          ],
+          "layout": "pair"
+        },
+        {
+          "id": "26112907c293996c",
+          "src": "uploads/26112907c293996c.jpg",
+          "mid": "uploads/26112907c293996c_m.avif",
+          "thumb": "uploads/26112907c293996c_s.jpg",
+          "w": 3413,
+          "h": 5120,
+          "caption": "车灯照亮了天线的支架\nHeadlights on the dish’s mount",
+          "focus": [
+            50,
+            50
+          ],
+          "layout": "auto"
+        },
+        {
+          "id": "261129920a7347cd",
+          "src": "uploads/261129920a7347cd.jpg",
+          "mid": "uploads/261129920a7347cd_m.avif",
+          "thumb": "uploads/261129920a7347cd_s.jpg",
+          "w": 5120,
+          "h": 3414,
+          "caption": "几口天线，和一辆停着的车\nSeveral dishes and a parked car",
+          "focus": [
+            50,
+            50
+          ],
+          "layout": "fit",
+          "note": "天线很大，车很小，天更大。\nThe dishes are huge, the car is small, and the sky is larger still."
+        },
+        {
+          "type": "text",
+          "id": "as0ch2stars0",
+          "style": "chapter",
+          "title": "星",
+          "kicker": "Under the Stars",
+          "caption": "天线的钢架像一张网，星星在网后面慢慢移动。\nThe steel frame of the dish is like a net, and behind it the stars slowly move.",
+          "tone": "asnight",
+          "ornament": "stars",
+          "align": "left",
+          "height": "",
+          "size": "",
+          "csize": "",
+          "font": "",
+          "color": ""
+        },
+        {
+          "id": "26112934071fb55d",
+          "src": "uploads/26112934071fb55d.jpg",
+          "mid": "uploads/26112934071fb55d_m.avif",
+          "thumb": "uploads/26112934071fb55d_s.jpg",
+          "w": 5120,
+          "h": 3413,
+          "caption": "网一样的天线，和满天星\nA dish like a net, and a sky full of stars",
+          "focus": [
+            50,
+            50
+          ],
+          "layout": "fill"
+        },
+        {
+          "id": "2611298cf92aced8",
+          "src": "uploads/2611298cf92aced8.jpg",
+          "mid": "uploads/2611298cf92aced8_m.avif",
+          "thumb": "uploads/2611298cf92aced8_s.jpg",
+          "w": 3413,
+          "h": 5120,
+          "caption": "从下面看天线\nThe dish from below",
+          "focus": [
+            50,
+            50
+          ],
+          "layout": "fit",
+          "note": "站在天线下面抬头，钢架一格一格，把天分成了很多小块。\nStanding beneath the dish and looking up, the steel frame cuts the sky into small squares."
+        }
+      ],
+      "theme": "astra",
+      "place": "Astra",
+      "placeEn": "Miyun Observatory · Beijing",
+      "coords": "40.56°N · 116.98°E"
     }
   ]
 }

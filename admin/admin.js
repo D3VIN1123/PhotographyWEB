@@ -215,7 +215,11 @@
           <option value="fuji" ${p.theme === 'fuji' ? 'selected' : ''}>时空集 · 富士 Spatial album — Japan (seigaiha waves)</option>
           <option value="alps" ${p.theme === 'alps' ? 'selected' : ''}>时空集 · 阿尔卑斯 Spatial album — Alps (cross-stitch)</option>
           <option value="dian" ${p.theme === 'dian' ? 'selected' : ''}>时空集 · 彩云之南 Spatial album — Yunnan (Bai tie-dye)</option>
-          <option value="lingyin" ${p.theme === 'lingyin' ? 'selected' : ''}>时空集 · 灵隐寺 Spatial album — Lingyin (lattice windows)</option></select></label>
+          <option value="lingyin" ${p.theme === 'lingyin' ? 'selected' : ''}>时空集 · 灵隐寺 Spatial album — Lingyin (lattice windows)</option>
+          <option value="london" ${p.theme === 'london' ? 'selected' : ''}>时空集 · London Spatial album — London (glen check)</option>
+          <option value="downs" ${p.theme === 'downs' ? 'selected' : ''}>时空集 · South Downs Spatial album — English coast (gansey knit)</option>
+          <option value="suzhou" ${p.theme === 'suzhou' ? 'selected' : ''}>时空集 · 苏州 Spatial album — Suzhou (Song brocade)</option>
+          <option value="astra" ${p.theme === 'astra' ? 'selected' : ''}>时空集 · Astra Spatial album — observatory (star chart)</option></select></label>
         <div class="field"><span>状态 Visibility</span><label class="switch" style="height:42px"><input type="checkbox" data-bind="${base}.published" ${p.published === false ? '' : 'checked'}> 在网站上显示 Published</label></div>
       </div>
     </div>
@@ -257,6 +261,12 @@
     ['dnochre', '彩云 · 寺院赭红 Monastery ochre (dark)'], ['dnsnow', '彩云 · 雪光 Snow light (light)'], ['dnnight', '彩云 · 星河 Night (dark)'],
     ['lyxiang', '灵隐 · 香烟 Incense haze (light)'], ['lychuang', '灵隐 · 窗棂 Lattice maroon (dark)'], ['lyqiang', '灵隐 · 黄墙 Temple wall (light)'],
     ['lyzhu', '灵隐 · 竹径 Bamboo shade (dark)'], ['lyhu', '灵隐 · 湖畔暮色 Lake at dusk (dark)'],
+    ['lnriver', 'London · 河 River at blue hour (dark)'], ['lnglass', 'London · 玻璃 Glass towers (light)'], ['lnstreet', 'London · 街 Wet streets (dark)'],
+    ['lnstone', 'London · 石 Portland stone (light)'], ['lnpark', 'London · 园 Parks (light)'],
+    ['dwchalk', 'Downs · 白垩 Chalk (light)'], ['dwsea', 'Downs · 深海 Deep sea (dark)'], ['dwsand', 'Downs · 沙 Sand (light)'], ['dwwood', 'Downs · 林 Woods (dark)'],
+    ['dwdusk', 'Downs · 黄昏 Seaside evening (light)'], ['dwmoon', 'Downs · 月 Moonlight (dark)'],
+    ['szwater', '苏州 · 水巷 Canal paper (light)'], ['szwindow', '苏州 · 窗 Ink (dark)'], ['szgarden', '苏州 · 园 Garden grey (light)'], ['szroom', '苏州 · 室 Room (dark)'],
+    ['asdusk', 'Astra · 暮 Dusk blue (dark)'], ['asnight', 'Astra · 夜 Deep night (dark)'],
   ];
   // 时空集 chapter line drawings (keys = SKETCHES in public/js/site.js)
   const SKETCH_NAMES = {
@@ -265,6 +275,9 @@
     chalet: '木屋 Chalet', peaks: '山光 Peaks in glow', starhut: '星下木屋 Hut under stars', matterhorn: '马特洪峰 Matterhorn',
     clouds: '云 Clouds', umbrella: '雨伞 Umbrella in rain', river: '江水与石 River & stones', stupa: '白塔经幡 Stupa & flags', milkyway: '银河与山路 Milky Way & road',
     incense: '香炉 Incense burner', lattice: '木格窗 Lattice window', eave: '飞檐 Flying eave', bamboo: '竹 Bamboo', lotus: '荷 Lotus',
+    thames: '泰晤士河 Thames skyline', towers: '玻璃楼 Glass towers', bus: '双层巴士 Double-decker', bigben: '钟楼 Clock tower', parktree: '公园的树 Park tree',
+    chalk: '白崖 Chalk cliffs', archrock: '石拱 Rock arch', cove: '海湾 Cove', oak: '林中树 Woodland tree', pier: '海上木桩 Posts at sunset', moontree: '月下树 Moon and tree',
+    canal: '水巷 Canal', hexwin: '六角窗 Hexagonal window', taihu: '太湖石 Lake rock', vase: '花瓶 Vase', dish: '射电望远镜 Radio dish', dishstars: '星轨下的天线 Dish under star trails',
   };
   const FONTS = [
     ['serif', '衬线 Serif', '"Cormorant Garamond", "Iowan Old Style", "Palatino Linotype", Palatino, "Songti SC", Georgia, serif'],
@@ -315,12 +328,12 @@
             <option value="leaves" ${ph.ornament === 'leaves' ? 'selected' : ''}>时空集 · 青叶 Green leaves (air)</option>
             <option value="rain" ${ph.ornament === 'rain' ? 'selected' : ''}>时空集 · 夜雨 Rain (air)</option>
             <option value="none" ${ph.ornament === 'none' ? 'selected' : ''}>无 None</option></select></label>
-          ${['xinjiang', 'fuji', 'alps', 'dian', 'lingyin'].includes((project() || {}).theme) ? `<label class="mini"><span>线稿 Line drawing（时空集）</span><select data-bind="${base}.sketch">
+          ${['xinjiang', 'fuji', 'alps', 'dian', 'lingyin', 'london', 'downs', 'suzhou', 'astra'].includes((project() || {}).theme) ? `<label class="mini"><span>线稿 Line drawing（时空集）</span><select data-bind="${base}.sketch">
             ${[['', '默认 Default for this chapter'], ['none', '无 None'], ...Object.entries(SKETCH_NAMES)].map(o => `<option value="${o[0]}" ${(ph.sketch || '') === o[0] ? 'selected' : ''}>${o[1]}</option>`).join('')}</select></label>` : ''}`
             : ['paris', 'huizhou', 'beijing'].includes((project() || {}).theme) ? `<label class="mini"><span>小插画 Line drawing</span><select data-bind="${base}.ornament">
             ${[['', '无 None'], ['metro', '地铁口 Métro entrance'], ['cafe', '咖啡桌 Café table'], ['lamp', '路灯 Street lamp'], ['chandelier', '吊灯 Chandelier'], ['eiffel', '铁塔 Eiffel Tower'], ['fish', '鱼灯 Fish lantern'], ['lantern', '灯笼 Lantern'], ['cloud', '祥云 Cloud scroll']]
               .map(o => `<option value="${o[0]}" ${(ph.ornament || '') === o[0] ? 'selected' : ''}>${o[1]}</option>`).join('')}</select></label>` : ''}
-          ${['indigo', 'paris', 'huizhou', 'beijing', 'caiyun', 'xinjiang', 'fuji', 'alps', 'dian', 'lingyin'].includes((project() || {}).theme) ? `<label class="mini"><span title="从这一段开始，整页慢慢染成这个颜色（靛蓝 / 巴黎页面风格有效） The page fades to this colour from this block on">底色 Page colour</span><select data-bind="${base}.tone">
+          ${['indigo', 'paris', 'huizhou', 'beijing', 'caiyun', 'xinjiang', 'fuji', 'alps', 'dian', 'lingyin', 'london', 'downs', 'suzhou', 'astra'].includes((project() || {}).theme) ? `<label class="mini"><span title="从这一段开始，整页慢慢染成这个颜色（靛蓝 / 巴黎页面风格有效） The page fades to this colour from this block on">底色 Page colour</span><select data-bind="${base}.tone">
             ${TONES.map(t => `<option value="${t[0]}" ${(ph.tone || '') === t[0] ? 'selected' : ''}>${t[1]}</option>`).join('')}</select></label>` : ''}
         </div>
         <label class="mini"><span>小标题 Kicker <em>（标题上方的一行小字，章节里显示为英文副题）</em></span><input type="text" data-bind="${base}.kicker" value="${esc(ph.kicker || '')}"></label>

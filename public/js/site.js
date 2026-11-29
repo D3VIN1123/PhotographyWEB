@@ -445,8 +445,29 @@
     lyqiang:   { bg: [238, 228, 198], hi: [250, 244, 224, .6], lo: [220, 202, 158, .4], ink: [46, 36, 24], ac: [146, 58, 40], pat: 0 },
     lyzhu:     { bg: [16, 30, 22], hi: [42, 80, 54, .3], lo: [4, 12, 8, .6], ink: [226, 236, 226], ac: [168, 206, 128], pat: 0 },
     lyhu:      { bg: [12, 18, 38], hi: [40, 54, 100, .35], lo: [3, 6, 16, .6], ink: [228, 232, 244], ac: [238, 162, 120], pat: 0 },
+    // London (spatial): the river at blue hour, glass towers, wet streets, Portland stone, the parks
+    lnriver:   { bg: [12, 20, 36], hi: [34, 52, 90, .35], lo: [3, 6, 14, .6], ink: [226, 232, 242], ac: [236, 170, 96], pat: 0 },
+    lnglass:   { bg: [232, 236, 240], hi: [248, 250, 252, .6], lo: [208, 216, 226, .4], ink: [26, 32, 42], ac: [52, 96, 150], pat: 0 },
+    lnstreet:  { bg: [26, 15, 15], hi: [96, 34, 30, .3], lo: [10, 5, 5, .6], ink: [242, 230, 220], ac: [222, 52, 42], pat: 0 },
+    lnstone:   { bg: [236, 232, 224], hi: [250, 248, 243, .6], lo: [216, 208, 194, .4], ink: [40, 36, 32], ac: [176, 42, 40], pat: 0 },
+    lnpark:    { bg: [229, 235, 225], hi: [246, 249, 243, .6], lo: [206, 216, 198, .4], ink: [30, 40, 30], ac: [86, 130, 70], pat: 0 },
+    // South Downs (spatial): chalk, the deep sea under the arch, sand in the cove, beech woods, an evening at the seaside, the moon
+    dwchalk:   { bg: [240, 240, 236], hi: [252, 252, 250, .6], lo: [220, 222, 216, .4], ink: [34, 40, 44], ac: [62, 136, 148], pat: 0 },
+    dwsea:     { bg: [8, 38, 46], hi: [20, 88, 98, .35], lo: [2, 14, 18, .6], ink: [224, 240, 240], ac: [240, 202, 92], pat: 0 },
+    dwsand:    { bg: [238, 232, 220], hi: [250, 246, 238, .6], lo: [218, 206, 186, .4], ink: [44, 40, 34], ac: [36, 138, 158], pat: 0 },
+    dwwood:    { bg: [16, 27, 18], hi: [44, 72, 46, .3], lo: [4, 10, 6, .6], ink: [228, 236, 222], ac: [200, 158, 86], pat: 0 },
+    dwdusk:    { bg: [244, 230, 218], hi: [252, 244, 236, .6], lo: [226, 204, 186, .4], ink: [50, 34, 30], ac: [222, 108, 58], pat: 0 },
+    dwmoon:    { bg: [8, 12, 26], hi: [28, 40, 84, .35], lo: [2, 4, 12, .6], ink: [226, 230, 244], ac: [240, 214, 140], pat: 0 },
+    // 苏州 (spatial): black-and-white photographs, so the room stays ink and paper, with one red seal
+    szwater:   { bg: [234, 234, 230], hi: [248, 248, 246, .6], lo: [212, 212, 206, .4], ink: [30, 30, 30], ac: [172, 50, 40], pat: 0 },
+    szwindow:  { bg: [24, 24, 23], hi: [62, 62, 60, .3], lo: [8, 8, 8, .6], ink: [232, 232, 228], ac: [200, 70, 56], pat: 0 },
+    szgarden:  { bg: [226, 228, 224], hi: [244, 245, 242, .6], lo: [204, 206, 200, .4], ink: [32, 34, 32], ac: [172, 50, 40], pat: 0 },
+    szroom:    { bg: [34, 32, 30], hi: [72, 66, 60, .3], lo: [12, 11, 10, .6], ink: [236, 232, 226], ac: [204, 74, 58], pat: 0 },
+    // Astra (spatial): the radio telescopes at dusk, then deep night
+    asdusk:    { bg: [16, 24, 52], hi: [40, 56, 110, .35], lo: [4, 8, 20, .6], ink: [228, 232, 246], ac: [150, 180, 255], pat: 0 },
+    asnight:   { bg: [4, 6, 16], hi: [20, 26, 60, .35], lo: [0, 0, 4, .6], ink: [224, 228, 244], ac: [240, 210, 150], pat: 0 },
   });
-  const BASE_TONE = { indigo: 'indigo', paris: 'stone', huizhou: 'whitewall', beijing: 'hutong', caiyun: 'cloud', xinjiang: 'xjroad', fuji: 'fjsky', alps: 'alspring', dian: 'dncloud', lingyin: 'lyxiang' };   // the page colour before the first toned block
+  const BASE_TONE = { indigo: 'indigo', paris: 'stone', huizhou: 'whitewall', beijing: 'hutong', caiyun: 'cloud', xinjiang: 'xjroad', fuji: 'fjsky', alps: 'alspring', dian: 'dncloud', lingyin: 'lyxiang', london: 'lnriver', downs: 'dwchalk', suzhou: 'szwater', astra: 'asdusk' };   // the page colour before the first toned block
   const NUMERALS = ['壹','贰', '叁', '肆', '伍', '陆', '柒', '捌', '玖', '拾', '拾壹', '拾贰'];
   // Five-colour prayer flags strung across a chapter opening (blue, white, red, green, yellow)
   function flagsHTML() {
@@ -966,6 +987,59 @@
     }
     return `<svg class="xj-strip zharan" viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMin slice" aria-hidden="true">${out}</svg>`;
   }
+
+  // London: glen check (Prince of Wales check) — fine lines in groups of four, a solid band, a thin coloured overcheck
+  function checkSVG(seed) {
+    const W = 36, H = 640, P = 24;
+    let out = '';
+    for (let y = 0; y < H; y += 2) { const m = y % P; if (m < 8 && m % 4 === 0) out += `<rect class="b" x="0" y="${y}" width="${W}" height="1"/>`; else if (m >= 12 && m < 18) out += `<rect class="b" x="0" y="${y}" width="${W}" height="2" opacity=".5"/>`; }
+    for (let x = 0; x < W; x += 2) { const m = (x + seed * 6) % P; if (m < 8 && m % 4 === 0) out += `<rect class="b" x="${x}" y="0" width="1" height="${H}"/>`; else if (m >= 12 && m < 18) out += `<rect class="b" x="${x}" y="0" width="2" height="${H}" opacity=".5"/>`; }
+    for (let y = 20; y < H; y += 48) out += `<rect class="a" x="0" y="${y}" width="${W}" height=".9"/>`;
+    out += `<rect class="a" x="${(seed * 13) % 30 + 3}" y="0" width=".9" height="${H}"/>`;
+    return `<svg class="xj-strip check" viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMin slice" aria-hidden="true">${out}</svg>`;
+  }
+  // South Downs: a fisherman's gansey — knitted diamonds with seed stitch inside, cables twisting between them
+  function ganseySVG(seed) {
+    const rnd = seeded(seed * 19 + 3), W = 36, H = 640;
+    let out = '', y = 4, k = seed;
+    for (let t = 0; t < H; t += 6) out += `<rect class="b" x="1" y="${t}" width="3" height="1.2"/><rect class="b" x="${W - 4}" y="${t}" width="3" height="1.2"/>`;
+    while (y < H - 40) {
+      if (k++ % 2) {   // a diamond, seed stitch inside
+        out += `<path class="ring sb" d="M18 ${y}L31 ${y + 22}L18 ${y + 44}L5 ${y + 22}Z"/>`;
+        for (let r = 6; r < 40; r += 5) { const half = (r < 22 ? r : 44 - r) * 0.55; for (let x = 18 - half + 2; x < 18 + half - 1; x += 4) if (rnd() < 0.9) out += `<rect class="b" x="${x.toFixed(1)}" y="${y + r}" width="1.4" height="1.4"/>`; }
+        y += 50;
+      } else {         // a cable: two strands crossing
+        for (let c = 0; c < 2; c++) { const yy = y + c * 22; out += `<path class="ring sa" d="M11 ${yy}C11 ${yy + 11} 25 ${yy + 11} 25 ${yy + 22}M25 ${yy}C25 ${yy + 8} 21 ${yy + 9} 19.5 ${yy + 10}M16.5 ${yy + 12}C15 ${yy + 13} 11 ${yy + 14} 11 ${yy + 22}"/>`; }
+        y += 50;
+      }
+    }
+    return `<svg class="xj-strip gansey" viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMin slice" aria-hidden="true">${out}</svg>`;
+  }
+  // 苏州: 宋锦 Song brocade (八达晕) — octagons with a round flower inside, small squares turned on the corner between them
+  function songjinSVG(seed) {
+    const W = 36, H = 640, S = 36;
+    let out = '';
+    for (let r = 0; r * S < H; r++) {
+      const y = r * S;
+      out += `<path class="ring sb" d="M11 ${y + 1}H25L35 ${y + 11}V${y + 25}L25 ${y + 35}H11L1 ${y + 25}V${y + 11}Z"/>`;
+      out += (r + seed) % 3 === 0 ? `<path class="a" d="${flower(18, y + 18, .62)}"/>` : `<circle class="ring sa" cx="18" cy="${y + 18}" r="6"/><circle class="b" cx="18" cy="${y + 18}" r="1.6"/>`;
+      out += `<path class="b" d="M0 ${y + 32}L4 ${y + 36}L0 ${y + 40}ZM36 ${y + 32}L32 ${y + 36}L36 ${y + 40}Z"/>`;
+    }
+    return `<svg class="xj-strip songjin" viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMin slice" aria-hidden="true">${out}</svg>`;
+  }
+  // Astra: a strip of star chart — stars by brightness, a few joined into figures, and rings of radio waves now and then
+  function starmapSVG(seed) {
+    const rnd = seeded(seed * 23 + 11), W = 36, H = 640;
+    let out = '', prev = null;
+    for (let i = 0; i < 70; i++) {
+      const x = 3 + rnd() * 30, y = rnd() * H, r = rnd() < 0.15 ? 1.6 : 0.5 + rnd() * 0.7;
+      out += `<circle class="${r > 1.2 ? 'a' : 'b'}" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r.toFixed(1)}"/>`;
+      if (r > 1.2 && prev && Math.abs(prev[1] - y) < 90) out += `<path class="ring sb" d="M${prev[0].toFixed(1)} ${prev[1].toFixed(1)}L${x.toFixed(1)} ${y.toFixed(1)}"/>`;
+      if (r > 1.2) prev = [x, y];
+    }
+    for (let y = 60 + seed * 30; y < H; y += 190) for (const k of [5, 10, 15]) out += `<path class="ring sa" d="M${18 - k} ${y}A${k} ${k} 0 0 1 ${18 + k} ${y}"/>`;
+    return `<svg class="xj-strip starmap" viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMin slice" aria-hidden="true">${out}</svg>`;
+  }
   // 灵隐寺 窗棂: the temple's wooden lattice windows — 步步锦 frets cell after cell, now and then a lotus in a round panel
   function latticeSVG(seed) {
     const rnd = seeded(seed * 17 + 9), W = 36, H = 640, S = 36;
@@ -1057,6 +1131,44 @@
     bamboo: ['M60 196L70 10', 'M110 196L104 20', 'M150 196L160 30', 'M58 160H66M62 120H70M64 80H72M66 40H74', 'M108 160H116M106 110H114M104 60H112',
       'M148 150H158M152 100H162M155 60H165', 'M70 80Q90 70 112 76Q90 82 70 80Z', 'M104 60Q86 46 66 50Q86 56 104 60Z', ['M160 100Q176 88 194 92Q178 100 160 100Z', 'a'],
       'M150 150Q132 140 116 144Q132 152 150 150Z', 'M20 196Q100 186 180 196'],
+    // London
+    thames: ['M10 120V96H24V84H34V100H46V70H56V100H66V60L72 52L78 60V100H92V88H104V100H118V76H128V100H140V92H152V100H190', 'M10 132H190',
+      ['M150 92V40H186M150 48L180 40M176 40V56', 'a'], 'M30 144H60M80 150H120M140 144H170', 'M50 160H90M120 166H150'],
+    towers: ['M30 196V60H70V196', 'M80 196V30H120V196', 'M130 196V80H170V196', 'M30 80H70M30 100H70M30 120H70M30 140H70M30 160H70',
+      'M80 50H120M80 70H120M80 90H120M80 110H120M80 130H120M80 150H120M80 170H120', 'M100 30V196M150 80V196', ['M88 92h8v8h-8ZM138 120h8v8h-8ZM44 132h8v8h-8Z', 'a']],
+    bus: ['M30 60H170Q178 60 178 70V170H22V70Q22 60 30 60Z', ['M22 114H178', 'a'], 'M32 72H62V104H32ZM70 72H100V104H70ZM108 72H138V104H108ZM146 72H168V104H146Z',
+      'M32 124H62V150H32ZM70 124H100V150H70Z', 'M120 124H150V170', ring(56, 172, 12) + ring(146, 172, 12), ['M34 66H90', 'a']],
+    bigben: ['M80 42H120V74H80Z', 'M80 42L100 8L120 42', 'M100 8V2', 'M84 196V74H116V196', 'M92 76V196M108 76V196', 'M84 100H116M84 130H116M84 160H116',
+      [ring(100, 58, 11), 'a'], 'M100 58V50M100 58L106 61', 'M40 196H160'],
+    parktree: ['M100 196V120', 'M100 140L80 120M100 130L124 110', 'M100 120C60 124 40 100 52 80C46 56 74 40 92 50C104 30 140 38 142 62C166 70 160 110 130 116C122 124 110 124 100 120Z',
+      'M30 196H170', ['M40 40q6 -6 12 0q6 -6 12 0M140 30q5 -5 10 0q5 -5 10 0', 'a']],
+    // South Downs
+    chalk: ['M10 86Q40 80 70 86', 'M10 90H70L84 94L96 120L110 196', 'M76 100L82 140M88 110L92 160', 'M110 120H150L158 126L166 196',
+      'M10 196Q60 186 110 196M120 170Q150 164 190 170M140 184H190', ['M20 90V70M36 90V70M52 90V70M20 76H52', 'a']],
+    archrock: ['M20 150Q20 90 60 80Q110 70 150 100L180 150', 'M70 150Q76 116 100 112Q124 116 128 150', 'M40 110L90 96M50 100L120 90', 'M10 150H190',
+      'M30 166H80M110 172H170M60 186H130', [ring(160, 40, 9), 'a']],
+    cove: ['M10 60Q20 150 100 160Q170 160 190 90', 'M24 70Q36 140 100 148Q160 148 178 96', 'M10 60L30 40L60 50', 'M190 90L170 70L150 74',
+      ['M60 110Q80 104 100 110Q120 116 140 110', 'a'], 'M70 126Q90 120 110 126'],
+    oak: ['M96 196V110M104 196V110', 'M98 130L70 104M102 120L132 94M100 112V80',
+      'M100 112C70 120 30 104 40 74C30 50 60 30 84 40C96 16 132 22 138 46C168 52 170 92 140 104C128 116 112 116 100 112Z',
+      ['M40 196Q50 172 70 166M50 186L44 180M56 178L52 170M140 196Q150 174 170 168M150 186L146 178M158 178L154 170', 'a']],
+    pier: [[ring(100, 88, 24), 'a'], 'M10 110H190', 'M40 110V160M62 110V156M84 110V162M116 110V158M138 110V164M160 110V156', 'M30 176H70M90 182H130M140 176H180'],
+    moontree: [[ring(140, 40, 14), 'a'], 'M80 150C40 150 40 100 70 96C66 70 104 64 110 86C140 86 140 150 100 150Z', 'M90 150V180', 'M10 180Q100 170 190 180',
+      ring(40, 30, 1.4) + ring(176, 80, 1.4) + ring(30, 90, 1.4) + ring(100, 24, 1.4)],
+    // 苏州
+    canal: ['M10 100L30 84L50 100V140H10Z', 'M50 92L76 72L102 92V140H50Z', 'M20 112H32V124H20ZM64 104H78V118H64Z', 'M110 140Q140 96 170 140', 'M104 140H190', 'M10 140H104',
+      'M20 156H60M70 164H110M120 156H170M40 176H90', ['M180 20Q176 60 186 100M172 30Q168 70 174 104', 'a']],
+    hexwin: ['M70 40H130L160 100L130 160H70L40 100Z', 'M70 40L130 160M130 40L70 160M40 100H160', ['M85 70H115L130 100L115 130H85L70 100Z', 'a'],
+      'M50 190H150M70 190V170M130 190V170M60 170H140'],
+    taihu: ['M80 190Q60 160 76 130Q60 100 84 80Q76 50 104 44Q130 40 128 70Q150 90 132 116Q150 150 124 190Z', ring(102, 70, 6) + ring(110, 120, 8) + ring(94, 150, 5),
+      'M50 190H160', 'M10 30H190', ['M150 190Q150 170 160 160M150 180L142 172', 'a']],
+    vase: ['M90 40H110V52Q130 70 128 110Q126 150 100 160Q74 150 72 110Q70 70 90 52Z', 'M40 170H160M50 170V196M150 170V196',
+      ['M100 40Q96 20 80 12M98 26Q110 14 124 12', 'a'], [flower(80, 12, .7), 'a']],
+    // Astra
+    dish: ['M50 50C70 120 150 140 170 90C150 60 80 30 50 50Z', 'M110 84L140 40', ring(140, 40, 3), 'M110 100L90 160M110 100L130 160M80 160H140',
+      'M60 196H160M90 160V196M130 160V196', [star(40, 30, 5) + star(170, 30, 4) + star(20, 110, 3), 'a']],
+    dishstars: [['M20 70A90 90 0 0 1 180 50', 'a'], ['M40 50A70 70 0 0 1 160 30', 'a'], 'M30 130Q100 50 170 130', 'M30 130H170',
+      'M100 70V130M62 96L72 130M138 96L128 130M48 114H152', 'M90 130L80 180M110 130L120 180M60 180H140', 'M10 196H190'],
     lotus: ['M30 150Q30 110 90 110Q150 110 150 150Q150 170 90 170Q30 170 30 150Z', 'M90 140V110', 'M90 140L60 122M90 140L120 122M90 140L48 150M90 140L132 150', 'M90 170V196',
       ['M140 62Q128 32 140 14Q152 32 140 62Z', 'a'], 'M140 62Q146 120 136 196', 'M10 188H190'],
   };
@@ -1066,6 +1178,9 @@
     chalet: '木屋 Chalet', peaks: '山光 Peaks in glow', starhut: '星下木屋 Hut under stars', matterhorn: '马特洪峰 Matterhorn',
     clouds: '云 Clouds', umbrella: '雨伞 Umbrella in rain', river: '江水与石 River & stones', stupa: '白塔经幡 Stupa & flags', milkyway: '银河与山路 Milky Way & road',
     incense: '香炉 Incense burner', lattice: '木格窗 Lattice window', eave: '飞檐 Flying eave', bamboo: '竹 Bamboo', lotus: '荷 Lotus',
+    thames: '泰晤士河 Thames skyline', towers: '玻璃楼 Glass towers', bus: '双层巴士 Double-decker', bigben: '钟楼 Clock tower', parktree: '公园的树 Park tree',
+    chalk: '白崖 Chalk cliffs', archrock: '石拱 Rock arch', cove: '海湾 Cove', oak: '林中树 Woodland tree', pier: '海上木桩 Posts at sunset', moontree: '月下树 Moon and tree',
+    canal: '水巷 Canal', hexwin: '六角窗 Hexagonal window', taihu: '太湖石 Lake rock', vase: '花瓶 Vase', dish: '射电望远镜 Radio dish', dishstars: '星轨下的天线 Dish under star trails',
   };
   const sketchSVG = name => !SKETCHES[name] ? '' : `<svg class="xj-sketch" viewBox="0 0 200 200" aria-hidden="true">${SKETCHES[name].map((p, k) => {
     const [d, cls] = Array.isArray(p) ? p : [p, ''];
@@ -1078,6 +1193,10 @@
     alps:     { strip: n => stitchSVG(n), airs: ['petals', 'motes', 'motes', 'stars', 'snow'], sketches: ['blossom', 'chalet', 'peaks', 'starhut', 'matterhorn'] },
     dian:     { strip: n => zharanSVG(n), airs: ['motes', 'rain', 'glint', 'sand', 'snow', 'stars'], sketches: ['clouds', 'umbrella', 'river', 'stupa', 'peaks', 'milkyway'] },
     lingyin:  { strip: n => latticeSVG(n), airs: ['motes', 'bokeh', 'glint', 'leaves', 'fireflies'], sketches: ['incense', 'lattice', 'eave', 'bamboo', 'lotus'] },
+    london:   { strip: n => checkSVG(n), airs: ['glint', 'bokeh', 'rain', 'motes', 'leaves'], sketches: ['thames', 'towers', 'bus', 'bigben', 'parktree'] },
+    downs:    { strip: n => ganseySVG(n), airs: ['motes', 'glint', 'sand', 'leaves', 'glint', 'stars'], sketches: ['chalk', 'archrock', 'cove', 'oak', 'pier', 'moontree'] },
+    suzhou:   { strip: n => songjinSVG(n), airs: ['rain', 'motes', 'leaves', 'bokeh'], sketches: ['canal', 'hexwin', 'taihu', 'vase'] },
+    astra:    { strip: n => starmapSVG(n), airs: ['stars', 'stars'], sketches: ['dish', 'dishstars'] },
   };
   function spatialChapterHTML(x, n, st) {
     const flight = xjFlights.get(x) || [], t = String(x.title || ''), S = SPATIAL[pageTheme];

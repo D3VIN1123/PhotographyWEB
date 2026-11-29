@@ -32,15 +32,19 @@ row was written: photos added / removed / reordered, captions, title, cover…) 
 <!-- ledger:start -->
 | Album | id | Style | Items | Sig | Ver | Last change | Notes |
 |---|---|---|---|---|---|---|---|
-| 彩云之南 | `mwl4uvcugvpo0` | dian | 39 ph / 13 txt | 60bd4fd2 | v2 | agent 2026-11-21 | lone singles: side notes / pairs (Nov 21); chapter line drawings (code, Nov 21) |
-| 徽州 | `mwmr1dqe105a5` | huizhou | 21 ph / 7 txt | 3e6716ed | v2 | agent 2026-11-21 | lone singles: side notes / pairs (Nov 21) |
 | Paris | `mwl4fiotklvap` | paris | 35 ph / 18 txt | 4c1f75f2 | v2 | agent 2026-11-21 | lone singles: side notes / pairs (Nov 21) |
-| 北京 | `mwl4oippauve5` | beijing | 36 ph / 9 txt | 967a9e8d | v1 | agent 2026-11-21 | beijing zen; 神武门 snow photo blended into 雪 |
+| 北京 | `mwl4oippauve5` | beijing | 39 ph / 9 txt | 0538e9d9 | v2 | agent 2026-11-29 | 3 new photos blended (中轴, 白塔, 夜) |
+| 徽州 | `mwmr1dqe105a5` | huizhou | 21 ph / 7 txt | 3e6716ed | v2 | agent 2026-11-21 | lone singles: side notes / pairs (Nov 21) |
+| 彩云之南 | `mwl4uvcugvpo0` | dian | 39 ph / 13 txt | 60bd4fd2 | v2 | agent 2026-11-21 | lone singles: side notes / pairs (Nov 21); chapter line drawings (code, Nov 21) |
 | 新疆 | `mwjmi8ubzaj03` | xinjiang | 14 ph / 6 txt | aaeb1124 | v2 | agent 2026-11-21 | lone singles: side notes / pairs (Nov 21); chapter line drawings (code, Nov 21) |
 | Fujisan | `mwpc8f4i4e7ja` | fuji | 10 ph / 5 txt | 4cf5492f | v2 | agent 2026-11-21 | lone singles: side notes / pairs (Nov 21); chapter line drawings (code, Nov 21) |
 | Deep in the Alps | `mwl4kwkz15m33` | alps | 10 ph / 5 txt | a7dd6de3 | v2 | agent 2026-11-21 | lone singles: side notes / pairs (Nov 21); chapter line drawings (code, Nov 21) |
-| Yunnan | `mwmd69nuoum0t` | yunnan | 51 ph / 9 txt | be445500 | v1 | agent 2026-11-21 | baseline: yunnan field-journal theme |
 | 灵隐寺 | `mwpc344zeznhz` | lingyin | 12 ph / 5 txt | 5676390b | v2 | agent 2026-11-21 | lone singles: side notes / pairs (Nov 21); chapter line drawings (code, Nov 21) |
+| Yunnan | `mwmd69nuoum0t` | yunnan | 51 ph / 9 txt | ea4a7ef2 | v1 | user 2026-11-29 | owner unpublished it |
+| London | `mx1aiv98wnz2c` | london | 31 ph / 5 txt | 102e050e | v1 | agent 2026-11-29 | new: 时空集 london (glen check), 5 chapters; exact duplicate 26112983a95437d9 left out (file kept) |
+| South Downs | `mx1aljpgudyrp` | downs | 32 ph / 6 txt | 1d8ddd0e | v1 | agent 2026-11-29 | new: 时空集 downs (gansey), 6 chapters + moon stack + film; dups dropped from list |
+| 苏州 | `mx1aw49k9rgmj` | suzhou | 11 ph / 4 txt | e8457bdc | v1 | agent 2026-11-29 | new: 时空集 suzhou (宋锦), 4 chapters, B&W ink tones |
+| Astra | `mx1b8uc98y0gi` | astra | 6 ph / 2 txt | 982d0ff5 | v1 | agent 2026-11-29 | new: 时空集 astra (star chart), 2 chapters |
 <!-- ledger:end -->
 
 ## Hard constraints
@@ -98,7 +102,7 @@ versions/              frozen copies of earlier looks (not deployed)
     "id", "slug", "title", "subtitle", "description",
     "place", "placeEn", "coords",  // title plate: big word (else title), English italic line (else subtitle), "39.92°N · 116.39°E"
     "cover": "<photo id>", "published": true,
-    "theme": "" | "indigo" | "yunnan" | "paris" | "huizhou" | "beijing" | "caiyun" | "xinjiang" | "fuji" | "alps" | "dian" | "lingyin", // page style; indigo = dark tie-dye, yunnan = editorial field journal,
+    "theme": "" | "indigo" | "yunnan" | "paris" | "huizhou" | "beijing" | "caiyun" | "xinjiang" | "fuji" | "alps" | "dian" | "lingyin" | "london" | "downs" | "suzhou" | "astra", // page style; indigo = dark tie-dye, yunnan = editorial field journal,
                                   // paris = limestone + Didot, street-sign chapters (public/css/paris.css)
     "photos": [{ "type": "image"|"stack"|"video"|"youtube"|"text",   // missing = image
                  "id", "src", "thumb", "w", "h", "caption",
@@ -270,18 +274,22 @@ domain). Keep these.
   scrolls in (`--nb`, set in `frame`), not a spatial gradient.
 - **Full-width film**: a YouTube module with `layout: "fill"` plays muted with `controls=0` (iframe scaled 1.24 to crop YouTube's
   overlays, pointer-events off); clicking opens `.ytmodal` full screen with sound (`openFilm`).
-- **时空集 "Spatial Album"** (codename; skill `.claude/skills/spatial-album/`): themes `xinjiang` / `fuji` / `alps` / `dian` (彩云之南) / `lingyin` (灵隐寺) (`SPATIAL` in
+- **时空集 "Spatial Album"** (codename; skill `.claude/skills/spatial-album/`): themes `xinjiang` / `fuji` / `alps` / `dian` (彩云之南) / `lingyin` (灵隐寺) / `london` / `downs` (South Downs) /
+  `suzhou` (苏州) / `astra` (Astra, 密云) (`SPATIAL` in
   site.js → `body.spatial`, `css/spatial.css`). Quiet chapter openings (`spatialChapterHTML`: meta row, the place's textile strip —
   `ikatSVG` 艾德莱斯 / `seigaihaSVG` 青海波 / `stitchSVG` Swiss cross-stitch / `zharanSVG` 白族扎染 (always indigo + white) /
-  `latticeSVG` 灵隐 窗棂 lattice + lotus — plus a line drawing in the empty half (`sketchSVG`, library `SKETCHES`: road · dunes ·
+  `latticeSVG` 灵隐 窗棂 lattice + lotus / `checkSVG` glen check / `ganseySVG` fisherman's gansey /
+  `songjinSVG` 宋锦 八达晕 / `starmapSVG` star chart — plus a line drawing in the empty half (`sketchSVG`, library `SKETCHES`: road · dunes ·
   lake · willow · blossom · fuji · lakelamp · torii · toro · chochin · chalet · peaks · starhut · matterhorn · clouds · umbrella ·
-  river · stupa · milkyway · incense · lattice · eave · bamboo · lotus; chapter field `sketch`, else `SPATIAL[theme].sketches[n-1]`,
+  river · stupa · milkyway · incense · lattice · eave · bamboo · lotus · thames · towers · bus · bigben · parktree · chalk · archrock · cove · oak · pier · moontree ·
+  canal · hexwin · taihu · vase · dish · dishstars; chapter field `sketch`, else `SPATIAL[theme].sketches[n-1]`,
   "none" = off; drawn in stroke by stroke when the chapter scrolls in; names for the backstage in `SKETCH_NAMES` in admin.js) — numeral, vertical title, text); the page re-dyes per
-  chapter (tones xj… / fj… / al… / dn… / ly…). Framed photos turn towards you via `--p/--a` (set in `Xj.scroll`) and glow on hover. `.xj-air`
+  chapter (tones xj… / fj… / al… / dn… / ly… / ln… / dw… / sz… / as…). Framed photos turn towards you via `--p/--a` (set in `Xj.scroll`) and glow on hover. `.xj-air`
   (fixed canvas behind the page, html background off) = the chapter's air from the chapter block's `ornament`: snow · sand · glint ·
   motes · petals · bokeh · fireflies · stars · leaves · rain. A per-chapter fly-through was tried and removed at the owner's request
   (`.backups/site-xinjiang-with-flights.js`). Content backups: `content-before-xinjiang.json`, `content-before-fuji-alps.json`,
-  `content-before-dian-lingyin.json` (彩云之南 as the zen `caiyun` page, before it became 时空集).
+  `content-before-dian-lingyin.json` (彩云之南 as the zen `caiyun` page, before it became 时空集),
+  `content-before-four-albums.json` (London / South Downs / 苏州 / Astra as uploaded, Nov 29).
 - **Title colour**: `.plate-big.cjk.t-<theme>` sets `--gold` per album (gold only for 北京).
 
 - **AVIF display copies must have even width and height.** Chrome cannot decode sips' AVIFs with an odd side (2560×1707):
