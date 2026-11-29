@@ -22,1230 +22,6 @@
   },
   "projects": [
     {
-      "id": "mwl4uvcugvpo0",
-      "slug": "project-vpo0",
-      "title": "彩云之南",
-      "subtitle": "云南 · Yunnan, China",
-      "description": "彩云之南，云是会变色的：清晨银灰，正午棉白，日暮时烧成金与玫瑰。从古城的灯火到江水、寺院与雪山，这一页只收下了路上的光。\nSouth of the coloured clouds, where the sky changes its mind all day.",
-      "cover": "2611176538f908de",
-      "published": true,
-      "photos": [
-        {
-          "id": "yn3w3d2sdgif",
-          "type": "text",
-          "title": "云下",
-          "caption": "山把云留住，云又把山藏起来。\nMountains keep the clouds, and the clouds keep the mountains.",
-          "kicker": "Beneath the Clouds",
-          "style": "chapter",
-          "ornament": "motes",
-          "align": "left",
-          "height": "",
-          "size": "",
-          "csize": "",
-          "font": "",
-          "color": "",
-          "tone": "dncloud"
-        },
-        {
-          "id": "26111721fdd5f89a",
-          "src": "uploads/26111721fdd5f89a.jpg",
-          "thumb": "uploads/26111721fdd5f89a_s.jpg",
-          "w": 5120,
-          "h": 3413,
-          "caption": "日暮，云边镶着光\nDusk, the clouds edged in light",
-          "focus": [
-            50,
-            50
-          ],
-          "layout": "fill",
-          "mid": "uploads/26111721fdd5f89a_m.avif"
-        },
-        {
-          "id": "261117c970dba410",
-          "src": "uploads/261117c970dba410.jpg",
-          "thumb": "uploads/261117c970dba410_s.jpg",
-          "w": 5120,
-          "h": 3415,
-          "caption": "雪峰半掩在云里\nA snow peak, half-hidden in cloud",
-          "focus": [
-            50,
-            50
-          ],
-          "layout": "fit",
-          "mid": "uploads/261117c970dba410_m.avif",
-          "note": "云一直在动，山只露出一会儿，又被盖上。\nThe cloud keeps moving; the mountain shows for a moment, then is covered again."
-        },
-        {
-          "id": "261120af4d44f6dc",
-          "src": "uploads/261120af4d44f6dc.jpg",
-          "mid": "uploads/261120af4d44f6dc_m.avif",
-          "thumb": "uploads/261120af4d44f6dc_s.jpg",
-          "w": 5120,
-          "h": 3415,
-          "caption": "乌云裂开，光柱落在湖面上\nThe storm cloud opens, and shafts of light fall on the lake",
-          "focus": [
-            50,
-            50
-          ],
-          "layout": "fill"
-        },
-        {
-          "id": "ynmooxu81aky",
-          "type": "text",
-          "title": "雪线以上，是云住的地方。",
-          "caption": "Above the snow line is where the clouds live.",
-          "kicker": "",
-          "style": "",
-          "ornament": "",
-          "align": "center",
-          "height": "",
-          "size": "40",
-          "csize": "",
-          "font": "",
-          "color": "",
-          "tone": ""
-        },
-        {
-          "id": "261117481cf55832",
-          "src": "uploads/261117481cf55832.jpg",
-          "thumb": "uploads/261117481cf55832_s.jpg",
-          "w": 5120,
-          "h": 3415,
-          "caption": "雾从松林里慢慢升起\nMist rising slowly through the pines",
-          "focus": [
-            50,
-            50
-          ],
-          "layout": "fill",
-          "fx": "mist",
-          "mid": "uploads/261117481cf55832_m.avif"
-        },
-        {
-          "id": "261117517f58d980",
-          "src": "uploads/261117517f58d980.jpg",
-          "thumb": "uploads/261117517f58d980_s.jpg",
-          "w": 5120,
-          "h": 3415,
-          "caption": "光从山脊后面落下来\nLight falling from behind the ridge",
-          "focus": [
-            50,
-            50
-          ],
-          "layout": "pair",
-          "mid": "uploads/261117517f58d980_m.avif"
-        },
-        {
-          "id": "2611172dc15fcf42",
-          "src": "uploads/2611172dc15fcf42.jpg",
-          "thumb": "uploads/2611172dc15fcf42_s.jpg",
-          "w": 5120,
-          "h": 3413,
-          "caption": "水面上的雾，被阳光梳成一道一道\nMist on the water, combed into rays by the sun",
-          "focus": [
-            50,
-            50
-          ],
-          "layout": "auto",
-          "mid": "uploads/2611172dc15fcf42_m.avif"
-        },
-        {
-          "id": "261117069c258b66",
-          "src": "uploads/261117069c258b66.jpg",
-          "thumb": "uploads/261117069c258b66_s.jpg",
-          "w": 5120,
-          "h": 3415,
-          "caption": "山坡上的村子，梯田一层一层铺开\nA hillside village, its terraces laid out in steps",
-          "focus": [
-            50,
-            50
-          ],
-          "layout": "fit",
-          "mid": "uploads/261117069c258b66_m.avif",
-          "note": "梯田顺着山坡一层一层往下，房子就盖在田边上。\nThe terraces step down the hillside, and the houses are built right at their edges."
-        },
-        {
-          "id": "261120dcdb85d55c",
-          "src": "uploads/261120dcdb85d55c.jpg",
-          "mid": "uploads/261120dcdb85d55c_m.avif",
-          "thumb": "uploads/261120dcdb85d55c_s.jpg",
-          "w": 5120,
-          "h": 3834,
-          "caption": "云从山谷里散开，江水和村庄露了出来\nCloud lifting from the valley: the river and the villages show through",
-          "focus": [
-            50,
-            50
-          ],
-          "layout": "fill"
-        },
-        {
-          "id": "yn9ntrgv1lbu",
-          "type": "text",
-          "title": "古城",
-          "caption": "天一黑，木楼里的灯一盏一盏亮起来。下过雨的石板路，把每一盏灯都映了两遍。\nWhen dusk comes, the wooden lanes light up one window at a time — and the rain-washed stones show every lamp twice.",
-          "kicker": "The Old Town, After Dark",
-          "style": "chapter",
-          "ornament": "rain",
-          "align": "left",
-          "height": "",
-          "size": "",
-          "csize": "",
-          "font": "",
-          "color": "",
-          "tone": "dndusk"
-        },
-        {
-          "id": "261118ddfe29e7bc",
-          "src": "uploads/261118ddfe29e7bc.jpg",
-          "thumb": "uploads/261118ddfe29e7bc_s.jpg",
-          "w": 5056,
-          "h": 3786,
-          "caption": "从天上往下看，路灯把屋顶一块一块缝了起来\nFrom above, the street lights stitch the rooftops together",
-          "focus": [
-            50,
-            50
-          ],
-          "layout": "fill",
-          "fx": "",
-          "mid": "uploads/261118ddfe29e7bc_m.avif"
-        },
-        {
-          "id": "26111822b9e38465",
-          "src": "uploads/26111822b9e38465.jpg",
-          "thumb": "uploads/26111822b9e38465_s.jpg",
-          "w": 3414,
-          "h": 5120,
-          "caption": "雨刚停，石板路上还亮着灯\nThe rain has just stopped; lamplight still on the stones",
-          "focus": [
-            50,
-            50
-          ],
-          "layout": "pair",
-          "fx": "",
-          "mid": "uploads/26111822b9e38465_m.avif"
-        },
-        {
-          "id": "261118ddeb0744cf",
-          "src": "uploads/261118ddeb0744cf.jpg",
-          "thumb": "uploads/261118ddeb0744cf_s.jpg",
-          "w": 3414,
-          "h": 5120,
-          "caption": "城楼在雨夜里亮起来\nThe gate tower, lit on a rainy night",
-          "focus": [
-            50,
-            50
-          ],
-          "layout": "auto",
-          "fx": "",
-          "mid": "uploads/261118ddeb0744cf_m.avif"
-        },
-        {
-          "id": "yntown0rain01",
-          "type": "text",
-          "title": "下起雨来，整条街都撑开了伞。",
-          "caption": "When the rain comes, the whole street opens its umbrellas.",
-          "kicker": "",
-          "style": "",
-          "ornament": "",
-          "align": "center",
-          "height": "",
-          "size": "40",
-          "csize": "",
-          "font": "",
-          "color": "",
-          "tone": ""
-        },
-        {
-          "id": "261118b2064f560e",
-          "src": "uploads/261118b2064f560e.jpg",
-          "thumb": "uploads/261118b2064f560e_s.jpg",
-          "w": 5120,
-          "h": 3414,
-          "caption": "伞面上开着一树花\nA tree in blossom on an umbrella",
-          "focus": [
-            50,
-            50
-          ],
-          "layout": "fit",
-          "fx": "",
-          "mid": "uploads/261118b2064f560e_m.avif",
-          "note": "雨打在伞上，伞上的花比树上的还亮。\nRain on the umbrella, and the flowers printed on it shine brighter than any on the trees."
-        },
-        {
-          "id": "2611175799cd534f",
-          "src": "uploads/2611175799cd534f.jpg",
-          "thumb": "uploads/2611175799cd534f_s.jpg",
-          "w": 5120,
-          "h": 3415,
-          "caption": "木楼亮灯的时候\nWhen the wooden houses light up",
-          "focus": [
-            50,
-            50
-          ],
-          "layout": "pair",
-          "mid": "uploads/2611175799cd534f_m.avif"
-        },
-        {
-          "id": "261117abd6dc3ac2",
-          "src": "uploads/261117abd6dc3ac2.jpg",
-          "thumb": "uploads/261117abd6dc3ac2_s.jpg",
-          "w": 5120,
-          "h": 3415,
-          "caption": "甜茶馆门口，有人坐着歇脚\nOutside the tea house, someone resting",
-          "focus": [
-            50,
-            50
-          ],
-          "layout": "auto",
-          "mid": "uploads/261117abd6dc3ac2_m.avif"
-        },
-        {
-          "id": "2611185b18db75d6",
-          "src": "uploads/2611185b18db75d6.jpg",
-          "thumb": "uploads/2611185b18db75d6_s.jpg",
-          "w": 4959,
-          "h": 3306,
-          "caption": "灯笼一盏接一盏，挂到巷子尽头\nLantern after lantern, all the way down the lane",
-          "focus": [
-            50,
-            50
-          ],
-          "layout": "fill",
-          "fx": "",
-          "mid": "uploads/2611185b18db75d6_m.avif"
-        },
-        {
-          "id": "yntown0dye001",
-          "type": "text",
-          "title": "线扎紧的地方，蓝色进不去，就留下了白。",
-          "caption": "Where the thread is tied tight, the indigo cannot reach — and the white is what remains.",
-          "kicker": "扎染 · Tie-dye",
-          "style": "",
-          "ornament": "",
-          "align": "center",
-          "height": "",
-          "size": "40",
-          "csize": "",
-          "font": "",
-          "color": "",
-          "tone": ""
-        },
-        {
-          "id": "261118cbc17c403d",
-          "src": "uploads/261118cbc17c403d.jpg",
-          "thumb": "uploads/261118cbc17c403d_s.jpg",
-          "w": 5120,
-          "h": 3415,
-          "caption": "灯下的扎染，一块挨着一块\nTie-dyed cloth under the lamps, hung edge to edge",
-          "focus": [
-            50,
-            50
-          ],
-          "layout": "fill",
-          "fx": "",
-          "mid": "uploads/261118cbc17c403d_m.avif"
-        },
-        {
-          "id": "26111861a84f38f3",
-          "src": "uploads/26111861a84f38f3.jpg",
-          "thumb": "uploads/26111861a84f38f3_s.jpg",
-          "w": 5120,
-          "h": 3413,
-          "caption": "飞檐挑着最后一点天光\nThe flying eaves hold up the last of the light",
-          "focus": [
-            50,
-            50
-          ],
-          "layout": "pair",
-          "fx": "",
-          "mid": "uploads/26111861a84f38f3_m.avif"
-        },
-        {
-          "id": "26111853a27245a1",
-          "src": "uploads/26111853a27245a1.jpg",
-          "thumb": "uploads/26111853a27245a1_s.jpg",
-          "w": 3415,
-          "h": 5120,
-          "caption": "彩绘的斗拱，柱子后面是山\nPainted brackets; behind the pillar, the mountains",
-          "focus": [
-            50,
-            50
-          ],
-          "layout": "auto",
-          "fx": "",
-          "mid": "uploads/26111853a27245a1_m.avif"
-        },
-        {
-          "id": "ynsfbmsmldiy",
-          "type": "text",
-          "title": "江流",
-          "caption": "水从雪山上下来，一路都不肯慢。把快门放慢一点，它就变成了雾。\nThe water comes down from the snow in a hurry. Slow the shutter, and it turns to mist.",
-          "kicker": "Where the Rivers Run",
-          "style": "chapter",
-          "ornament": "glint",
-          "align": "left",
-          "height": "",
-          "size": "",
-          "csize": "",
-          "font": "",
-          "color": "",
-          "tone": "dnjade"
-        },
-        {
-          "id": "2611170c8a36b895",
-          "src": "uploads/2611170c8a36b895.jpg",
-          "thumb": "uploads/2611170c8a36b895_s.jpg",
-          "w": 5120,
-          "h": 3415,
-          "caption": "浑黄的江水，撞上黑色的岩壁\nOchre water against black rock",
-          "focus": [
-            50,
-            50
-          ],
-          "layout": "fill",
-          "mid": "uploads/2611170c8a36b895_m.avif"
-        },
-        {
-          "id": "yniaqbq3aoss",
-          "type": "text",
-          "title": "江水撞上岩壁的声音，大得盖过了心跳。",
-          "caption": "The river against the rock — louder than a heartbeat.",
-          "kicker": "",
-          "style": "",
-          "ornament": "",
-          "align": "center",
-          "height": "",
-          "size": "40",
-          "csize": "",
-          "font": "",
-          "color": "",
-          "tone": ""
-        },
-        {
-          "id": "ynyd6vi8byyp",
-          "type": "stack",
-          "layout": "scroll",
-          "caption": "江水长卷\nA handscroll of rivers",
-          "focus": [
-            50,
-            50
-          ],
-          "layers": [
-            {
-              "id": "2611173516e899fc",
-              "src": "uploads/2611173516e899fc.jpg",
-              "thumb": "uploads/2611173516e899fc_s.jpg",
-              "w": 5120,
-              "h": 3415,
-              "label": "石头间的流水 · Water between the stones",
-              "mid": "uploads/2611173516e899fc_m.avif"
-            },
-            {
-              "id": "2611179744fb5129",
-              "src": "uploads/2611179744fb5129.jpg",
-              "thumb": "uploads/2611179744fb5129_s.jpg",
-              "w": 5120,
-              "h": 3415,
-              "label": "一块石头，一道白色的水痕 · One stone, one white trail",
-              "mid": "uploads/2611179744fb5129_m.avif"
-            },
-            {
-              "id": "26111714620d7287",
-              "src": "uploads/26111714620d7287.jpg",
-              "thumb": "uploads/26111714620d7287_s.jpg",
-              "w": 5120,
-              "h": 3415,
-              "label": "慢门下，水变成了雾 · At a slow shutter, water turns to mist",
-              "mid": "uploads/26111714620d7287_m.avif"
-            },
-            {
-              "id": "2611177bf2f877b2",
-              "src": "uploads/2611177bf2f877b2.jpg",
-              "thumb": "uploads/2611177bf2f877b2_s.jpg",
-              "w": 5120,
-              "h": 3415,
-              "label": "青苔与碧水 · Moss and jade water",
-              "mid": "uploads/2611177bf2f877b2_m.avif"
-            }
-          ],
-          "src": "uploads/2611173516e899fc.jpg",
-          "thumb": "uploads/2611173516e899fc_s.jpg",
-          "w": 5120,
-          "h": 3415,
-          "mid": "uploads/2611173516e899fc_m.avif"
-        },
-        {
-          "id": "26111742c532c003",
-          "src": "uploads/26111742c532c003.jpg",
-          "thumb": "uploads/26111742c532c003_s.jpg",
-          "w": 5120,
-          "h": 2178,
-          "caption": "从高处看，水是碧色的\nFrom above, the water runs jade-green",
-          "focus": [
-            50,
-            50
-          ],
-          "layout": "wide",
-          "mid": "uploads/26111742c532c003_m.avif"
-        },
-        {
-          "id": "ynfz5f2hl322",
-          "type": "text",
-          "title": "香格里拉",
-          "caption": "高原的风很干净，经幡把每一句祈愿都吹向更远的地方。\nOn the plateau the wind is clean, and the prayer flags carry every wish a little further.",
-          "kicker": "Shangri-La",
-          "style": "chapter",
-          "ornament": "sand",
-          "align": "left",
-          "height": "",
-          "size": "",
-          "csize": "",
-          "font": "",
-          "color": "",
-          "tone": "dnochre"
-        },
-        {
-          "id": "261117d70e3594b7",
-          "src": "uploads/261117d70e3594b7.jpg",
-          "thumb": "uploads/261117d70e3594b7_s.jpg",
-          "w": 5120,
-          "h": 3415,
-          "caption": "湖边的草甸，树刚发了新叶\nA lakeside meadow, the trees in new leaf",
-          "focus": [
-            50,
-            50
-          ],
-          "layout": "fill",
-          "fx": "mist",
-          "mid": "uploads/261117d70e3594b7_m.avif"
-        },
-        {
-          "id": "261117320674abde",
-          "src": "uploads/261117320674abde.jpg",
-          "thumb": "uploads/261117320674abde_s.jpg",
-          "w": 5120,
-          "h": 3415,
-          "caption": "乌云压着金顶\nStorm clouds above the golden roofs",
-          "focus": [
-            50,
-            50
-          ],
-          "layout": "fit",
-          "mid": "uploads/261117320674abde_m.avif",
-          "note": "天压得很低，金顶在乌云下面，反倒更亮了。\nThe sky hangs low; under the dark cloud the golden roofs look all the brighter."
-        },
-        {
-          "id": "261117c5a99d54a3",
-          "src": "uploads/261117c5a99d54a3.jpg",
-          "thumb": "uploads/261117c5a99d54a3_s.jpg",
-          "w": 5120,
-          "h": 3415,
-          "caption": "整座寺院，像一座长在山坡上的城\nThe monastery, like a town grown into the hillside",
-          "focus": [
-            50,
-            50
-          ],
-          "layout": "pair",
-          "mid": "uploads/261117c5a99d54a3_m.avif"
-        },
-        {
-          "id": "2611174df24bdb93",
-          "src": "uploads/2611174df24bdb93.jpg",
-          "thumb": "uploads/2611174df24bdb93_s.jpg",
-          "w": 5120,
-          "h": 3414,
-          "caption": "隔着经幡的颜色\nSeen through the colours of the prayer flags",
-          "focus": [
-            50,
-            50
-          ],
-          "layout": "auto",
-          "mid": "uploads/2611174df24bdb93_m.avif"
-        },
-        {
-          "id": "261121199887df62",
-          "src": "uploads/261121199887df62.jpg",
-          "mid": "uploads/261121199887df62_m.avif",
-          "thumb": "uploads/261121199887df62_s.jpg",
-          "w": 5120,
-          "h": 3415,
-          "caption": "玻璃上的倒影：金顶的寺院浮在山前\nReflected in the glass: the golden-roofed monastery floating before the hills",
-          "focus": [
-            50,
-            50
-          ],
-          "layout": "fit",
-          "note": "隔着一层玻璃和网，寺院、山和云叠在了一起。\nThrough glass and netting, the monastery, the hills and the clouds fold into one picture."
-        },
-        {
-          "id": "261118c8eec052a6",
-          "src": "uploads/261118c8eec052a6.jpg",
-          "thumb": "uploads/261118c8eec052a6_s.jpg",
-          "w": 5120,
-          "h": 3413,
-          "caption": "藏式彩绘的墙角，远处屋檐下的灯亮了\nA painted Tibetan corner; further off, lamps come on under the eaves",
-          "focus": [
-            50,
-            50
-          ],
-          "layout": "fill",
-          "fx": "",
-          "mid": "uploads/261118c8eec052a6_m.avif"
-        },
-        {
-          "id": "261117bb989ee3b4",
-          "src": "uploads/261117bb989ee3b4.jpg",
-          "thumb": "uploads/261117bb989ee3b4_s.jpg",
-          "w": 5120,
-          "h": 3414,
-          "caption": "金顶、白塔，和背后的雪山\nGilded roof, a stupa, and the snow range behind",
-          "focus": [
-            50,
-            50
-          ],
-          "layout": "fit",
-          "mid": "uploads/261117bb989ee3b4_m.avif",
-          "note": "屋脊上的金饰对着远处的山，像是在跟它们说话。\nThe gilded ornaments on the ridge face the far mountains, as if in conversation."
-        },
-        {
-          "id": "ynez60h8ivtq",
-          "type": "text",
-          "title": "雨落在车窗上，窗外的山被揉成了一幅油画。",
-          "caption": "Rain on the window, and the mountains outside turn to oil paint.",
-          "kicker": "",
-          "style": "",
-          "ornament": "",
-          "align": "center",
-          "height": "",
-          "size": "40",
-          "csize": "",
-          "font": "",
-          "color": "",
-          "tone": ""
-        },
-        {
-          "id": "2611179d8e356f41",
-          "src": "uploads/2611179d8e356f41.jpg",
-          "thumb": "uploads/2611179d8e356f41_s.jpg",
-          "w": 5120,
-          "h": 3413,
-          "caption": "雨中的车窗\nRain on the window",
-          "focus": [
-            50,
-            50
-          ],
-          "layout": "fill",
-          "mid": "uploads/2611179d8e356f41_m.avif"
-        },
-        {
-          "id": "ynhdiu777r69",
-          "type": "text",
-          "title": "卡瓦格博",
-          "caption": "梅里雪山主峰，海拔六千七百四十米，至今无人登顶。云散开的那几分钟里，整座山被点亮。\nThe highest peak of the Meili range — 6,740 metres, and never climbed. For the few minutes the clouds part, the whole mountain is lit.",
-          "kicker": "Kawagebo",
-          "style": "chapter",
-          "ornament": "snow",
-          "align": "left",
-          "height": "",
-          "size": "",
-          "csize": "",
-          "font": "",
-          "color": "",
-          "tone": "dnsnow"
-        },
-        {
-          "id": "261117ec83cc68a6",
-          "src": "uploads/261117ec83cc68a6.jpg",
-          "thumb": "uploads/261117ec83cc68a6_s.jpg",
-          "w": 5120,
-          "h": 3415,
-          "caption": "林线之上的一层薄雪\nA dusting of snow above the tree line",
-          "focus": [
-            50,
-            50
-          ],
-          "layout": "fit",
-          "mid": "uploads/261117ec83cc68a6_m.avif",
-          "note": "林子还是绿的，再往上一点，雪已经落下来了。\nThe forest is still green; a little higher, the snow has already come down."
-        },
-        {
-          "id": "261117982ac6039f",
-          "src": "uploads/261117982ac6039f.jpg",
-          "thumb": "uploads/261117982ac6039f_s.jpg",
-          "w": 5120,
-          "h": 3415,
-          "caption": "云开了一道缝，光只落在山顶\nA gap in the cloud, and the light lands only on the summit",
-          "focus": [
-            50,
-            50
-          ],
-          "layout": "fill",
-          "mid": "uploads/261117982ac6039f_m.avif"
-        },
-        {
-          "id": "2611176f8555cb3d",
-          "src": "uploads/2611176f8555cb3d.jpg",
-          "thumb": "uploads/2611176f8555cb3d_s.jpg",
-          "w": 5120,
-          "h": 1346,
-          "caption": "梅里雪山\nThe Meili range",
-          "focus": [
-            50,
-            50
-          ],
-          "layout": "wide",
-          "mid": "uploads/2611176f8555cb3d_m.avif"
-        },
-        {
-          "id": "yne6tcgq9czp",
-          "type": "text",
-          "title": "等云散开。",
-          "caption": "Wait for the clouds to part.",
-          "kicker": "",
-          "style": "",
-          "ornament": "",
-          "align": "center",
-          "height": "",
-          "size": "40",
-          "csize": "",
-          "font": "",
-          "color": "",
-          "tone": ""
-        },
-        {
-          "id": "2611170caf252438",
-          "src": "uploads/2611170caf252438.jpg",
-          "thumb": "uploads/2611170caf252438_s.jpg",
-          "w": 5120,
-          "h": 2880,
-          "caption": "日照金山\nSunrise on the golden mountain",
-          "focus": [
-            55,
-            28
-          ],
-          "layout": "auto",
-          "fx": "dawn",
-          "mid": "uploads/2611170caf252438_m.avif"
-        },
-        {
-          "id": "2611176538f908de",
-          "src": "uploads/2611176538f908de.jpg",
-          "thumb": "uploads/2611176538f908de_s.jpg",
-          "w": 3992,
-          "h": 2661,
-          "caption": "金色退去之前\nBefore the gold fades",
-          "focus": [
-            50,
-            50
-          ],
-          "layout": "fit",
-          "mid": "uploads/2611176538f908de_m.avif",
-          "note": "太阳再升高一点，金色就会退成白色。这一刻只有几分钟。\nLet the sun climb a little more and the gold fades to white. It lasts only a few minutes."
-        },
-        {
-          "id": "26111770f6915682",
-          "src": "uploads/26111770f6915682.jpg",
-          "thumb": "uploads/26111770f6915682_s.jpg",
-          "w": 5120,
-          "h": 1089,
-          "caption": "整条山脊都烧了起来\nThe whole ridge catches fire",
-          "focus": [
-            50,
-            50
-          ],
-          "layout": "wide",
-          "mid": "uploads/26111770f6915682_m.avif"
-        },
-        {
-          "id": "ynlqyxws187d",
-          "type": "text",
-          "title": "星河",
-          "caption": "夜里的山谷很安静。银河挂在头顶，盘山路上的车灯，是另一条慢慢流动的河。\nAt night the valley goes quiet. The Milky Way hangs overhead, and the headlights on the switchbacks become a second, slower river.",
-          "kicker": "Night",
-          "style": "chapter",
-          "ornament": "stars",
-          "align": "left",
-          "height": "",
-          "size": "",
-          "csize": "",
-          "font": "",
-          "color": "",
-          "tone": "dnnight"
-        },
-        {
-          "id": "261117e56ba49aff",
-          "src": "uploads/261117e56ba49aff.jpg",
-          "thumb": "uploads/261117e56ba49aff_s.jpg",
-          "w": 5120,
-          "h": 3413,
-          "caption": "银河与盘山路\nThe Milky Way and the switchback road",
-          "focus": [
-            50,
-            50
-          ],
-          "layout": "fill",
-          "mid": "uploads/261117e56ba49aff_m.avif"
-        },
-        {
-          "id": "ynfljisxuery",
-          "type": "text",
-          "title": "彩云之南，下次再见。",
-          "caption": "South of the coloured clouds — until next time.",
-          "kicker": "",
-          "style": "",
-          "ornament": "",
-          "align": "center",
-          "height": "",
-          "size": "40",
-          "csize": "",
-          "font": "",
-          "color": "",
-          "tone": ""
-        }
-      ],
-      "theme": "dian",
-      "place": "云南",
-      "placeEn": "Yunnan",
-      "coords": "25.61°N · 100.27°E"
-    },
-    {
-      "id": "mwmr1dqe105a5",
-      "slug": "project-05a5",
-      "title": "徽州",
-      "subtitle": "江南之行 2026",
-      "description": "呈坎在黄山市徽州区，是一座按八卦布局的古村。白墙、黑瓦、马头墙，荷塘绕着村子。夏天的夜里，村里人举着鱼灯走过石桥，烟花在头顶炸开。\nChengkan, in the Huizhou district of Huangshan, is an old village laid out to the eight trigrams: white walls, black tiles, stepped gables, lotus ponds all around. On summer nights the villagers carry fish lanterns over the stone bridges while fireworks break overhead.",
-      "cover": "26111802be906147",
-      "published": true,
-      "photos": [
-        {
-          "id": "hz0wall00001",
-          "type": "text",
-          "style": "chapter",
-          "title": "粉墙",
-          "kicker": "White Walls, Dark Tiles",
-          "caption": "徽州的房子，墙是白的，瓦是黑的。马头墙一级一级叠上去，原本是为了挡火。\nIn Huizhou the walls are white and the tiles are black. The stepped “horse-head” gables climb tier by tier — they were built to stop fire spreading.",
-          "ornament": "huiwalls",
-          "tone": "whitewall",
-          "align": "left",
-          "height": "",
-          "size": "",
-          "csize": "",
-          "font": "",
-          "color": ""
-        },
-        {
-          "id": "2611181b350cff47",
-          "src": "uploads/2611181b350cff47.jpg",
-          "mid": "uploads/2611181b350cff47_m.avif",
-          "thumb": "uploads/2611181b350cff47_s.jpg",
-          "w": 5120,
-          "h": 2560,
-          "caption": "荷塘边的村子，山在后面\nThe village by the lotus pond, the hills behind",
-          "focus": [
-            50,
-            50
-          ],
-          "layout": "wide",
-          "fx": ""
-        },
-        {
-          "id": "261118f18d129ad8",
-          "src": "uploads/261118f18d129ad8.jpg",
-          "mid": "uploads/261118f18d129ad8_m.avif",
-          "thumb": "uploads/261118f18d129ad8_s.jpg",
-          "w": 5120,
-          "h": 3415,
-          "caption": "马头墙，一级一级\nHorse-head walls, tier upon tier",
-          "focus": [
-            50,
-            50
-          ],
-          "layout": "pair",
-          "fx": ""
-        },
-        {
-          "id": "261118feec349dda",
-          "src": "uploads/261118feec349dda.jpg",
-          "mid": "uploads/261118feec349dda_m.avif",
-          "thumb": "uploads/261118feec349dda_s.jpg",
-          "w": 5120,
-          "h": 3415,
-          "caption": "墙上的雨痕，和几把晒着的伞\nRain-streaked walls, and a few parasols",
-          "focus": [
-            50,
-            50
-          ],
-          "layout": "auto",
-          "fx": ""
-        },
-        {
-          "id": "261118d3a376e203",
-          "src": "uploads/261118d3a376e203.jpg",
-          "mid": "uploads/261118d3a376e203_m.avif",
-          "thumb": "uploads/261118d3a376e203_s.jpg",
-          "w": 3415,
-          "h": 5120,
-          "caption": "石桥和它的倒影，合成一个圆\nA stone bridge and its reflection, closing into a circle",
-          "focus": [
-            50,
-            50
-          ],
-          "layout": "pair",
-          "fx": ""
-        },
-        {
-          "id": "261118fb2f717336",
-          "src": "uploads/261118fb2f717336.jpg",
-          "mid": "uploads/261118fb2f717336_m.avif",
-          "thumb": "uploads/261118fb2f717336_s.jpg",
-          "w": 3840,
-          "h": 5120,
-          "caption": "木门两边的对联\nA couplet either side of a wooden door",
-          "focus": [
-            50,
-            50
-          ],
-          "layout": "auto",
-          "fx": ""
-        },
-        {
-          "id": "261119044423be1a",
-          "src": "uploads/261119044423be1a.jpg",
-          "mid": "uploads/261119044423be1a_m.avif",
-          "thumb": "uploads/261119044423be1a_s.jpg",
-          "w": 5120,
-          "h": 3840,
-          "caption": "白墙上贴满了红色的斗方，过节的样子\nRed diamond papers all over a white wall, dressed for the festival",
-          "focus": [
-            50,
-            50
-          ],
-          "layout": "fit",
-          "note": "红纸一张一张贴上墙，白墙就热闹起来了。\nOne red paper after another goes up, and the white wall comes alive."
-        },
-        {
-          "id": "hz0verse0001",
-          "type": "text",
-          "style": "",
-          "title": "心中若有桃花源，何处不是水云间。",
-          "caption": "If a Peach Blossom Spring lives in your heart, where is not among water and clouds?",
-          "kicker": "",
-          "ornament": "cloud",
-          "tone": "",
-          "align": "center",
-          "height": "",
-          "size": "40",
-          "csize": "",
-          "font": "",
-          "color": ""
-        },
-        {
-          "id": "hz0well00001",
-          "type": "text",
-          "style": "chapter",
-          "title": "天井",
-          "kicker": "The Skywell",
-          "caption": "走进屋里，头顶是一方天井。下雨的时候，四面屋檐的水都流进院子里，叫“四水归堂”。\nInside, a square of sky opens overhead. When it rains, the water from all four roofs runs into the courtyard — “four waters return to the hall”.",
-          "ornament": "none",
-          "tone": "misty",
-          "align": "left",
-          "height": "",
-          "size": "",
-          "csize": "",
-          "font": "",
-          "color": ""
-        },
-        {
-          "id": "261118fcb57d7d8f",
-          "src": "uploads/261118fcb57d7d8f.jpg",
-          "mid": "uploads/261118fcb57d7d8f_m.avif",
-          "thumb": "uploads/261118fcb57d7d8f_s.jpg",
-          "w": 5120,
-          "h": 3840,
-          "caption": "抬头，是一方天\nLook up: a square of sky",
-          "focus": [
-            50,
-            50
-          ],
-          "layout": "fit",
-          "fx": "",
-          "note": "徽州的老房子，屋檐都朝里收，雨水落进天井，叫「四水归堂」。\nIn the old Huizhou houses the eaves all slope inward, so the rain falls into the courtyard — “four waters returning to the hall”."
-        },
-        {
-          "id": "2611187e2ea911de",
-          "src": "uploads/2611187e2ea911de.jpg",
-          "mid": "uploads/2611187e2ea911de_m.avif",
-          "thumb": "uploads/2611187e2ea911de_s.jpg",
-          "w": 5120,
-          "h": 3840,
-          "caption": "院子里的老松和一池水\nAn old pine and a pool in the courtyard",
-          "focus": [
-            50,
-            50
-          ],
-          "layout": "fill",
-          "fx": ""
-        },
-        {
-          "id": "2611183656f3a749",
-          "src": "uploads/2611183656f3a749.jpg",
-          "mid": "uploads/2611183656f3a749_m.avif",
-          "thumb": "uploads/2611183656f3a749_s.jpg",
-          "w": 5120,
-          "h": 3840,
-          "caption": "井口里，盛着一井的灯\nA well holding a whole well of lights",
-          "focus": [
-            50,
-            50
-          ],
-          "layout": "fit",
-          "fx": "",
-          "note": "一口井，映着灯，也映着头顶那一方天。\nA well, holding the lamps — and the square of sky above."
-        },
-        {
-          "id": "hz0lotu00001",
-          "type": "text",
-          "style": "chapter",
-          "title": "荷塘",
-          "kicker": "Lotus Ponds",
-          "caption": "村子被荷塘围着。白天，鱼灯就靠在桥边，等着天黑。\nThe village is ringed with lotus ponds. By day the fish lanterns rest by the bridges, waiting for dark.",
-          "ornament": "none",
-          "tone": "",
-          "align": "left",
-          "height": "",
-          "size": "",
-          "csize": "",
-          "font": "",
-          "color": ""
-        },
-        {
-          "id": "2611182df63a305a",
-          "src": "uploads/2611182df63a305a.jpg",
-          "mid": "uploads/2611182df63a305a_m.avif",
-          "thumb": "uploads/2611182df63a305a_s.jpg",
-          "w": 5120,
-          "h": 3415,
-          "caption": "荷叶中间，一条小船慢慢划过\nA small boat drifting through the lotus leaves",
-          "focus": [
-            50,
-            50
-          ],
-          "layout": "fill",
-          "fx": ""
-        },
-        {
-          "id": "261119123ea26663",
-          "src": "uploads/261119123ea26663.jpg",
-          "mid": "uploads/261119123ea26663_m.avif",
-          "thumb": "uploads/261119123ea26663_s.jpg",
-          "w": 5120,
-          "h": 2560,
-          "caption": "山脚下的村子和荷塘\nThe village and its lotus ponds at the foot of the hills",
-          "focus": [
-            50,
-            50
-          ],
-          "layout": "wide"
-        },
-        {
-          "id": "261118a4823904da",
-          "src": "uploads/261118a4823904da.jpg",
-          "mid": "uploads/261118a4823904da_m.avif",
-          "thumb": "uploads/261118a4823904da_s.jpg",
-          "w": 5120,
-          "h": 3414,
-          "caption": "水面上的荷叶\nLotus leaves on still water",
-          "focus": [
-            50,
-            50
-          ],
-          "layout": "pair",
-          "fx": ""
-        },
-        {
-          "id": "2611192828253a26",
-          "src": "uploads/2611192828253a26.jpg",
-          "mid": "uploads/2611192828253a26_m.avif",
-          "thumb": "uploads/2611192828253a26_s.jpg",
-          "w": 5120,
-          "h": 3840,
-          "caption": "满塘的荷叶，后面是白墙\nA pond full of lotus, white walls behind",
-          "focus": [
-            50,
-            50
-          ],
-          "layout": "auto"
-        },
-        {
-          "id": "26111821c829080b",
-          "src": "uploads/26111821c829080b.jpg",
-          "mid": "uploads/26111821c829080b_m.avif",
-          "thumb": "uploads/26111821c829080b_s.jpg",
-          "w": 5120,
-          "h": 3415,
-          "caption": "白天的鱼灯，还没点亮\nA fish lantern by day, not yet lit",
-          "focus": [
-            50,
-            50
-          ],
-          "layout": "fill",
-          "fx": ""
-        },
-        {
-          "id": "hz0verse0002",
-          "type": "text",
-          "style": "",
-          "title": "鱼，谐音“余”。年年有余。",
-          "caption": "Yú, the fish, sounds like yú, plenty: may every year have more than enough.",
-          "kicker": "",
-          "ornament": "fish",
-          "tone": "",
-          "align": "center",
-          "height": "",
-          "size": "40",
-          "csize": "",
-          "font": "",
-          "color": ""
-        },
-        {
-          "id": "hz0fish00001",
-          "type": "text",
-          "style": "chapter",
-          "title": "鱼灯",
-          "kicker": "The Fish Lanterns",
-          "caption": "天黑了，灯一盏一盏点起来。鼓声里，鱼灯从石桥上游过去，烟花在头顶一朵一朵地开。\nNight falls and the lanterns are lit one by one. To the drums, the fish lanterns swim across the stone bridge, and fireworks open overhead.",
-          "ornament": "fishdance",
-          "tone": "lanternnight",
-          "align": "left",
-          "height": "",
-          "size": "",
-          "csize": "",
-          "font": "",
-          "color": ""
-        },
-        {
-          "id": "mwmr5qxcdgi6l",
-          "type": "youtube",
-          "yt": "rFMs54AoV8o",
-          "url": "https://youtu.be/rFMs54AoV8o",
-          "thumb": "https://i.ytimg.com/vi/rFMs54AoV8o/hqdefault.jpg",
-          "w": 16,
-          "h": 9,
-          "caption": "鱼灯会 · 短片\nThe fish-lantern festival · a short film",
-          "layout": "fill",
-          "fx": ""
-        },
-        {
-          "id": "26111867e476c898",
-          "src": "uploads/26111867e476c898.jpg",
-          "mid": "uploads/26111867e476c898_m.avif",
-          "thumb": "uploads/26111867e476c898_s.jpg",
-          "w": 5120,
-          "h": 2560,
-          "caption": "天快黑了，广场上的鱼灯都已经就位\nNearly dark, and the fish lanterns are in place on the square",
-          "focus": [
-            50,
-            50
-          ],
-          "layout": "wide",
-          "fx": "embers"
-        },
-        {
-          "id": "26111802be906147",
-          "src": "uploads/26111802be906147.jpg",
-          "mid": "uploads/26111802be906147_m.avif",
-          "thumb": "uploads/26111802be906147_s.jpg",
-          "w": 5120,
-          "h": 2560,
-          "caption": "荷塘里亮起来的鱼灯\nFish lanterns lit up on the lotus pond",
-          "focus": [
-            50,
-            50
-          ],
-          "layout": "wide",
-          "fx": "embers"
-        },
-        {
-          "id": "261118e8a738112b",
-          "src": "uploads/261118e8a738112b.jpg",
-          "mid": "uploads/261118e8a738112b_m.avif",
-          "thumb": "uploads/261118e8a738112b_s.jpg",
-          "w": 3840,
-          "h": 5120,
-          "caption": "鼓点响起，烟花升空\nThe drums begin, the fireworks go up",
-          "focus": [
-            50,
-            50
-          ],
-          "layout": "pair",
-          "fx": ""
-        },
-        {
-          "id": "2611194c2dce75d7",
-          "src": "uploads/2611194c2dce75d7.jpg",
-          "mid": "uploads/2611194c2dce75d7_m.avif",
-          "thumb": "uploads/2611194c2dce75d7_s.jpg",
-          "w": 3840,
-          "h": 5120,
-          "caption": "人群头顶，烟花开了\nFireworks open above the crowd",
-          "focus": [
-            50,
-            50
-          ],
-          "layout": "auto"
-        },
-        {
-          "id": "2611186bc8341392",
-          "src": "uploads/2611186bc8341392.jpg",
-          "mid": "uploads/2611186bc8341392_m.avif",
-          "thumb": "uploads/2611186bc8341392_s.jpg",
-          "w": 5043,
-          "h": 3364,
-          "caption": "船上的鱼灯，水里还有一条\nA fish lantern on a boat, and another in the water",
-          "focus": [
-            50,
-            50
-          ],
-          "layout": "fill",
-          "fx": "fireworks"
-        },
-        {
-          "id": "26111877dee8a785",
-          "src": "uploads/26111877dee8a785.jpg",
-          "mid": "uploads/26111877dee8a785_m.avif",
-          "thumb": "uploads/26111877dee8a785_s.jpg",
-          "w": 5120,
-          "h": 3415,
-          "caption": "石桥上，两条鱼灯迎面相遇\nOn the stone bridge, two fish lanterns meet",
-          "focus": [
-            50,
-            50
-          ],
-          "layout": "fill",
-          "fx": "embers"
-        },
-        {
-          "id": "hz0verse0003",
-          "type": "text",
-          "style": "",
-          "title": "灯灭了，鱼游回了夜里。",
-          "caption": "The lanterns go out, and the fish swim back into the night.",
-          "kicker": "",
-          "ornament": "lantern",
-          "tone": "",
-          "align": "center",
-          "height": "",
-          "size": "40",
-          "csize": "",
-          "font": "",
-          "color": ""
-        }
-      ],
-      "theme": "huizhou",
-      "place": "徽州",
-      "placeEn": "Chengkan · 呈坎",
-      "coords": "29.98°N · 118.37°E"
-    },
-    {
       "id": "mwl4fiotklvap",
       "slug": "paris",
       "title": "Paris",
@@ -2751,6 +1527,1230 @@
       "coords": "39.92°N · 116.39°E"
     },
     {
+      "id": "mwmr1dqe105a5",
+      "slug": "project-05a5",
+      "title": "徽州",
+      "subtitle": "江南之行 2026",
+      "description": "呈坎在黄山市徽州区，是一座按八卦布局的古村。白墙、黑瓦、马头墙，荷塘绕着村子。夏天的夜里，村里人举着鱼灯走过石桥，烟花在头顶炸开。\nChengkan, in the Huizhou district of Huangshan, is an old village laid out to the eight trigrams: white walls, black tiles, stepped gables, lotus ponds all around. On summer nights the villagers carry fish lanterns over the stone bridges while fireworks break overhead.",
+      "cover": "26111802be906147",
+      "published": true,
+      "photos": [
+        {
+          "id": "hz0wall00001",
+          "type": "text",
+          "style": "chapter",
+          "title": "粉墙",
+          "kicker": "White Walls, Dark Tiles",
+          "caption": "徽州的房子，墙是白的，瓦是黑的。马头墙一级一级叠上去，原本是为了挡火。\nIn Huizhou the walls are white and the tiles are black. The stepped “horse-head” gables climb tier by tier — they were built to stop fire spreading.",
+          "ornament": "huiwalls",
+          "tone": "whitewall",
+          "align": "left",
+          "height": "",
+          "size": "",
+          "csize": "",
+          "font": "",
+          "color": ""
+        },
+        {
+          "id": "2611181b350cff47",
+          "src": "uploads/2611181b350cff47.jpg",
+          "mid": "uploads/2611181b350cff47_m.avif",
+          "thumb": "uploads/2611181b350cff47_s.jpg",
+          "w": 5120,
+          "h": 2560,
+          "caption": "荷塘边的村子，山在后面\nThe village by the lotus pond, the hills behind",
+          "focus": [
+            50,
+            50
+          ],
+          "layout": "wide",
+          "fx": ""
+        },
+        {
+          "id": "261118f18d129ad8",
+          "src": "uploads/261118f18d129ad8.jpg",
+          "mid": "uploads/261118f18d129ad8_m.avif",
+          "thumb": "uploads/261118f18d129ad8_s.jpg",
+          "w": 5120,
+          "h": 3415,
+          "caption": "马头墙，一级一级\nHorse-head walls, tier upon tier",
+          "focus": [
+            50,
+            50
+          ],
+          "layout": "pair",
+          "fx": ""
+        },
+        {
+          "id": "261118feec349dda",
+          "src": "uploads/261118feec349dda.jpg",
+          "mid": "uploads/261118feec349dda_m.avif",
+          "thumb": "uploads/261118feec349dda_s.jpg",
+          "w": 5120,
+          "h": 3415,
+          "caption": "墙上的雨痕，和几把晒着的伞\nRain-streaked walls, and a few parasols",
+          "focus": [
+            50,
+            50
+          ],
+          "layout": "auto",
+          "fx": ""
+        },
+        {
+          "id": "261118d3a376e203",
+          "src": "uploads/261118d3a376e203.jpg",
+          "mid": "uploads/261118d3a376e203_m.avif",
+          "thumb": "uploads/261118d3a376e203_s.jpg",
+          "w": 3415,
+          "h": 5120,
+          "caption": "石桥和它的倒影，合成一个圆\nA stone bridge and its reflection, closing into a circle",
+          "focus": [
+            50,
+            50
+          ],
+          "layout": "pair",
+          "fx": ""
+        },
+        {
+          "id": "261118fb2f717336",
+          "src": "uploads/261118fb2f717336.jpg",
+          "mid": "uploads/261118fb2f717336_m.avif",
+          "thumb": "uploads/261118fb2f717336_s.jpg",
+          "w": 3840,
+          "h": 5120,
+          "caption": "木门两边的对联\nA couplet either side of a wooden door",
+          "focus": [
+            50,
+            50
+          ],
+          "layout": "auto",
+          "fx": ""
+        },
+        {
+          "id": "261119044423be1a",
+          "src": "uploads/261119044423be1a.jpg",
+          "mid": "uploads/261119044423be1a_m.avif",
+          "thumb": "uploads/261119044423be1a_s.jpg",
+          "w": 5120,
+          "h": 3840,
+          "caption": "白墙上贴满了红色的斗方，过节的样子\nRed diamond papers all over a white wall, dressed for the festival",
+          "focus": [
+            50,
+            50
+          ],
+          "layout": "fit",
+          "note": "红纸一张一张贴上墙，白墙就热闹起来了。\nOne red paper after another goes up, and the white wall comes alive."
+        },
+        {
+          "id": "hz0verse0001",
+          "type": "text",
+          "style": "",
+          "title": "心中若有桃花源，何处不是水云间。",
+          "caption": "If a Peach Blossom Spring lives in your heart, where is not among water and clouds?",
+          "kicker": "",
+          "ornament": "cloud",
+          "tone": "",
+          "align": "center",
+          "height": "",
+          "size": "40",
+          "csize": "",
+          "font": "",
+          "color": ""
+        },
+        {
+          "id": "hz0well00001",
+          "type": "text",
+          "style": "chapter",
+          "title": "天井",
+          "kicker": "The Skywell",
+          "caption": "走进屋里，头顶是一方天井。下雨的时候，四面屋檐的水都流进院子里，叫“四水归堂”。\nInside, a square of sky opens overhead. When it rains, the water from all four roofs runs into the courtyard — “four waters return to the hall”.",
+          "ornament": "none",
+          "tone": "misty",
+          "align": "left",
+          "height": "",
+          "size": "",
+          "csize": "",
+          "font": "",
+          "color": ""
+        },
+        {
+          "id": "261118fcb57d7d8f",
+          "src": "uploads/261118fcb57d7d8f.jpg",
+          "mid": "uploads/261118fcb57d7d8f_m.avif",
+          "thumb": "uploads/261118fcb57d7d8f_s.jpg",
+          "w": 5120,
+          "h": 3840,
+          "caption": "抬头，是一方天\nLook up: a square of sky",
+          "focus": [
+            50,
+            50
+          ],
+          "layout": "fit",
+          "fx": "",
+          "note": "徽州的老房子，屋檐都朝里收，雨水落进天井，叫「四水归堂」。\nIn the old Huizhou houses the eaves all slope inward, so the rain falls into the courtyard — “four waters returning to the hall”."
+        },
+        {
+          "id": "2611187e2ea911de",
+          "src": "uploads/2611187e2ea911de.jpg",
+          "mid": "uploads/2611187e2ea911de_m.avif",
+          "thumb": "uploads/2611187e2ea911de_s.jpg",
+          "w": 5120,
+          "h": 3840,
+          "caption": "院子里的老松和一池水\nAn old pine and a pool in the courtyard",
+          "focus": [
+            50,
+            50
+          ],
+          "layout": "fill",
+          "fx": ""
+        },
+        {
+          "id": "2611183656f3a749",
+          "src": "uploads/2611183656f3a749.jpg",
+          "mid": "uploads/2611183656f3a749_m.avif",
+          "thumb": "uploads/2611183656f3a749_s.jpg",
+          "w": 5120,
+          "h": 3840,
+          "caption": "井口里，盛着一井的灯\nA well holding a whole well of lights",
+          "focus": [
+            50,
+            50
+          ],
+          "layout": "fit",
+          "fx": "",
+          "note": "一口井，映着灯，也映着头顶那一方天。\nA well, holding the lamps — and the square of sky above."
+        },
+        {
+          "id": "hz0lotu00001",
+          "type": "text",
+          "style": "chapter",
+          "title": "荷塘",
+          "kicker": "Lotus Ponds",
+          "caption": "村子被荷塘围着。白天，鱼灯就靠在桥边，等着天黑。\nThe village is ringed with lotus ponds. By day the fish lanterns rest by the bridges, waiting for dark.",
+          "ornament": "none",
+          "tone": "",
+          "align": "left",
+          "height": "",
+          "size": "",
+          "csize": "",
+          "font": "",
+          "color": ""
+        },
+        {
+          "id": "2611182df63a305a",
+          "src": "uploads/2611182df63a305a.jpg",
+          "mid": "uploads/2611182df63a305a_m.avif",
+          "thumb": "uploads/2611182df63a305a_s.jpg",
+          "w": 5120,
+          "h": 3415,
+          "caption": "荷叶中间，一条小船慢慢划过\nA small boat drifting through the lotus leaves",
+          "focus": [
+            50,
+            50
+          ],
+          "layout": "fill",
+          "fx": ""
+        },
+        {
+          "id": "261119123ea26663",
+          "src": "uploads/261119123ea26663.jpg",
+          "mid": "uploads/261119123ea26663_m.avif",
+          "thumb": "uploads/261119123ea26663_s.jpg",
+          "w": 5120,
+          "h": 2560,
+          "caption": "山脚下的村子和荷塘\nThe village and its lotus ponds at the foot of the hills",
+          "focus": [
+            50,
+            50
+          ],
+          "layout": "wide"
+        },
+        {
+          "id": "261118a4823904da",
+          "src": "uploads/261118a4823904da.jpg",
+          "mid": "uploads/261118a4823904da_m.avif",
+          "thumb": "uploads/261118a4823904da_s.jpg",
+          "w": 5120,
+          "h": 3414,
+          "caption": "水面上的荷叶\nLotus leaves on still water",
+          "focus": [
+            50,
+            50
+          ],
+          "layout": "pair",
+          "fx": ""
+        },
+        {
+          "id": "2611192828253a26",
+          "src": "uploads/2611192828253a26.jpg",
+          "mid": "uploads/2611192828253a26_m.avif",
+          "thumb": "uploads/2611192828253a26_s.jpg",
+          "w": 5120,
+          "h": 3840,
+          "caption": "满塘的荷叶，后面是白墙\nA pond full of lotus, white walls behind",
+          "focus": [
+            50,
+            50
+          ],
+          "layout": "auto"
+        },
+        {
+          "id": "26111821c829080b",
+          "src": "uploads/26111821c829080b.jpg",
+          "mid": "uploads/26111821c829080b_m.avif",
+          "thumb": "uploads/26111821c829080b_s.jpg",
+          "w": 5120,
+          "h": 3415,
+          "caption": "白天的鱼灯，还没点亮\nA fish lantern by day, not yet lit",
+          "focus": [
+            50,
+            50
+          ],
+          "layout": "fill",
+          "fx": ""
+        },
+        {
+          "id": "hz0verse0002",
+          "type": "text",
+          "style": "",
+          "title": "鱼，谐音“余”。年年有余。",
+          "caption": "Yú, the fish, sounds like yú, plenty: may every year have more than enough.",
+          "kicker": "",
+          "ornament": "fish",
+          "tone": "",
+          "align": "center",
+          "height": "",
+          "size": "40",
+          "csize": "",
+          "font": "",
+          "color": ""
+        },
+        {
+          "id": "hz0fish00001",
+          "type": "text",
+          "style": "chapter",
+          "title": "鱼灯",
+          "kicker": "The Fish Lanterns",
+          "caption": "天黑了，灯一盏一盏点起来。鼓声里，鱼灯从石桥上游过去，烟花在头顶一朵一朵地开。\nNight falls and the lanterns are lit one by one. To the drums, the fish lanterns swim across the stone bridge, and fireworks open overhead.",
+          "ornament": "fishdance",
+          "tone": "lanternnight",
+          "align": "left",
+          "height": "",
+          "size": "",
+          "csize": "",
+          "font": "",
+          "color": ""
+        },
+        {
+          "id": "mwmr5qxcdgi6l",
+          "type": "youtube",
+          "yt": "rFMs54AoV8o",
+          "url": "https://youtu.be/rFMs54AoV8o",
+          "thumb": "https://i.ytimg.com/vi/rFMs54AoV8o/hqdefault.jpg",
+          "w": 16,
+          "h": 9,
+          "caption": "鱼灯会 · 短片\nThe fish-lantern festival · a short film",
+          "layout": "fill",
+          "fx": ""
+        },
+        {
+          "id": "26111867e476c898",
+          "src": "uploads/26111867e476c898.jpg",
+          "mid": "uploads/26111867e476c898_m.avif",
+          "thumb": "uploads/26111867e476c898_s.jpg",
+          "w": 5120,
+          "h": 2560,
+          "caption": "天快黑了，广场上的鱼灯都已经就位\nNearly dark, and the fish lanterns are in place on the square",
+          "focus": [
+            50,
+            50
+          ],
+          "layout": "wide",
+          "fx": "embers"
+        },
+        {
+          "id": "26111802be906147",
+          "src": "uploads/26111802be906147.jpg",
+          "mid": "uploads/26111802be906147_m.avif",
+          "thumb": "uploads/26111802be906147_s.jpg",
+          "w": 5120,
+          "h": 2560,
+          "caption": "荷塘里亮起来的鱼灯\nFish lanterns lit up on the lotus pond",
+          "focus": [
+            50,
+            50
+          ],
+          "layout": "wide",
+          "fx": "embers"
+        },
+        {
+          "id": "261118e8a738112b",
+          "src": "uploads/261118e8a738112b.jpg",
+          "mid": "uploads/261118e8a738112b_m.avif",
+          "thumb": "uploads/261118e8a738112b_s.jpg",
+          "w": 3840,
+          "h": 5120,
+          "caption": "鼓点响起，烟花升空\nThe drums begin, the fireworks go up",
+          "focus": [
+            50,
+            50
+          ],
+          "layout": "pair",
+          "fx": ""
+        },
+        {
+          "id": "2611194c2dce75d7",
+          "src": "uploads/2611194c2dce75d7.jpg",
+          "mid": "uploads/2611194c2dce75d7_m.avif",
+          "thumb": "uploads/2611194c2dce75d7_s.jpg",
+          "w": 3840,
+          "h": 5120,
+          "caption": "人群头顶，烟花开了\nFireworks open above the crowd",
+          "focus": [
+            50,
+            50
+          ],
+          "layout": "auto"
+        },
+        {
+          "id": "2611186bc8341392",
+          "src": "uploads/2611186bc8341392.jpg",
+          "mid": "uploads/2611186bc8341392_m.avif",
+          "thumb": "uploads/2611186bc8341392_s.jpg",
+          "w": 5043,
+          "h": 3364,
+          "caption": "船上的鱼灯，水里还有一条\nA fish lantern on a boat, and another in the water",
+          "focus": [
+            50,
+            50
+          ],
+          "layout": "fill",
+          "fx": "fireworks"
+        },
+        {
+          "id": "26111877dee8a785",
+          "src": "uploads/26111877dee8a785.jpg",
+          "mid": "uploads/26111877dee8a785_m.avif",
+          "thumb": "uploads/26111877dee8a785_s.jpg",
+          "w": 5120,
+          "h": 3415,
+          "caption": "石桥上，两条鱼灯迎面相遇\nOn the stone bridge, two fish lanterns meet",
+          "focus": [
+            50,
+            50
+          ],
+          "layout": "fill",
+          "fx": "embers"
+        },
+        {
+          "id": "hz0verse0003",
+          "type": "text",
+          "style": "",
+          "title": "灯灭了，鱼游回了夜里。",
+          "caption": "The lanterns go out, and the fish swim back into the night.",
+          "kicker": "",
+          "ornament": "lantern",
+          "tone": "",
+          "align": "center",
+          "height": "",
+          "size": "40",
+          "csize": "",
+          "font": "",
+          "color": ""
+        }
+      ],
+      "theme": "huizhou",
+      "place": "徽州",
+      "placeEn": "Chengkan · 呈坎",
+      "coords": "29.98°N · 118.37°E"
+    },
+    {
+      "id": "mwl4uvcugvpo0",
+      "slug": "project-vpo0",
+      "title": "彩云之南",
+      "subtitle": "云南 · Yunnan, China",
+      "description": "彩云之南，云是会变色的：清晨银灰，正午棉白，日暮时烧成金与玫瑰。从古城的灯火到江水、寺院与雪山，这一页只收下了路上的光。\nSouth of the coloured clouds, where the sky changes its mind all day.",
+      "cover": "2611176538f908de",
+      "published": true,
+      "photos": [
+        {
+          "id": "yn3w3d2sdgif",
+          "type": "text",
+          "title": "云下",
+          "caption": "山把云留住，云又把山藏起来。\nMountains keep the clouds, and the clouds keep the mountains.",
+          "kicker": "Beneath the Clouds",
+          "style": "chapter",
+          "ornament": "motes",
+          "align": "left",
+          "height": "",
+          "size": "",
+          "csize": "",
+          "font": "",
+          "color": "",
+          "tone": "dncloud"
+        },
+        {
+          "id": "26111721fdd5f89a",
+          "src": "uploads/26111721fdd5f89a.jpg",
+          "thumb": "uploads/26111721fdd5f89a_s.jpg",
+          "w": 5120,
+          "h": 3413,
+          "caption": "日暮，云边镶着光\nDusk, the clouds edged in light",
+          "focus": [
+            50,
+            50
+          ],
+          "layout": "fill",
+          "mid": "uploads/26111721fdd5f89a_m.avif"
+        },
+        {
+          "id": "261117c970dba410",
+          "src": "uploads/261117c970dba410.jpg",
+          "thumb": "uploads/261117c970dba410_s.jpg",
+          "w": 5120,
+          "h": 3415,
+          "caption": "雪峰半掩在云里\nA snow peak, half-hidden in cloud",
+          "focus": [
+            50,
+            50
+          ],
+          "layout": "fit",
+          "mid": "uploads/261117c970dba410_m.avif",
+          "note": "云一直在动，山只露出一会儿，又被盖上。\nThe cloud keeps moving; the mountain shows for a moment, then is covered again."
+        },
+        {
+          "id": "261120af4d44f6dc",
+          "src": "uploads/261120af4d44f6dc.jpg",
+          "mid": "uploads/261120af4d44f6dc_m.avif",
+          "thumb": "uploads/261120af4d44f6dc_s.jpg",
+          "w": 5120,
+          "h": 3415,
+          "caption": "乌云裂开，光柱落在湖面上\nThe storm cloud opens, and shafts of light fall on the lake",
+          "focus": [
+            50,
+            50
+          ],
+          "layout": "fill"
+        },
+        {
+          "id": "ynmooxu81aky",
+          "type": "text",
+          "title": "雪线以上，是云住的地方。",
+          "caption": "Above the snow line is where the clouds live.",
+          "kicker": "",
+          "style": "",
+          "ornament": "",
+          "align": "center",
+          "height": "",
+          "size": "40",
+          "csize": "",
+          "font": "",
+          "color": "",
+          "tone": ""
+        },
+        {
+          "id": "261117481cf55832",
+          "src": "uploads/261117481cf55832.jpg",
+          "thumb": "uploads/261117481cf55832_s.jpg",
+          "w": 5120,
+          "h": 3415,
+          "caption": "雾从松林里慢慢升起\nMist rising slowly through the pines",
+          "focus": [
+            50,
+            50
+          ],
+          "layout": "fill",
+          "fx": "mist",
+          "mid": "uploads/261117481cf55832_m.avif"
+        },
+        {
+          "id": "261117517f58d980",
+          "src": "uploads/261117517f58d980.jpg",
+          "thumb": "uploads/261117517f58d980_s.jpg",
+          "w": 5120,
+          "h": 3415,
+          "caption": "光从山脊后面落下来\nLight falling from behind the ridge",
+          "focus": [
+            50,
+            50
+          ],
+          "layout": "pair",
+          "mid": "uploads/261117517f58d980_m.avif"
+        },
+        {
+          "id": "2611172dc15fcf42",
+          "src": "uploads/2611172dc15fcf42.jpg",
+          "thumb": "uploads/2611172dc15fcf42_s.jpg",
+          "w": 5120,
+          "h": 3413,
+          "caption": "水面上的雾，被阳光梳成一道一道\nMist on the water, combed into rays by the sun",
+          "focus": [
+            50,
+            50
+          ],
+          "layout": "auto",
+          "mid": "uploads/2611172dc15fcf42_m.avif"
+        },
+        {
+          "id": "261117069c258b66",
+          "src": "uploads/261117069c258b66.jpg",
+          "thumb": "uploads/261117069c258b66_s.jpg",
+          "w": 5120,
+          "h": 3415,
+          "caption": "山坡上的村子，梯田一层一层铺开\nA hillside village, its terraces laid out in steps",
+          "focus": [
+            50,
+            50
+          ],
+          "layout": "fit",
+          "mid": "uploads/261117069c258b66_m.avif",
+          "note": "梯田顺着山坡一层一层往下，房子就盖在田边上。\nThe terraces step down the hillside, and the houses are built right at their edges."
+        },
+        {
+          "id": "261120dcdb85d55c",
+          "src": "uploads/261120dcdb85d55c.jpg",
+          "mid": "uploads/261120dcdb85d55c_m.avif",
+          "thumb": "uploads/261120dcdb85d55c_s.jpg",
+          "w": 5120,
+          "h": 3834,
+          "caption": "云从山谷里散开，江水和村庄露了出来\nCloud lifting from the valley: the river and the villages show through",
+          "focus": [
+            50,
+            50
+          ],
+          "layout": "fill"
+        },
+        {
+          "id": "yn9ntrgv1lbu",
+          "type": "text",
+          "title": "古城",
+          "caption": "天一黑，木楼里的灯一盏一盏亮起来。下过雨的石板路，把每一盏灯都映了两遍。\nWhen dusk comes, the wooden lanes light up one window at a time — and the rain-washed stones show every lamp twice.",
+          "kicker": "The Old Town, After Dark",
+          "style": "chapter",
+          "ornament": "rain",
+          "align": "left",
+          "height": "",
+          "size": "",
+          "csize": "",
+          "font": "",
+          "color": "",
+          "tone": "dndusk"
+        },
+        {
+          "id": "261118ddfe29e7bc",
+          "src": "uploads/261118ddfe29e7bc.jpg",
+          "thumb": "uploads/261118ddfe29e7bc_s.jpg",
+          "w": 5056,
+          "h": 3786,
+          "caption": "从天上往下看，路灯把屋顶一块一块缝了起来\nFrom above, the street lights stitch the rooftops together",
+          "focus": [
+            50,
+            50
+          ],
+          "layout": "fill",
+          "fx": "",
+          "mid": "uploads/261118ddfe29e7bc_m.avif"
+        },
+        {
+          "id": "26111822b9e38465",
+          "src": "uploads/26111822b9e38465.jpg",
+          "thumb": "uploads/26111822b9e38465_s.jpg",
+          "w": 3414,
+          "h": 5120,
+          "caption": "雨刚停，石板路上还亮着灯\nThe rain has just stopped; lamplight still on the stones",
+          "focus": [
+            50,
+            50
+          ],
+          "layout": "pair",
+          "fx": "",
+          "mid": "uploads/26111822b9e38465_m.avif"
+        },
+        {
+          "id": "261118ddeb0744cf",
+          "src": "uploads/261118ddeb0744cf.jpg",
+          "thumb": "uploads/261118ddeb0744cf_s.jpg",
+          "w": 3414,
+          "h": 5120,
+          "caption": "城楼在雨夜里亮起来\nThe gate tower, lit on a rainy night",
+          "focus": [
+            50,
+            50
+          ],
+          "layout": "auto",
+          "fx": "",
+          "mid": "uploads/261118ddeb0744cf_m.avif"
+        },
+        {
+          "id": "yntown0rain01",
+          "type": "text",
+          "title": "下起雨来，整条街都撑开了伞。",
+          "caption": "When the rain comes, the whole street opens its umbrellas.",
+          "kicker": "",
+          "style": "",
+          "ornament": "",
+          "align": "center",
+          "height": "",
+          "size": "40",
+          "csize": "",
+          "font": "",
+          "color": "",
+          "tone": ""
+        },
+        {
+          "id": "261118b2064f560e",
+          "src": "uploads/261118b2064f560e.jpg",
+          "thumb": "uploads/261118b2064f560e_s.jpg",
+          "w": 5120,
+          "h": 3414,
+          "caption": "伞面上开着一树花\nA tree in blossom on an umbrella",
+          "focus": [
+            50,
+            50
+          ],
+          "layout": "fit",
+          "fx": "",
+          "mid": "uploads/261118b2064f560e_m.avif",
+          "note": "雨打在伞上，伞上的花比树上的还亮。\nRain on the umbrella, and the flowers printed on it shine brighter than any on the trees."
+        },
+        {
+          "id": "2611175799cd534f",
+          "src": "uploads/2611175799cd534f.jpg",
+          "thumb": "uploads/2611175799cd534f_s.jpg",
+          "w": 5120,
+          "h": 3415,
+          "caption": "木楼亮灯的时候\nWhen the wooden houses light up",
+          "focus": [
+            50,
+            50
+          ],
+          "layout": "pair",
+          "mid": "uploads/2611175799cd534f_m.avif"
+        },
+        {
+          "id": "261117abd6dc3ac2",
+          "src": "uploads/261117abd6dc3ac2.jpg",
+          "thumb": "uploads/261117abd6dc3ac2_s.jpg",
+          "w": 5120,
+          "h": 3415,
+          "caption": "甜茶馆门口，有人坐着歇脚\nOutside the tea house, someone resting",
+          "focus": [
+            50,
+            50
+          ],
+          "layout": "auto",
+          "mid": "uploads/261117abd6dc3ac2_m.avif"
+        },
+        {
+          "id": "2611185b18db75d6",
+          "src": "uploads/2611185b18db75d6.jpg",
+          "thumb": "uploads/2611185b18db75d6_s.jpg",
+          "w": 4959,
+          "h": 3306,
+          "caption": "灯笼一盏接一盏，挂到巷子尽头\nLantern after lantern, all the way down the lane",
+          "focus": [
+            50,
+            50
+          ],
+          "layout": "fill",
+          "fx": "",
+          "mid": "uploads/2611185b18db75d6_m.avif"
+        },
+        {
+          "id": "yntown0dye001",
+          "type": "text",
+          "title": "线扎紧的地方，蓝色进不去，就留下了白。",
+          "caption": "Where the thread is tied tight, the indigo cannot reach — and the white is what remains.",
+          "kicker": "扎染 · Tie-dye",
+          "style": "",
+          "ornament": "",
+          "align": "center",
+          "height": "",
+          "size": "40",
+          "csize": "",
+          "font": "",
+          "color": "",
+          "tone": ""
+        },
+        {
+          "id": "261118cbc17c403d",
+          "src": "uploads/261118cbc17c403d.jpg",
+          "thumb": "uploads/261118cbc17c403d_s.jpg",
+          "w": 5120,
+          "h": 3415,
+          "caption": "灯下的扎染，一块挨着一块\nTie-dyed cloth under the lamps, hung edge to edge",
+          "focus": [
+            50,
+            50
+          ],
+          "layout": "fill",
+          "fx": "",
+          "mid": "uploads/261118cbc17c403d_m.avif"
+        },
+        {
+          "id": "26111861a84f38f3",
+          "src": "uploads/26111861a84f38f3.jpg",
+          "thumb": "uploads/26111861a84f38f3_s.jpg",
+          "w": 5120,
+          "h": 3413,
+          "caption": "飞檐挑着最后一点天光\nThe flying eaves hold up the last of the light",
+          "focus": [
+            50,
+            50
+          ],
+          "layout": "pair",
+          "fx": "",
+          "mid": "uploads/26111861a84f38f3_m.avif"
+        },
+        {
+          "id": "26111853a27245a1",
+          "src": "uploads/26111853a27245a1.jpg",
+          "thumb": "uploads/26111853a27245a1_s.jpg",
+          "w": 3415,
+          "h": 5120,
+          "caption": "彩绘的斗拱，柱子后面是山\nPainted brackets; behind the pillar, the mountains",
+          "focus": [
+            50,
+            50
+          ],
+          "layout": "auto",
+          "fx": "",
+          "mid": "uploads/26111853a27245a1_m.avif"
+        },
+        {
+          "id": "ynsfbmsmldiy",
+          "type": "text",
+          "title": "江流",
+          "caption": "水从雪山上下来，一路都不肯慢。把快门放慢一点，它就变成了雾。\nThe water comes down from the snow in a hurry. Slow the shutter, and it turns to mist.",
+          "kicker": "Where the Rivers Run",
+          "style": "chapter",
+          "ornament": "glint",
+          "align": "left",
+          "height": "",
+          "size": "",
+          "csize": "",
+          "font": "",
+          "color": "",
+          "tone": "dnjade"
+        },
+        {
+          "id": "2611170c8a36b895",
+          "src": "uploads/2611170c8a36b895.jpg",
+          "thumb": "uploads/2611170c8a36b895_s.jpg",
+          "w": 5120,
+          "h": 3415,
+          "caption": "浑黄的江水，撞上黑色的岩壁\nOchre water against black rock",
+          "focus": [
+            50,
+            50
+          ],
+          "layout": "fill",
+          "mid": "uploads/2611170c8a36b895_m.avif"
+        },
+        {
+          "id": "yniaqbq3aoss",
+          "type": "text",
+          "title": "江水撞上岩壁的声音，大得盖过了心跳。",
+          "caption": "The river against the rock — louder than a heartbeat.",
+          "kicker": "",
+          "style": "",
+          "ornament": "",
+          "align": "center",
+          "height": "",
+          "size": "40",
+          "csize": "",
+          "font": "",
+          "color": "",
+          "tone": ""
+        },
+        {
+          "id": "ynyd6vi8byyp",
+          "type": "stack",
+          "layout": "scroll",
+          "caption": "江水长卷\nA handscroll of rivers",
+          "focus": [
+            50,
+            50
+          ],
+          "layers": [
+            {
+              "id": "2611173516e899fc",
+              "src": "uploads/2611173516e899fc.jpg",
+              "thumb": "uploads/2611173516e899fc_s.jpg",
+              "w": 5120,
+              "h": 3415,
+              "label": "石头间的流水 · Water between the stones",
+              "mid": "uploads/2611173516e899fc_m.avif"
+            },
+            {
+              "id": "2611179744fb5129",
+              "src": "uploads/2611179744fb5129.jpg",
+              "thumb": "uploads/2611179744fb5129_s.jpg",
+              "w": 5120,
+              "h": 3415,
+              "label": "一块石头，一道白色的水痕 · One stone, one white trail",
+              "mid": "uploads/2611179744fb5129_m.avif"
+            },
+            {
+              "id": "26111714620d7287",
+              "src": "uploads/26111714620d7287.jpg",
+              "thumb": "uploads/26111714620d7287_s.jpg",
+              "w": 5120,
+              "h": 3415,
+              "label": "慢门下，水变成了雾 · At a slow shutter, water turns to mist",
+              "mid": "uploads/26111714620d7287_m.avif"
+            },
+            {
+              "id": "2611177bf2f877b2",
+              "src": "uploads/2611177bf2f877b2.jpg",
+              "thumb": "uploads/2611177bf2f877b2_s.jpg",
+              "w": 5120,
+              "h": 3415,
+              "label": "青苔与碧水 · Moss and jade water",
+              "mid": "uploads/2611177bf2f877b2_m.avif"
+            }
+          ],
+          "src": "uploads/2611173516e899fc.jpg",
+          "thumb": "uploads/2611173516e899fc_s.jpg",
+          "w": 5120,
+          "h": 3415,
+          "mid": "uploads/2611173516e899fc_m.avif"
+        },
+        {
+          "id": "26111742c532c003",
+          "src": "uploads/26111742c532c003.jpg",
+          "thumb": "uploads/26111742c532c003_s.jpg",
+          "w": 5120,
+          "h": 2178,
+          "caption": "从高处看，水是碧色的\nFrom above, the water runs jade-green",
+          "focus": [
+            50,
+            50
+          ],
+          "layout": "wide",
+          "mid": "uploads/26111742c532c003_m.avif"
+        },
+        {
+          "id": "ynfz5f2hl322",
+          "type": "text",
+          "title": "香格里拉",
+          "caption": "高原的风很干净，经幡把每一句祈愿都吹向更远的地方。\nOn the plateau the wind is clean, and the prayer flags carry every wish a little further.",
+          "kicker": "Shangri-La",
+          "style": "chapter",
+          "ornament": "sand",
+          "align": "left",
+          "height": "",
+          "size": "",
+          "csize": "",
+          "font": "",
+          "color": "",
+          "tone": "dnochre"
+        },
+        {
+          "id": "261117d70e3594b7",
+          "src": "uploads/261117d70e3594b7.jpg",
+          "thumb": "uploads/261117d70e3594b7_s.jpg",
+          "w": 5120,
+          "h": 3415,
+          "caption": "湖边的草甸，树刚发了新叶\nA lakeside meadow, the trees in new leaf",
+          "focus": [
+            50,
+            50
+          ],
+          "layout": "fill",
+          "fx": "mist",
+          "mid": "uploads/261117d70e3594b7_m.avif"
+        },
+        {
+          "id": "261117320674abde",
+          "src": "uploads/261117320674abde.jpg",
+          "thumb": "uploads/261117320674abde_s.jpg",
+          "w": 5120,
+          "h": 3415,
+          "caption": "乌云压着金顶\nStorm clouds above the golden roofs",
+          "focus": [
+            50,
+            50
+          ],
+          "layout": "fit",
+          "mid": "uploads/261117320674abde_m.avif",
+          "note": "天压得很低，金顶在乌云下面，反倒更亮了。\nThe sky hangs low; under the dark cloud the golden roofs look all the brighter."
+        },
+        {
+          "id": "261117c5a99d54a3",
+          "src": "uploads/261117c5a99d54a3.jpg",
+          "thumb": "uploads/261117c5a99d54a3_s.jpg",
+          "w": 5120,
+          "h": 3415,
+          "caption": "整座寺院，像一座长在山坡上的城\nThe monastery, like a town grown into the hillside",
+          "focus": [
+            50,
+            50
+          ],
+          "layout": "pair",
+          "mid": "uploads/261117c5a99d54a3_m.avif"
+        },
+        {
+          "id": "2611174df24bdb93",
+          "src": "uploads/2611174df24bdb93.jpg",
+          "thumb": "uploads/2611174df24bdb93_s.jpg",
+          "w": 5120,
+          "h": 3414,
+          "caption": "隔着经幡的颜色\nSeen through the colours of the prayer flags",
+          "focus": [
+            50,
+            50
+          ],
+          "layout": "auto",
+          "mid": "uploads/2611174df24bdb93_m.avif"
+        },
+        {
+          "id": "261121199887df62",
+          "src": "uploads/261121199887df62.jpg",
+          "mid": "uploads/261121199887df62_m.avif",
+          "thumb": "uploads/261121199887df62_s.jpg",
+          "w": 5120,
+          "h": 3415,
+          "caption": "玻璃上的倒影：金顶的寺院浮在山前\nReflected in the glass: the golden-roofed monastery floating before the hills",
+          "focus": [
+            50,
+            50
+          ],
+          "layout": "fit",
+          "note": "隔着一层玻璃和网，寺院、山和云叠在了一起。\nThrough glass and netting, the monastery, the hills and the clouds fold into one picture."
+        },
+        {
+          "id": "261118c8eec052a6",
+          "src": "uploads/261118c8eec052a6.jpg",
+          "thumb": "uploads/261118c8eec052a6_s.jpg",
+          "w": 5120,
+          "h": 3413,
+          "caption": "藏式彩绘的墙角，远处屋檐下的灯亮了\nA painted Tibetan corner; further off, lamps come on under the eaves",
+          "focus": [
+            50,
+            50
+          ],
+          "layout": "fill",
+          "fx": "",
+          "mid": "uploads/261118c8eec052a6_m.avif"
+        },
+        {
+          "id": "261117bb989ee3b4",
+          "src": "uploads/261117bb989ee3b4.jpg",
+          "thumb": "uploads/261117bb989ee3b4_s.jpg",
+          "w": 5120,
+          "h": 3414,
+          "caption": "金顶、白塔，和背后的雪山\nGilded roof, a stupa, and the snow range behind",
+          "focus": [
+            50,
+            50
+          ],
+          "layout": "fit",
+          "mid": "uploads/261117bb989ee3b4_m.avif",
+          "note": "屋脊上的金饰对着远处的山，像是在跟它们说话。\nThe gilded ornaments on the ridge face the far mountains, as if in conversation."
+        },
+        {
+          "id": "ynez60h8ivtq",
+          "type": "text",
+          "title": "雨落在车窗上，窗外的山被揉成了一幅油画。",
+          "caption": "Rain on the window, and the mountains outside turn to oil paint.",
+          "kicker": "",
+          "style": "",
+          "ornament": "",
+          "align": "center",
+          "height": "",
+          "size": "40",
+          "csize": "",
+          "font": "",
+          "color": "",
+          "tone": ""
+        },
+        {
+          "id": "2611179d8e356f41",
+          "src": "uploads/2611179d8e356f41.jpg",
+          "thumb": "uploads/2611179d8e356f41_s.jpg",
+          "w": 5120,
+          "h": 3413,
+          "caption": "雨中的车窗\nRain on the window",
+          "focus": [
+            50,
+            50
+          ],
+          "layout": "fill",
+          "mid": "uploads/2611179d8e356f41_m.avif"
+        },
+        {
+          "id": "ynhdiu777r69",
+          "type": "text",
+          "title": "卡瓦格博",
+          "caption": "梅里雪山主峰，海拔六千七百四十米，至今无人登顶。云散开的那几分钟里，整座山被点亮。\nThe highest peak of the Meili range — 6,740 metres, and never climbed. For the few minutes the clouds part, the whole mountain is lit.",
+          "kicker": "Kawagebo",
+          "style": "chapter",
+          "ornament": "snow",
+          "align": "left",
+          "height": "",
+          "size": "",
+          "csize": "",
+          "font": "",
+          "color": "",
+          "tone": "dnsnow"
+        },
+        {
+          "id": "261117ec83cc68a6",
+          "src": "uploads/261117ec83cc68a6.jpg",
+          "thumb": "uploads/261117ec83cc68a6_s.jpg",
+          "w": 5120,
+          "h": 3415,
+          "caption": "林线之上的一层薄雪\nA dusting of snow above the tree line",
+          "focus": [
+            50,
+            50
+          ],
+          "layout": "fit",
+          "mid": "uploads/261117ec83cc68a6_m.avif",
+          "note": "林子还是绿的，再往上一点，雪已经落下来了。\nThe forest is still green; a little higher, the snow has already come down."
+        },
+        {
+          "id": "261117982ac6039f",
+          "src": "uploads/261117982ac6039f.jpg",
+          "thumb": "uploads/261117982ac6039f_s.jpg",
+          "w": 5120,
+          "h": 3415,
+          "caption": "云开了一道缝，光只落在山顶\nA gap in the cloud, and the light lands only on the summit",
+          "focus": [
+            50,
+            50
+          ],
+          "layout": "fill",
+          "mid": "uploads/261117982ac6039f_m.avif"
+        },
+        {
+          "id": "2611176f8555cb3d",
+          "src": "uploads/2611176f8555cb3d.jpg",
+          "thumb": "uploads/2611176f8555cb3d_s.jpg",
+          "w": 5120,
+          "h": 1346,
+          "caption": "梅里雪山\nThe Meili range",
+          "focus": [
+            50,
+            50
+          ],
+          "layout": "wide",
+          "mid": "uploads/2611176f8555cb3d_m.avif"
+        },
+        {
+          "id": "yne6tcgq9czp",
+          "type": "text",
+          "title": "等云散开。",
+          "caption": "Wait for the clouds to part.",
+          "kicker": "",
+          "style": "",
+          "ornament": "",
+          "align": "center",
+          "height": "",
+          "size": "40",
+          "csize": "",
+          "font": "",
+          "color": "",
+          "tone": ""
+        },
+        {
+          "id": "2611170caf252438",
+          "src": "uploads/2611170caf252438.jpg",
+          "thumb": "uploads/2611170caf252438_s.jpg",
+          "w": 5120,
+          "h": 2880,
+          "caption": "日照金山\nSunrise on the golden mountain",
+          "focus": [
+            55,
+            28
+          ],
+          "layout": "auto",
+          "fx": "dawn",
+          "mid": "uploads/2611170caf252438_m.avif"
+        },
+        {
+          "id": "2611176538f908de",
+          "src": "uploads/2611176538f908de.jpg",
+          "thumb": "uploads/2611176538f908de_s.jpg",
+          "w": 3992,
+          "h": 2661,
+          "caption": "金色退去之前\nBefore the gold fades",
+          "focus": [
+            50,
+            50
+          ],
+          "layout": "fit",
+          "mid": "uploads/2611176538f908de_m.avif",
+          "note": "太阳再升高一点，金色就会退成白色。这一刻只有几分钟。\nLet the sun climb a little more and the gold fades to white. It lasts only a few minutes."
+        },
+        {
+          "id": "26111770f6915682",
+          "src": "uploads/26111770f6915682.jpg",
+          "thumb": "uploads/26111770f6915682_s.jpg",
+          "w": 5120,
+          "h": 1089,
+          "caption": "整条山脊都烧了起来\nThe whole ridge catches fire",
+          "focus": [
+            50,
+            50
+          ],
+          "layout": "wide",
+          "mid": "uploads/26111770f6915682_m.avif"
+        },
+        {
+          "id": "ynlqyxws187d",
+          "type": "text",
+          "title": "星河",
+          "caption": "夜里的山谷很安静。银河挂在头顶，盘山路上的车灯，是另一条慢慢流动的河。\nAt night the valley goes quiet. The Milky Way hangs overhead, and the headlights on the switchbacks become a second, slower river.",
+          "kicker": "Night",
+          "style": "chapter",
+          "ornament": "stars",
+          "align": "left",
+          "height": "",
+          "size": "",
+          "csize": "",
+          "font": "",
+          "color": "",
+          "tone": "dnnight"
+        },
+        {
+          "id": "261117e56ba49aff",
+          "src": "uploads/261117e56ba49aff.jpg",
+          "thumb": "uploads/261117e56ba49aff_s.jpg",
+          "w": 5120,
+          "h": 3413,
+          "caption": "银河与盘山路\nThe Milky Way and the switchback road",
+          "focus": [
+            50,
+            50
+          ],
+          "layout": "fill",
+          "mid": "uploads/261117e56ba49aff_m.avif"
+        },
+        {
+          "id": "ynfljisxuery",
+          "type": "text",
+          "title": "彩云之南，下次再见。",
+          "caption": "South of the coloured clouds — until next time.",
+          "kicker": "",
+          "style": "",
+          "ornament": "",
+          "align": "center",
+          "height": "",
+          "size": "40",
+          "csize": "",
+          "font": "",
+          "color": "",
+          "tone": ""
+        }
+      ],
+      "theme": "dian",
+      "place": "云南",
+      "placeEn": "Yunnan",
+      "coords": "25.61°N · 100.27°E"
+    },
+    {
       "id": "mwjmi8ubzaj03",
       "slug": "project-aj04",
       "title": "新疆",
@@ -3545,13 +3545,284 @@
       "theme": "alps"
     },
     {
+      "id": "mwpc344zeznhz",
+      "slug": "project-znhz",
+      "title": "灵隐寺",
+      "subtitle": "江南之行 2026",
+      "description": "杭州灵隐寺：香烟、黄墙、木格窗与竹林；傍晚，走到湖边。\nLingyin Temple, Hangzhou: incense, yellow walls, lattice windows and bamboo — and at dusk, down to the lake.",
+      "cover": "261121976369b1dd",
+      "published": true,
+      "photos": [
+        {
+          "type": "text",
+          "id": "ly0ch1xiang0",
+          "style": "chapter",
+          "title": "香",
+          "kicker": "Incense",
+          "caption": "香烟从殿前升起，树影落在黄墙上。殿上的匾额写着「最胜觉场」。\nIncense smoke rises before the hall, and tree shadows fall across the yellow walls. The plaque above reads “Supreme Field of Awakening”.",
+          "tone": "lyxiang",
+          "ornament": "motes",
+          "align": "left",
+          "height": "",
+          "size": "",
+          "csize": "",
+          "font": "",
+          "color": ""
+        },
+        {
+          "id": "261121976369b1dd",
+          "src": "uploads/261121976369b1dd.jpg",
+          "mid": "uploads/261121976369b1dd_m.avif",
+          "thumb": "uploads/261121976369b1dd_s.jpg",
+          "w": 5120,
+          "h": 2560,
+          "caption": "香烟缭绕的大殿，匾额上写着「最胜觉场」\nIncense smoke before the great hall; the plaque reads “Supreme Field of Awakening”",
+          "focus": [
+            50,
+            50
+          ],
+          "layout": "wide"
+        },
+        {
+          "id": "26112177447430ed",
+          "src": "uploads/26112177447430ed.jpg",
+          "mid": "uploads/26112177447430ed_m.avif",
+          "thumb": "uploads/26112177447430ed_s.jpg",
+          "w": 5120,
+          "h": 3414,
+          "caption": "古树之间的黄墙与殿宇\nYellow walls and temple halls among old trees",
+          "focus": [
+            50,
+            50
+          ],
+          "layout": "fill"
+        },
+        {
+          "type": "text",
+          "id": "ly0ch2chuang",
+          "style": "chapter",
+          "title": "窗",
+          "kicker": "Lattice",
+          "caption": "木格窗一扇挨着一扇。光从格子里漏进来，玻璃里映着另一座殿。\nLattice windows, one beside the next. Light slips through the grid, and the glass holds another hall.",
+          "tone": "lychuang",
+          "ornament": "bokeh",
+          "align": "left",
+          "height": "",
+          "size": "",
+          "csize": "",
+          "font": "",
+          "color": ""
+        },
+        {
+          "id": "2611213d6f1995a4",
+          "src": "uploads/2611213d6f1995a4.jpg",
+          "mid": "uploads/2611213d6f1995a4_m.avif",
+          "thumb": "uploads/2611213d6f1995a4_s.jpg",
+          "w": 5120,
+          "h": 1891,
+          "caption": "阳光斜照在一排木格窗上\nSunlight slanting across a row of lattice windows",
+          "focus": [
+            50,
+            50
+          ],
+          "layout": "wide"
+        },
+        {
+          "id": "261121ab5a682fef",
+          "src": "uploads/261121ab5a682fef.jpg",
+          "mid": "uploads/261121ab5a682fef_m.avif",
+          "thumb": "uploads/261121ab5a682fef_s.jpg",
+          "w": 5120,
+          "h": 3840,
+          "caption": "窗格后面，殿里的灯亮着\nBehind the lattice, the lamps inside the hall",
+          "focus": [
+            50,
+            50
+          ],
+          "layout": "pair"
+        },
+        {
+          "id": "261121de0e87e3b6",
+          "src": "uploads/261121de0e87e3b6.jpg",
+          "mid": "uploads/261121de0e87e3b6_m.avif",
+          "thumb": "uploads/261121de0e87e3b6_s.jpg",
+          "w": 5120,
+          "h": 3414,
+          "caption": "窗玻璃里，映着树和另一座殿\nTrees and another hall reflected in the window glass",
+          "focus": [
+            50,
+            50
+          ],
+          "layout": "auto"
+        },
+        {
+          "type": "text",
+          "id": "ly0ch3qiang0",
+          "style": "chapter",
+          "title": "檐",
+          "kicker": "Under the Eaves",
+          "caption": "飞檐挑出去，黄墙接住树影。太阳从树后出来的那一刻，整面窗格都亮了。\nThe eaves reach out and the yellow wall catches the shadows of the trees. When the sun clears them, the whole lattice lights up.",
+          "tone": "lyqiang",
+          "ornament": "glint",
+          "align": "left",
+          "height": "",
+          "size": "",
+          "csize": "",
+          "font": "",
+          "color": ""
+        },
+        {
+          "id": "261121688fa7faad",
+          "src": "uploads/261121688fa7faad.jpg",
+          "mid": "uploads/261121688fa7faad_m.avif",
+          "thumb": "uploads/261121688fa7faad_s.jpg",
+          "w": 5120,
+          "h": 3840,
+          "caption": "飞檐下，树影落在黄墙上\nBeneath the upturned eaves, leaf shadows on the yellow wall",
+          "focus": [
+            50,
+            50
+          ],
+          "layout": "fit",
+          "note": "黄墙上的树影一直在动，风停了，它才停。\nThe tree shadows on the yellow wall keep moving; they stop only when the wind does."
+        },
+        {
+          "id": "ly0stackeave",
+          "type": "stack",
+          "layers": [
+            {
+              "id": "261121597c310ad9",
+              "src": "uploads/261121597c310ad9.jpg",
+              "thumb": "uploads/261121597c310ad9_s.jpg",
+              "w": 5120,
+              "h": 3840,
+              "mid": "uploads/261121597c310ad9_m.avif",
+              "label": "树荫 In shade"
+            },
+            {
+              "id": "2611212adde88394",
+              "src": "uploads/2611212adde88394.jpg",
+              "thumb": "uploads/2611212adde88394_s.jpg",
+              "w": 5120,
+              "h": 3840,
+              "mid": "uploads/2611212adde88394_m.avif",
+              "label": "日出树梢 Sun through the trees"
+            }
+          ],
+          "caption": "同一道屋檐，太阳从树后出来\nThe same eaves, as the sun comes out from behind the trees",
+          "focus": [
+            50,
+            50
+          ],
+          "layout": "auto",
+          "src": "uploads/261121597c310ad9.jpg",
+          "thumb": "uploads/261121597c310ad9_s.jpg",
+          "w": 5120,
+          "h": 3840,
+          "mid": "uploads/261121597c310ad9_m.avif"
+        },
+        {
+          "type": "text",
+          "id": "ly0ch4zhu000",
+          "style": "chapter",
+          "title": "竹径",
+          "kicker": "The Bamboo Path",
+          "caption": "石板小路穿过竹林，尽头是一间小屋。\nA flagstone path runs through the bamboo to a small house at its end.",
+          "tone": "lyzhu",
+          "ornament": "leaves",
+          "align": "left",
+          "height": "",
+          "size": "",
+          "csize": "",
+          "font": "",
+          "color": ""
+        },
+        {
+          "id": "261121bd8f174f6e",
+          "src": "uploads/261121bd8f174f6e.jpg",
+          "mid": "uploads/261121bd8f174f6e_m.avif",
+          "thumb": "uploads/261121bd8f174f6e_s.jpg",
+          "w": 5120,
+          "h": 3840,
+          "caption": "竹林里的小路\nA path through the bamboo",
+          "focus": [
+            50,
+            50
+          ],
+          "layout": "fill"
+        },
+        {
+          "type": "text",
+          "id": "ly0ch5hu0000",
+          "style": "chapter",
+          "title": "湖",
+          "kicker": "The Lake at Dusk",
+          "caption": "天黑下来，荷叶在风里翻动。远处的山只剩一道线，岸边的灯亮了。\nNight comes down and the lotus leaves turn in the wind. The far hills are a single line; lights come on along the shore.",
+          "tone": "lyhu",
+          "ornament": "fireflies",
+          "align": "left",
+          "height": "",
+          "size": "",
+          "csize": "",
+          "font": "",
+          "color": ""
+        },
+        {
+          "id": "26112111de72f66d",
+          "src": "uploads/26112111de72f66d.jpg",
+          "mid": "uploads/26112111de72f66d_m.avif",
+          "thumb": "uploads/26112111de72f66d_s.jpg",
+          "w": 5120,
+          "h": 3840,
+          "caption": "暮色里的荷塘，远处岸边亮着灯\nA lotus pond at dusk, lights along the far shore",
+          "focus": [
+            50,
+            50
+          ],
+          "layout": "fill"
+        },
+        {
+          "id": "26112117c1a27cf7",
+          "src": "uploads/26112117c1a27cf7.jpg",
+          "mid": "uploads/26112117c1a27cf7_m.avif",
+          "thumb": "uploads/26112117c1a27cf7_s.jpg",
+          "w": 5120,
+          "h": 3840,
+          "caption": "柳树和它们的倒影\nWillows, and their reflections in the water",
+          "focus": [
+            50,
+            50
+          ],
+          "layout": "pair"
+        },
+        {
+          "id": "2611213d912bccf9",
+          "src": "uploads/2611213d912bccf9.jpg",
+          "mid": "uploads/2611213d912bccf9_m.avif",
+          "thumb": "uploads/2611213d912bccf9_s.jpg",
+          "w": 5120,
+          "h": 3840,
+          "caption": "窗格玻璃里 —— 按下快门的人\nIn the lattice glass — the one behind the camera",
+          "focus": [
+            50,
+            50
+          ],
+          "layout": "auto"
+        }
+      ],
+      "theme": "lingyin",
+      "place": "灵隐寺",
+      "placeEn": "Lingyin Temple · Hangzhou",
+      "coords": "30.24°N · 120.10°E"
+    },
+    {
       "id": "mwmd69nuoum0t",
       "slug": "yunnan",
       "title": "Yunnan",
       "subtitle": "Southwest China",
       "description": "There are places you remember as a colour. Here, it is the blue of a river, the amber of a rain-lit lane, the gold that briefly finds a mountain. These photographs follow those small changes: from the forest floor to the roofs of the high country, and on into the night.",
       "cover": "2611183091508e70",
-      "published": true,
+      "published": false,
       "photos": [
         {
           "id": "yunnan-chapter-1",
@@ -4396,277 +4667,6 @@
       "place": "Yunnan",
       "placeEn": "Southwest China",
       "coords": "26.87°N · 100.23°E"
-    },
-    {
-      "id": "mwpc344zeznhz",
-      "slug": "project-znhz",
-      "title": "灵隐寺",
-      "subtitle": "江南之行 2026",
-      "description": "杭州灵隐寺：香烟、黄墙、木格窗与竹林；傍晚，走到湖边。\nLingyin Temple, Hangzhou: incense, yellow walls, lattice windows and bamboo — and at dusk, down to the lake.",
-      "cover": "261121976369b1dd",
-      "published": true,
-      "photos": [
-        {
-          "type": "text",
-          "id": "ly0ch1xiang0",
-          "style": "chapter",
-          "title": "香",
-          "kicker": "Incense",
-          "caption": "香烟从殿前升起，树影落在黄墙上。殿上的匾额写着「最胜觉场」。\nIncense smoke rises before the hall, and tree shadows fall across the yellow walls. The plaque above reads “Supreme Field of Awakening”.",
-          "tone": "lyxiang",
-          "ornament": "motes",
-          "align": "left",
-          "height": "",
-          "size": "",
-          "csize": "",
-          "font": "",
-          "color": ""
-        },
-        {
-          "id": "261121976369b1dd",
-          "src": "uploads/261121976369b1dd.jpg",
-          "mid": "uploads/261121976369b1dd_m.avif",
-          "thumb": "uploads/261121976369b1dd_s.jpg",
-          "w": 5120,
-          "h": 2560,
-          "caption": "香烟缭绕的大殿，匾额上写着「最胜觉场」\nIncense smoke before the great hall; the plaque reads “Supreme Field of Awakening”",
-          "focus": [
-            50,
-            50
-          ],
-          "layout": "wide"
-        },
-        {
-          "id": "26112177447430ed",
-          "src": "uploads/26112177447430ed.jpg",
-          "mid": "uploads/26112177447430ed_m.avif",
-          "thumb": "uploads/26112177447430ed_s.jpg",
-          "w": 5120,
-          "h": 3414,
-          "caption": "古树之间的黄墙与殿宇\nYellow walls and temple halls among old trees",
-          "focus": [
-            50,
-            50
-          ],
-          "layout": "fill"
-        },
-        {
-          "type": "text",
-          "id": "ly0ch2chuang",
-          "style": "chapter",
-          "title": "窗",
-          "kicker": "Lattice",
-          "caption": "木格窗一扇挨着一扇。光从格子里漏进来，玻璃里映着另一座殿。\nLattice windows, one beside the next. Light slips through the grid, and the glass holds another hall.",
-          "tone": "lychuang",
-          "ornament": "bokeh",
-          "align": "left",
-          "height": "",
-          "size": "",
-          "csize": "",
-          "font": "",
-          "color": ""
-        },
-        {
-          "id": "2611213d6f1995a4",
-          "src": "uploads/2611213d6f1995a4.jpg",
-          "mid": "uploads/2611213d6f1995a4_m.avif",
-          "thumb": "uploads/2611213d6f1995a4_s.jpg",
-          "w": 5120,
-          "h": 1891,
-          "caption": "阳光斜照在一排木格窗上\nSunlight slanting across a row of lattice windows",
-          "focus": [
-            50,
-            50
-          ],
-          "layout": "wide"
-        },
-        {
-          "id": "261121ab5a682fef",
-          "src": "uploads/261121ab5a682fef.jpg",
-          "mid": "uploads/261121ab5a682fef_m.avif",
-          "thumb": "uploads/261121ab5a682fef_s.jpg",
-          "w": 5120,
-          "h": 3840,
-          "caption": "窗格后面，殿里的灯亮着\nBehind the lattice, the lamps inside the hall",
-          "focus": [
-            50,
-            50
-          ],
-          "layout": "pair"
-        },
-        {
-          "id": "261121de0e87e3b6",
-          "src": "uploads/261121de0e87e3b6.jpg",
-          "mid": "uploads/261121de0e87e3b6_m.avif",
-          "thumb": "uploads/261121de0e87e3b6_s.jpg",
-          "w": 5120,
-          "h": 3414,
-          "caption": "窗玻璃里，映着树和另一座殿\nTrees and another hall reflected in the window glass",
-          "focus": [
-            50,
-            50
-          ],
-          "layout": "auto"
-        },
-        {
-          "type": "text",
-          "id": "ly0ch3qiang0",
-          "style": "chapter",
-          "title": "檐",
-          "kicker": "Under the Eaves",
-          "caption": "飞檐挑出去，黄墙接住树影。太阳从树后出来的那一刻，整面窗格都亮了。\nThe eaves reach out and the yellow wall catches the shadows of the trees. When the sun clears them, the whole lattice lights up.",
-          "tone": "lyqiang",
-          "ornament": "glint",
-          "align": "left",
-          "height": "",
-          "size": "",
-          "csize": "",
-          "font": "",
-          "color": ""
-        },
-        {
-          "id": "261121688fa7faad",
-          "src": "uploads/261121688fa7faad.jpg",
-          "mid": "uploads/261121688fa7faad_m.avif",
-          "thumb": "uploads/261121688fa7faad_s.jpg",
-          "w": 5120,
-          "h": 3840,
-          "caption": "飞檐下，树影落在黄墙上\nBeneath the upturned eaves, leaf shadows on the yellow wall",
-          "focus": [
-            50,
-            50
-          ],
-          "layout": "fit",
-          "note": "黄墙上的树影一直在动，风停了，它才停。\nThe tree shadows on the yellow wall keep moving; they stop only when the wind does."
-        },
-        {
-          "id": "ly0stackeave",
-          "type": "stack",
-          "layers": [
-            {
-              "id": "261121597c310ad9",
-              "src": "uploads/261121597c310ad9.jpg",
-              "thumb": "uploads/261121597c310ad9_s.jpg",
-              "w": 5120,
-              "h": 3840,
-              "mid": "uploads/261121597c310ad9_m.avif",
-              "label": "树荫 In shade"
-            },
-            {
-              "id": "2611212adde88394",
-              "src": "uploads/2611212adde88394.jpg",
-              "thumb": "uploads/2611212adde88394_s.jpg",
-              "w": 5120,
-              "h": 3840,
-              "mid": "uploads/2611212adde88394_m.avif",
-              "label": "日出树梢 Sun through the trees"
-            }
-          ],
-          "caption": "同一道屋檐，太阳从树后出来\nThe same eaves, as the sun comes out from behind the trees",
-          "focus": [
-            50,
-            50
-          ],
-          "layout": "auto",
-          "src": "uploads/261121597c310ad9.jpg",
-          "thumb": "uploads/261121597c310ad9_s.jpg",
-          "w": 5120,
-          "h": 3840,
-          "mid": "uploads/261121597c310ad9_m.avif"
-        },
-        {
-          "type": "text",
-          "id": "ly0ch4zhu000",
-          "style": "chapter",
-          "title": "竹径",
-          "kicker": "The Bamboo Path",
-          "caption": "石板小路穿过竹林，尽头是一间小屋。\nA flagstone path runs through the bamboo to a small house at its end.",
-          "tone": "lyzhu",
-          "ornament": "leaves",
-          "align": "left",
-          "height": "",
-          "size": "",
-          "csize": "",
-          "font": "",
-          "color": ""
-        },
-        {
-          "id": "261121bd8f174f6e",
-          "src": "uploads/261121bd8f174f6e.jpg",
-          "mid": "uploads/261121bd8f174f6e_m.avif",
-          "thumb": "uploads/261121bd8f174f6e_s.jpg",
-          "w": 5120,
-          "h": 3840,
-          "caption": "竹林里的小路\nA path through the bamboo",
-          "focus": [
-            50,
-            50
-          ],
-          "layout": "fill"
-        },
-        {
-          "type": "text",
-          "id": "ly0ch5hu0000",
-          "style": "chapter",
-          "title": "湖",
-          "kicker": "The Lake at Dusk",
-          "caption": "天黑下来，荷叶在风里翻动。远处的山只剩一道线，岸边的灯亮了。\nNight comes down and the lotus leaves turn in the wind. The far hills are a single line; lights come on along the shore.",
-          "tone": "lyhu",
-          "ornament": "fireflies",
-          "align": "left",
-          "height": "",
-          "size": "",
-          "csize": "",
-          "font": "",
-          "color": ""
-        },
-        {
-          "id": "26112111de72f66d",
-          "src": "uploads/26112111de72f66d.jpg",
-          "mid": "uploads/26112111de72f66d_m.avif",
-          "thumb": "uploads/26112111de72f66d_s.jpg",
-          "w": 5120,
-          "h": 3840,
-          "caption": "暮色里的荷塘，远处岸边亮着灯\nA lotus pond at dusk, lights along the far shore",
-          "focus": [
-            50,
-            50
-          ],
-          "layout": "fill"
-        },
-        {
-          "id": "26112117c1a27cf7",
-          "src": "uploads/26112117c1a27cf7.jpg",
-          "mid": "uploads/26112117c1a27cf7_m.avif",
-          "thumb": "uploads/26112117c1a27cf7_s.jpg",
-          "w": 5120,
-          "h": 3840,
-          "caption": "柳树和它们的倒影\nWillows, and their reflections in the water",
-          "focus": [
-            50,
-            50
-          ],
-          "layout": "pair"
-        },
-        {
-          "id": "2611213d912bccf9",
-          "src": "uploads/2611213d912bccf9.jpg",
-          "mid": "uploads/2611213d912bccf9_m.avif",
-          "thumb": "uploads/2611213d912bccf9_s.jpg",
-          "w": 5120,
-          "h": 3840,
-          "caption": "窗格玻璃里 —— 按下快门的人\nIn the lattice glass — the one behind the camera",
-          "focus": [
-            50,
-            50
-          ],
-          "layout": "auto"
-        }
-      ],
-      "theme": "lingyin",
-      "place": "灵隐寺",
-      "placeEn": "Lingyin Temple · Hangzhou",
-      "coords": "30.24°N · 120.10°E"
     }
   ]
 }
