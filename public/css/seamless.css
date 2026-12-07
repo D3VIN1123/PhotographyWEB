@@ -1,0 +1,54 @@
+/* ============================================================
+   Seamless paper + large prints (Dec 2026, owner's request)
+   1. The paper styles (徽州 / 彩云 zen / Paris / indigo) used to paint their cloth light and shadow on every section,
+      so each gradient stopped at that section's edge and the page showed hard horizontal joins. The cloth is now
+      painted once, fixed behind the whole page (body::before), and the sections are transparent: tones still change
+      it (applyTones sets --cloth* on body), but there is no edge anywhere. Photographs are untouched.
+   2. Photographs that used to fill the screen width (layout fill / wide, also auto landscapes that became full
+      shots) are large framed prints (.spread.bigshot: frame1 = film-edge type around the border + numbered caption),
+      narrower than the screen, with the room around them. The album cover stays full screen.
+   ============================================================ */
+html:has(body[data-theme="huizhou"]), html:has(body[data-theme="paris"]), html:has(body[data-theme="caiyun"]),
+html:has(body[data-theme="indigo"]) { background: none; }
+body[data-theme="huizhou"]::before, body[data-theme="paris"]::before, body[data-theme="caiyun"]::before, body[data-theme="indigo"]::before {
+  content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+  background-image:
+    radial-gradient(120% 80% at 15% 0%, var(--cloth-hi), transparent 60%),
+    radial-gradient(90% 70% at 100% 100%, var(--cloth-lo), transparent 60%);
+}
+body[data-theme="huizhou"], body[data-theme="paris"], body[data-theme="caiyun"], body[data-theme="indigo"] { background: var(--cloth); }
+body[data-theme="huizhou"] .paper, body[data-theme="paris"] .paper, body[data-theme="caiyun"] .paper, body[data-theme="indigo"] .paper {
+  background-color: transparent; background-image: none;
+}
+/* the fibre grain of the paper, also once for the whole page */
+body[data-theme="huizhou"]::after, body[data-theme="paris"]::after {
+  content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.012 .9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .2 0 0 0 0 .2 0 0 0 0 .18 0 0 0 .045 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+body[data-theme="paris"]::after { background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .25 0 0 0 0 .22 0 0 0 0 .18 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+/* Paris chapter openings keep their faint ashlar courses, fading out top and bottom instead of stopping */
+body[data-theme="paris"] .pa-ch {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='132'%3E%3Cpath d='M0 .5H240M0 66.5H240M.5 0V66M120.5 66V132' fill='none' stroke='%23000' stroke-opacity='.028'/%3E%3C/svg%3E");
+}
+/* 北京 keeps its flat grey brick and the axis line; only the paper colour behind sections goes */
+body[data-theme="beijing"] .paper { background-color: transparent; }
+
+/* ---------- large prints ---------- */
+/* as wide as the top bar's contents: from the left edge of the site name to the right edge of "Albums" (--pad), and
+   never taller than the screen below the bar (room left for the film-edge row and caption) */
+.spread.bigshot { display: grid; justify-items: center; padding: clamp(40px, 7vh, 90px) var(--pad); }
+body .spread.bigshot .frame { width: min(100%, calc((100vh - var(--nav-h) - 96px) * var(--ar, 1.5))); justify-self: center; margin: 0; }
+body.spatial .spread.bigshot .frame { rotate: y calc(var(--p, 0) * 4deg); translate: 0 0 calc(var(--a, 0) * -60px); }
+body[data-theme="beijing"] .spread.bigshot .fe-wrap { background: var(--cloth); }   /* the axis line passes behind, not through, the print */
+@media (max-width: 760px) {
+  .spread.bigshot { padding: 5vh var(--pad); }
+  body .spread.bigshot .frame { width: 100%; }
+}
+
+/* chapter openings clip their ornaments (ghost characters, ink blooms, scenes, clouds) at the section edge; fade the
+   section's top and bottom instead, so nothing is cut off in a straight line. These sections hold no photographs. */
+.chapter, .hz-ch, .pa-ch {
+  -webkit-mask: linear-gradient(to bottom, transparent, #000 9%, #000 91%, transparent);
+          mask: linear-gradient(to bottom, transparent, #000 9%, #000 91%, transparent);
+}
+body.spatial .chapter, .bj-ch { -webkit-mask: none; mask: none; }   /* 时空集 openings clip nothing; 北京 keeps its axis line unbroken */

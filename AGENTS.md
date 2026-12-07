@@ -190,7 +190,7 @@ server has no image library.
 - **Captions** everywhere go through `capRich`: English line in italic serif, Chinese line small and letter-spaced.
 - **Film-edge text** (`frame1`, "Film-edge text" in site.css): framed photos carry the type that runs along a negative's rebate —
   a row `7 ▸ 7A  ALBUM NAME  8 ▸` and a vertical line (number — album — coords). Variants fe-a / fe-b / fe-c alternate. No film drawn.
-- **Photo layout** (`layoutShots`): auto landscapes alternate between a full-bleed `.panel.shot` and a paper
+- **Photo layout** (`layoutShots`): auto landscapes alternate between a large print (`.spread.bigshot`, was a full-bleed `.panel.shot`) and a paper
   `.spread` holding a pair of framed photos (`.frame`, numbered caption underneath); portraits are always framed;
   a leftover photo becomes a `.spread.single`. `fill` forces full-bleed, `fit` forces framed.
 - **Paper sections** (`.paper`): light background, dark ink (`--pink*` tokens), serif (`--serif`, system fonts
@@ -277,6 +277,15 @@ domain). Keep these.
   page must either pair with a neighbour (`layout: "pair"` on the first) or carry a `note` (a few lines in the album's
   voice, 中文\nEnglish), which fills the free half. No fitting text → pair it. 北京 centres its singles on the axis
   (beijing.css) and is left as is.
+- **Large prints, seamless paper** (owner, Dec 2026; `css/seamless.css`): photos that used to fill the screen width (layout
+  `fill` / `wide`, and auto landscapes that became full shots) render as `.spread.bigshot` = `frame1` at up to 88vw / 78vh,
+  film-edge type around the border; only the album cover (and `fx: dawn`) stays full screen. The paper styles (徽州 / Paris /
+  caiyun / indigo) paint their cloth gradient and grain once on a fixed `body::before/::after`, sections are transparent, so
+  there are no hard joins between sections; chapter openings that clip ornaments (`.chapter`, `.hz-ch`, `.pa-ch`) fade at
+  top and bottom with a mask (they hold no photos; not 北京, whose axis must stay unbroken, nor 时空集).
+- **Zoom + wheel**: in zoom mode, scrolling ~140 px (`ZW1`) grows the photo to the screen width (or, if it already is, to
+  fill the screen; the mouse pans a photo taller than the screen); scrolling back up returns; scrolling on past `ZW2`
+  (360 px more) leaves zoom mode. A 500 ms pause resets the count. `zoomStage` / `zoomPlace` in site.js.
 - **No fades on photos or video** (owner: 绝对不要): never put gradient/mask edges, paper gradients or overlaps on photographs or
   films — they keep hard full edges. The `.next` hand-off is a blurred copy (`.next-blur`) whose opacity drops as the block
   scrolls in (`--nb`, set in `frame`), not a spatial gradient.

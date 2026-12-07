@@ -420,6 +420,7 @@ body.home:not(.menu-open) .nav-where { opacity: 0; }
 .zoom.open { background: rgba(20, 20, 18, .97); }
 .zoom img { position: absolute; transform-origin: 0 0; transition: transform .7s cubic-bezier(.6, 0, .15, 1), clip-path .7s cubic-bezier(.6, 0, .15, 1); will-change: transform; }
 .zoom.lensing img { cursor: none; }
+.zoom.pan img { transition: transform .35s cubic-bezier(.2, .7, .3, 1), clip-path .7s cubic-bezier(.6, 0, .15, 1); }   /* wide zoom: the mouse pans a tall photo */
 /* touch: the long-press loupe owns the finger inside zoom mode (no save-image sheet, no text selection, no scrolling) */
 .zoom { -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; touch-action: none; }
 .zoom img { -webkit-touch-callout: none; }

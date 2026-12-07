@@ -1448,12 +1448,8 @@
     }
     let pairs = 0, singles = 0, chapters = 0;
     for (const s of layoutShots(photos)) {
-      if (s.type === 'wide') {   // whole photo, as wide as the screen; its height follows the photo
-        const x = s.items[0];
-        html += `<section class="panel shot wide" style="aspect-ratio:${+x.w || 3}/${+x.h || 2}" data-count="${pad2(s.from + 1)}" data-total="${pad2(total)}" data-cap="${esc(x.caption || '')}"><div class="bg">${img(x)}${fxIn(x)}</div></section>`;
-      } else if (s.type === 'full') {
-        const x = s.items[0];
-        html += `<section class="panel shot grow" data-plx="5" style="--ar:${+x.w || 3}/${+x.h || 2}" data-count="${pad2(s.from + 1)}" data-total="${pad2(total)}" data-cap="${esc(x.caption || '')}"><div class="bg">${img(x)}${fxIn(x)}</div></section>`;
+      if (s.type === 'wide' || s.type === 'full') {   // a large print, narrower than the screen, film-edge type around it (seamless.css)
+        html += `<section class="paper spread bigshot">${frame1(s.items[0], s.from)}</section>`;
       } else if (s.type === 'dawn') {
         html += dawnHTML(s.items[0], s.from, total);
       } else if (s.type === 'pair') {
@@ -1957,7 +1953,7 @@
   }
 
   addEventListener('wheel', e => {
-    if (e.deltaY <= 0) return;
+    if (e.deltaY <= 0 || zoomed) return;
     const d = e.deltaMode === 1 ? e.deltaY * 32 : e.deltaY;
     feed(Math.min(d, 90) / 900);
   }, { passive: true });
@@ -2366,7 +2362,9 @@
     }
     box.addEventListener('pointermove', e => {
       if (e.pointerType !== 'mouse') return;
-      z.mx = e.clientX; z.my = e.clientY; if (z.ready) Lens.move(e.clientX, e.clientY);
+      z.mx = e.clientX; z.my = e.clientY;
+      if (z.stage === 1 && z.h2 > innerHeight && performance.now() > (z.lock || 0)) { z.box.classList.add('pan'); zoomPlace(z, e.clientY); }
+      if (z.ready) Lens.move(e.clientX, e.clientY);
     });
     box.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') Lens.hide(); });
     // Touch: hold a finger on the photo (~0.28 s) and the glass appears just above the fingertip, its lower edge where
@@ -2419,7 +2417,41 @@
     const clip = e.target.closest && e.target.closest(ZOOMABLE); if (clip) openZoom(clip);
   });
   addEventListener('keydown', e => { if (zoomed && e.key === 'Escape') closeZoom(); });
-  addEventListener('wheel', () => { if (zoomed) closeZoom(false, true); }, { passive: true });
+  // Zoom mode and the wheel: a little scrolling (ZW1) grows the photo to the full screen width (or, if it is already
+  // that wide, to fill the screen); in that state the mouse pans a photo taller than the screen. Scrolling on past
+  // ZW2 leaves zoom mode. Scrolling back up returns to the whole photo. A pause lets the count run down.
+  const ZW1 = 140, ZW2 = 360;
+  function zoomStage(z, n) {
+    if (z.stage === n) return;
+    z.stage = n; z.acc = 0; z.lock = performance.now() + 650;
+    Lens.hide(); z.box.classList.remove('lensing');
+    const vw = innerWidth, vh = innerHeight;
+    if (n === 1) {
+      let w2 = vw, h2 = vw * z.h / z.w;
+      if (h2 <= vh + 1) { h2 = vh; w2 = vh * z.w / z.h; }   // already as wide as the screen: fill it instead
+      z.w2 = w2; z.h2 = h2;
+    }
+    zoomPlace(z, z.my === undefined ? vh / 2 : z.my);
+    setTimeout(() => { if (zoomed === z && z.stage === n) { z.box.classList.add('lensing'); Lens.attach(z.big); if (z.mx !== undefined) Lens.move(z.mx, z.my); } }, 700);
+  }
+  function zoomPlace(z, my) {
+    const vw = innerWidth, vh = innerHeight;
+    if (z.stage !== 1) { z.big.style.transform = 'none'; return; }
+    const k = z.w2 / z.w, left = (vw - z.w2) / 2, top = z.h2 > vh ? (vh - z.h2) * Math.max(0, Math.min(1, my / vh)) : (vh - z.h2) / 2;
+    z.big.style.transform = `translate(${(left - z.x).toFixed(1)}px, ${(top - z.y).toFixed(1)}px) scale(${k.toFixed(5)})`;
+  }
+  addEventListener('wheel', e => {
+    const z = zoomed; if (!z) return;
+    e.preventDefault();
+    const now = performance.now(); if (now < (z.lock || 0)) return;
+    if (now - (z.wt || 0) > 500) z.acc = 0;   // a pause: start counting again
+    z.wt = now;
+    const d = e.deltaMode === 1 ? e.deltaY * 32 : e.deltaMode === 2 ? e.deltaY * innerHeight : e.deltaY;
+    z.acc = (z.acc || 0) + d;
+    if (!z.stage && z.acc > ZW1) zoomStage(z, 1);
+    else if (z.stage === 1 && z.acc < -ZW1) zoomStage(z, 0);
+    else if (z.stage === 1 && z.acc > ZW2) closeZoom(false, true);
+  }, { passive: false });
   let zTouch = null;
   addEventListener('touchstart', e => { zTouch = e.touches[0] ? [e.touches[0].clientX, e.touches[0].clientY] : null; }, { passive: true });
   addEventListener('touchmove', e => {
