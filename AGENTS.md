@@ -33,17 +33,17 @@ row was written: photos added / removed / reordered, captions, title, cover…) 
 | Album | id | Style | Items | Sig | Ver | Last change | Notes |
 |---|---|---|---|---|---|---|---|
 | Paris | `mwl4fiotklvap` | paris | 35 ph / 18 txt | 4c1f75f2 | v2 | agent 2026-11-21 | lone singles: side notes / pairs (Nov 21) |
-| 北京 | `mwl4oippauve5` | beijing | 39 ph / 9 txt | 0538e9d9 | v2 | agent 2026-11-29 | 3 new photos blended (中轴, 白塔, 夜) |
-| 徽州 | `mwmr1dqe105a5` | huizhou | 21 ph / 7 txt | 3e6716ed | v2 | agent 2026-11-21 | lone singles: side notes / pairs (Nov 21) |
-| 彩云之南 | `mwl4uvcugvpo0` | dian | 39 ph / 13 txt | 60bd4fd2 | v2 | agent 2026-11-21 | lone singles: side notes / pairs (Nov 21); chapter line drawings (code, Nov 21) |
-| 新疆 | `mwjmi8ubzaj03` | xinjiang | 14 ph / 6 txt | aaeb1124 | v2 | agent 2026-11-21 | lone singles: side notes / pairs (Nov 21); chapter line drawings (code, Nov 21) |
+| 北京 | `mwl4oippauve5` | beijing | 39 ph / 9 txt | 0a9154c5 | v3 | agent 2026-12-07 | slug renamed for /photo addresses (Dec 7) |
+| 徽州 | `mwmr1dqe105a5` | huizhou | 21 ph / 7 txt | 674d2b6a | v3 | agent 2026-12-07 | slug renamed for /photo addresses (Dec 7) |
+| 彩云之南 | `mwl4uvcugvpo0` | dian | 39 ph / 13 txt | bef5cbe6 | v3 | agent 2026-12-07 | slug renamed for /photo addresses (Dec 7) |
+| 新疆 | `mwjmi8ubzaj03` | xinjiang | 14 ph / 6 txt | c8da3d66 | v3 | agent 2026-12-07 | slug renamed for /photo addresses (Dec 7) |
 | Fujisan | `mwpc8f4i4e7ja` | fuji | 10 ph / 5 txt | 4cf5492f | v2 | agent 2026-11-21 | lone singles: side notes / pairs (Nov 21); chapter line drawings (code, Nov 21) |
 | Deep in the Alps | `mwl4kwkz15m33` | alps | 10 ph / 5 txt | a7dd6de3 | v2 | agent 2026-11-21 | lone singles: side notes / pairs (Nov 21); chapter line drawings (code, Nov 21) |
-| 灵隐寺 | `mwpc344zeznhz` | lingyin | 12 ph / 5 txt | 5676390b | v2 | agent 2026-11-21 | lone singles: side notes / pairs (Nov 21); chapter line drawings (code, Nov 21) |
+| 灵隐寺 | `mwpc344zeznhz` | lingyin | 12 ph / 5 txt | e469f073 | v3 | agent 2026-12-07 | slug renamed for /photo addresses (Dec 7) |
 | Yunnan | `mwmd69nuoum0t` | yunnan | 51 ph / 9 txt | ea4a7ef2 | v1 | user 2026-11-29 | owner unpublished it |
 | London | `mx1aiv98wnz2c` | london | 31 ph / 5 txt | 102e050e | v1 | agent 2026-11-29 | new: 时空集 london (glen check), 5 chapters; exact duplicate 26112983a95437d9 left out (file kept) |
 | South Downs | `mx1aljpgudyrp` | downs | 32 ph / 6 txt | 1d8ddd0e | v1 | agent 2026-11-29 | new: 时空集 downs (gansey), 6 chapters + moon stack + film; dups dropped from list |
-| 苏州 | `mx1aw49k9rgmj` | suzhou | 11 ph / 4 txt | e8457bdc | v1 | agent 2026-11-29 | new: 时空集 suzhou (宋锦), 4 chapters, B&W ink tones |
+| 苏州 | `mx1aw49k9rgmj` | suzhou | 11 ph / 4 txt | bb2f0b14 | v2 | agent 2026-12-07 | slug renamed for /photo addresses (Dec 7) |
 | Astra | `mx1b8uc98y0gi` | astra | 6 ph / 2 txt | 982d0ff5 | v1 | agent 2026-11-29 | new: 时空集 astra (star chart), 2 chapters |
 <!-- ledger:end -->
 
@@ -54,7 +54,15 @@ row was written: photos added / removed / reordered, captions, title, cover…) 
   without asking. Keep Python 3.8/3.9-compatible syntax (no `match`, no `X | Y` type unions).
 - **`public/` must stay a fully static site.** It is deployed as-is (GitHub Pages via
   `.github/workflows/pages.yml`). It may only read `data/content.json` and `uploads/*`; it must never call `/api/*`.
-- **Relative URLs only** inside `public/` (`data/…`, `uploads/…`, `#/p/slug`) so it works under a sub-path.
+- **Addresses (Dec 2026):** the site lives at the root of **dewentao.com** (GitHub Pages custom domain, DNS on Cloudflare).
+  Pages are `/photo` (home) and `/photo/<slug>` (album), routed with the History API (`parse` / `navigate` / `fixAddress`
+  in site.js; `popstate`). `index.html` has `<base href="/">`, so asset URLs stay relative (`css/…`, `data/…`, `uploads/…`)
+  but resolve from the root; internal links are `/photo…`. Old `#/p/<slug>` links, the bare domain and renamed slugs
+  (`OLD_SLUGS`) are rewritten on load. `scripts/build_pages.py` (run by the Pages workflow) writes a real
+  `photo/index.html` + `photo/<slug>/index.html` per published album (own title, description, Open Graph preview =
+  cover thumb), `404.html` (same app → any unknown path still opens) and `sitemap.xml`; those are gitignored.
+  `server.py` serves `index.html` for `/photo…` locally. `/art` and `/design` are planned beside `/photo`.
+  Changing a slug changes an album's address: add the old one to `OLD_SLUGS`.
 - Desktop-first, with a phone layout in `public/css/mobile.css` (loaded last; `max-width: 760px`): album tabs hidden
   (brand pill leads home), every side-by-side layout stacked, full-screen shots shown whole via `--ar` on `.panel.shot`.
 
@@ -160,8 +168,8 @@ server has no image library.
 
 ## Front-end map (`public/js/site.js`)
 
-- **Routes**: `#/` home (`.threshold` → paper `.intro` with statement + album index → one `.panel.proj` per project →
-  paper footer); `#/p/<slug>` project (cover panel → paper `.preface` → photos → `.next` block). `render()` swaps `#view` with a dissolve.
+- **Routes**: `/photo` home (`.threshold` → paper `.intro` with statement + album index → one `.panel.proj` per project →
+  paper footer); `/photo/<slug>` project (cover panel → paper `.preface` → photos → `.next` block). `render()` swaps `#view` with a dissolve.
 - **Threshold** (`thresholdHTML` / `Threshold` in site.js): the home page's first screen. Paper with a round opening (clip-path circle
   on `.th-ap`) ringed by a baked dry-brush ensō (`ensoURL`, drawn in with a conic mask). Album covers cross-fade inside it every 5.6 s;
   it breathes, drifts with the mouse and closes/reopens on each change; hovering a name in `.th-list` holds that album. Scrolling
@@ -306,6 +314,6 @@ domain). Keep these.
   when scrolling has rested within `SNAP_NEAR` (10 % of the screen) of its exact fit; any input cancels it.
 - `.panel.grow` clips only its `.bg` / `.shade`; the glass card is not clipped and follows the frame inward with the
   `translate` property (`transform` on cards is used by hover).
-- Changing a project's `slug` changes its URL.
+- Changing a project's `slug` changes its URL (`/photo/<slug>`); keep the old one working via `OLD_SLUGS` in site.js.
 - When adding content fields: update the schema above, `admin.js` (form), `site.js` (template) and
   `scripts/make_demo.py`.

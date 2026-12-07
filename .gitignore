@@ -3,3 +3,8 @@
 .claude/
 __pycache__/
 .DS_Store
+
+# made at deploy by scripts/build_pages.py
+public/photo/
+public/404.html
+public/sitemap.xml

@@ -166,7 +166,7 @@
         ${field('按钮文字 Button label', 'hero.linkLabel', h.linkLabel, { ph: isProj ? 'View project' : '留空则不显示按钮' })}
         ${field(`标题 Title ${isProj ? '<em>（留空 = 用项目标题）</em>' : ''}`, 'hero.title', h.title, { full: true, ph: isProj && p ? p.title : '' })}
         ${field(`正文 Text ${isProj ? '<em>（留空 = 用项目简介）</em>' : ''}`, 'hero.text', h.text, { full: true, area: true, ph: isProj && p ? (p.description || '') : '' })}
-        ${!isProj ? field('按钮链接 Button link <em>（网址，或 #/p/项目slug）</em>', 'hero.linkUrl', h.linkUrl, { full: true, ph: 'https://…' }) : ''}
+        ${!isProj ? field('按钮链接 Button link <em>（网址，或 /photo/项目slug）</em>', 'hero.linkUrl', h.linkUrl, { full: true, ph: 'https://…' }) : ''}
       </div>
       ${!isProj ? `<div class="rowend"><div><b>背景图 Background image</b><div class="hint" style="margin:0">点击上方预览图可设置裁切焦点。留空则使用第一个项目的封面。</div></div>
         <div><button class="btn" data-act="hero-image">${h.image ? '更换图片 Replace' : '上传图片 Upload'}</button>
@@ -193,7 +193,7 @@
   function projectHTML() {
     const p = project(); if (!p) { sel = 'hero'; return heroHTML(); }
     const i = doc.projects.indexOf(p), base = `projects.${i}`;
-    return `${top(esc(p.title || 'Untitled'), `项目页面 Project gallery · /#/p/${esc(p.slug || '')}`)}
+    return `${top(esc(p.title || 'Untitled'), `项目页面 Project gallery · /photo/${esc(p.slug || '')}`)}
     <div class="cardbox">
       <div class="grid2">
         ${field('项目名称 Title', base + '.title', p.title)}

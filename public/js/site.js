@@ -1,8 +1,8 @@
 /* ============================================================
    Photography site — front-end (no build step, no dependencies)
    Reads data/content.json and renders:
-     #/            home  = pinned top page + one full-screen panel per project
-     #/p/<slug>    project gallery, ending in the "keep scrolling" charge
+     /photo        home  = pinned top page + one full-screen panel per project
+     /photo/<slug> project gallery (was #/p/<slug>; old links are rewritten on load), ending in the "keep scrolling" charge
    Sections: utils · data · templates · router · scroll loop (parallax, HUD,
              charge) · next-project hand-off · liquid glass refraction · boot
    ============================================================ */
@@ -87,7 +87,7 @@
   // down opens the circle until the photograph fills the screen and its title plate appears.
   function thSlides() {
     const h = content.hero || {};
-    const list = projects.filter(p => coverOf(p)).map(p => ({ p, url: '#/p/' + p.slug }));
+    const list = projects.filter(p => coverOf(p)).map(p => ({ p, url: '/photo/' + p.slug }));
     const first = list.findIndex(s => s.p.id === h.projectId);
     if (first > 0) list.unshift(list.splice(first, 1)[0]);
     return list;
@@ -215,7 +215,7 @@
   // what a landing page script gets to work with
   function landingAPI() {
     return { content, projects, coverOf, placeOf, capRich, capLines, isCJK, esc, pad2, countOf, kindOf, visual, isPortrait, reduceMotion, words, text,
-      go: url => { location.hash = url.replace(/^#/, ''); } };
+      go: url => navigate(url) };
   }
 
   function homeHTML() {
@@ -231,13 +231,13 @@
       <div class="label reveal"><span>Index</span><b>${pad2(projects.length)} albums</b></div>
       ${intro ? `<p class="statement words">${words(intro)}</p>` : ''}
       <div class="index">
-        ${projects.map((p, i) => { const pl = placeOf(p); return `<a class="reveal" style="--d:${i}" href="#/p/${esc(p.slug)}"><b>${pad2(i + 1)}</b><span class="t${isCJK(pl.big) ? ' cjk' : ''}">${esc(pl.big)}</span><em class="s">${esc(pl.en)}</em><span class="c">${esc(pl.coords)}</span><span class="n">${pad2(countOf(p))} fr <i>↗</i></span></a>`; }).join('')}
+        ${projects.map((p, i) => { const pl = placeOf(p); return `<a class="reveal" style="--d:${i}" href="/photo/${esc(p.slug)}"><b>${pad2(i + 1)}</b><span class="t${isCJK(pl.big) ? ' cjk' : ''}">${esc(pl.big)}</span><em class="s">${esc(pl.en)}</em><span class="c">${esc(pl.coords)}</span><span class="n">${pad2(countOf(p))} fr <i>↗</i></span></a>`; }).join('')}
       </div>
     </section>`;
     }
     projects.forEach(p => {
       html += `
-    <a class="panel proj grow" id="proj-${esc(p.slug)}" href="#/p/${esc(p.slug)}" data-plx="8">
+    <a class="panel proj grow" id="proj-${esc(p.slug)}" href="/photo/${esc(p.slug)}" data-plx="8">
       <div class="bg">${img(coverOf(p))}</div><div class="shade"></div>
       ${plate(p, { btn: 'Open album' })}
     </a>`;
@@ -253,7 +253,7 @@
       <div class="label reveal"><span>Afterword</span></div>
       <div class="foot-title reveal" style="--d:1">${esc(site.title || '')}</div>
       <p class="foot-text reveal" style="--d:2">${text(site.footer || site.tagline || '')}</p>
-      <div class="foot-row reveal" style="--d:3"><nav>${links.join('')}</nav><a class="up" href="#/">Back to the beginning ↑</a></div>
+      <div class="foot-row reveal" style="--d:3"><nav>${links.join('')}</nav><a class="up" href="/photo">Back to the beginning ↑</a></div>
     </footer>`;
     return html;
   }
@@ -1410,8 +1410,8 @@
     if (ch) html += '</div>';
     const next = projects.length > 1 ? projects[(projects.indexOf(p) + 1) % projects.length] : null;
     html += `<footer class="paper yn-colophon"><div class="yn-eyebrow reveal">End of the journal</div><h2 class="reveal">The journey ends.<br><em>The light stays.</em></h2><p class="reveal">${pad2(total)} photographs from Yunnan. Thank you for wandering.</p>
-      <div class="yn-colophon-row"><a href="#/">Explore all projects ${ARROW}</a><span>Photographs © Dewen Tao</span><button type="button" data-yn-top>Back to the beginning ↑</button></div></footer>`;
-    if (next) html += `<section class="next yn-next" id="next" data-href="#/p/${esc(next.slug)}"><div class="bg">${img(coverOf(next))}</div><div class="next-inner"><div class="yn-eyebrow">Another place, another story</div><a class="yn-next-link" href="#/p/${esc(next.slug)}"><span>${esc(next.title)}</span>${ARROW}</a><div class="next-line">Keep scrolling to continue</div><div class="ring"><svg class="arc" viewBox="0 0 72 72"><circle class="track" cx="36" cy="36" r="34"/><circle class="fill" cx="36" cy="36" r="34" pathLength="100"/></svg><span>↓</span></div></div></section>`;
+      <div class="yn-colophon-row"><a href="/photo">Explore all projects ${ARROW}</a><span>Photographs © Dewen Tao</span><button type="button" data-yn-top>Back to the beginning ↑</button></div></footer>`;
+    if (next) html += `<section class="next yn-next" id="next" data-href="/photo/${esc(next.slug)}"><div class="bg">${img(coverOf(next))}</div><div class="next-inner"><div class="yn-eyebrow">Another place, another story</div><a class="yn-next-link" href="/photo/${esc(next.slug)}"><span>${esc(next.title)}</span>${ARROW}</a><div class="next-line">Keep scrolling to continue</div><div class="ring"><svg class="arc" viewBox="0 0 72 72"><circle class="track" cx="36" cy="36" r="34"/><circle class="fill" cx="36" cy="36" r="34" pathLength="100"/></svg><span>↓</span></div></div></section>`;
     html += `</article><nav class="yn-guide is-hidden" aria-label="Yunnan chapters"><button class="yn-guide-title" type="button" data-yn-top>Yunnan <em>Field journal</em></button><div class="yn-guide-chapters">${chapters.map((x, i) => `<button type="button" data-yn-jump="${ynID(x)}" aria-label="Chapter ${i + 1}: ${esc(x.title.replace(/\n/g, ' '))}"><b>${pad2(i + 1)}</b><span>${esc(labels[i])}</span></button>`).join('')}</div><div class="yn-guide-progress" aria-hidden="true"><i></i></div></nav>`;
     return html;
   }
@@ -1476,8 +1476,8 @@
           : `<section class="paper spread single ${side}">${frame1(x, s.from)}</section>`;
       }
     }
-    const target = next ? { href: '#/p/' + next.slug, title: next.title, sub: next.subtitle || '', image: coverOf(next), line: 'Keep scrolling for next project' }
-                        : { href: '#/', title: content.site.title || 'Home', sub: '', image: coverOf(projects[0]), line: 'Keep scrolling to return home' };
+    const target = next ? { href: '/photo/' + next.slug, title: next.title, sub: next.subtitle || '', image: coverOf(next), line: 'Keep scrolling for next project' }
+                        : { href: '/photo', title: content.site.title || 'Home', sub: '', image: coverOf(projects[0]), line: 'Keep scrolling to return home' };
     html += `
     <section class="next" id="next" data-href="${esc(target.href)}">
       <div class="bg">${img(target.image)}</div>
@@ -1503,8 +1503,8 @@
     $('#brand').textContent = site.title || 'Photography';
     menu.innerHTML = `<div class="menu-in">
       <div class="menu-head"><span>Albums</span><span>${pad2(projects.length)}</span></div>
-      <nav class="menu-list">${projects.map((p, i) => { const pl = placeOf(p); return `<a href="#/p/${esc(p.slug)}" data-i="${i}"><b>${pad2(i + 1)}</b><span class="t${isCJK(pl.big) ? ' cjk' : ''}">${esc(pl.big)}</span><em>${esc(pl.en)}</em><span class="c">${esc(pl.coords)}</span></a>`; }).join('')}
-        <a href="#/" class="home"><b>00</b><span class="t">Index</span><em>The beginning</em></a></nav>
+      <nav class="menu-list">${projects.map((p, i) => { const pl = placeOf(p); return `<a href="/photo/${esc(p.slug)}" data-i="${i}"><b>${pad2(i + 1)}</b><span class="t${isCJK(pl.big) ? ' cjk' : ''}">${esc(pl.big)}</span><em>${esc(pl.en)}</em><span class="c">${esc(pl.coords)}</span></a>`; }).join('')}
+        <a href="/photo" class="home"><b>00</b><span class="t">Index</span><em>The beginning</em></a></nav>
       <div class="menu-peek" aria-hidden="true">${projects.map((p, i) => `<div data-i="${i}">${img(coverOf(p))}</div>`).join('')}</div>
     </div>`;
     $$('.menu-list a[data-i]', menu).forEach(a => a.addEventListener('pointerenter', () => peek(+a.dataset.i)));
@@ -1559,10 +1559,27 @@
     TONE_VARS.forEach((k, i) => s.setProperty(k, vals[i]));
   }
 
+  // Addresses: /photo = the photography home, /photo/<slug> = an album. (Before Dec 2026 they were #/ and #/p/<slug>;
+  // fixAddress() turns those, and the bare domain, into the new form.) Later /art and /design can sit beside /photo.
+  const PHOTO = '/photo';
   function parse() {
-    const m = location.hash.match(/^#\/p\/(.+)$/);
-    if (m) { const p = projects.find(x => x.slug === decodeURIComponent(m[1])); if (p) return { type: 'project', project: p, hash: '#/p/' + p.slug }; }
-    return { type: 'home', hash: '#/' };
+    const m = location.pathname.match(/^\/photo\/([^/]+)\/?$/);
+    if (m) { const p = projects.find(x => x.slug === decodeURIComponent(m[1])); if (p) return { type: 'project', project: p, hash: PHOTO + '/' + p.slug }; }
+    return { type: 'home', hash: PHOTO };
+  }
+  // albums renamed when the site moved to /photo (Dec 2026): old links keep working
+  const OLD_SLUGS = { 'project-uve5': 'beijing', 'project-05a5': 'huizhou', 'project-vpo0': 'caiyun', 'project-aj04': 'xinjiang',
+    'project-znhz': 'lingyin', 'project-rgmj': 'suzhou', ber: 'beijing' };
+  function fixAddress() {
+    const old = location.hash.match(/^#\/p\/(.+)$/) || location.pathname.match(/^\/photo\/([^/]+)\/?$/);
+    const slug = old && decodeURIComponent(old[1]);
+    let want = old && (location.hash || OLD_SLUGS[slug]) ? PHOTO + '/' + (OLD_SLUGS[slug] || slug) : null;
+    if (!want) { const r = parse(); if (location.pathname !== r.hash || location.hash) want = r.hash; }   // "/", "/index.html", unknown album → home
+    if (want) history.replaceState(null, '', want);
+  }
+  function navigate(url) {
+    if (location.pathname !== url) history.pushState(null, '', url);
+    return render();
   }
 
   async function render() {
@@ -1933,7 +1950,7 @@
     warp.classList.add('grow');
     await wait(reduceMotion ? 50 : 800);
     instant = true; homeTop = true;
-    if (location.hash === href) await render(); else { location.hash = href; await wait(60); }
+    if (location.pathname === href) await render(); else { await navigate(href); await wait(60); }
     await wait(120);
     warp.classList.add('fade');
     setTimeout(() => warp.remove(), 560);
@@ -2008,14 +2025,15 @@
     if (el) { cancelSnap(); el.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' }); }
   });
   document.addEventListener('click', e => {
-    const a = e.target.closest('a[href^="#/"]'); if (!a) return;
-    const href = a.getAttribute('href');
-    if (href === '#/') homeTop = true;
-    if (href === (location.hash || '#/') || (href === '#/' && route.type === 'home')) {
-      e.preventDefault(); window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
+    const a = e.target.closest('a[href^="/photo"]'); if (!a || e.defaultPrevented) return;
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button || a.target) return;   // new tab / window: let the browser do it
+    e.preventDefault();
+    const href = a.getAttribute('href').replace(/\/$/, '');
+    if (href === PHOTO) homeTop = true;
+    if (href === location.pathname || (href === PHOTO && route.type === 'home')) { window.scrollTo({ top: 0, behavior: 'smooth' }); return; }
+    navigate(href);
   });
-  addEventListener('hashchange', render);
+  addEventListener('popstate', render);
   addEventListener('resize', () => { lastY = -1; sizeRolls(); });
   // a handscroll section is as tall as its strip is wide, so scrolling down unrolls it exactly
   function sizeRolls() {
@@ -2526,6 +2544,7 @@
     content.site = content.site || {}; content.hero = content.hero || {};
     projects = (content.projects || []).filter(p => p.published !== false && p.slug);
     buildNav();
+    fixAddress();
     await render();
     document.body.classList.remove('booting');
     requestAnimationFrame(frame);

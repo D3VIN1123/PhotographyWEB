@@ -177,7 +177,7 @@ window.HomeLanding = (() => {
       it.el.addEventListener('click', e => {
         e.stopPropagation();
         if (!fine() && hov !== it) { setHov(it); return; }   // a phone: the first tap shows the album, the second enters
-        api.go('#/p/' + it.data.p.slug);
+        api.go('/photo/' + it.data.p.slug);
       });
     });
     el.addEventListener('click', () => setHov(null));
@@ -288,7 +288,7 @@ window.HomeLanding = (() => {
       <div class="rm-label rv"><span>Index</span><i></i><b>${pad2(projects.length)} albums</b></div>
       ${intro ? `<p class="statement words rm-statement">${words(intro)}</p>` : ''}
       <nav class="rm-list" aria-label="Albums">
-        ${projects.map((p, i) => { const pl = placeOf(p), c = coverOf(p); return `<a class="rv" style="--d:${i}" href="#/p/${esc(p.slug)}" data-peek="${c ? esc(c.thumb || c.mid || c.src) : ''}"><b>${pad2(i + 1)}</b><span class="t${isCJK(pl.big) ? ' cjk' : ''}">${esc(pl.big)}</span><em>${esc(pl.en)}</em><span class="c">${esc(pl.coords)}</span><span class="n">${pad2(countOf(p))} fr <i>↗</i></span></a>`; }).join('')}
+        ${projects.map((p, i) => { const pl = placeOf(p), c = coverOf(p); return `<a class="rv" style="--d:${i}" href="/photo/${esc(p.slug)}" data-peek="${c ? esc(c.thumb || c.mid || c.src) : ''}"><b>${pad2(i + 1)}</b><span class="t${isCJK(pl.big) ? ' cjk' : ''}">${esc(pl.big)}</span><em>${esc(pl.en)}</em><span class="c">${esc(pl.coords)}</span><span class="n">${pad2(countOf(p))} fr <i>↗</i></span></a>`; }).join('')}
       </nav>
       <div class="rm-peek" aria-hidden="true"><img alt=""></div>
     </section>
@@ -300,7 +300,7 @@ window.HomeLanding = (() => {
       const sats = [0.2, 0.55, 0.85].map(f => vis[Math.floor(f * vis.length)]).filter((x, j, arr) => x && arr.indexOf(x) === j);
       const n = (p.photos || []).filter(x => kindOf(x) === 'image' && x.src).indexOf(c) + 1 || 1;
       h += `
-      <a class="rm-al${flip ? ' flip' : ''}${ar < 1 ? ' tall' : ''}" id="proj-${esc(p.slug)}" href="#/p/${esc(p.slug)}" style="--ar:${ar.toFixed(3)}">
+      <a class="rm-al${flip ? ' flip' : ''}${ar < 1 ? ' tall' : ''}" id="proj-${esc(p.slug)}" href="/photo/${esc(p.slug)}" style="--ar:${ar.toFixed(3)}">
         <div class="rm-sats" aria-hidden="true">${sats.map((x, j) => `<span class="s${j}" style="--ar:${x.w && x.h ? (x.w / x.h).toFixed(3) : 1.5}">${im(x)}</span>`).join('')}</div>
         <figure class="rm-ph"><div class="rm-img">${im(c, '', true)}</div>${feFor(p, n, flip ? 'l' : 'r')}</figure>
         <div class="rm-tx">
@@ -324,7 +324,7 @@ window.HomeLanding = (() => {
     <footer class="rm rm-foot">
       <div class="rm-label rv"><span>Afterword</span><i></i><b>${esc(site.title || '')}</b></div>
       <p class="rm-foot-text rv">${text(site.footer || site.tagline || '')}</p>
-      <div class="rm-foot-row rv"><nav>${links.join('')}</nav><a class="rm-up" href="#/" data-up>Back into the room ↑</a></div>
+      <div class="rm-foot-row rv"><nav>${links.join('')}</nav><a class="rm-up" href="/photo" data-up>Back into the room ↑</a></div>
     </footer>`;
     return h;
   }

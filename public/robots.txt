@@ -1,5 +1,6 @@
 # The photographs on this site may not be used to train AI models.
 # Search engines are welcome; AI-training crawlers are not.
+Sitemap: https://dewentao.com/sitemap.xml
 # (Crawlers only read robots.txt at the root of a domain — this takes effect once the site
 #  has its own domain, e.g. via GitHub Pages "Custom domain".)
 

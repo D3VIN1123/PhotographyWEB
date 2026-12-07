@@ -326,6 +326,8 @@ class Handler(BaseHTTPRequestHandler):
             target = safe_join(ADMIN, path[len("/admin/"):])
         elif path.startswith("/data/") or path.startswith("/uploads/"):
             target = safe_join(CONTENT, path)
+        elif path == "/photo" or path.startswith("/photo/"):
+            target = PUBLIC / "index.html"   # album addresses: the single-page site routes them
         else:
             target = safe_join(PUBLIC, path)
         if target is None or any(p.startswith(".") for p in Path(path).parts if p != "/"):

@@ -1,0 +1,79 @@
+#!/usr/bin/env python3
+"""Deploy-time: give every address of the site a real page on GitHub Pages.
+
+The site is one page (index.html + js/site.js) that shows /photo (the photography home) or /photo/<album>
+depending on the address. GitHub Pages only serves files, so this writes a copy of index.html at
+    photo/index.html            and    photo/<slug>/index.html   for every published album
+each with its own <title>, description and link-preview image (Open Graph / Twitter), plus
+    404.html        the same page, so any other address still opens the site (it then shows /photo)
+    sitemap.xml     for search engines (robots.txt points to it)
+Run by .github/workflows/pages.yml on GitHub's copy of public/. Running it here is harmless but leaves the
+generated files in public/ (they are gitignored): python3 scripts/build_pages.py public
+Python 3.8+, standard library only.
+"""
+import html
+import json
+import sys
+from pathlib import Path
+
+SITE = "https://dewentao.com"   # the custom domain (GitHub Pages → Settings → Pages → Custom domain)
+
+root = Path(sys.argv[1] if len(sys.argv) > 1 else "public")
+shell = (root / "index.html").read_text("utf-8")
+doc = json.loads((root / "data" / "content.json").read_text("utf-8"))
+site = doc.get("site") or {}
+site_title = site.get("title") or "Photography"
+projects = [p for p in doc.get("projects") or [] if p.get("published", True) and p.get("slug")]
+
+
+def cover(p):
+    photos = [x for x in p.get("photos") or [] if (x.get("type") or "image") in ("image", "stack")]
+    c = next((x for x in photos if x.get("id") == p.get("cover")), photos[0] if photos else None)
+    if not c:
+        return ""
+    return c.get("thumb") or ""   # the 640px JPEG: every link-preview service (WeChat included) accepts it
+
+
+def first_line(text, n=200):
+    t = " ".join((text or "").split())
+    return t[:n].rstrip() + ("…" if len(t) > n else "")
+
+
+def page(title, desc, path, image):
+    head = [
+        '<title>%s</title>' % html.escape(title),
+        '<meta name="description" content="%s">' % html.escape(desc),
+        '<link rel="canonical" href="%s%s">' % (SITE, path),
+        '<meta property="og:type" content="website">',
+        '<meta property="og:site_name" content="%s">' % html.escape(site_title),
+        '<meta property="og:title" content="%s">' % html.escape(title),
+        '<meta property="og:description" content="%s">' % html.escape(desc),
+        '<meta property="og:url" content="%s%s">' % (SITE, path),
+        '<meta name="twitter:card" content="summary_large_image">',
+    ]
+    if image:
+        head.append('<meta property="og:image" content="%s/%s">' % (SITE, html.escape(image)))
+    out = shell.replace("<title>Photography</title>", "\n".join(head), 1)
+    assert out != shell, "index.html has no <title>Photography</title> to replace"
+    return out
+
+
+def write(rel, text):
+    f = root / rel
+    f.parent.mkdir(parents=True, exist_ok=True)
+    f.write_text(text, "utf-8")
+
+
+home_desc = first_line(site.get("intro") or site.get("tagline") or "Photographs by " + site_title)
+home_img = cover(next((p for p in projects if p.get("id") == (doc.get("hero") or {}).get("projectId")), projects[0] if projects else {}))
+write("photo/index.html", page(site_title, home_desc, "/photo", home_img))
+write("404.html", page(site_title, home_desc, "/photo", home_img))
+urls = ["/photo"]
+for p in projects:
+    path = "/photo/" + p["slug"]
+    desc = first_line((p.get("description") or "").split("\n")[-1] or p.get("subtitle") or "")
+    write("photo/%s/index.html" % p["slug"], page("%s — %s" % (p.get("title") or p["slug"], site_title), desc, path, cover(p)))
+    urls.append(path)
+write("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+      + "".join("  <url><loc>%s%s</loc></url>\n" % (SITE, html.escape(u)) for u in urls) + "</urlset>\n")
+print("wrote %d album pages, /photo, 404.html and sitemap.xml" % len(projects))

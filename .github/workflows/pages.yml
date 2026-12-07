@@ -22,6 +22,8 @@ jobs:
       - uses: actions/configure-pages@v5
       # photos removed in the backstage stay on disk; leave them out of the published copy (1 GB limit)
       - run: python3 scripts/prune_unused.py public
+      # a real page for /photo and /photo/<album> (title + preview image for link previews), sitemap, 404 fallback
+      - run: python3 scripts/build_pages.py public
       - uses: actions/upload-pages-artifact@v3
         with:
           path: public
