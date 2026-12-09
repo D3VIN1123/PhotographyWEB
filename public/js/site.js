@@ -1448,8 +1448,12 @@
     }
     let pairs = 0, singles = 0, chapters = 0;
     for (const s of layoutShots(photos)) {
-      if (s.type === 'wide' || s.type === 'full') {   // a large print, narrower than the screen, film-edge type around it (seamless.css)
-        html += `<section class="paper spread bigshot">${frame1(s.items[0], s.from)}</section>`;
+      if (s.type === 'wide') {   // whole photo, as wide as the screen; its height follows the photo
+        const x = s.items[0];
+        html += `<section class="panel shot wide" style="aspect-ratio:${+x.w || 3}/${+x.h || 2}" data-count="${pad2(s.from + 1)}" data-total="${pad2(total)}" data-cap="${esc(x.caption || '')}"><div class="bg">${img(x)}${fxIn(x)}</div></section>`;
+      } else if (s.type === 'full') {
+        const x = s.items[0];
+        html += `<section class="panel shot grow" data-plx="5" style="--ar:${+x.w || 3}/${+x.h || 2}" data-count="${pad2(s.from + 1)}" data-total="${pad2(total)}" data-cap="${esc(x.caption || '')}"><div class="bg">${img(x)}${fxIn(x)}</div></section>`;
       } else if (s.type === 'dawn') {
         html += dawnHTML(s.items[0], s.from, total);
       } else if (s.type === 'pair') {
