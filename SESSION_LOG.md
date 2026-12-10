@@ -4,6 +4,15 @@ Shared memory between Claude sessions on different computers (Mac + Windows). Ne
 Each entry: date · computer · what changed on the site · what the owner decided or rejected · what is still open.
 Keep entries short (a few lines). Durable rules go in AGENTS.md, not here.
 
+## 2026-12-10 · Mac — 3d: hard drives, plug-in transition, album pages, 3D backstage tab
+- Owner's drawings → every file is now a 3.5" HDD (metal + glass + PCB, Nothing-style; colour screen = album cover, dot-matrix
+  screen = log). Whole /3d is dark; nebula glow under the selected drive only. "Enter album" plugs the drive into a socket
+  at the bottom, data trails run to the bottom edge and up, solid above 75 %, then reveal the album page (/3d/<slug>).
+- Backstage: one /admin with a section bar (Photography | 3D); 3D tab edits columns, albums, media, covers. Server API takes
+  `?section=`; new subpages plug in via SECTIONS (server.py) + sections.js. Deploy writes /3d/<slug> pages.
+- Album page layout was not specified by the owner: Claude chose a dark Nothing-style page (dot title, cover, media list) — ask
+  if they want it changed. Works are still placeholders. Branch not merged to main.
+
 ## 2026-12-10 · Mac — 3d: "Archive OS" home page
 - Owner asked for the design in their screen recording (a Rhine Lab / Arknights concept UI), "exactly the same", as the
   /3d home page. Built it in plain WebGL2: field of white file slabs, rising column, file flies out as a frosted panel with

@@ -9,5 +9,6 @@ __pycache__/
 
 # made at deploy by photo/scripts/build_pages.py (public/photo/index.html itself is the real source page)
 public/photo/*/index.html
+public/3d/*/index.html
 public/404.html
 public/sitemap.xml

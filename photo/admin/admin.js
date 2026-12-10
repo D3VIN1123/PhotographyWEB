@@ -115,6 +115,8 @@
     doc.site = doc.site || {}; doc.hero = doc.hero || { mode: 'project' }; doc.projects = doc.projects || [];
     doc.projects.forEach(p => { p.photos = p.photos || []; p.id = p.id || uid(); });
     render();
+    // logged in from another section's tab (sections.js): go back to it
+    if (window.BackstageAfterLogin && window.Backstage) { const k = window.BackstageAfterLogin; window.BackstageAfterLogin = ''; window.Backstage.show(k); }
   }
 
   // ---------- render ----------

@@ -12,6 +12,9 @@ Environment variables (all optional):
   HOST            interface to bind (default 127.0.0.1; use 0.0.0.0 on a server)
   ADMIN_PASSWORD  admin password (overrides the one created in the browser)
   CONTENT_DIR     folder holding data/content.json and uploads/ (default ./public/photo)
+
+The backstage edits one *section* at a time (?section=photo | 3d on the API; photo when left out). Each section
+has its own content file and uploads folder — see SECTIONS. New subpages (/art, /design, …) are added there.
 """
 import hashlib
 import hmac
@@ -72,6 +75,33 @@ DEFAULT_CONTENT = {
 }
 
 
+DEFAULT_3D = {"site": {"title": "DEWEN TAO", "subtitle": "THREE-DIMENSIONAL WORKS"}, "columns": []}
+
+# Sections the backstage can edit: folder (holds the content file + uploads/), content file, a validity check
+# for a saved document, the document to start from, the prefix of its backups. Add future subpages here, and
+# give the backstage a matching entry in photo/admin/sections.js.
+SECTIONS = {
+    "photo": {"dir": CONTENT, "file": "data/content.json", "default": DEFAULT_CONTENT, "backup": "content",
+              "ok": lambda d: isinstance(d.get("projects"), list) and isinstance(d.get("site"), dict)
+              and isinstance(d.get("hero"), dict)},
+    "3d": {"dir": (PUBLIC / "3d").resolve(), "file": "data/works.json", "default": DEFAULT_3D, "backup": "3d",
+           "ok": lambda d: isinstance(d.get("columns"), list)},
+}
+SPA = {"photo": PHOTO, "3d": PUBLIC / "3d"}   # sections whose every address (/<key>/<slug>) is one page
+
+
+def section_of(query):
+    return SECTIONS.get((query.get("section", ["photo"])[0] or "photo"))
+
+
+def data_file(sec):
+    return sec["dir"] / sec["file"]
+
+
+def uploads_of(sec):
+    return sec["dir"] / "uploads"
+
+
 # ---------- auth helpers ----------
 def hash_password(password, salt=None):
     salt = salt or secrets.token_hex(16)
@@ -101,54 +131,58 @@ def check_password(password):
 
 
 # ---------- content helpers ----------
-def read_content():
+def read_content(sec=None):
+    sec = sec or SECTIONS["photo"]
     try:
-        return json.loads(DATA_FILE.read_text("utf-8"))
+        return json.loads(data_file(sec).read_text("utf-8"))
     except FileNotFoundError:
-        return json.loads(json.dumps(DEFAULT_CONTENT))
+        return json.loads(json.dumps(sec["default"]))
 
 
-def content_rev():
+def content_rev(sec=None):
     """A fingerprint of content.json as it is on disk. The admin sends it back with every save,
     so a backstage tab that was opened before someone (or something) else changed the file
     cannot silently write its older copy over the newer one."""
+    sec = sec or SECTIONS["photo"]
     try:
-        return hashlib.sha1(DATA_FILE.read_bytes()).hexdigest()[:16]
+        return hashlib.sha1(data_file(sec).read_bytes()).hexdigest()[:16]
     except FileNotFoundError:
         return "none"
 
 
-def write_content(doc, expect_rev=None):
-    """Write content.json (backing up the old one). If expect_rev is given and the file has changed
+def write_content(doc, expect_rev=None, sec=None):
+    """Write a section's content file (backing up the old one). If expect_rev is given and the file has changed
     since, nothing is written and None is returned; otherwise the new rev is returned."""
-    DATA_FILE.parent.mkdir(parents=True, exist_ok=True)
+    sec = sec or SECTIONS["photo"]
+    target = data_file(sec)
+    target.parent.mkdir(parents=True, exist_ok=True)
     with LOCK:
-        if expect_rev is not None and expect_rev != content_rev():
+        if expect_rev is not None and expect_rev != content_rev(sec):
             return None
-        if DATA_FILE.exists():
+        if target.exists():
             BACKUPS.mkdir(exist_ok=True)
             stamp = time.strftime("%Y%m%d-%H%M%S")
-            shutil.copy2(DATA_FILE, BACKUPS / ("content-%s.json" % stamp))
-            old = sorted(BACKUPS.glob("content-2*.json"))   # timestamped ones only; named backups are kept
+            shutil.copy2(target, BACKUPS / ("%s-%s.json" % (sec["backup"], stamp)))
+            old = sorted(BACKUPS.glob("%s-2*.json" % sec["backup"]))   # timestamped ones only; named backups are kept
             for f in old[:-40]:
                 f.unlink()
-        tmp = DATA_FILE.with_suffix(".tmp")
+        tmp = target.with_suffix(".tmp")
         tmp.write_text(json.dumps(doc, ensure_ascii=False, indent=2), "utf-8")
-        os.replace(tmp, DATA_FILE)
-        return content_rev()
+        os.replace(tmp, target)
+        return content_rev(sec)
 
 
 DISPLAY_EDGE = 2560   # long side of the copy the website shows (sharp on 2K / 1440p screens)
 DISPLAY_Q = 60        # AVIF quality: looks the same as JPEG 82 at about 40 % of the size
 
 
-def make_display(path, pid):
+def make_display(path, pid, uploads=None):
     """Make the AVIF display copy (<id>_m.avif) with macOS's built-in `sips`. Returns its path, or ''
     when sips isn't there (another OS) — the backstage then makes a JPEG copy in the browser instead."""
     sips = shutil.which("sips")
     if not sips:
         return ""
-    out = UPLOADS / ("%s_m.avif" % pid)
+    out = (uploads or UPLOADS) / ("%s_m.avif" % pid)
     try:
         # both sides must be even: Chrome can't decode sips' AVIFs with an odd side (they stay blank)
         r = subprocess.run([sips, "-g", "pixelWidth", "-g", "pixelHeight", str(path)], capture_output=True, text=True, timeout=30).stdout
@@ -222,7 +256,7 @@ class Handler(BaseHTTPRequestHandler):
         self.send_header("Accept-Ranges", "bytes")
         if partial:
             self.send_header("Content-Range", "bytes %d-%d/%d" % (start, end, size))
-        cache = "public, max-age=604800" if UPLOADS in path.parents else "no-cache"
+        cache = "public, max-age=604800" if "uploads" in path.parts else "no-cache"
         self.send_header("Cache-Control", cache)
         self.send_header("X-Content-Type-Options", "nosniff")
         self.end_headers()
@@ -316,8 +350,11 @@ class Handler(BaseHTTPRequestHandler):
         if path == "/api/content":
             if not self.authed():
                 return self.send_json({"error": "unauthorized"}, 401)
+            sec = section_of(parse_qs(url.query))
+            if not sec:
+                return self.send_json({"error": "unknown section"}, 404)
             with LOCK:
-                doc, rev = read_content(), content_rev()
+                doc, rev = read_content(sec), content_rev(sec)
             return self.send_json(doc, headers={"X-Content-Rev": rev})
         if path.startswith("/api/"):
             return self.send_json({"error": "not found"}, 404)
@@ -327,10 +364,13 @@ class Handler(BaseHTTPRequestHandler):
             target = safe_join(ADMIN, path[len("/admin/"):])
         elif path.startswith("/photo/data/") or path.startswith("/photo/uploads/"):
             target = safe_join(CONTENT, path[len("/photo"):])
-        elif path == "/photo" or path.startswith("/photo/"):
-            target = safe_join(PHOTO, path[len("/photo/"):]) if path.startswith("/photo/") else None
+        elif path.split("/")[1] in SPA:
+            key = path.split("/")[1]
+            base = SPA[key]
+            rest = path[len(key) + 2:]
+            target = safe_join(base, rest) if rest else None
             if target is None or not target.is_file():
-                target = PHOTO / "index.html"   # album addresses: the single-page site routes them
+                target = base / "index.html"   # album addresses: the single-page section routes them
         else:
             target = safe_join(PUBLIC, path)
         if target is None or any(p.startswith(".") for p in Path(path).parts if p != "/"):
@@ -379,6 +419,12 @@ class Handler(BaseHTTPRequestHandler):
             self.read_body(MAX_UPLOAD)
             return self.send_json({"error": "unauthorized"}, 401)
 
+        sec = section_of(query)
+        if sec is None:
+            self.read_body(MAX_JSON)
+            return self.send_json({"error": "unknown section"}, 404)
+        uploads = uploads_of(sec)
+
         if path == "/api/upload":
             ext = (query.get("ext", ["jpg"])[0] or "jpg").lower()
             pid = query.get("id", [""])[0]
@@ -401,8 +447,8 @@ class Handler(BaseHTTPRequestHandler):
             pid = pid or (time.strftime("%y%m%d") + secrets.token_hex(5))
             ext = "jpg" if ext == "jpeg" else ext
             name = "%s%s.%s" % (pid, "_s" if thumb else "_m" if mid else "", ext)
-            UPLOADS.mkdir(parents=True, exist_ok=True)
-            tmp = UPLOADS / (name + ".part")
+            uploads.mkdir(parents=True, exist_ok=True)
+            tmp = uploads / (name + ".part")
             left = length
             with open(tmp, "wb") as f:   # streamed to disk, so large videos never sit in memory
                 while left > 0:
@@ -414,10 +460,10 @@ class Handler(BaseHTTPRequestHandler):
             if left:
                 tmp.unlink()
                 return self.send_json({"error": "Upload interrupted."}, 400)
-            os.replace(str(tmp), str(UPLOADS / name))
+            os.replace(str(tmp), str(uploads / name))
             out = {"ok": True, "id": pid, "src": "uploads/" + name}
             if not thumb and not mid and not video:
-                m = make_display(UPLOADS / name, pid)
+                m = make_display(uploads / name, pid, uploads)
                 if m:
                     out["mid"] = m
             return self.send_json(out)
@@ -429,8 +475,8 @@ class Handler(BaseHTTPRequestHandler):
                 src = str(src)
                 if not src.startswith("uploads/"):
                     continue
-                target = safe_join(CONTENT, src)
-                if target and target.is_file() and UPLOADS.resolve() in target.parents:
+                target = safe_join(sec["dir"], src)
+                if target and target.is_file() and uploads.resolve() in target.parents:
                     target.unlink()
                     removed += 1
             return self.send_json({"ok": True, "removed": removed})
@@ -452,19 +498,20 @@ class Handler(BaseHTTPRequestHandler):
         return self.send_json({"error": "not found"}, 404)
 
     def do_PUT(self):
-        if urlparse(self.path).path != "/api/content":
+        url = urlparse(self.path)
+        if url.path != "/api/content":
             self.read_body(MAX_JSON)
             return self.send_json({"error": "not found"}, 404)
         if not self.authed():
             self.read_body(MAX_JSON)
             return self.send_json({"error": "unauthorized"}, 401)
+        sec = section_of(parse_qs(url.query))
         doc = self.read_json()
-        if not isinstance(doc, dict) or not isinstance(doc.get("projects"), list) \
-                or not isinstance(doc.get("site"), dict) or not isinstance(doc.get("hero"), dict):
+        if sec is None or not isinstance(doc, dict) or not sec["ok"](doc):
             return self.send_json({"error": "Invalid content."}, 400)
         # The tab must say which version it started from. A tab that doesn't (an old admin page still
         # open from before this check existed) or that is behind is refused instead of overwriting.
-        rev = write_content(doc, self.headers.get("If-Match") or "missing")
+        rev = write_content(doc, self.headers.get("If-Match") or "missing", sec)
         if rev is None:
             return self.send_json({"error": "内容已在别处更新，请刷新后台页面（⌘R）。 "
                                             "Content changed elsewhere — reload this page.",
@@ -481,7 +528,7 @@ def main():
     shown = "localhost" if HOST in ("127.0.0.1", "0.0.0.0") else HOST
     print("\n  Photo  →  http://%s:%d/photo" % (shown, PORT))
     print("  3D     →  http://%s:%d/3d" % (shown, PORT))
-    print("  Admin  →  http://%s:%d/admin   (photography backstage)\n" % (shown, PORT))
+    print("  Admin  →  http://%s:%d/admin   (backstage: photo + 3D tabs)\n" % (shown, PORT))
     if needs_setup():
         print("  First run: open the Admin link to create your password.\n")
     print("  Press Ctrl+C to stop.\n")

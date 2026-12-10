@@ -6,7 +6,7 @@
 | Section | Address | Published files | Working files (not deployed) | Status |
 |---|---|---|---|---|
 | Photography | `/photo` | `public/photo/` | `photo/` (backstage `photo/admin`, `photo/scripts`, `photo/versions`, `photo/docs`) | live |
-| 3D (3D works, animation, game design) | `/3d` | `public/3d/` | `3d/` | archive home page built (Dec 10 2026), works are placeholders |
+| 3D (3D works, animation, game design) | `/3d` | `public/3d/` | `3d/` | hard-drive archive + album pages + backstage tab (Dec 10 2026); works are placeholders |
 | root | `/` | `public/index.html`, `robots.txt` | — | forwards to `/photo` (old `#/p/<slug>` links too); may become a hub later |
 
 **Work on one section at a time and say which** (in commits and the session log: "photo: …", "3d: …"). A section
@@ -125,7 +125,7 @@ Env: `PORT`, `HOST` (default 127.0.0.1), `ADMIN_PASSWORD` (overrides `.admin.jso
 ## Layout
 
 ```
-server.py              static server for all of public/ + the photo backstage's JSON API (auth, content, uploads)
+server.py              static server for all of public/ + the backstage's JSON API (auth, content, uploads), per section (SECTIONS)
 start.command          macOS launcher (opens the backstage)
 public/                THE WHOLE SITE dewentao.com (static, deployed as-is)
   index.html           dewentao.com → forwards to /photo
@@ -136,9 +136,11 @@ public/                THE WHOLE SITE dewentao.com (static, deployed as-is)
     js/site.js         router, templates, threshold, scroll loop, charge, zoom lens (+ home-gallery.js, loader.js)
     data/content.json  all content (written by the backstage)
     uploads/           images (<id>.jpg + <id>_s.jpg thumb + <id>_m.avif display copy); uploads/demo/ = placeholders
-  3d/                  3D section (/3d): index.html · js/scene.js (WebGL) · js/archive.js (UI) · css/archive.css · data/works.json
+  3d/                  3D section (/3d): index.html · js/scene.js (WebGL) · js/archive.js (UI + album pages) · js/dotfont.js
+                       · css/archive.css · data/works.json · uploads/ (3D media, made by the backstage)
 photo/                 photography working files (NOT deployed)
-  admin/               backstage UI, served at /admin by server.py — index.html · admin.css · admin.js
+  admin/               backstage UI, served at /admin by server.py — index.html · admin.css · admin.js (photo)
+                       · sections.js (tab bar: one tab per site section) · admin3d.js (3D tab)
   scripts/             build_pages · prune_unused (deploy), ledger, make_display, make_demo
   versions/            frozen copies of earlier looks      docs/  README screenshots (taken from v1)
 3d/                    3D working files (NOT deployed)
@@ -198,6 +200,10 @@ Only image and stack modules can be a project cover (`visual()` in both JS files
 Unpublished projects are filtered client-side, so they are still present in the public JSON.
 
 ## API (`server.py`, cookie session, all JSON)
+
+Every content/upload/delete call takes `?section=photo|3d` (left out = photo); each section has its own content file,
+`uploads/` folder, revision and backups (`SECTIONS` in server.py: photo → `public/photo/data/content.json`, 3d →
+`public/3d/data/works.json`). `/photo/…` and `/3d/…` addresses that aren't files serve that section's index.html (`SPA`).
 
 `GET /api/state` · `POST /api/setup {password}` (localhost only, first run) · `POST /api/login` · `POST /api/logout`
 · `GET|PUT /api/content` (PUT replaces the whole document, backs up the old one; GET returns an `X-Content-Rev`
@@ -409,24 +415,39 @@ domain). Keep these.
 
 ## 3D section (`/3d`)
 
-Home page = **"Archive OS"** (Dec 10 2026), copied from a screen recording the owner supplied (a Rhine Lab / Arknights
-concept UI by someone else): the layout, motion and interactions follow it; the branding is the owner's own (no Rhine
-Lab names, no game characters). Plain WebGL2, no libraries, no build step.
+Home page = **"Archive OS"** (Dec 10 2026): layout and motion follow a screen recording the owner supplied (a Rhine Lab /
+Arknights concept UI by someone else), branding is the owner's own. Plain WebGL2, no libraries. **Dark mode** throughout.
+Second pass the same day, from the owner's own drawings (HDD front; HDD over a socket; red lines going up):
 
-- **Field** (`js/scene.js`, `window.ArchiveScene`): one rounded-box mesh drawn instanced (~1.6k white file slabs, thin X ×
-  tall Y × long Z, rows along Z). Row `r` 0–4 = the 5 columns, slabs `i` 0–7 in it = its 8 files. The selected column
-  rises into a ridge, the selected file higher; heights ease in a wave from the selection. Camera yawed 40°, pitched 35°
-  (`YAW`/`PITCH`/`DIST`); `frames.field` puts the selected file at a screen position. Soft shadow map (PCF), fog, then
-  a depth-of-field pass (quarter-res blur, mixed by distance from focus) with a top haze.
-- **The card** = the selected file, always the last instance. "Access file" lifts it, turns its +X face to the camera and
-  flies it to `frames.detail` (left half); it is then drawn after the blur pass, frosted (alpha), with the decals in the
-  fragment shader: gold strip + tab, label sticker (canvas texture `drawLabel`), embossed big ring, gold ring, hatch,
-  corner screws (rings/hatch/screws only while out). Drag = turn it; 360° = one spin; back = square it up, then put it back.
-- **Interface** (`js/archive.js`, `css/archive.css`): ←/→ column, ↑/↓ file, wheel flips through all 40 (fast flipping
-  collapses the name into a black bar, number scrambles), Enter opens, Esc closes, `/` opens the archive index (search,
-  category chips, 已收藏 filter). Saved files live in localStorage (`arch-saved`). Export copies `/3d#X-0nn`; a hash opens
-  that file on load. Phones (≤760px): card on top, sheet below; swipe to move.
-- **Content**: `public/3d/data/works.json` — 5 columns × 8 files; numbers X-001…X-040 come from the order. Every entry
-  is a **placeholder** until the owner supplies real works (title, zh, tag, series, tools, status, abstract, notes, log).
-  Showing the owner's renders/videos inside a file is not built yet.
-
+- **Every file is a 3.5" hard drive** (101.6 × 147 × 26.1 mm, `HX/HY/HZ` in `js/scene.js`): brushed metal body + a glass
+  face over a PCB painted from the owner's drawing (`faceCanvas`: colour screen top, "dot matrix screen" below right, two
+  lens rings, corner screw + tab, ribbon cables to a chip, SATA pins on the bottom edge, chamfered plate lower right),
+  Nothing-style white parts on a dark board. The glass glares from a light at the page's top-right (`uGP`, diagonal
+  streaks in the shader). The selected drive's **colour screen shows the album cover** (image, or a muted looping video),
+  its **dot-matrix screen a log** (`[NO.010] TITLE · COLUMN · YEAR` scrolling + red `X-010 READY_`), `js/dotfont.js` =
+  the 5×7 dot font (also the album titles).
+- **星云 Nebula under the rack**: the selected drive's colour (file `nebula`, else its column's) plus the two neighbouring
+  hues lights the floor and the drives' lower sides around it only; the rest stays dark. Not applied to a drive taken out.
+- Field / detail as before (←/→ column, ↑/↓ file, wheel, Enter opens, drag = turn, Esc back, `/` index, saved files in
+  localStorage `arch-saved`). Columns may hold any number of files (`setColumns`).
+- **Enter album** (button on the sheet, or Enter in detail): the drive squares up, moves to the bottom centre and **plugs into
+  a socket** that rises from below (drive sits `INS` deep, socket a little above the screen's bottom edge); then
+  **data trails** (`Trails` in archive.js, canvas `#trails`): one line per screen column runs from the socket's bottom edge
+  down to the screen edge, along it, then straight up, widening with height until **solid above 75 % of the screen**;
+  the wall holds while the album's first pictures preload (≤ 4 s), then the trails' tails climb out of the top and the
+  album page (`#album`, built underneath, revealed with a stepped `clip-path` that follows the tails) is left behind.
+  Leaving the album (← ARCHIVE / Esc / browser back): the page fades, the drive ejects back to the detail view.
+- **Album page** `/3d/<slug>` (History API; served by the server's `SPA` fallback, on GitHub Pages by
+  `build_pages.py`, which writes `public/3d/<slug>/index.html`): mono meta row, dot-matrix title, Chinese title, cover with
+  hard edges + specs + abstract, then media (image / video autoplays when on screen / YouTube on click / text; layouts
+  auto · fit · full · pair), process notes + version log, "next" link. No fades on media edges.
+- **Content** `public/3d/data/works.json`: `site {title, subtitle}`, `columns [{id, key, zh, en, nebula, files [{id, slug,
+  published, title, zh, tag, series, tools, year, status, abstract, notes[], log[], nebula, cover (media id), media [{id,
+  type image|video|youtube|text, src, mid, thumb, w, h, caption, layout, (yt, url | kicker, title)}]}]}]`. Numbers X-001…
+  follow the order of published files. Uploads live in `public/3d/uploads/`. All 40 entries are still placeholders.
+- **Backstage**: `/admin` has a section bar (`photo/admin/sections.js`): **摄影 Photography | 3D 作品**. The 3D tab
+  (`admin3d.js`) edits works.json: columns (names, nebula colour, order), albums (fields, publish switch, move between
+  columns, order), media (upload images — resized in the browser like photos — videos, YouTube, text; caption, layout,
+  cover, order, delete). Logged out on the 3D tab → it opens the login and comes back. **New subpage later** (/art,
+  /design): add it to `SECTIONS` + `SPA` in server.py, to the list in sections.js, and write its editor
+  (`window.BackstageEditors[key] = { mount(el) }`).

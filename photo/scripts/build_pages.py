@@ -10,6 +10,7 @@ each with its own <title>, description and link-preview image (Open Graph / Twit
                       the tracked source page itself
     404.html          the same page, so any other address still opens the site (it then shows /photo)
     sitemap.xml       for search engines (robots.txt points to it)
+and the same for the 3D section: 3d/<slug>/index.html (a copy of public/3d/index.html) for every published album.
 Run by .github/workflows/pages.yml on GitHub's copy of public/. Running it here is harmless but leaves the
 generated files in public/ (they are gitignored): python3 photo/scripts/build_pages.py public
 Python 3.8+, standard library only.
@@ -79,6 +80,34 @@ for p in projects:
     desc = first_line((p.get("description") or "").split("\n")[-1] or p.get("subtitle") or "")
     write("photo/%s/index.html" % p["slug"], page("%s — %s" % (p.get("title") or p["slug"], site_title), desc, path, cover(p)))
     urls.append(path)
+# ---- 3D section: /3d/<slug> album pages (the 3D page routes them itself, like /photo) ----
+shell3d_path = root / "3d" / "index.html"
+works_path = root / "3d" / "data" / "works.json"
+n3d = 0
+if shell3d_path.exists() and works_path.exists():
+    shell3d = shell3d_path.read_text("utf-8")
+    works = json.loads(works_path.read_text("utf-8"))
+    urls.append("/3d")
+    for col in works.get("columns") or []:
+        for f in col.get("files") or []:
+            if f.get("published") is False or not f.get("slug"):
+                continue
+            media = [m for m in f.get("media") or [] if m.get("type") in ("image", "video")]
+            cv = next((m for m in media if m.get("id") == f.get("cover")), media[0] if media else None)
+            title = "%s — Dewen Tao 3D" % (f.get("title") or f["slug"])
+            head = ['<title>%s</title>' % html.escape(title),
+                    '<meta property="og:title" content="%s">' % html.escape(title),
+                    '<meta property="og:url" content="%s/3d/%s">' % (SITE, html.escape(f["slug"])),
+                    '<link rel="canonical" href="%s/3d/%s">' % (SITE, html.escape(f["slug"]))]
+            if f.get("abstract"):
+                head.append('<meta name="description" content="%s">' % html.escape(first_line(f["abstract"])))
+            if cv and cv.get("thumb"):
+                head.append('<meta property="og:image" content="%s/3d/%s">' % (SITE, html.escape(cv["thumb"])))
+            out = shell3d.replace("<title>3D Archive — Dewen Tao</title>", "\n".join(head), 1)
+            write("3d/%s/index.html" % f["slug"], out)
+            urls.append("/3d/" + f["slug"])
+            n3d += 1
+
 write("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
       + "".join("  <url><loc>%s%s</loc></url>\n" % (SITE, html.escape(u)) for u in urls) + "</urlset>\n")
-print("wrote %d album pages, /photo, 404.html and sitemap.xml" % len(projects))
+print("wrote %d photo album pages, %d 3D album pages, /photo, 404.html and sitemap.xml" % (len(projects), n3d))
