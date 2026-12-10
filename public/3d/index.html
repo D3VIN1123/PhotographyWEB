@@ -1,29 +1,123 @@
 <!doctype html>
-<html lang="en">
+<html lang="zh-CN">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<!-- the 3D section of dewentao.com: 3D works, animation, game design. Placeholder until it is designed. -->
+<!-- dewentao.com/3d — 3D works, animation, game design, laid out as an archive: a field of file slabs (js/scene.js),
+     the interface over it (js/archive.js), the works in data/works.json. -->
 <base href="/3d/">
-<title>3D — Dewen Tao</title>
+<title>3D Archive — Dewen Tao</title>
+<meta name="description" content="Dewen Tao — 3D works, animation and game design.">
 <meta name="robots" content="noai, noimageai">
 <meta name="tdm-reservation" content="1">
 <link rel="icon" href="data:,">
-<style>
-  :root { --paper: #0d0d0e; --ink: #ece9e2; --dim: rgba(236, 233, 226, .5); }
-  html, body { margin: 0; min-height: 100%; background: var(--paper); color: var(--ink); }
-  body { min-height: 100vh; display: grid; place-items: center; font-family: ui-monospace, "SF Mono", Menlo, monospace; }
-  main { text-align: center; }
-  h1 { margin: 0 0 18px; font: italic 400 clamp(56px, 10vw, 140px)/1 "Cormorant Garamond", Georgia, serif; }
-  p { margin: 0; font-size: 11px; letter-spacing: .32em; text-transform: uppercase; color: var(--dim); }
-  a { color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--dim); }
-</style>
+<link rel="stylesheet" href="css/archive.css">
 </head>
-<body>
-  <main>
-    <h1>3D</h1>
-    <p>3D works · Animation · Game design</p>
-    <p style="margin-top:40px"><a href="/photo">Photography →</a></p>
-  </main>
+<body class="mode-field">
+<canvas id="gl" aria-hidden="true"></canvas>
+
+<div class="ui">
+  <header class="brand">
+    <a href="/3d" aria-label="Dewen Tao — 3D archive">
+      <b>DEWEN TAO</b>
+      <span>THREE-DIMENSIONAL WORKS</span>
+      <em>ARCHIVE <b>OS</b></em>
+    </a>
+  </header>
+
+  <nav class="top">
+    <button type="button" id="openIndex"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="9.5" cy="6.5" r="4.2"/><path d="M6.4 9.6 2 14"/></svg>ARCHIVE INDEX <kbd>/</kbd></button>
+    <button type="button" id="openSaved">+ SAVED<i id="savedN"></i></button>
+  </nav>
+
+  <!-- field mode: choosing a file -->
+  <section class="field" aria-live="polite">
+    <div class="fileinfo" id="fileinfo">
+      <p class="crumb">INTERNAL DATABASE <i>/</i> <span id="crumbCol"></span></p>
+      <h2>FILE NUMBER: <span id="fileNo" class="scr">X-001</span></h2>
+      <div class="rule"><i></i></div>
+      <div class="namerow"><span id="fileZh" class="zh"></span><span class="bar"></span><span class="ref">REFERENCE AREA</span></div>
+      <button type="button" class="access" id="access">ACCESS FILE <span>→</span></button>
+    </div>
+
+    <div class="counter">
+      <p>ARCHIVE <i>/</i> SELECT</p>
+      <div class="big"><span class="roll" id="roll"><b id="fileIdx">01</b></span><i>/</i><small id="fileTotal">08</small></div>
+    </div>
+
+    <div class="files">
+      <button type="button" id="prevFile" aria-label="Previous file">↑</button>
+      <div class="ticks" id="ticks"></div>
+      <button type="button" id="nextFile" aria-label="Next file">↓</button>
+    </div>
+
+    <div class="cols">
+      <button type="button" id="prevCol" aria-label="Previous column">←</button>
+      <div><p>COLUMN <span id="colIdx">01</span> / <span id="colTotal">05</span></p><b id="colName"></b></div>
+      <button type="button" id="nextCol" aria-label="Next column">→</button>
+    </div>
+
+    <p class="keys"><span>← → 切换列</span><i>/</i><span>↑ ↓ 前后档案</span><i>/</i><span>ENTER 读取</span></p>
+  </section>
+
+  <!-- detail mode: one file open -->
+  <section class="detail" aria-hidden="true">
+    <button type="button" class="back" id="back">← <span>ARCHIVE OVERVIEW</span> <kbd>ESC</kbd></button>
+    <div class="side">
+      <h3 id="dNo">NO.001</h3>
+      <p class="mut">INTERNAL DATABASE</p>
+      <p class="drag">DRAG TO INSPECT <span>↔</span></p>
+      <button type="button" class="spin" id="spin">360° 查看文档模型 <span>↗</span></button>
+    </div>
+    <article class="sheet">
+      <div class="sheet-top"><span id="dFile">FILE X-001</span><span>REFERENCE AREA</span></div>
+      <h1 id="dTitle"></h1>
+      <p class="sub"><span id="dZh"></span><small id="dTag"></small></p>
+      <dl class="meta">
+        <div><dt>CATEGORY / 类别</dt><dd id="dCat"></dd></div>
+        <div><dt>SERIES / 系列</dt><dd id="dSeries"></dd></div>
+        <div><dt>TOOLS / 工具</dt><dd id="dTools"></dd></div>
+        <div><dt>STATUS / 状态</dt><dd id="dStatus" class="dot"></dd></div>
+      </dl>
+      <div class="tabs" role="tablist">
+        <button type="button" role="tab" data-tab="0" class="on"><i>01</i>概述</button>
+        <button type="button" role="tab" data-tab="1"><i>02</i>制作记录</button>
+        <button type="button" role="tab" data-tab="2"><i>03</i>版本日志</button>
+      </div>
+      <div class="tabbody" id="tabbody"></div>
+      <div class="actions">
+        <button type="button" class="save" id="save"><span id="saveLabel">+ SAVE ARCHIVE</span><small id="saveZh">收藏档案</small></button>
+        <button type="button" class="export" id="export">EXPORT <span>↓</span></button>
+      </div>
+      <div class="sheet-foot"><span>复制链接 ↗</span><span id="dCount">001 / 040</span></div>
+    </article>
+  </section>
+
+  <footer class="foot">
+    <p class="powered">ARCHIVE BY <b>DEWEN TAO</b> <i></i></p>
+    <p class="status"><span class="sq"></span>SESSION AUTHORIZED</p>
+    <p class="right"><span>DEWEN TAO</span><i>/</i><span id="clock">00:00:00</span><a href="/photo">PHOTOGRAPHY ↗</a></p>
+  </footer>
+</div>
+
+<!-- archive index ("/") -->
+<div class="index" id="index" aria-hidden="true">
+  <div class="panel" role="dialog" aria-label="Archive index">
+    <div class="ix-top"><span>DEWEN TAO / ARCHIVE DIRECTORY</span><button type="button" id="closeIndex">CLOSE <b>✕</b></button></div>
+    <h2>ARCHIVE INDEX <small>内部档案检索</small></h2>
+    <label class="search"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="9.5" cy="6.5" r="4.2"/><path d="M6.4 9.6 2 14"/></svg>
+      <input id="q" type="text" placeholder="输入档案编号、名称或类别" autocomplete="off" spellcheck="false">
+      <button type="button" id="qClear" aria-label="Clear">✕</button><kbd>ESC</kbd></label>
+    <div class="chips" id="chips"></div>
+    <div class="ix-head"><span>FILE / 档案</span><span>CATEGORY / 类别</span><span>ACCESS</span></div>
+    <ul class="rows" id="rows"></ul>
+    <div class="ix-foot"><span id="found">40 RECORDS FOUND</span><span>INTERNAL DATABASE <i></i> CONNECTED</span></div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="js/scene.js"></script>
+<script src="js/archive.js"></script>
 </body>
 </html>

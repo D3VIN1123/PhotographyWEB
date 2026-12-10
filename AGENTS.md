@@ -6,7 +6,7 @@
 | Section | Address | Published files | Working files (not deployed) | Status |
 |---|---|---|---|---|
 | Photography | `/photo` | `public/photo/` | `photo/` (backstage `photo/admin`, `photo/scripts`, `photo/versions`, `photo/docs`) | live |
-| 3D (3D works, animation, game design) | `/3d` | `public/3d/` | `3d/` | placeholder page, design not started |
+| 3D (3D works, animation, game design) | `/3d` | `public/3d/` | `3d/` | archive home page built (Dec 10 2026), works are placeholders |
 | root | `/` | `public/index.html`, `robots.txt` | — | forwards to `/photo` (old `#/p/<slug>` links too); may become a hub later |
 
 **Work on one section at a time and say which** (in commits and the session log: "photo: …", "3d: …"). A section
@@ -136,7 +136,7 @@ public/                THE WHOLE SITE dewentao.com (static, deployed as-is)
     js/site.js         router, templates, threshold, scroll loop, charge, zoom lens (+ home-gallery.js, loader.js)
     data/content.json  all content (written by the backstage)
     uploads/           images (<id>.jpg + <id>_s.jpg thumb + <id>_m.avif display copy); uploads/demo/ = placeholders
-  3d/                  3D section (/3d): index.html placeholder
+  3d/                  3D section (/3d): index.html · js/scene.js (WebGL) · js/archive.js (UI) · css/archive.css · data/works.json
 photo/                 photography working files (NOT deployed)
   admin/               backstage UI, served at /admin by server.py — index.html · admin.css · admin.js
   scripts/             build_pages · prune_unused (deploy), ledger, make_display, make_demo
@@ -406,3 +406,27 @@ domain). Keep these.
 - Changing a project's `slug` changes its URL (`/photo/<slug>`); keep the old one working via `OLD_SLUGS` in site.js.
 - When adding content fields: update the schema above, `admin.js` (form), `site.js` (template) and
   `photo/scripts/make_demo.py`.
+
+## 3D section (`/3d`)
+
+Home page = **"Archive OS"** (Dec 10 2026), copied from a screen recording the owner supplied (a Rhine Lab / Arknights
+concept UI by someone else): the layout, motion and interactions follow it; the branding is the owner's own (no Rhine
+Lab names, no game characters). Plain WebGL2, no libraries, no build step.
+
+- **Field** (`js/scene.js`, `window.ArchiveScene`): one rounded-box mesh drawn instanced (~1.6k white file slabs, thin X ×
+  tall Y × long Z, rows along Z). Row `r` 0–4 = the 5 columns, slabs `i` 0–7 in it = its 8 files. The selected column
+  rises into a ridge, the selected file higher; heights ease in a wave from the selection. Camera yawed 40°, pitched 35°
+  (`YAW`/`PITCH`/`DIST`); `frames.field` puts the selected file at a screen position. Soft shadow map (PCF), fog, then
+  a depth-of-field pass (quarter-res blur, mixed by distance from focus) with a top haze.
+- **The card** = the selected file, always the last instance. "Access file" lifts it, turns its +X face to the camera and
+  flies it to `frames.detail` (left half); it is then drawn after the blur pass, frosted (alpha), with the decals in the
+  fragment shader: gold strip + tab, label sticker (canvas texture `drawLabel`), embossed big ring, gold ring, hatch,
+  corner screws (rings/hatch/screws only while out). Drag = turn it; 360° = one spin; back = square it up, then put it back.
+- **Interface** (`js/archive.js`, `css/archive.css`): ←/→ column, ↑/↓ file, wheel flips through all 40 (fast flipping
+  collapses the name into a black bar, number scrambles), Enter opens, Esc closes, `/` opens the archive index (search,
+  category chips, 已收藏 filter). Saved files live in localStorage (`arch-saved`). Export copies `/3d#X-0nn`; a hash opens
+  that file on load. Phones (≤760px): card on top, sheet below; swipe to move.
+- **Content**: `public/3d/data/works.json` — 5 columns × 8 files; numbers X-001…X-040 come from the order. Every entry
+  is a **placeholder** until the owner supplies real works (title, zh, tag, series, tools, status, abstract, notes, log).
+  Showing the owner's renders/videos inside a file is not built yet.
+

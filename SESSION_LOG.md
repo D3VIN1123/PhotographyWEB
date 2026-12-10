@@ -4,6 +4,13 @@ Shared memory between Claude sessions on different computers (Mac + Windows). Ne
 Each entry: date · computer · what changed on the site · what the owner decided or rejected · what is still open.
 Keep entries short (a few lines). Durable rules go in AGENTS.md, not here.
 
+## 2026-12-10 · Mac — 3d: "Archive OS" home page
+- Owner asked for the design in their screen recording (a Rhine Lab / Arknights concept UI), "exactly the same", as the
+  /3d home page. Built it in plain WebGL2: field of white file slabs, rising column, file flies out as a frosted panel with
+  a detail sheet, archive index, saved files, keyboard/wheel/swipe. Branding swapped to the owner's name (not Rhine Lab).
+- Open: all 40 works in `public/3d/data/works.json` are placeholders — owner to send real works (and whether renders
+  should show inside the file). Branch `claude/dewentao-3d-portfolio-d2df55`, not merged to main yet.
+
 ## 2026-12-10 · Mac — site split into sections (photo + 3d)
 - Folder renamed **PhotographyWEB → dewentaoWEB** (GitHub repo name unchanged). Photography moved: site files →
   `public/photo/`, backstage/scripts/versions/docs → `photo/`. New `public/3d/` (placeholder page) + `3d/` working folder.
