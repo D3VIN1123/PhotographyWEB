@@ -3,8 +3,8 @@
 Generates placeholder "photos" (abstract SVG landscapes) and a sample content.json
 so the site has something to show before real photos are uploaded.
 
-  python3 scripts/make_demo.py          # refuses to overwrite existing content
-  python3 scripts/make_demo.py --force  # overwrite public/data/content.json
+  python3 photo/scripts/make_demo.py          # refuses to overwrite existing content
+  python3 photo/scripts/make_demo.py --force  # overwrite public/photo/data/content.json
 
 Delete the demo projects from the admin once you have your own work in.
 """
@@ -13,9 +13,9 @@ import random
 import sys
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent.parent
-OUT = ROOT / "public" / "uploads" / "demo"
-DATA = ROOT / "public" / "data" / "content.json"
+ROOT = Path(__file__).resolve().parents[2]   # repo root (this file: photo/scripts/)
+OUT = ROOT / "public" / "photo" / "uploads" / "demo"
+DATA = ROOT / "public" / "photo" / "data" / "content.json"
 
 
 def ridge(rnd, w, h, base, rough, steps=28):

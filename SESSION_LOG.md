@@ -4,6 +4,15 @@ Shared memory between Claude sessions on different computers (Mac + Windows). Ne
 Each entry: date · computer · what changed on the site · what the owner decided or rejected · what is still open.
 Keep entries short (a few lines). Durable rules go in AGENTS.md, not here.
 
+## 2026-12-10 · Mac — site split into sections (photo + 3d)
+- Folder renamed **PhotographyWEB → dewentaoWEB** (GitHub repo name unchanged). Photography moved: site files →
+  `public/photo/`, backstage/scripts/versions/docs → `photo/`. New `public/3d/` (placeholder page) + `3d/` working folder.
+  `public/index.html` forwards dewentao.com → /photo. Paths in server, backstage, scripts, deploy workflow updated.
+- Fixed: commit d88f84a left an empty (null) entry in 北京's photo list, which crashed the whole site on load. Removed it
+  and site.js now skips empty entries. (Backup `.backups/content-before-null-fix.json`.)
+- Plan (suggested by Claude, owner asked): one chat per section, naming the section in each request. Next: design /3d (3D works, animation,
+  game design) in a new chat. **Windows:** after `git pull`, the folder layout changes; restart `server.py`.
+
 ## 2026-12-10 · Mac — panoramas round 2
 - Owner: pinned panorama band now fills from under the nav to a slim bottom bar (caption + mini-map), screen goes
   black around it; only 2.5 : 1 and wider counts (彩云之南 ×2, South Downs ×1); grow/settle scroll made longer.

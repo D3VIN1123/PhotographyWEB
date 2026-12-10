@@ -1,26 +1,30 @@
 #!/usr/bin/env python3
 """Deploy-time: give every address of the site a real page on GitHub Pages.
 
-The site is one page (index.html + js/site.js) that shows /photo (the photography home) or /photo/<album>
-depending on the address. GitHub Pages only serves files, so this writes a copy of index.html at
-    photo/index.html            and    photo/<slug>/index.html   for every published album
+The photography section is one page (public/photo/index.html + js/site.js, <base href="/photo/">) that shows
+/photo (the photography home) or /photo/<album> depending on the address. GitHub Pages only serves files, so this
+writes a copy of that page at
+    photo/<slug>/index.html   for every published album
 each with its own <title>, description and link-preview image (Open Graph / Twitter), plus
-    404.html        the same page, so any other address still opens the site (it then shows /photo)
-    sitemap.xml     for search engines (robots.txt points to it)
+    photo/index.html  the home's own title + preview — only on the deploy (GITHUB_ACTIONS), since locally it is
+                      the tracked source page itself
+    404.html          the same page, so any other address still opens the site (it then shows /photo)
+    sitemap.xml       for search engines (robots.txt points to it)
 Run by .github/workflows/pages.yml on GitHub's copy of public/. Running it here is harmless but leaves the
-generated files in public/ (they are gitignored): python3 scripts/build_pages.py public
+generated files in public/ (they are gitignored): python3 photo/scripts/build_pages.py public
 Python 3.8+, standard library only.
 """
 import html
 import json
+import os
 import sys
 from pathlib import Path
 
 SITE = "https://dewentao.com"   # the custom domain (GitHub Pages → Settings → Pages → Custom domain)
 
 root = Path(sys.argv[1] if len(sys.argv) > 1 else "public")
-shell = (root / "index.html").read_text("utf-8")
-doc = json.loads((root / "data" / "content.json").read_text("utf-8"))
+shell = (root / "photo" / "index.html").read_text("utf-8")
+doc = json.loads((root / "photo" / "data" / "content.json").read_text("utf-8"))
 site = doc.get("site") or {}
 site_title = site.get("title") or "Photography"
 projects = [p for p in doc.get("projects") or [] if p.get("published", True) and p.get("slug")]
@@ -52,7 +56,7 @@ def page(title, desc, path, image):
         '<meta name="twitter:card" content="summary_large_image">',
     ]
     if image:
-        head.append('<meta property="og:image" content="%s/%s">' % (SITE, html.escape(image)))
+        head.append('<meta property="og:image" content="%s/photo/%s">' % (SITE, html.escape(image)))
     out = shell.replace("<title>Photography</title>", "\n".join(head), 1)
     assert out != shell, "index.html has no <title>Photography</title> to replace"
     return out
@@ -66,7 +70,8 @@ def write(rel, text):
 
 home_desc = first_line(site.get("intro") or site.get("tagline") or "Photographs by " + site_title)
 home_img = cover(next((p for p in projects if p.get("id") == (doc.get("hero") or {}).get("projectId")), projects[0] if projects else {}))
-write("photo/index.html", page(site_title, home_desc, "/photo", home_img))
+if os.environ.get("GITHUB_ACTIONS") == "true":
+    write("photo/index.html", page(site_title, home_desc, "/photo", home_img))
 write("404.html", page(site_title, home_desc, "/photo", home_img))
 urls = ["/photo"]
 for p in projects:

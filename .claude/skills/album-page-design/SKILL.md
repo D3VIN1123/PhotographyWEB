@@ -16,7 +16,7 @@ as templates to copy.
 
 ## 1. Look before you design
 
-Open every photo's thumbnail (`public/uploads/<id>_s.jpg`) and write a one-line inventory per photo: what it is,
+Open every photo's thumbnail (`public/photo/uploads/<id>_s.jpg`) and write a one-line inventory per photo: what it is,
 where (only if you can actually tell), light / time of day, orientation, and whether it is a hero shot.
 - Spot duplicates (same frame, different export) — keep one in the list, keep the file, tell the owner.
 - Group photos into 4–9 chapters by place or by time (day → dusk → night is a strong spine).
@@ -55,7 +55,7 @@ Chinese then English. Verses between sections: one line, centred.
 
 ## 4. Build
 
-- **Back up first**: copy `public/data/content.json` (and any code you touch) into `.backups/` with a clear name.
+- **Back up first**: copy `public/photo/data/content.json` (and any code you touch) into `.backups/` with a clear name.
 - **Content**: write a small Python script that reads content.json, changes only the target project's `photos`
   (+ theme / description / subtitle), checks every photo is used exactly once, and writes atomically. Check the
   file wasn't changed by someone else in between. If the owner has the backstage open, tell them to reload

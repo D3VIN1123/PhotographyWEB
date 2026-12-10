@@ -1,10 +1,25 @@
 # AGENTS.md — handoff notes for any coding agent (Claude Code, Codex, Cursor, …)
 
+**dewentao.com** — the owner's site, one repo (folder `dewentaoWEB`, GitHub repo D3VIN1123/PhotographyWEB), split into
+**sections**, each a subpage with its own folder:
+
+| Section | Address | Published files | Working files (not deployed) | Status |
+|---|---|---|---|---|
+| Photography | `/photo` | `public/photo/` | `photo/` (backstage `photo/admin`, `photo/scripts`, `photo/versions`, `photo/docs`) | live |
+| 3D (3D works, animation, game design) | `/3d` | `public/3d/` | `3d/` | placeholder page, design not started |
+| root | `/` | `public/index.html`, `robots.txt` | — | forwards to `/photo` (old `#/p/<slug>` links too); may become a hub later |
+
+**Work on one section at a time and say which** (in commits and the session log: "photo: …", "3d: …"). A section
+must not reach into another's folder; anything genuinely shared (e.g. a common nav later) goes in `public/shared/`.
+Most of this file is about the photography section, which came first. Each new section adds its own part below.
+
+## Photography section (`/photo`)
+
 Photography portfolio with a quiet "zen" UI and a small admin ("backstage").
 Current look is **v3 "zen"** (Nov 2026): no glass anywhere; plain type on photographs, grey rice-paper sections,
 lots of empty space. Type system from the owner's reference screenshot: mono letter-spaced capitals for every label/number
 (`--mono`), italic display serif for English (`--serif`), heavy Song with a gold fade for big Chinese titles (`--song`, `--gold`).
-v2 ("paper + glass") is in `.backups/before-zen-redesign/`; v1 (all-dark) is in `versions/v1-liquid-glass/` — do not delete either.
+v2 ("paper + glass") is in `.backups/before-zen-redesign/`; v1 (all-dark) is in `photo/versions/v1-liquid-glass/` — do not delete either.
 
 ## Session log — keeps Claude sessions on different computers in sync
 
@@ -21,8 +36,8 @@ The owner works from two computers (Mac + Windows) with separate Claude sessions
 ## Project ledger — read this first when the owner talks about albums
 
 The table below records, per album, its style, what it held, a fingerprint (`Sig`) of it, a version (bumped by each
-agent pass) and who changed it last. `python3 scripts/ledger.py` compares it with the live backstage content
-(`public/data/content.json`) and prints every album that is **NEW**, **CHANGED** (edited in the backstage since its
+agent pass) and who changed it last. `python3 photo/scripts/ledger.py` compares it with the live backstage content
+(`public/photo/data/content.json`) and prints every album that is **NEW**, **CHANGED** (edited in the backstage since its
 row was written: photos added / removed / reordered, captions, title, cover…) or **REMOVED**.
 
 **Workflow** — run the check at the start of any request about albums ("build the new projects", "added photo",
@@ -37,7 +52,7 @@ row was written: photos added / removed / reordered, captions, title, cover…) 
    blend the new photographs into the album's existing style (chapter, caption in the album's voice, layout that keeps
    the rhythm; no style change).
 3. **REMOVED album** → mention it; `--record` drops the row.
-4. After you change an album: `python3 scripts/ledger.py --record agent "<what you did>" <title|slug|id>`.
+4. After you change an album: `python3 photo/scripts/ledger.py --record agent "<what you did>" <title|slug|id>`.
    If the owner says to leave their edit as it is: `--record user "<their edit>" <album>` (no version bump).
 5. Never edit the table by hand except the Notes cell; the script writes it.
 
@@ -63,7 +78,7 @@ row was written: photos added / removed / reordered, captions, title, cover…) 
 
 - **"added photo(s)"** to an album = blend the new photographs into that album's existing style (right chapter, caption
   in the album's voice, same rhythm). Do not ask first. Albums the owner edited *without* saying so → run
-  `scripts/ledger.py` and ask "should I continue as always?" (see Project ledger above).
+  `photo/scripts/ledger.py` and ask "should I continue as always?" (see Project ledger above).
 - **New albums** are built as **时空集** (owner's codename for the 新疆-style layout; skill `.claude/skills/spatial-album/`).
   No per-chapter fly-through.
 - **星云 (Nebula)** = the glow behind the albums on the home page. Only the album's main colour and its neighbouring
@@ -84,21 +99,24 @@ row was written: photos added / removed / reordered, captions, title, cover…) 
   `.github/workflows/pages.yml`). It may only read `data/content.json` and `uploads/*`; it must never call `/api/*`.
 - **Addresses (Dec 2026):** the site lives at the root of **dewentao.com** (GitHub Pages custom domain, DNS on Cloudflare).
   Pages are `/photo` (home) and `/photo/<slug>` (album), routed with the History API (`parse` / `navigate` / `fixAddress`
-  in site.js; `popstate`). `index.html` has `<base href="/">`, so asset URLs stay relative (`css/…`, `data/…`, `uploads/…`)
-  but resolve from the root; internal links are `/photo…`. Old `#/p/<slug>` links, the bare domain and renamed slugs
-  (`OLD_SLUGS`) are rewritten on load. `scripts/build_pages.py` (run by the Pages workflow) writes a real
-  `photo/index.html` + `photo/<slug>/index.html` per published album (own title, description, Open Graph preview =
-  cover thumb), `404.html` (same app → any unknown path still opens) and `sitemap.xml`; those are gitignored.
-  `server.py` serves `index.html` for `/photo…` locally. `/art` and `/design` are planned beside `/photo`.
+  in site.js; `popstate`). `public/photo/index.html` has `<base href="/photo/">`, so asset URLs stay relative (`css/…`,
+  `data/…`, `uploads/…` — also every path stored in content.json) and resolve inside `public/photo/`; internal links are
+  `/photo…`. The bare domain (`public/index.html`), old `#/p/<slug>` links and renamed slugs (`OLD_SLUGS`) are forwarded.
+  `photo/scripts/build_pages.py public` (run by the Pages workflow) writes `public/photo/<slug>/index.html` per published album
+  (own title, description, Open Graph preview = cover thumb), on the deploy also the home's own copy over
+  `public/photo/index.html`, plus `public/404.html` (same app → any unknown path opens /photo) and `public/sitemap.xml`; the
+  generated ones are gitignored. `server.py` serves `public/photo/index.html` for `/photo…` paths that aren't files.
+  Album slugs must not be `css`, `js`, `data` or `uploads` (those are folders under /photo/). Sections beside
+  `/photo`: `/3d` (started Dec 2026); `/art`, `/design` maybe later.
   Changing a slug changes an album's address: add the old one to `OLD_SLUGS`.
-- Desktop-first, with a phone layout in `public/css/mobile.css` (loaded last; `max-width: 760px`): album tabs hidden
+- Desktop-first, with a phone layout in `public/photo/css/mobile.css` (loaded last; `max-width: 760px`): album tabs hidden
   (brand pill leads home), every side-by-side layout stacked, full-screen shots shown whole via `--ar` on `.panel.shot`.
 
 ## Run
 
 ```bash
-python3 server.py          # site: http://localhost:4173   admin: http://localhost:4173/admin
-python3 scripts/make_demo.py --force   # regenerate placeholder SVG "photos" + sample content
+python3 server.py          # http://localhost:4173/photo · /3d · backstage http://localhost:4173/admin
+python3 photo/scripts/make_demo.py --force   # regenerate placeholder SVG "photos" + sample content
 ```
 
 Env: `PORT`, `HOST` (default 127.0.0.1), `ADMIN_PASSWORD` (overrides `.admin.json`), `CONTENT_DIR`.
@@ -107,23 +125,27 @@ Env: `PORT`, `HOST` (default 127.0.0.1), `ADMIN_PASSWORD` (overrides `.admin.jso
 ## Layout
 
 ```
-server.py              static server + JSON API (auth, content, uploads)
-start.command          macOS launcher
-public/                THE SITE (static, deployable)
-  index.html           shell: nav, albums menu, #view, HUD
-  css/site.css         shared styling (themes: yunnan/paris/huizhou/beijing.css, phones: mobile.css)
-  js/site.js           router, templates, threshold, scroll loop, charge, zoom lens
-  data/content.json    all content (written by the admin)
-  uploads/             images (<id>.jpg + <id>_s.jpg thumbnail); uploads/demo/ = placeholders
-admin/                 backstage UI, served at /admin by server.py (NOT deployed)
-  index.html · admin.css · admin.js
-scripts/make_demo.py   demo content generator
-docs/                  README screenshots (taken from v1)
-versions/              frozen copies of earlier looks (not deployed)
-.admin.json            password hash (gitignored)   .backups/  content.json history (gitignored)
+server.py              static server for all of public/ + the photo backstage's JSON API (auth, content, uploads)
+start.command          macOS launcher (opens the backstage)
+public/                THE WHOLE SITE dewentao.com (static, deployed as-is)
+  index.html           dewentao.com → forwards to /photo
+  robots.txt           AI-crawler blocks + sitemap
+  photo/               PHOTOGRAPHY section (/photo)
+    index.html         shell: nav, albums menu, #view, HUD (<base href="/photo/">)
+    css/site.css       shared styling (themes: yunnan/paris/huizhou/beijing/…css, phones: mobile.css)
+    js/site.js         router, templates, threshold, scroll loop, charge, zoom lens (+ home-gallery.js, loader.js)
+    data/content.json  all content (written by the backstage)
+    uploads/           images (<id>.jpg + <id>_s.jpg thumb + <id>_m.avif display copy); uploads/demo/ = placeholders
+  3d/                  3D section (/3d): index.html placeholder
+photo/                 photography working files (NOT deployed)
+  admin/               backstage UI, served at /admin by server.py — index.html · admin.css · admin.js
+  scripts/             build_pages · prune_unused (deploy), ledger, make_display, make_demo
+  versions/            frozen copies of earlier looks      docs/  README screenshots (taken from v1)
+3d/                    3D working files (NOT deployed)
+.admin.json            password hash (gitignored)   .backups/  local backups (gitignored)
 ```
 
-## Content schema (`public/data/content.json`)
+## Content schema (`public/photo/data/content.json`)
 
 ```jsonc
 {
@@ -139,7 +161,7 @@ versions/              frozen copies of earlier looks (not deployed)
     "place", "placeEn", "coords",  // title plate: big word (else title), English italic line (else subtitle), "39.92°N · 116.39°E"
     "cover": "<photo id>", "published": true, "nebula": "#rrggbb",   // nebula = home-page 星云 main colour ("" = by page style / cover)
     "theme": "" | "indigo" | "yunnan" | "paris" | "huizhou" | "beijing" | "caiyun" | "xinjiang" | "fuji" | "alps" | "dian" | "lingyin" | "london" | "downs" | "suzhou" | "astra", // page style; indigo = dark tie-dye, yunnan = editorial field journal,
-                                  // paris = limestone + Didot, street-sign chapters (public/css/paris.css)
+                                  // paris = limestone + Didot, street-sign chapters (public/photo/css/paris.css)
     "photos": [{ "type": "image"|"stack"|"video"|"youtube"|"text",   // missing = image
                  "id", "src", "thumb", "w", "h", "caption",
                  "focus": [x%, y%],             // object-position when cropped to fill
@@ -189,13 +211,13 @@ Static files are served with HTTP byte ranges (Safari needs them for `<video>`).
 **Display copies (performance):** the page never shows the 5120px originals (≈5.5 MB / 17 MP each — decoding ~30 of
 them per page was what made scrolling stutter). `img()` uses `mid` (2560px AVIF q60, ≈0.3 MB; browsers without AVIF fall back to the original via `onerror`) and keeps the original in
 `data-full`; `openZoom` swaps the original in for the magnifier. New uploads: the server makes `<id>_m.avif` with `sips` (`make_display` in server.py, returned as `mid`); only where
-sips is missing does `processFile` upload a JPEG copy (`/api/upload?size=m`); `scripts/make_display.py` (macOS `sips`) fills in older photos — run it if a photo has no `mid`.
-Deploys run `scripts/prune_unused.py` so uploads no album references aren't published (GitHub Pages limit is 1 GB).
+sips is missing does `processFile` upload a JPEG copy (`/api/upload?size=m`); `photo/scripts/make_display.py` (macOS `sips`) fills in older photos — run it if a photo has no `mid`.
+Deploys run `photo/scripts/prune_unused.py` so uploads no album references aren't published (GitHub Pages limit is 1 GB).
 
 Images are resized **in the browser** (`admin.js → processFile`, max edge 5120px, thumb 640px; the AVIF display copy is made by the server) because the
 server has no image library.
 
-## Front-end map (`public/js/site.js`)
+## Front-end map (`public/photo/js/site.js`)
 
 - **Routes**: `/photo` home (`.threshold` → paper `.intro` with statement + album index → one `.panel.proj` per project →
   paper footer); `/photo/<slug>` project (cover panel → paper `.preface` → photos → `.next` block). `render()` swaps `#view` with a dissolve.
@@ -298,7 +320,7 @@ server has no image library.
 - **彩云之南** (project-vpo0) is the showcase for the indigo theme: chapters, handscroll, mist, dawn. Its pre-redesign
   content is in `.backups/content-before-yunnan-redesign.json`.
 - **Yunnan** (`#/p/yunnan`, id `mwmd69nuoum0t`) is a separate project from 彩云之南. Its `theme: "yunnan"`
-  uses `yunnanHTML` in `site.js` and scoped `public/css/yunnan.css`: five English chapters, paper/indigo spreads,
+  uses `yunnanHTML` in `site.js` and scoped `public/photo/css/yunnan.css`: five English chapters, paper/indigo spreads,
   original-photo handscroll, scroll-lit mountain and a fixed chapter guide. Chapter text (`style: "chapter"`),
   captions, photos and stacks are ordinary backstage modules. The guide derives from these chapters; no new
   content fields. All 51 original photos are retained (five river photos are layers in a scroll stack).
@@ -308,7 +330,7 @@ server has no image library.
   midnight blue. `ynDyeHTML` adds stitched resist-dye rings/petal knots to the old-town opening and interlude;
   patterns stay on the page around the photographs. The chapter guide follows the existing auto-hiding chrome.
 
-## Admin map (`admin/admin.js`)
+## Admin map (`photo/admin/admin.js`)
 
 Content cards and stack layers are reordered with a pointer-based sortable (press anywhere that isn't an input,
 drag; others slide aside via FLIP; the dragged card is moved to `<body>` while lifted because `.cardbox` has a
@@ -369,7 +391,7 @@ domain). Keep these.
 
 - **AVIF display copies must have even width and height.** Chrome cannot decode sips' AVIFs with an odd side (2560×1707):
   the image stays blank and `onerror` never fires, so there is no fallback. `make_display` (server.py) and
-  `scripts/make_display.py` now size to even numbers; `python3 scripts/make_display.py --fix-odd` remakes old odd ones.
+  `photo/scripts/make_display.py` now size to even numbers; `python3 photo/scripts/make_display.py --fix-odd` remakes old odd ones.
 - **徽州 (zen)**: `huizhouChapterHTML` — ghost characters, one ink ridge line, ink-drop bloom, tiny seal; photos bloom in through a
   growing radial mask (`--bloom`) and gain colour; centred verses are vertical; `Lantern` glow on dark tones. **北京 (zen)**:
   `beijingChapterHTML` — central axis hairline, title split across it, seal on the line; singles centred; `.bj-ruler` counts
@@ -383,4 +405,4 @@ domain). Keep these.
   `translate` property (`transform` on cards is used by hover).
 - Changing a project's `slug` changes its URL (`/photo/<slug>`); keep the old one working via `OLD_SLUGS` in site.js.
 - When adding content fields: update the schema above, `admin.js` (form), `site.js` (template) and
-  `scripts/make_demo.py`.
+  `photo/scripts/make_demo.py`.

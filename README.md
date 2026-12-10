@@ -1,11 +1,16 @@
-# 摄影网站 · 使用说明
+# dewentao.com · 使用说明
+
+网站分成几个版块：**摄影 /photo**（`public/photo/`，后台和工具在 `photo/`）、**3D /3d**（`public/3d/`，工作文件在 `3d/`，正在开始做）。
+下面是摄影版块的说明。
+
+## 摄影网站
 
 一个 Liquid Glass 风格的全屏摄影网站 + 一个给你自己用的后台。
 不需要安装任何东西（用 Mac 自带的 Python）。
 
 | 网站 | 后台 |
 |---|---|
-| ![首页](docs/01-top-page.jpg) | ![后台](docs/05-admin-top-page.jpg) |
+| ![首页](photo/docs/01-top-page.jpg) | ![后台](photo/docs/05-admin-top-page.jpg) |
 
 ---
 
@@ -15,7 +20,7 @@
    （第一次如果提示无法打开：右键 → 打开。）
 2. 浏览器会自动打开后台：<http://localhost:4173/admin>
 3. **第一次**会让你创建一个后台密码，之后用它登录。
-4. 网站预览：<http://localhost:4173>
+4. 网站预览：<http://localhost:4173/photo>（3D 版块：<http://localhost:4173/3d>）
 5. 用完后关掉那个终端窗口即可。
 
 > 也可以在终端里运行：`python3 server.py`
@@ -28,7 +33,7 @@
 
 ### 常驻页面 Top page —— 网站最上面的第一屏
 
-![常驻页面设置](docs/05-admin-top-page.jpg)
+![常驻页面设置](photo/docs/05-admin-top-page.jpg)
 
 - **推荐一个项目**：选一个项目，第一屏就显示它的封面并链接过去。标题/正文留空 = 自动用项目的。
 - **自定义内容**：自己写标题、正文、按钮、上传背景图 —— 用来发公告、展览信息、任何 mention。
@@ -37,7 +42,7 @@
 
 ### 项目 Projects
 
-![项目编辑](docs/06-admin-project.jpg)
+![项目编辑](photo/docs/06-admin-project.jpg)
 
 | 我想… | 怎么做 |
 |---|---|
@@ -65,7 +70,7 @@
 | 说明文字写两行 | 第一行中文、第二行英文，网站上会排成一大一小两行 |
 
 照片上传时会自动压缩到最长边 5120px，原图不会被修改。网页上显示的是另外生成的 2560px **AVIF** 版本（适配 2K 屏幕，平均约 0.3 MB，加载快、滑动流畅），点开放大镜时才加载 5120px 的大图。不支持 AVIF 的旧浏览器（iOS 16.4 以前）会自动改用原图。
-如果某张旧照片还没有 AVIF 版本，在终端里运行一次 `python3 scripts/make_display.py` 即可。
+如果某张旧照片还没有 AVIF 版本，在终端里运行一次 `python3 photo/scripts/make_display.py` 即可。
 视频不会被压缩：超过 95 MB 请先用 HandBrake 或 iMovie 导出 1080p（GitHub 不接受超过 100 MB 的文件）。
 iPhone 拍的 HEVC 视频在部分浏览器里放不了，建议导出为 H.264（"兼容性最佳"）。
 iPhone 的 HEIC 格式请先导出成 JPG。
@@ -112,8 +117,8 @@ iPhone 的 HEIC 格式请先导出成 JPG。
 
 | | |
 |---|---|
-| ![作品集](docs/02-gallery.jpg) 向下滚动进入 Gallery，每个项目一整屏 | ![项目页](docs/03-project.jpg) 项目内：全屏照片，竖图自动并排，左下角是说明 |
-| ![下一个项目](docs/04-next-project.jpg) 滚到底继续滚 → 圆环蓄力 → 进入下一个项目 | 顶部玻璃导航条可随时切换项目 |
+| ![作品集](photo/docs/02-gallery.jpg) 向下滚动进入 Gallery，每个项目一整屏 | ![项目页](photo/docs/03-project.jpg) 项目内：全屏照片，竖图自动并排，左下角是说明 |
+| ![下一个项目](photo/docs/04-next-project.jpg) 滚到底继续滚 → 圆环蓄力 → 进入下一个项目 | 顶部玻璃导航条可随时切换项目 |
 
 ---
 
@@ -121,13 +126,13 @@ iPhone 的 HEIC 格式请先导出成 JPG。
 
 - **忘记后台密码**：删除项目文件夹里的隐藏文件 `.admin.json`（Finder 按 `⌘⇧.` 显示隐藏文件），再打开后台重新创建。
 - **后台提示「内容已在别处更新」**：说明这个后台页面打开之后，内容在别的标签页或设备上改过。为了不把新内容盖掉，这次修改没有保存。点「确定」重新载入后再改。尽量只开一个后台标签页。
-- **改错了想恢复**：每次保存前都会备份到隐藏文件夹 `.backups/`，把其中一个文件复制回 `public/data/content.json`。
+- **改错了想恢复**：每次保存前都会备份到隐藏文件夹 `.backups/`，把其中一个文件复制回 `public/photo/data/content.json`。
 - **线上没更新**：确认 GitHub Desktop 里已经 Push；到仓库的 `Actions` 页看部署是否完成；浏览器强制刷新（`⌘⇧R`）。
 - **玻璃的折射效果**：Chrome / Edge / Arc 有完整的边缘折射；Safari / Firefox 显示为磨砂玻璃（浏览器限制）。
-- **想换回旧版外观（v1，全黑、每张照片全屏）**：旧版保存在 `versions/v1-liquid-glass/`，恢复方法见里面的 `README.md`。
+- **想换回旧版外观（v1，全黑、每张照片全屏）**：旧版保存在 `photo/versions/v1-liquid-glass/`，恢复方法见里面的 `README.md`。
   截图（本页的图片）是 v1 时拍的，现在的版本多了白色留白页面和衬线字体。
 - **不允许 AI 训练**：网页里加了 `noai` 标记和 `robots.txt`，告诉 AI 公司的爬虫不要抓取。这是"声明"，守规矩的公司会遵守，但没法强制。`robots.txt` 要等网站有自己的域名（GitHub Pages 的 Custom domain）后才生效。
 - **手机版**：竖屏时所有左右并排的版式都会变成上下排列；横图在手机上完整显示（不裁切）；顶部只保留网站名（点它回首页，首页有全部合集列表）。
-- **滚动手感**：鼠标滚轮 / 触控板滚动带缓动（滑一下，页面会顺滑地停下）。觉得太"飘"或太"硬"，改 `public/js/site.js` 里的 `SMOOTH`（越大越跟手，0 = 关闭）。
+- **滚动手感**：鼠标滚轮 / 触控板滚动带缓动（滑一下，页面会顺滑地停下）。觉得太"飘"或太"硬"，改 `public/photo/js/site.js` 里的 `SMOOTH`（越大越跟手，0 = 关闭）。
 
 文件结构和技术细节见 [AGENTS.md](AGENTS.md)。

@@ -2,14 +2,14 @@
 """Project ledger: who last changed each album (agent or user) and whether the backstage has moved on since.
 
 The ledger is a table in AGENTS.md between <!-- ledger:start --> and <!-- ledger:end -->. Each row holds a short
-fingerprint ("sig") of the album as it was when the row was written. Comparing it with public/data/content.json
+fingerprint ("sig") of the album as it was when the row was written. Comparing it with public/photo/data/content.json
 tells an agent which albums are NEW (not in the ledger), CHANGED (the owner edited them in the backstage since),
 REMOVED, or unchanged.
 
-    python3 scripts/ledger.py                         # check: list new / changed / removed albums
-    python3 scripts/ledger.py --record agent "note" <id|slug|title> ...   # after an agent pass: new sig, version + 1
-    python3 scripts/ledger.py --record user  "note" <id|slug|title> ...   # owner's edit acknowledged, nothing laid out
-    python3 scripts/ledger.py --record agent "note" all                   # every album
+    python3 photo/scripts/ledger.py                         # check: list new / changed / removed albums
+    python3 photo/scripts/ledger.py --record agent "note" <id|slug|title> ...   # after an agent pass: new sig, version + 1
+    python3 photo/scripts/ledger.py --record user  "note" <id|slug|title> ...   # owner's edit acknowledged, nothing laid out
+    python3 photo/scripts/ledger.py --record agent "note" all                   # every album
 
 Python 3.8+, standard library only.
 """
@@ -20,8 +20,8 @@ import os
 import re
 import sys
 
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-CONTENT = os.path.join(ROOT, 'public', 'data', 'content.json')
+ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))   # repo root (this file: photo/scripts/)
+CONTENT = os.path.join(ROOT, 'public', 'photo', 'data', 'content.json')
 AGENTS = os.path.join(ROOT, 'AGENTS.md')
 START, END = '<!-- ledger:start -->', '<!-- ledger:end -->'
 HEAD = ('| Album | id | Style | Items | Sig | Ver | Last change | Notes |\n'

@@ -1,4 +1,4 @@
-# Publishes the ./public folder to GitHub Pages on every push to main.
+# Publishes the ./public folder (the whole of dewentao.com: /photo, /3d, …) to GitHub Pages on every push to main.
 name: Deploy site
 on:
   push:
@@ -21,9 +21,9 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/configure-pages@v5
       # photos removed in the backstage stay on disk; leave them out of the published copy (1 GB limit)
-      - run: python3 scripts/prune_unused.py public
+      - run: python3 photo/scripts/prune_unused.py public/photo
       # a real page for /photo and /photo/<album> (title + preview image for link previews), sitemap, 404 fallback
-      - run: python3 scripts/build_pages.py public
+      - run: python3 photo/scripts/build_pages.py public
       - uses: actions/upload-pages-artifact@v3
         with:
           path: public

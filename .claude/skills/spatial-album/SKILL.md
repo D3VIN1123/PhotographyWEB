@@ -38,9 +38,9 @@ captions, verify on desktop + phone). This skill adds what is specific to 时空
 
 ## Before you start: the ledger
 
-Run `python3 scripts/ledger.py` (see "Project ledger" in AGENTS.md). NEW albums get this style; CHANGED albums: ask the
+Run `python3 photo/scripts/ledger.py` (see "Project ledger" in AGENTS.md). NEW albums get this style; CHANGED albums: ask the
 owner whether to blend as always — unless they said "added photo(s)", which means blend into the album's existing
-style. Afterwards `python3 scripts/ledger.py --record agent "<what you did>" <album>`.
+style. Afterwards `python3 photo/scripts/ledger.py --record agent "<what you did>" <album>`.
 
 ## Blending added photos ("added photo")
 
@@ -51,9 +51,9 @@ on one side of the page.
 
 ## Adding a new place
 
-1. **Look** at every thumbnail (`public/uploads/<id>_s.jpg`), inventory them, spot duplicate exports (keep one in the
+1. **Look** at every thumbnail (`public/photo/uploads/<id>_s.jpg`), inventory them, spot duplicate exports (keep one in the
    list, keep the file, tell the owner), group into chapters, find the place's signature textile / pattern.
-2. **Code** (`public/js/site.js`):
+2. **Code** (`public/photo/js/site.js`):
    - 4–6 tones in `TONES` (`{ bg, hi, lo, ink, ac, pat: 0 }`), prefix them per place (`xj…`, `fj…`, `al…`).
    - `BASE_TONE[theme]` = the first tone.
    - A strip function returning `<svg class="xj-strip …" viewBox="0 0 36 640" preserveAspectRatio="xMidYMin slice">`
@@ -66,9 +66,9 @@ on one side of the page.
      `ring`, `flower`, `star`) and their label in `SKETCH_NAMES` in admin.js. Draw what is in the photos; check them all on
      one sheet before shipping.
    - A new air kind only if the place needs one: add it to `XJ_AIR`, its spawn edge, size, colour (`C`), motion, draw.
-3. **CSS** (`public/css/spatial.css`): a `body[data-theme="<theme>"]` block with the first tone's vars, and
+3. **CSS** (`public/photo/css/spatial.css`): a `body[data-theme="<theme>"]` block with the first tone's vars, and
    `.plate-big.cjk.t-<theme>` (the cover title's colour, taken from the place).
-4. **Backstage** (`admin/admin.js`): theme `<option>` labelled `时空集 · <place>`, the theme in the tone-select list, its
+4. **Backstage** (`photo/admin/admin.js`): theme `<option>` labelled `时空集 · <place>`, the theme in the tone-select list, its
    tones in `TONES`; new air kinds in the chapter Ornament select.
 5. **Content**: a Python script (back up `content.json` to `.backups/` first, check the file did not change meanwhile,
    write atomically) that sets `theme`, `place` (big Chinese word), `placeEn`, `coords` (only if sure), `description`

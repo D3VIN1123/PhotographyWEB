@@ -6,8 +6,8 @@ uploaded before that existed (or still have an older JPEG copy), and records the
 (hero: "imageMid"). Old <id>_m.jpg copies that nothing uses any more are deleted afterwards.
 Uses macOS's built-in `sips`, so it needs no installs. Safe to run again: existing copies are reused.
 
-    python3 scripts/make_display.py            # all projects
-    python3 scripts/make_display.py --dry-run  # only list what would be made
+    python3 photo/scripts/make_display.py            # all projects
+    python3 photo/scripts/make_display.py --dry-run  # only list what would be made
 """
 import json
 import os
@@ -15,8 +15,8 @@ import subprocess
 import sys
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent.parent
-CONTENT = Path(os.environ.get("CONTENT_DIR") or ROOT / "public")
+ROOT = Path(__file__).resolve().parents[2]   # repo root (this file: photo/scripts/)
+CONTENT = Path(os.environ.get("CONTENT_DIR") or ROOT / "public" / "photo")
 DATA = CONTENT / "data" / "content.json"
 EDGE = 2560      # sharp on 2K (2560×1440) screens
 QUALITY = 60     # AVIF 60 looks the same as JPEG 82 at about 40 % of the size

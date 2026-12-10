@@ -2,56 +2,23 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<!-- pages live at /photo and /photo/<album>; every relative URL (css/, js/, data/, uploads/) starts from the site root -->
-<base href="/">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#ebe8e1">
-<title>Photography</title>
-<!-- the owner does not allow these photographs to be used to train AI: "noai" / "noimageai" are read by some
-     crawlers and tools; tdm-reservation is the EU text-and-data-mining opt-out (TDMRep). See also robots.txt. -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dewen Tao</title>
+<!-- no AI training on this site's work (see robots.txt) -->
 <meta name="robots" content="noai, noimageai">
 <meta name="tdm-reservation" content="1">
 <link rel="icon" href="data:,">
-<link rel="stylesheet" href="css/site.css">
-<link rel="stylesheet" href="css/yunnan.css">
-<link rel="stylesheet" href="css/paris.css">
-<link rel="stylesheet" href="css/huizhou.css">
-<link rel="stylesheet" href="css/beijing.css">
-<link rel="stylesheet" href="css/caiyun.css">
-<link rel="stylesheet" href="css/spatial.css">
-<link rel="stylesheet" href="css/seamless.css">
-<link rel="stylesheet" href="css/home-gallery.css">
-<link rel="stylesheet" href="css/mobile.css">
-<link rel="stylesheet" href="css/loader.css">
+<!-- dewentao.com itself: for now it forwards to the photography section. Old photo links (/#/p/<album>) keep
+     working. Later this can become a hub page for /photo, /3d, … -->
+<script>
+  (function () {
+    var m = location.hash.match(/^#\/p\/(.+)$/);
+    location.replace(m ? '/photo/' + m[1] : '/photo');
+  })();
+</script>
+<meta http-equiv="refresh" content="0; url=/photo">
 </head>
-<body>
-<div class="loader" id="loader" aria-hidden="true">
-  <div class="ld-bg"></div>
-  <canvas class="ld-cv"></canvas>
-  <div class="ld-ui">
-    <div class="ld-top">A photographic record</div>
-    <div class="ld-name"></div>
-    <div class="ld-bar"><i></i></div>
-    <div class="ld-row"><span><em>▸</em> <b class="ld-pct">000</b> / 100</span><span>Entering the room</span></div>
-  </div>
-</div>
-<script src="js/loader.js"></script>
-<header class="nav" id="nav">
-  <a class="brand" id="brand" href="/photo"></a>
-  <div class="nav-where" id="where" aria-live="polite"></div>
-  <button class="nav-menu" id="menu-btn" type="button" aria-expanded="false" aria-controls="menu"><span>Albums</span><i></i></button>
-</header>
-<div class="menu" id="menu" hidden></div>
-
-<main id="view"></main>
-
-<aside class="hud" id="hud" aria-live="polite">
-  <span class="hud-count" id="hud-count"></span>
-  <span class="hud-cap" id="hud-cap"></span>
-</aside>
-
-<noscript><p style="padding:40px;color:#fff">This site needs JavaScript.</p></noscript>
-<script src="js/home-gallery.js"></script>
-<script src="js/site.js"></script>
+<body style="background:#ebe8e1;color:#1d1c19;font:16px/1.5 Georgia,serif;margin:0;display:grid;place-items:center;min-height:100vh">
+  <p><a href="/photo" style="color:inherit">Dewen Tao — Photography</a></p>
 </body>
 </html>

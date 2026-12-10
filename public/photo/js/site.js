@@ -2729,7 +2729,8 @@
       return;
     }
     content.site = content.site || {}; content.hero = content.hero || {};
-    projects = (content.projects || []).filter(p => p.published !== false && p.slug);
+    projects = (content.projects || []).filter(p => p && p.published !== false && p.slug);
+    projects.forEach(p => { p.photos = (p.photos || []).filter(Boolean); });   // an empty slot in a photo list must never stop the site
     buildNav();
     fixAddress();
     await render();

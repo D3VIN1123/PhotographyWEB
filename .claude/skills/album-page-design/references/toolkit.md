@@ -1,4 +1,4 @@
-# Toolkit — what already exists (public/js/site.js, public/css/*.css, admin/admin.js)
+# Toolkit — what already exists (public/photo/js/site.js, public/photo/css/*.css, photo/admin/admin.js)
 
 ## Contents
 1. Page styles (themes) and tones
@@ -44,7 +44,7 @@ mist (drifting fog), dawn (pinned; scroll raises the sun), sparkle (twinkles, on
 thumbnail), embers (sparks rising, CSS), fireworks (canvas bursts while visible + embers).
 
 ## 6. New page style — checklist
-1. `public/css/<theme>.css`: vars (`--cloth…`, fonts), `.paper` texture, cover/preface/verse typography,
+1. `public/photo/css/<theme>.css`: vars (`--cloth…`, fonts), `.paper` texture, cover/preface/verse typography,
    chapter classes, `@media (max-width: 760px)` and reduced-motion rules. Link it in `index.html` before `mobile.css`.
 2. site.js: tones in `TONES` (Object.assign), `BASE_TONE[theme]`, chapter template + dispatch line, add theme to
    `DRAW_THEMES` if it uses drawings, any new SCENES / DOODLES / fx (+ `fxIn`, setup in `setupView`).

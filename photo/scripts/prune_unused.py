@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Deploy-time only: drop files in public/uploads that content.json doesn't mention, so the
+"""Deploy-time only: drop files in public/photo/uploads that content.json doesn't mention, so the
 published site stays under GitHub Pages' 1 GB limit. Run by .github/workflows/pages.yml on GitHub's
 machine, on its own copy — it refuses to run on your computer unless you pass --yes.
 """
@@ -8,7 +8,7 @@ import os
 import sys
 from pathlib import Path
 
-root = Path(sys.argv[1] if len(sys.argv) > 1 and not sys.argv[1].startswith("-") else "public")
+root = Path(sys.argv[1] if len(sys.argv) > 1 and not sys.argv[1].startswith("-") else "public/photo")   # the photography section
 if os.environ.get("GITHUB_ACTIONS") != "true" and "--yes" not in sys.argv:
     sys.exit("This deletes unused uploads. It is meant for the deploy; pass --yes to run it here anyway.")
 

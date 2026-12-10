@@ -1,5 +1,5 @@
 /* ============================================================
-   Backstage (admin) — edits public/data/content.json through server.py
+   Backstage (admin) — edits public/photo/data/content.json through server.py
    One document (`doc`) is held in memory; every change autosaves it.
    Inputs use data-bind="path.to.field"; buttons use data-act="name".
    ============================================================ */
@@ -8,7 +8,7 @@
   const app = document.getElementById('app'), toastEl = document.getElementById('toast');
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
-  const url = src => !src ? '' : /^https?:/i.test(src) ? src : '/' + String(src).replace(/^\//, '');
+  const url = src => !src ? '' : /^https?:/i.test(src) ? src : '/photo/' + String(src).replace(/^\//, '');   // uploads live under /photo/
   const MAX_EDGE = 5120;   // longest side of published photos, px
   const THUMB_EDGE = 640;
   const MID_EDGE = 2560;    // display copy the website shows; the server makes it as AVIF (<id>_m.avif) — this JPEG one is only

@@ -2,16 +2,16 @@
 """
 Photography site server — zero dependencies (Python 3.8+ standard library only).
 
-  python3 server.py            → site at http://localhost:4173  ·  admin at /admin
+  python3 server.py            → site at http://localhost:4173/photo  ·  admin at /admin
 
-Serves the static public site from ./public, the admin UI from ./admin,
+Serves the static public site from ./public (photography in ./public/photo), the admin UI from ./photo/admin,
 and a small JSON API the admin uses to edit content + upload images.
 
 Environment variables (all optional):
   PORT            port to listen on (default 4173)
   HOST            interface to bind (default 127.0.0.1; use 0.0.0.0 on a server)
   ADMIN_PASSWORD  admin password (overrides the one created in the browser)
-  CONTENT_DIR     folder holding data/content.json and uploads/ (default ./public)
+  CONTENT_DIR     folder holding data/content.json and uploads/ (default ./public/photo)
 """
 import hashlib
 import hmac
@@ -31,8 +31,9 @@ from urllib.parse import parse_qs, unquote, urlparse
 
 ROOT = Path(__file__).resolve().parent
 PUBLIC = ROOT / "public"
-ADMIN = ROOT / "admin"
-CONTENT = Path(os.environ.get("CONTENT_DIR") or PUBLIC).resolve()
+PHOTO = PUBLIC / "photo"   # the photography section: index.html, css, js, data, uploads
+ADMIN = ROOT / "photo" / "admin"
+CONTENT = Path(os.environ.get("CONTENT_DIR") or PHOTO).resolve()
 DATA_FILE = CONTENT / "data" / "content.json"
 UPLOADS = CONTENT / "uploads"
 BACKUPS = ROOT / ".backups"
@@ -172,7 +173,7 @@ def safe_join(base, rel):
 
 
 class Handler(BaseHTTPRequestHandler):
-    server_version = "PhotoSite/1.0"
+    server_version = "DewentaoSite/1.0"
     protocol_version = "HTTP/1.1"
 
     def log_message(self, fmt, *args):
@@ -324,10 +325,12 @@ class Handler(BaseHTTPRequestHandler):
             return self.redirect("/admin/")
         if path.startswith("/admin/"):
             target = safe_join(ADMIN, path[len("/admin/"):])
-        elif path.startswith("/data/") or path.startswith("/uploads/"):
-            target = safe_join(CONTENT, path)
+        elif path.startswith("/photo/data/") or path.startswith("/photo/uploads/"):
+            target = safe_join(CONTENT, path[len("/photo"):])
         elif path == "/photo" or path.startswith("/photo/"):
-            target = PUBLIC / "index.html"   # album addresses: the single-page site routes them
+            target = safe_join(PHOTO, path[len("/photo/"):]) if path.startswith("/photo/") else None
+            if target is None or not target.is_file():
+                target = PHOTO / "index.html"   # album addresses: the single-page site routes them
         else:
             target = safe_join(PUBLIC, path)
         if target is None or any(p.startswith(".") for p in Path(path).parts if p != "/"):
@@ -476,8 +479,9 @@ def main():
     httpd = ThreadingHTTPServer((HOST, PORT), Handler)
     httpd.daemon_threads = True
     shown = "localhost" if HOST in ("127.0.0.1", "0.0.0.0") else HOST
-    print("\n  Site   →  http://%s:%d" % (shown, PORT))
-    print("  Admin  →  http://%s:%d/admin\n" % (shown, PORT))
+    print("\n  Photo  →  http://%s:%d/photo" % (shown, PORT))
+    print("  3D     →  http://%s:%d/3d" % (shown, PORT))
+    print("  Admin  →  http://%s:%d/admin   (photography backstage)\n" % (shown, PORT))
     if needs_setup():
         print("  First run: open the Admin link to create your password.\n")
     print("  Press Ctrl+C to stop.\n")
