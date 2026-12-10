@@ -171,7 +171,7 @@
       if (first) fill(); else { word.classList.add('swap'); swapT = setTimeout(fill, 380); }
       count.textContent = `${pad2(projects.indexOf(s.p) + 1)} / ${pad2(projects.length)}`;
       coords.textContent = pl.coords;
-      plateEl.innerHTML = plate(s.p, { btn: 'Open album' });
+      plateEl.innerHTML = plate(s.p, {});
     }
     // scroll position → how far the circle has opened (0 … 1); the nav reads dark ink while it is paper
     function scroll(vh) {
@@ -239,7 +239,7 @@
       html += `
     <a class="panel proj grow" id="proj-${esc(p.slug)}" href="/photo/${esc(p.slug)}" data-plx="8">
       <div class="bg">${img(coverOf(p))}</div><div class="shade"></div>
-      ${plate(p, { btn: 'Open album' })}
+      ${plate(p, {})}
     </a>`;
     });
     const links = [];
@@ -285,7 +285,8 @@
         }
         if (j - i >= 2) { out.push({ type: 'screen', items: photos.slice(i, j), from: num[i], chap }); i = j - 1; alt = 0; continue; }
       }
-      if (p.fx === 'dawn') { out.push({ type: 'dawn', items: [p], from: num[i] }); alt = 0; continue; }
+      if (isPano(p)) { out.push({ type: 'pano', items: [p], from: num[i] }); alt = 1; continue; }
+      if (p.fx === 'dawn') { out.push({ type: 'dawn', items: [p], from: num[i], chap }); alt = 0; continue; }
       if (lay === 'wide') { out.push({ type: 'wide', items: [p], from: num[i] }); alt = 1; continue; }
       if (lay === 'pair' && photos[i + 1] && kindOf(photos[i + 1]) === 'image' && photos[i + 1].src) {   // "pair with the next photo"
         out.push({ type: 'pair', items: [p, photos[i + 1]], from: num[i] }); i++; alt = 0; continue;
@@ -388,15 +389,54 @@
 
   // "Dawn" effect (日照金山): the frame is pinned and scrolling brings the sun up — the photo goes
   // from cold pre-dawn blue to its full colour, with a warm glow where the light lands (focus point).
-  function dawnHTML(x, i, total) {
+  // Dec 2026: the title is set like a poster once the sun is up — the Chinese line huge, vertical, in heavy Song with
+  // the gold fade, each character arriving with the light; the English line large in italic beside the frame number
+  // and the chapter (bottom left), a mono line of English up the side of the big characters.
+  function dawnHTML(x, i, total, chap) {
     const f = x.focus || [50, 40], C = String(x.caption || '').split(/\n+/).map(t => t.trim()).filter(Boolean);
+    const zh = C.find(isCJK) || '', en = C.filter(t => !isCJK(t)).join(' ');
+    const ct = chap && chap.title ? String(chap.title).split(/\n+/)[0].trim() : '', ck = chap && chap.kicker ? chap.kicker : '';
+    const big = zh || C[0] || '';
     return `
     <section class="dawn" data-count="${pad2(i + 1)}" data-total="${pad2(total)}">
       <div class="stick">
         <div class="bg">${img(x)}</div>
         <div class="dawn-cold"></div><div class="dawn-glow" style="--gx:${+f[0] || 50}%;--gy:${+f[1] || 40}%"></div>
         <div class="dawn-hint">向下滚动，等太阳出来<span>Keep scrolling for the sun</span></div>
-        ${C.length ? `<div class="dawn-title"><span class="c1">${esc(C[0])}</span>${C[1] ? `<span class="c2">${esc(C.slice(1).join(' '))}</span>` : ''}</div>` : ''}
+        ${big ? `<div class="dawn-poster" aria-label="${esc(C.join(' · '))}">
+          <h3 class="dp-zh${isCJK(big) ? '' : ' latin'}">${Array.from(big).map((c, k) => `<span style="--k:${k}">${esc(c)}</span>`).join('')}</h3>
+          ${en && zh ? `<div class="dp-side"><i></i><span>${esc(en)}</span></div>` : ''}
+          <div class="dp-foot">
+            <div class="dp-meta"><span>N° ${pad2(i + 1)} / ${pad2(total)}</span>${ct ? `<i></i><span class="${isCJK(ct) ? 'cjk' : ''}">${esc(ct)}</span>` : ''}${ck ? `<span>${esc(ck)}</span>` : ''}</div>
+            ${en && zh ? `<div class="dp-en">${esc(en)}</div>` : ''}
+          </div>
+        </div>` : ''}
+      </div>
+    </section>`;
+  }
+
+  // Panorama (Dec 2026, after a reference video from the owner): a very wide photograph (2.2 : 1 or wider) grows from a
+  // strip into a pinned band as tall as most of the screen, then scrolling pans along it from left to right; at the
+  // end it settles back to the whole photograph, screen-wide. Under it a mono bar: caption, place, a small map of the
+  // whole photo with the visible part boxed, and the ratio. Driven by `panos` in frame (sizePanos for the heights).
+  const PANO_AR = 2.5;
+  const isPano = p => p && kindOf(p) === 'image' && p.src && p.pano !== false && !p.fx && ['auto', 'fill', 'wide'].includes(p.layout || 'auto') && (+p.w || 3) / (+p.h || 2) >= PANO_AR;
+  function panoHTML(x, i, total, pl) {
+    const ar = (+x.w || 3) / (+x.h || 1), C = String(x.caption || '').split(/\n+/).map(t => t.trim()).filter(Boolean);
+    const zh = C.find(isCJK) || '', en = C.filter(t => !isCJK(t)).join(' ');
+    const place = [isCJK(pl.big) ? pl.big : '', pl.en].filter(Boolean).join(' · ');
+    return `
+    <section class="paper pano" style="--ar:${ar.toFixed(3)}">
+      <div class="stick"><div class="pano-dark" aria-hidden="true"></div>
+        <div class="pano-img">${img(x)}</div>
+        <div class="pano-bar">
+          <span class="pb-n">${pad2(i + 1)} / ${pad2(total)}</span>
+          ${zh ? `<b class="pb-zh">${esc(zh)}</b>` : ''}${en ? `<span class="pb-en">${esc(en)}</span>` : ''}
+          <span class="pb-gap"></span>
+          ${place ? `<span class="pb-pl">${esc(place)}</span>` : ''}
+          <span class="pb-map" aria-hidden="true"><img src="${esc(x.thumb || x.mid || x.src)}" alt="" loading="lazy" decoding="async"><i></i></span>
+          <span class="pb-ar">${ar.toFixed(2)} : 1 · Panorama</span>
+        </div>
       </div>
     </section>`;
   }
@@ -1485,7 +1525,7 @@
     let html = `
     <section class="panel cover grow" data-plx="8">
       <div class="bg">${img(coverOf(p), '', true)}</div><div class="shade"></div>
-      ${plate(p, { h: 'h1', btn: 'View full frame', zoom: true })}
+      ${plate(p, { h: 'h1' })}
       ${total ? '<div class="scroll-hint"><i></i></div>' : ''}
     </section>`;
     if (pageTheme === 'beijing') html += `<div class="bj-ruler is-hidden" aria-hidden="true"><span class="bj-r-top">永定门<em>Yongdingmen</em></span><span class="bj-r-bar"><i></i></span><span class="bj-r-km">0.0 km</span><span class="bj-r-bot">钟鼓楼<em>Bell &amp; Drum Towers</em></span></div>`;
@@ -1498,14 +1538,17 @@
     }
     let pairs = 0, singles = 0, chapters = 0, pps = 0;
     for (const s of layoutShots(photos, { screens: true })) {
-      if (s.type === 'wide') {   // whole photo, as wide as the screen; its height follows the photo
+      const x0 = s.items[0];
+      if (s.type === 'pano') {
+        html += panoHTML(x0, s.from, total, pl);
+      } else if (s.type === 'wide') {   // whole photo, as wide as the screen; its height follows the photo
         const x = s.items[0];
         html += `<section class="panel shot wide" style="aspect-ratio:${+x.w || 3}/${+x.h || 2}" data-count="${pad2(s.from + 1)}" data-total="${pad2(total)}" data-cap="${esc(x.caption || '')}"><div class="bg">${img(x)}${fxIn(x)}</div></section>`;
       } else if (s.type === 'full') {
         const x = s.items[0];
         html += `<section class="panel shot grow" data-plx="5" style="--ar:${+x.w || 3}/${+x.h || 2}" data-count="${pad2(s.from + 1)}" data-total="${pad2(total)}" data-cap="${esc(x.caption || '')}"><div class="bg">${img(x)}${fxIn(x)}</div></section>`;
       } else if (s.type === 'dawn') {
-        html += dawnHTML(s.items[0], s.from, total);
+        html += dawnHTML(s.items[0], s.from, total, s.chap);
       } else if (s.type === 'pair') {
         const [a, b] = s.items, kind = isPortrait(a) && isPortrait(b) ? 'pp' : isPortrait(a) ? 'pl' : isPortrait(b) ? 'lp' : (pairs % 2 ? 'sl' : 'ls');
         pairs++;
@@ -1590,7 +1633,7 @@
   // ---------- router ----------
   let route = { type: 'home' }, prevRoute = null;
   let instant = false, homeTop = false, rendering = false;
-  let stacks = [], mediaIO = null, dawns = [], rolls = [];
+  let stacks = [], mediaIO = null, dawns = [], rolls = [], panos = [];
   let panels = [], papers = [], wordSets = [], swaps = [], onLight = false, nextEl = null, revealIO = null;
   let toneMarks = [], toneKey = '', toneDark = false;
   let ynChapters = [], ynGuide = null, ynActive = -1, bjRuler = null;
@@ -1687,6 +1730,7 @@
     papers = document.body.classList.contains('theme-dark') ? [] : $$('.paper, [data-onlight]', view).filter(el => !el.closest('.yn-dark') && !el.classList.contains('yn-photo-page'));   // dark sections and photographs keep the light nav
     dawns = $$('.dawn', view).map(el => ({ el, sun: -1 }));
     rolls = $$('.roll', view).map(el => ({ el, track: $('.roll-track', el), items: $$('.roll-item', el), w: 0, p: -1, screen: el.classList.contains('screen') }));
+    panos = $$('.pano', view).map(el => ({ el, dark: $('.pano-dark', el), dk: -1, im: $('.pano-img', el), bar: $('.pano-bar', el), win: $('.pb-map i', el), ar: +getComputedStyle(el).getPropertyValue('--ar') || 3, key: '' }));
     sizeRolls();
     $$('.chapter svg.contour', view).forEach(drawContour);
     $$('.chapter svg.shibori', view).forEach(drawShibori);
@@ -1843,7 +1887,7 @@
     if (moved) {
       lastY = y;
       rc = new Map();
-      for (const list of [panels, wordSets, swaps, dawns, rolls, stacks, toneMarks]) for (const o of list) rect(o.el);
+      for (const list of [panels, wordSets, swaps, dawns, rolls, panos, stacks, toneMarks]) for (const o of list) rect(o.el);
       papers.forEach(rect); (ynChapters || []).forEach(rect); if (nextEl) rect(nextEl);
       let current = null;
       for (const p of panels) {
@@ -1887,7 +1931,7 @@
       }
       // is the nav sitting on paper? then it switches to dark ink
       let light = Threshold.scroll(vh);
-      for (const el of papers) { const r = rect(el); if (r.top <= 42 && r.bottom > 42) { light = true; break; } }
+      for (const el of papers) { const r = rect(el); if (r.top <= 42 && r.bottom > 42) { light = !el._dark; break; } }
       if (toneDark) light = false;
       document.body.classList.toggle('tone-dark', toneDark);
       if (light !== onLight) { onLight = light; document.body.classList.toggle('on-light', light); }
@@ -1919,6 +1963,25 @@
         const p = Math.min(1, Math.max(0, -r.top / Math.max(1, r.height - vh)));
         const k = reduceMotion ? 1 : Math.min(1, Math.max(0, (p - 0.08) / 0.7)), sun = +(k * k * (3 - 2 * k)).toFixed(3);
         if (sun !== d.sun) { d.sun = sun; d.el.style.setProperty('--sun', sun); }
+      }
+      // panorama: grow into the band → pan left to right → settle back to the whole photograph
+      for (const pa of panos) {
+        const r = rect(pa.el); if (r.bottom < -100 || r.top > vh + 100 || !pa.W) continue;
+        const y = Math.min(pa.total, Math.max(0, -r.top)), sm = v => v * v * (3 - 2 * v);
+        let sc, tx, dk;
+        if (pa.still || y >= pa.g1 + pa.pan + pa.s1) { sc = pa.scF; tx = pa.gut; dk = 0; }
+        else if (y < pa.g1) { const k = sm(y / pa.g1); sc = pa.sc0 + (1 - pa.sc0) * k; tx = pa.gut * (1 - k); dk = k; }
+        else if (y < pa.g1 + pa.pan) { sc = 1; tx = -pa.T * sm((y - pa.g1) / Math.max(1, pa.pan)); dk = 1; }
+        else { const k = sm((y - pa.g1 - pa.pan) / pa.s1); sc = 1 + (pa.scF - 1) * k; tx = -pa.T + (pa.T + pa.gut) * k; dk = 1 - k; }
+        dk = +dk.toFixed(3);
+        if (dk !== pa.dk) { pa.dk = dk; pa.dark.style.opacity = dk; pa.el.classList.toggle('dark', dk > 0.5); pa.el._dark = dk > 0.5; }
+        const h = pa.H * sc, ty = pa.still ? pa.top : Math.max(pa.top, (vh - h - pa.barH) / 2);
+        const key = sc.toFixed(4) + '|' + tx.toFixed(1) + '|' + ty.toFixed(1);
+        if (key === pa.key) continue; pa.key = key;
+        pa.im.style.transform = `translate3d(${tx.toFixed(1)}px,${ty.toFixed(1)}px,0) scale(${sc.toFixed(4)})`;
+        pa.bar.style.transform = `translate3d(0,${(ty + h).toFixed(1)}px,0)`;
+        const ww = pa.W * sc, vw = window.innerWidth, a = Math.max(0, -tx) / ww, b = Math.min(1, (vw - tx) / ww);
+        if (pa.win) { pa.win.style.left = (a * 100).toFixed(2) + '%'; pa.win.style.width = (Math.max(0, b - a) * 100).toFixed(2) + '%'; }
       }
       // handscroll: vertical scroll → sideways travel of the strip
       for (const ro of rolls) {
@@ -2107,6 +2170,22 @@
   addEventListener('resize', () => { lastY = -1; sizeRolls(); });
   // a handscroll section is as tall as its strip is wide, so scrolling down unrolls it exactly
   function sizeRolls() {
+    // panoramas: H = the band's height while panning, T = how far it pans; scroll distance = grow + pan + settle
+    const vw = window.innerWidth, vh = window.innerHeight, narrow = vw <= 760;
+    for (const pa of panos) {
+      pa.barH = narrow ? 56 : 64; pa.top = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--nav-h')) || (narrow ? 62 : 76);
+      pa.gut = narrow ? 18 : Math.max(24, Math.min(vw * 0.04, 72));
+      pa.H = Math.round(vh - pa.top - pa.barH);   // the band fills everything between the nav and the bottom bar
+      pa.W = pa.H * pa.ar; pa.T = Math.max(0, pa.W - vw);
+      pa.sc0 = Math.min(1, (vw - pa.gut) / pa.W, 0.86); pa.scF = Math.min(1, (vw - 2 * pa.gut) / pa.W);
+      pa.still = reduceMotion || pa.T < 24;
+      pa.g1 = vh * 0.95; pa.pan = Math.max(vh * 0.8, pa.T * 1.1); pa.s1 = vh * 0.85;
+      pa.total = pa.still ? 0 : pa.g1 + pa.pan + pa.s1 + vh * 0.25;
+      pa.el.classList.toggle('still', pa.still);
+      pa.im.style.width = pa.W.toFixed(1) + 'px'; pa.im.style.height = pa.H + 'px';
+      pa.el.style.height = pa.still ? (pa.H * pa.scF + pa.barH + pa.top * 2) + 'px' : (vh + pa.total) + 'px';
+      pa.key = '';
+    }
     for (const ro of rolls) {
       ro.native = (ro.screen || ro.el.classList.contains('yn-river')) && (reduceMotion || window.innerWidth <= 760);
       if (ro.screen) ro.el.classList.toggle('native', ro.native);   // phones / reduced motion: swipe the row by hand
@@ -2391,7 +2470,7 @@
   // ---------- click any photo to view it full screen ("zoom mode") ----------
   // Framed photos, full-screen photos, the album cover and time stacks. (Home-page panels are links to
   // albums, and videos need their own clicks, so those are left out.)
-  const ZOOMABLE = '.frame.in:not(.media) .clip, .panel.shot:not(.media) .bg, .panel.cover .bg, .dawn .bg';
+  const ZOOMABLE = '.frame.in:not(.media) .clip, .panel.shot:not(.media) .bg, .panel.cover .bg, .dawn .bg, .pano .pano-img';
   // Where the photo sits on the page right now: the whole (uncropped) picture as a uniformly scaled
   // transform, plus a clip-path for the part that is actually visible — so cropped full-screen
   // photos grow out of exactly what you clicked, without stretching.

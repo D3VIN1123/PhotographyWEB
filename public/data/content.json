@@ -404,21 +404,6 @@
           "fx": ""
         },
         {
-          "id": "261118f293f4208a",
-          "src": "uploads/261118f293f4208a.jpg",
-          "mid": "uploads/261118f293f4208a_m.avif",
-          "thumb": "uploads/261118f293f4208a_s.jpg",
-          "w": 5120,
-          "h": 2560,
-          "caption": "河水绕过西岱岛\nThe river curving round the Île de la Cité",
-          "focus": [
-            50,
-            50
-          ],
-          "layout": "wide",
-          "fx": ""
-        },
-        {
           "id": "pa0lamp00001",
           "type": "text",
           "style": "",
@@ -447,21 +432,6 @@
             50
           ],
           "layout": "pair",
-          "fx": ""
-        },
-        {
-          "id": "261118ebd0e4ee1c",
-          "src": "uploads/261118ebd0e4ee1c.jpg",
-          "mid": "uploads/261118ebd0e4ee1c_m.avif",
-          "thumb": "uploads/261118ebd0e4ee1c_s.jpg",
-          "w": 5120,
-          "h": 2560,
-          "caption": "桥上的路灯，远处是西岱岛的尖顶\nLamps on the bridge, the spires of the island beyond",
-          "focus": [
-            50,
-            50
-          ],
-          "layout": "auto",
           "fx": ""
         },
         {
@@ -552,7 +522,7 @@
             50,
             50
           ],
-          "layout": "fill",
+          "layout": "wide",
           "mid": "uploads/26111751d1337f0b_m.avif",
           "fx": ""
         },
@@ -614,7 +584,7 @@
             50,
             50
           ],
-          "layout": "fill",
+          "layout": "wide",
           "fx": ""
         },
         {
@@ -782,7 +752,7 @@
             50,
             50
           ],
-          "layout": "fill",
+          "layout": "wide",
           "mid": "uploads/2611171a96c11a5b_m.avif",
           "fx": ""
         },
@@ -861,7 +831,7 @@
       "title": "北京",
       "subtitle": "Beijing ",
       "description": "皇城根儿底下：红墙金瓦的紫禁城，一条将近八公里的中轴线，胡同里的灰瓦，冬天的冰糖葫芦，还有夜里亮着灯的国贸。\nAt the foot of the imperial city: the red walls and golden tiles of the Forbidden City, a central axis nearly eight kilometres long, grey hutong roofs, candied hawthorns in winter, and the business district lit up at night.",
-      "cover": "2611173c2bf836d3",
+      "cover": "261119ee99837287",
       "published": true,
       "photos": [
         {
@@ -896,18 +866,18 @@
           "fx": ""
         },
         {
-          "id": "2611191e5e599098",
-          "src": "uploads/2611191e5e599098.jpg",
-          "mid": "uploads/2611191e5e599098_m.avif",
-          "thumb": "uploads/2611191e5e599098_s.jpg",
+          "id": "261119d9a3b7a344",
+          "src": "uploads/261119d9a3b7a344.jpg",
+          "mid": "uploads/261119d9a3b7a344_m.avif",
+          "thumb": "uploads/261119d9a3b7a344_s.jpg",
           "w": 5120,
           "h": 3415,
-          "caption": "红墙之上，琉璃瓦和彩画\nGlazed tiles and painted beams above a red wall",
+          "caption": "石栏的缝隙里，一角金顶\nA golden roof through a gap in the stone balustrade",
           "focus": [
             50,
             50
           ],
-          "layout": "pair"
+          "layout": "auto"
         },
         {
           "id": "261119ab670c9d85",
@@ -921,37 +891,21 @@
             50,
             50
           ],
-          "layout": "auto"
+          "layout": "screen"
         },
         {
-          "id": "bj0verse0001",
-          "type": "text",
-          "style": "",
-          "title": "墙很高，天很蓝，时间走得很慢。",
-          "caption": "The walls are high, the sky is blue, and time moves slowly.",
-          "kicker": "",
-          "ornament": "cloud",
-          "tone": "",
-          "align": "center",
-          "height": "",
-          "size": "40",
-          "csize": "",
-          "font": "",
-          "color": ""
-        },
-        {
-          "id": "261119d9a3b7a344",
-          "src": "uploads/261119d9a3b7a344.jpg",
-          "mid": "uploads/261119d9a3b7a344_m.avif",
-          "thumb": "uploads/261119d9a3b7a344_s.jpg",
-          "w": 5120,
-          "h": 3415,
-          "caption": "石栏的缝隙里，一角金顶\nA golden roof through a gap in the stone balustrade",
+          "id": "2611192b18c88360",
+          "src": "uploads/2611192b18c88360.jpg",
+          "mid": "uploads/2611192b18c88360_m.avif",
+          "thumb": "uploads/2611192b18c88360_s.jpg",
+          "w": 3415,
+          "h": 5120,
+          "caption": "枝条后面的红柱子\nA red pillar behind the branches",
           "focus": [
             50,
             50
           ],
-          "layout": "pair"
+          "layout": "auto"
         },
         {
           "id": "261119f315fa0663",
@@ -965,22 +919,23 @@
             50,
             50
           ],
-          "layout": "auto"
+          "layout": "screen"
         },
         {
-          "id": "2611198a921dfd91",
-          "src": "uploads/2611198a921dfd91.jpg",
-          "mid": "uploads/2611198a921dfd91_m.avif",
-          "thumb": "uploads/2611198a921dfd91_s.jpg",
+          "id": "2611191e5e599098",
+          "src": "uploads/2611191e5e599098.jpg",
+          "mid": "uploads/2611191e5e599098_m.avif",
+          "thumb": "uploads/2611191e5e599098_s.jpg",
           "w": 5120,
           "h": 3415,
-          "caption": "阴影里的琉璃瓦和脊兽\nGlazed tiles and a roof beast, in shadow",
+          "caption": "红墙之上，琉璃瓦和彩画\nGlazed tiles and painted beams above a red wall",
           "focus": [
             50,
             50
           ],
-          "layout": "fill"
+          "layout": "pair"
         },
+        null,
         {
           "id": "2611192eb8660c14",
           "src": "uploads/2611192eb8660c14.jpg",
@@ -989,20 +944,6 @@
           "w": 3415,
           "h": 5120,
           "caption": "暗处的斗拱\nBracket sets in the dark",
-          "focus": [
-            50,
-            50
-          ],
-          "layout": "pair"
-        },
-        {
-          "id": "2611192b18c88360",
-          "src": "uploads/2611192b18c88360.jpg",
-          "mid": "uploads/2611192b18c88360_m.avif",
-          "thumb": "uploads/2611192b18c88360_s.jpg",
-          "w": 3415,
-          "h": 5120,
-          "caption": "枝条后面的红柱子\nA red pillar behind the branches",
           "focus": [
             50,
             50
@@ -1023,7 +964,22 @@
           "size": "",
           "csize": "",
           "font": "",
-          "color": ""
+          "color": "",
+          "layout": "pair"
+        },
+        {
+          "id": "2611198a921dfd91",
+          "src": "uploads/2611198a921dfd91.jpg",
+          "mid": "uploads/2611198a921dfd91_m.avif",
+          "thumb": "uploads/2611198a921dfd91_s.jpg",
+          "w": 5120,
+          "h": 3415,
+          "caption": "阴影里的琉璃瓦和脊兽\nGlazed tiles and a roof beast, in shadow",
+          "focus": [
+            50,
+            50
+          ],
+          "layout": "screen"
         },
         {
           "id": "261119ee99837287",
@@ -1040,20 +996,6 @@
           "layout": "fill"
         },
         {
-          "id": "26112167eb901194",
-          "src": "uploads/26112167eb901194.jpg",
-          "mid": "uploads/26112167eb901194_m.avif",
-          "thumb": "uploads/26112167eb901194_s.jpg",
-          "w": 5120,
-          "h": 3413,
-          "caption": "雪落在神武门上，门额写着「故宫博物院」\nSnow on the Gate of Divine Prowess; the plaque reads “Palace Museum”",
-          "focus": [
-            50,
-            50
-          ],
-          "layout": "fit"
-        },
-        {
           "id": "261119af1e4b06e7",
           "src": "uploads/261119af1e4b06e7.jpg",
           "mid": "uploads/261119af1e4b06e7_m.avif",
@@ -1068,6 +1010,20 @@
           "layout": "pair"
         },
         {
+          "id": "26111989f61d665e",
+          "src": "uploads/26111989f61d665e.jpg",
+          "mid": "uploads/26111989f61d665e_m.avif",
+          "thumb": "uploads/26111989f61d665e_s.jpg",
+          "w": 5120,
+          "h": 3415,
+          "caption": "石兽，角楼，一场雪\nA stone beast, the corner tower, a fall of snow",
+          "focus": [
+            50,
+            50
+          ],
+          "layout": "auto"
+        },
+        {
           "id": "261119cbfccfb34a",
           "src": "uploads/261119cbfccfb34a.jpg",
           "mid": "uploads/261119cbfccfb34a_m.avif",
@@ -1080,20 +1036,6 @@
             50
           ],
           "layout": "auto"
-        },
-        {
-          "id": "26111989f61d665e",
-          "src": "uploads/26111989f61d665e.jpg",
-          "mid": "uploads/26111989f61d665e_m.avif",
-          "thumb": "uploads/26111989f61d665e_s.jpg",
-          "w": 5120,
-          "h": 3415,
-          "caption": "石兽，角楼，一场雪\nA stone beast, the corner tower, a fall of snow",
-          "focus": [
-            50,
-            50
-          ],
-          "layout": "fill"
         },
         {
           "id": "bj0axis00001",
@@ -1142,6 +1084,21 @@
           "fx": ""
         },
         {
+          "id": "2611174a29a1fb5b",
+          "src": "uploads/2611174a29a1fb5b.jpg",
+          "thumb": "uploads/2611174a29a1fb5b_s.jpg",
+          "w": 5120,
+          "h": 3413,
+          "caption": "胡同的灰瓦，远处是国贸的楼\nGrey hutong roofs, and the towers of the business district beyond",
+          "focus": [
+            50,
+            50
+          ],
+          "layout": "fill",
+          "mid": "uploads/2611174a29a1fb5b_m.avif",
+          "fx": ""
+        },
+        {
           "id": "261117a36b770523",
           "src": "uploads/261117a36b770523.jpg",
           "thumb": "uploads/261117a36b770523_s.jpg",
@@ -1171,20 +1128,6 @@
           "layout": "fill"
         },
         {
-          "id": "26111982cc0ec372",
-          "src": "uploads/26111982cc0ec372.jpg",
-          "mid": "uploads/26111982cc0ec372_m.avif",
-          "thumb": "uploads/26111982cc0ec372_s.jpg",
-          "w": 3414,
-          "h": 5120,
-          "caption": "汉白玉栏杆和飞檐\nMarble balustrades and flying eaves",
-          "focus": [
-            50,
-            50
-          ],
-          "layout": "pair"
-        },
-        {
           "id": "26111925a4bea012",
           "src": "uploads/26111925a4bea012.jpg",
           "mid": "uploads/26111925a4bea012_m.avif",
@@ -1199,33 +1142,18 @@
           "layout": "auto"
         },
         {
-          "id": "2611174a29a1fb5b",
-          "src": "uploads/2611174a29a1fb5b.jpg",
-          "thumb": "uploads/2611174a29a1fb5b_s.jpg",
-          "w": 5120,
-          "h": 3413,
-          "caption": "胡同的灰瓦，远处是国贸的楼\nGrey hutong roofs, and the towers of the business district beyond",
+          "id": "26111982cc0ec372",
+          "src": "uploads/26111982cc0ec372.jpg",
+          "mid": "uploads/26111982cc0ec372_m.avif",
+          "thumb": "uploads/26111982cc0ec372_s.jpg",
+          "w": 3414,
+          "h": 5120,
+          "caption": "汉白玉栏杆和飞檐\nMarble balustrades and flying eaves",
           "focus": [
             50,
             50
           ],
-          "layout": "fill",
-          "mid": "uploads/2611174a29a1fb5b_m.avif",
-          "fx": ""
-        },
-        {
-          "id": "261129e5cf433179",
-          "src": "uploads/261129e5cf433179.jpg",
-          "mid": "uploads/261129e5cf433179_m.avif",
-          "thumb": "uploads/261129e5cf433179_s.jpg",
-          "w": 5120,
-          "h": 3413,
-          "caption": "秋天的胡同，一个背着相机的人走过\nA hutong in autumn; someone walks by with a camera",
-          "focus": [
-            50,
-            50
-          ],
-          "layout": "fit"
+          "layout": "pair"
         },
         {
           "id": "bj0verse0002",
@@ -1257,6 +1185,20 @@
           "layout": "fit",
           "mid": "uploads/2611177b7517ad70_m.avif",
           "fx": ""
+        },
+        {
+          "id": "261129e5cf433179",
+          "src": "uploads/261129e5cf433179.jpg",
+          "mid": "uploads/261129e5cf433179_m.avif",
+          "thumb": "uploads/261129e5cf433179_s.jpg",
+          "w": 5120,
+          "h": 3413,
+          "caption": "秋天的胡同，一个背着相机的人走过\nA hutong in autumn; someone walks by with a camera",
+          "focus": [
+            50,
+            50
+          ],
+          "layout": "fit"
         },
         {
           "id": "bj0baita0001",
@@ -1503,7 +1445,7 @@
             50,
             50
           ],
-          "layout": "fit"
+          "layout": "fill"
         },
         {
           "id": "261119787767ba6e",
@@ -1576,7 +1518,7 @@
       "title": "徽州",
       "subtitle": "江南之行 2026",
       "description": "呈坎在黄山市徽州区，是一座按八卦布局的古村。白墙、黑瓦、马头墙，荷塘绕着村子。夏天的夜里，村里人举着鱼灯走过石桥，烟花在头顶炸开。\nChengkan, in the Huizhou district of Huangshan, is an old village laid out to the eight trigrams: white walls, black tiles, stepped gables, lotus ponds all around. On summer nights the villagers carry fish lanterns over the stone bridges while fireworks break overhead.",
-      "cover": "26111802be906147",
+      "cover": "261118e8a738112b",
       "published": true,
       "photos": [
         {
@@ -1604,8 +1546,8 @@
           "h": 2560,
           "caption": "荷塘边的村子，山在后面\nThe village by the lotus pond, the hills behind",
           "focus": [
-            50,
-            50
+            48,
+            49
           ],
           "layout": "wide",
           "fx": ""
@@ -1734,21 +1676,6 @@
           "note": "徽州的老房子，屋檐都朝里收，雨水落进天井，叫「四水归堂」。\nIn the old Huizhou houses the eaves all slope inward, so the rain falls into the courtyard — “four waters returning to the hall”."
         },
         {
-          "id": "2611187e2ea911de",
-          "src": "uploads/2611187e2ea911de.jpg",
-          "mid": "uploads/2611187e2ea911de_m.avif",
-          "thumb": "uploads/2611187e2ea911de_s.jpg",
-          "w": 5120,
-          "h": 3840,
-          "caption": "院子里的老松和一池水\nAn old pine and a pool in the courtyard",
-          "focus": [
-            50,
-            50
-          ],
-          "layout": "fill",
-          "fx": ""
-        },
-        {
           "id": "2611183656f3a749",
           "src": "uploads/2611183656f3a749.jpg",
           "mid": "uploads/2611183656f3a749_m.avif",
@@ -1763,6 +1690,21 @@
           "layout": "fit",
           "fx": "",
           "note": "一口井，映着灯，也映着头顶那一方天。\nA well, holding the lamps — and the square of sky above."
+        },
+        {
+          "id": "2611187e2ea911de",
+          "src": "uploads/2611187e2ea911de.jpg",
+          "mid": "uploads/2611187e2ea911de_m.avif",
+          "thumb": "uploads/2611187e2ea911de_s.jpg",
+          "w": 5120,
+          "h": 3840,
+          "caption": "院子里的老松和一池水\nAn old pine and a pool in the courtyard",
+          "focus": [
+            50,
+            50
+          ],
+          "layout": "auto",
+          "fx": ""
         },
         {
           "id": "hz0lotu00001",
@@ -1781,35 +1723,6 @@
           "color": ""
         },
         {
-          "id": "2611182df63a305a",
-          "src": "uploads/2611182df63a305a.jpg",
-          "mid": "uploads/2611182df63a305a_m.avif",
-          "thumb": "uploads/2611182df63a305a_s.jpg",
-          "w": 5120,
-          "h": 3415,
-          "caption": "荷叶中间，一条小船慢慢划过\nA small boat drifting through the lotus leaves",
-          "focus": [
-            50,
-            50
-          ],
-          "layout": "fill",
-          "fx": ""
-        },
-        {
-          "id": "261119123ea26663",
-          "src": "uploads/261119123ea26663.jpg",
-          "mid": "uploads/261119123ea26663_m.avif",
-          "thumb": "uploads/261119123ea26663_s.jpg",
-          "w": 5120,
-          "h": 2560,
-          "caption": "山脚下的村子和荷塘\nThe village and its lotus ponds at the foot of the hills",
-          "focus": [
-            50,
-            50
-          ],
-          "layout": "wide"
-        },
-        {
           "id": "261118a4823904da",
           "src": "uploads/261118a4823904da.jpg",
           "mid": "uploads/261118a4823904da_m.avif",
@@ -1821,7 +1734,7 @@
             50,
             50
           ],
-          "layout": "pair",
+          "layout": "auto",
           "fx": ""
         },
         {
@@ -1837,6 +1750,21 @@
             50
           ],
           "layout": "auto"
+        },
+        {
+          "id": "2611182df63a305a",
+          "src": "uploads/2611182df63a305a.jpg",
+          "mid": "uploads/2611182df63a305a_m.avif",
+          "thumb": "uploads/2611182df63a305a_s.jpg",
+          "w": 5120,
+          "h": 3415,
+          "caption": "荷叶中间，一条小船慢慢划过\nA small boat drifting through the lotus leaves",
+          "focus": [
+            50,
+            50
+          ],
+          "layout": "auto",
+          "fx": ""
         },
         {
           "id": "26111821c829080b",
@@ -1921,8 +1849,8 @@
           "h": 2560,
           "caption": "荷塘里亮起来的鱼灯\nFish lanterns lit up on the lotus pond",
           "focus": [
-            50,
-            50
+            48,
+            51
           ],
           "layout": "wide",
           "fx": "embers"

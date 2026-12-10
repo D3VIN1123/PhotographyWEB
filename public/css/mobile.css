@@ -106,4 +106,14 @@
   .roll-item.scr-item { width: calc(54vh * var(--ar, .67)); max-width: 82vw; }
   .scr-item .clip { height: auto; aspect-ratio: var(--ar, .67); }
   .spread.pair.even .frame { margin-top: 0 !important; }
+  /* panorama + dawn poster */
+  .pano-bar { height: 56px; gap: 12px; font-size: 9px; letter-spacing: .16em; }
+  .pano-bar .pb-en, .pano-bar .pb-pl, .pano-bar .pb-ar { display: none; }
+  .pano-bar .pb-map { width: 96px; }
+  .dp-zh { font-size: min(13vh, 17vw); }
+  .dp-side { display: none; }
+  .dp-foot { max-width: 88vw; bottom: 8vh; }
+  .dp-meta { white-space: nowrap; gap: 10px; letter-spacing: .22em; }
+  .dp-meta i { width: 24px; }
+  .dp-en { font-size: 26px; }
 }

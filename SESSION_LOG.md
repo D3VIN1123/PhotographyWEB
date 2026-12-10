@@ -4,6 +4,18 @@ Shared memory between Claude sessions on different computers (Mac + Windows). Ne
 Each entry: date · computer · what changed on the site · what the owner decided or rejected · what is still open.
 Keep entries short (a few lines). Durable rules go in AGENTS.md, not here.
 
+## 2026-12-10 · Mac — panoramas round 2
+- Owner: pinned panorama band now fills from under the nav to a slim bottom bar (caption + mini-map), screen goes
+  black around it; only 2.5 : 1 and wider counts (彩云之南 ×2, South Downs ×1); grow/settle scroll made longer.
+  Backstage switch 全景滑动 per wide photo (`pano: false` = off). Backup `.backups/before-pano-v2/`. Not committed.
+
+## 2026-12-10 · Mac — panoramas, 日照金山 poster, aligned rows
+- "View full frame" button removed from every album cover (and "Open album" from home plates).
+- Panoramas (2.2 : 1 and wider) now work like the owner's reference video: grow into a pinned band, pan left → right,
+  settle to the whole photo; mono bar with caption, place, mini-map, ratio. In 彩云之南, 新疆, Alps, 灵隐寺, South Downs.
+- 日照金山 title set as a poster (huge vertical gold Song + large italic English). Handscroll photos one height;
+  landscape + portrait pairs line up exactly on 时空集 pages too. Backup `.backups/before-pano-poster/`. Not committed.
+
 ## 2026-12-10 · Mac — 星云
 - Owner named the home-page glow **星云 (Nebula)**. New rule: only the album's main colour + neighbouring hues, purer,
   no complementary colours; main colour chosen per album (北京 red, 徽州 ink-teal, Paris blue hour, 新疆 ochre,

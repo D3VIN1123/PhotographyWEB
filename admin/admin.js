@@ -406,6 +406,7 @@
         <textarea data-bind="${base}.caption" placeholder="说明文字 Caption…（第二行可写英文）" rows="2">${esc(ph.caption || '')}</textarea>
         ${kind === 'image' ? `<textarea data-bind="${base}.note" placeholder="旁注 Side note…（单独一张、不并排时显示在照片旁边；第二行可写英文）" rows="2">${esc(ph.note || '')}</textarea>` : ''}
         ${fxSel ? `<div class="acts">${fxSel}</div>` : ''}
+        ${kind === 'image' && (+ph.w || 0) / (+ph.h || 1) >= 2.5 ? `<label class="switch"><input type="checkbox" data-bind="${base}.pano" ${ph.pano === false ? '' : 'checked'}> 全景滑动 Panorama scroll（放大、横向滑过、再显示整张）</label>` : ''}
         <div class="acts">
           <span class="grip" title="按住拖动排序 Drag to reorder">⠿</span>
           ${select}

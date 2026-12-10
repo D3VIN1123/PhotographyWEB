@@ -570,13 +570,62 @@ body.ui-off .scroll-hint { opacity: 0; }
   opacity: calc(1 - var(--sun) * 5); text-shadow: 0 1px 14px rgba(0, 0, 0, .6);
 }
 .dawn-hint span { display: block; margin-top: 8px; font-family: var(--font); font-size: 10px; letter-spacing: .3em; text-transform: uppercase; opacity: .7; }
-.dawn-title {
-  position: absolute; right: calc(var(--gutter) * .9); top: 50%; translate: 0 calc(-50% + (1 - var(--sun)) * 40px);
-  display: flex; flex-direction: row-reverse; align-items: flex-start; gap: 18px; pointer-events: none;
-  opacity: clamp(0, calc((var(--sun) - .62) * 3), 1); text-shadow: 0 2px 30px rgba(0, 0, 0, .45);
+/* poster title (Dec 2026): huge vertical Song with the gold fade, characters arriving one by one with the light */
+.dawn-poster { position: absolute; inset: 0; pointer-events: none; --in: clamp(0, calc((var(--sun) - .55) * 2.6), 1); }
+.dp-zh {
+  position: absolute; right: calc(var(--gutter) * .8); top: 50%; translate: 0 -50%; margin: 0;
+  writing-mode: vertical-rl; font-family: var(--song); font-weight: 900; font-size: min(19vh, 12vw); line-height: 1; letter-spacing: -.02em; white-space: nowrap;
+  filter: drop-shadow(0 6px 40px rgba(20, 10, 0, .45));
 }
-.dawn-title .c1 { writing-mode: vertical-rl; font-family: var(--serif); font-size: clamp(44px, 5.4vw, 92px); letter-spacing: .32em; color: #f8e7c4; }
-.dawn-title .c2 { writing-mode: vertical-rl; font-size: 11px; letter-spacing: .34em; text-transform: uppercase; color: rgba(248, 231, 196, .75); margin-top: .6em; }
+.dp-zh.latin { writing-mode: horizontal-tb; font-family: var(--serif); font-style: italic; font-weight: 400; font-size: min(9vw, 140px); right: auto; left: var(--gutter); top: auto; bottom: 22vh; translate: none; }
+.dp-zh span {
+  display: inline-block; background: linear-gradient(180deg, #fff4d8 0%, #f3cf86 45%, #d99a45 78%, #a8692a 100%);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+  opacity: clamp(0, calc((var(--sun) - .5 - var(--k) * .07) * 5), 1);
+  translate: 0 calc((1 - clamp(0, calc((var(--sun) - .5 - var(--k) * .07) * 5), 1)) * -.18em);
+  filter: blur(calc((1 - clamp(0, calc((var(--sun) - .5 - var(--k) * .07) * 5), 1)) * 10px));
+}
+.dp-side {
+  position: absolute; top: 50%; right: calc(var(--gutter) * .8 + min(19vh, 12vw) + 22px); translate: 0 -50%; height: min(80vh, 48vw);
+  display: flex; flex-direction: column; align-items: center; gap: 16px; opacity: var(--in);
+  writing-mode: vertical-rl; font-family: var(--mono); font-size: 10.5px; letter-spacing: .42em; text-transform: uppercase; color: rgba(255, 240, 214, .8);
+  text-shadow: 0 1px 14px rgba(0, 0, 0, .5);
+}
+.dp-side i { flex: 1; width: 1px; background: rgba(255, 236, 200, .55); }
+.dp-foot {
+  position: absolute; left: var(--gutter); bottom: 9vh; max-width: 46vw; opacity: var(--in);
+  translate: 0 calc((1 - var(--in)) * 30px); color: #fbefd6; text-shadow: 0 2px 24px rgba(0, 0, 0, .5);
+}
+.dp-meta { display: flex; align-items: center; gap: 14px; font-family: var(--mono); font-size: 10.5px; letter-spacing: .32em; text-transform: uppercase; color: rgba(251, 239, 214, .78); }
+.dp-meta i { width: 46px; height: 1px; background: currentColor; opacity: .6; }
+.dp-meta .cjk { font-family: var(--song); letter-spacing: .4em; font-size: 12px; }
+.dp-en { margin-top: 18px; font-family: var(--serif); font-style: italic; font-size: clamp(30px, 3.6vw, 64px); line-height: 1.04; letter-spacing: -.01em; max-width: 12em; }
+
+/* ============================================================
+   Panorama (Dec 2026): grows into a pinned band, pans left → right, settles to the whole photo
+   ============================================================ */
+.pano { position: relative; }
+.pano .stick { position: sticky; top: 0; height: 100vh; overflow: hidden; }
+.pano.still .stick { position: relative; height: 100%; }
+.pano-dark { position: absolute; inset: 0; background: #070707; opacity: 0; pointer-events: none; }   /* the screen goes black around the band */
+.pano .pano-bar span, .pano .pano-bar b { transition: color .6s var(--ease); }
+.pano.dark .pano-bar { color: rgba(255, 255, 255, .55); }
+.pano.dark .pano-bar .pb-zh { color: rgba(255, 255, 255, .92); }
+.pano.dark .pano-bar .pb-map i { border-color: rgba(255, 255, 255, .9); }
+.pano-img { position: absolute; left: 0; top: 0; transform-origin: 0 0; will-change: transform; cursor: zoom-in; }
+.pano-img img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; opacity: 1; }
+.pano-bar {
+  position: absolute; left: 0; right: 0; top: 0; height: 64px; padding: 0 var(--gutter); will-change: transform;
+  display: flex; align-items: center; gap: clamp(14px, 1.6vw, 26px); white-space: nowrap;
+  font-family: var(--mono); font-size: 10.5px; letter-spacing: .22em; text-transform: uppercase; color: var(--pink-3);
+}
+.pano-bar .pb-n { color: var(--accent); }
+.pano-bar .pb-zh { font-family: var(--song); font-weight: 600; font-size: 14px; letter-spacing: .2em; color: var(--pink); text-transform: none; }
+.pano-bar .pb-en { text-transform: none; letter-spacing: .08em; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+.pano-bar .pb-gap { flex: 1; }
+.pano-bar .pb-map { position: relative; width: clamp(110px, 10vw, 170px); aspect-ratio: var(--ar); flex: none; }
+.pano-bar .pb-map img { width: 100%; height: 100%; object-fit: cover; display: block; opacity: .55; filter: saturate(.6); }
+.pano-bar .pb-map i { position: absolute; top: -3px; bottom: -3px; left: 0; width: 30%; border: 1px solid var(--pink); box-sizing: border-box; }
 
 /* ============================================================
    Handscroll (长卷) — a stack with layout "scroll"
@@ -589,7 +638,6 @@ body.ui-off .scroll-hint { opacity: 0; }
 .roll-head .c2 { font-size: 10.5px; letter-spacing: .24em; text-transform: uppercase; color: var(--pink-3); }
 .roll-track { display: flex; gap: clamp(28px, 4vw, 70px); padding: 0 var(--gutter); width: max-content; will-change: transform; align-items: flex-start; }
 .roll-item { margin: 0; height: 60vh; width: calc(60vh * var(--ar, 1.5)); flex: none; }
-.roll-item:nth-child(even) { margin-top: 7vh; }
 .roll-item .clip { height: 100%; aspect-ratio: auto; }
 .roll-item .clip img { width: 114%; margin-left: -7%; height: 100%; }
 .roll-line { position: absolute; left: var(--gutter); right: var(--gutter); bottom: 7vh; height: 1px; background: rgba(127, 127, 127, .25); }
@@ -633,6 +681,8 @@ body.ui-off .scroll-hint { opacity: 0; }
 
 /* photos of different shapes side by side share one height (columns set from their ratios in site.js) */
 .spread.pair.even .frame { margin-top: 0 !important; }
+.spread.pair.even { align-items: start; }
+.spread.pair.even .fe-b .fe-row { order: 0; margin: 10px 0 0; }
 
 /* two photographs that fill the screen one after the other keep a small gap between them */
 .panel.shot + .panel.shot, .panel.shot + .stack.full, .stack.full + .panel.shot, .stack.full + .stack.full,

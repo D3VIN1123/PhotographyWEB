@@ -147,6 +147,7 @@ versions/              frozen copies of earlier looks (not deployed)
                  "note": "中文\nEnglish",              // side note: shown beside the photo when it ends up as a single framed photo
                                                        // (.spread.single.note, sideNote in site.js); ignored in pairs / full-bleed
                  "mid": "uploads/<id>_m.avif",  // 2560px AVIF display copy the page shows; "src" (5120px) only loads in zoom
+                 "pano": false,                 // 2.5:1+ photos only: false = no panorama scroll (shown as a normal photo)
                  "fx": "" | "mist" | "dawn" | "sparkle" | "embers" | "fireworks" }]   // embers = rising sparks (CSS), fireworks = canvas bursts while on screen (startFireworks)   // sparkle = twinkling lights on the bright parts (sparkleHTML / placeSparkles)  // mist = drifting cloud overlay; dawn = pinned, scroll raises the sun   // fill = always full-bleed, fit = always framed on paper,
                                                        // wide = whole photo at screen width (.panel.wide), snaps by its centre
   }]
@@ -221,7 +222,8 @@ server has no image library.
   then `HomeLanding.warp()` starts 时空画廊 at speed and it eases down to its drift. Other routes just fade it out. `html.loading`
   locks scrolling meanwhile. Colour follows the gallery room colour (localStorage `sg-bg`).
 - **Title plate** (`plate()`): the screenshot layout over covers, home panels and the opened threshold — mono top row (album n/N,
-  coords), big title bottom-left, English italic + cover caption (`capRich`) + frame count beside it, outlined pill bottom-right.
+  coords), big title bottom-left, English italic + cover caption (`capRich`) + frame count beside it. The outlined pill
+  ("View full frame" / "Open album") was removed on all pages (owner, Dec 10 2026); `plate()` still accepts `btn` but no caller passes it.
 - **Nav / menu**: brand left, `#where` (album number + place) centre, "Albums" right opens `#menu`, a full-screen index with a
   cover peek. There is no album tab bar any more.
 - **Captions** everywhere go through `capRich`: English line in italic serif, Chinese line small and letter-spaced.
@@ -256,6 +258,18 @@ server has no image library.
   photo, until the finger leaves the screen; drag to move; a tap still closes (owner, Nov 24: not "magnify under the finger").
   `.zoom` has `touch-action: none` + no touch-callout so the system long-press menu doesn't fire; R 96 on phones; a
   "长按放大 · Hold to magnify" hint shows for 2.6 s. A swipe (>40 px) without the loupe still closes zoom.
+- **Panorama** (`panoHTML`, `panos` in `frame`, sizes in `sizeRolls`; Dec 10 2026, copied from the owner's reference
+  video): any auto/fill/wide photo of 2.5 : 1 or wider (`PANO_AR`, `isPano`, no fx, `pano` not false — backstage switch
+  全景滑动) grows from a strip into a pinned band that fills the screen from under the nav to a 64 px bottom bar, while the
+  screen around it goes black (`.pano-dark`, nav keeps light ink), pans left → right with scroll, then settles to the
+  whole photo at screen width on paper. Grow ≈ 0.95 screen of scroll, settle ≈ 0.85 (owner: slower). Mono bar under it:
+  n/N, caption, place, mini-map with the visible part boxed, "4.70 : 1 · Panorama". Too short to pan / reduced motion →
+  shown whole (`.pano.still`). Zoomable.
+- **日照金山 poster** (`dawnHTML`): when the sun is up the caption's Chinese line stands huge and vertical on the right in
+  heavy Song with a gold fade, character by character; English mono line beside it; bottom-left N° n/N + chapter title
+  + kicker and the English line in large italic.
+- Handscroll (`rollHTML`) photos all share one height and top line (no stagger, Dec 10 2026). Aligned pairs
+  (`.even`) keep the film-edge row under both photos so their tops line up.
 - **Time stacks** (`stackHTML`, `stacks` in `frame`): a tall section with a sticky frame; scroll progress cross-fades
   layer to layer (hold → fade → hold), so mid-fade is a 50/50 average. Tick marks + layer `label` update with it.
 - **Video / YouTube** (`mediaHTML`, `playMedia`): muted autoplay when ≥35 % on screen, pause when off. YouTube iframes
