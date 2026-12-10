@@ -47,6 +47,19 @@ row was written: photos added / removed / reordered, captions, title, cover…) 
 | Astra | `mx1b8uc98y0gi` | astra | 6 ph / 2 txt | 982d0ff5 | v1 | agent 2026-11-29 | new: 时空集 astra (star chart), 2 chapters |
 <!-- ledger:end -->
 
+## Owner's standing rules (so every computer and every agent follows them)
+
+- **"added photo(s)"** to an album = blend the new photographs into that album's existing style (right chapter, caption
+  in the album's voice, same rhythm). Do not ask first. Albums the owner edited *without* saying so → run
+  `scripts/ledger.py` and ask "should I continue as always?" (see Project ledger above).
+- **New albums** are built as **时空集** (owner's codename for the 新疆-style layout; skill `.claude/skills/spatial-album/`).
+  No per-chapter fly-through.
+- **Never fade photo or video edges** ("绝对不要用这种渐变边框"): no masks, gradients or overlaps on photographs; merge
+  sections with layout, colour and type around them, or with temporal blur/opacity, never by fading the photo.
+- Keep backups of what you change in `.backups/` (local only; it is gitignored). Never enter passwords for the owner.
+- Working on two computers: `git pull` before starting, commit + push when done; photos uploaded in the backstage
+  must be committed too. `.admin.json` (backstage password) is per computer: set it at first run of `/admin`.
+
 ## Hard constraints
 
 - **No dependencies, no build step.** Vanilla HTML/CSS/JS; the server is Python **standard library only**.

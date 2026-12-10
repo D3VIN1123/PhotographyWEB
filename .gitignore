@@ -1,6 +1,9 @@
 .admin.json
 .backups/
-.claude/
+# Claude: share the project skills and launch config, keep personal settings local
+.claude/*
+!.claude/skills/
+!.claude/launch.json
 __pycache__/
 .DS_Store
 
