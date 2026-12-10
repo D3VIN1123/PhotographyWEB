@@ -6,6 +6,18 @@ lots of empty space. Type system from the owner's reference screenshot: mono let
 (`--mono`), italic display serif for English (`--serif`), heavy Song with a gold fade for big Chinese titles (`--song`, `--gold`).
 v2 ("paper + glass") is in `.backups/before-zen-redesign/`; v1 (all-dark) is in `versions/v1-liquid-glass/` — do not delete either.
 
+## Session log — keeps Claude sessions on different computers in sync
+
+The owner works from two computers (Mac + Windows) with separate Claude sessions that cannot see each other's chats.
+`SESSION_LOG.md` is their shared memory.
+
+- **At the start of a session:** `git pull`, then read the top few entries of `SESSION_LOG.md`.
+- **Before you finish a task that changed the site** (or when the owner made a decision worth remembering): add a short
+  entry at the top — date · computer · what changed · what the owner decided or rejected · what is still open. A rough
+  summary, not a transcript. Commit it with the work.
+- If the change alters how the site works, also update the matching section of this file (AGENTS.md stays the
+  reference; the log is the diary). Rules that should hold forever go under "Owner's standing rules".
+
 ## Project ledger — read this first when the owner talks about albums
 
 The table below records, per album, its style, what it held, a fingerprint (`Sig`) of it, a version (bumped by each
