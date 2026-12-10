@@ -447,9 +447,8 @@ Second pass the same day, from the owner's own drawings (HDD front; HDD over a s
   seen turned a little and from above (`PLUG_YAW/PLUG_PITCH`), rising from below (drive sits `INS` deep); then
   **data trails** (`Trails` in archive.js, canvas `#trails`): one line per screen column runs from the socket's bottom edge
   down to the screen edge, along it, then straight up, widening with height until **solid above 75 % of the screen**;
-  once a trail's head is past 75 % it runs 15 % faster (`BOOST`), as do the hold and the tails. Visual test (owner, Dec 10):
-  a glow (`glowPass`: the canvas shrunk and stretched back, drawn behind the trails so the wall keeps its colour) and a
-  glitch (`glitchPass`: slices jump sideways with a red/cyan split) — switch off with `FX` in archive.js.
+  once a trail's head is past 75 % it runs 15 % faster (`BOOST`), as do the hold and the tails. A glow (`glowPass`) and a
+  glitch (`glitchPass`) were tried as a visual test and **turned off by the owner** (Dec 10); the code stays, `FX` in archive.js.
   The wall holds while the album's first pictures preload (≤ 4 s), then the trails' tails climb out of the top and the
   album page (`#album`, built underneath, revealed with a stepped `clip-path` that follows the tails) is left behind.
   Leaving the album (← ARCHIVE / Esc / browser back): the page fades, the drive ejects back to the detail view.

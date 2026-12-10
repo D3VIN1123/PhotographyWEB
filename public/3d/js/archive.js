@@ -341,8 +341,8 @@
   /* ---------- the data trails: from the socket to the bottom edge, then straight up, solid above 75 % ---------- */
   var Trails = (function () {
     var cv = $('trails'), x = cv.getContext('2d'), W, H, dpr, raf = 0;
-    // visual test (Dec 2026): a glow round the trails and a digital glitch. Set either to false to turn it off.
-    var FX = { glow: true, glitch: true };
+    // a glow round the trails and a digital glitch: tried as a visual test (Dec 10 2026), turned off by the owner. Kept here.
+    var FX = { glow: false, glitch: false };
     var BOOST = 1.15;   // once a trail has climbed past 75 % of the screen, it (and the rest of the hand-off) runs 15 % faster
     var gA = document.createElement('canvas'), gB = document.createElement('canvas'), xa = gA.getContext('2d'), xb = gB.getContext('2d');
     function size() {

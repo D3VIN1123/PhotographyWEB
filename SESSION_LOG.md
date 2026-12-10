@@ -10,8 +10,8 @@ Keep entries short (a few lines). Durable rules go in AGENTS.md, not here.
   parts. Flex cables have straight, parallel, evenly spaced conductors and real 90° folds; every node is wired to something.
 - Back: random barcode sticker + QR sticker that scans to dewentao.com (easter egg; checked by decoding the render).
 - Dock rebuilt (light strips in album colour, labelled front plate, LEDs, vents, fins). Trails: 15 % faster past 75 %,
-  glow + glitch as a visual test (`FX` in archive.js turns them off). Rack drives stay one box each (fast).
-- Open: owner to say whether the glow/glitch stay. Works still placeholders. Branch not merged to main.
+  glow + glitch tried as a visual test, then turned off by the owner (`FX` in archive.js). Rack drives stay one box each (fast).
+- Open: works still placeholders. Branch not merged to main.
 
 ## 2026-12-10 · Mac — 3d: hard drives, plug-in transition, album pages, 3D backstage tab
 - Owner's drawings → every file is now a 3.5" HDD (metal + glass + PCB, Nothing-style; colour screen = album cover, dot-matrix
