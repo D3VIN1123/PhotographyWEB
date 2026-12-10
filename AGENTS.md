@@ -66,6 +66,9 @@ row was written: photos added / removed / reordered, captions, title, cover…) 
   `scripts/ledger.py` and ask "should I continue as always?" (see Project ledger above).
 - **New albums** are built as **时空集** (owner's codename for the 新疆-style layout; skill `.claude/skills/spatial-album/`).
   No per-chapter fly-through.
+- **星云 (Nebula)** = the glow behind the albums on the home page. Only the album's main colour and its neighbouring
+  colours, a little pure; no complementary colours. The main colour is the album's character, not necessarily the
+  cover's (北京 is red).
 - **Never fade photo or video edges** ("绝对不要用这种渐变边框"): no masks, gradients or overlaps on photographs; merge
   sections with layout, colour and type around them, or with temporal blur/opacity, never by fading the photo.
 - Keep backups of what you change in `.backups/` (local only; it is gitignored). Never enter passwords for the owner.
@@ -124,7 +127,7 @@ versions/              frozen copies of earlier looks (not deployed)
 
 ```jsonc
 {
-  "site": { "title", "tagline", "intro", "footer", "email", "instagram" },  // intro = big statement on the home page
+  "site": { "title", "tagline", "intro", "footer", "email", "instagram", "about", "role", "author" },  // intro = big statement on the home page; about = author text (English line(s) + Chinese line(s)), role = line under the name, author = name (else title minus "Photography")
   "hero": {                       // the pinned top page ("常驻页面")
     "mode": "project" | "custom", // project = feature + link to a project; custom = free content
     "projectId", "kicker", "title", "text",   // empty title/text fall back to the project's
@@ -134,13 +137,13 @@ versions/              frozen copies of earlier looks (not deployed)
   "projects": [{                  // array order = gallery order = "next project" queue (wraps around)
     "id", "slug", "title", "subtitle", "description",
     "place", "placeEn", "coords",  // title plate: big word (else title), English italic line (else subtitle), "39.92°N · 116.39°E"
-    "cover": "<photo id>", "published": true,
+    "cover": "<photo id>", "published": true, "nebula": "#rrggbb",   // nebula = home-page 星云 main colour ("" = by page style / cover)
     "theme": "" | "indigo" | "yunnan" | "paris" | "huizhou" | "beijing" | "caiyun" | "xinjiang" | "fuji" | "alps" | "dian" | "lingyin" | "london" | "downs" | "suzhou" | "astra", // page style; indigo = dark tie-dye, yunnan = editorial field journal,
                                   // paris = limestone + Didot, street-sign chapters (public/css/paris.css)
     "photos": [{ "type": "image"|"stack"|"video"|"youtube"|"text",   // missing = image
                  "id", "src", "thumb", "w", "h", "caption",
                  "focus": [x%, y%],             // object-position when cropped to fill
-                 "layout": "auto"|"fill"|"fit"|"wide"|"pair",   // pair = sit side by side with the next photo
+                 "layout": "auto"|"fill"|"fit"|"wide"|"pair"|"screen",   // pair = sit side by side with the next photo; screen = neighbours marked "screen" form one 屏风 row
                  "note": "中文\nEnglish",              // side note: shown beside the photo when it ends up as a single framed photo
                                                        // (.spread.single.note, sideNote in site.js); ignored in pairs / full-bleed
                  "mid": "uploads/<id>_m.avif",  // 2560px AVIF display copy the page shows; "src" (5120px) only loads in zoom
@@ -202,7 +205,16 @@ server has no image library.
 - **Landing page plug-in** (Nov 2026 trial): a script loaded before site.js may set `window.HomeLanding = { html(api), setup(view, api) }`;
   `homeHTML` then uses it instead of the threshold. `js/home-gallery.js` + `css/home-gallery.css` = 时空画廊 (photos floating in a 3D room,
   slow forward drift, film-edge type, hover glow + album card, room-colour swatches; `Dust` = light motes on two canvases
-  behind/in front of the photos, projected with the same camera, streaking when the room moves fast). The "Matrix" trial (canvas slideshow with character transitions) was not chosen;
+  behind/in front of the photos, projected with the same camera, streaking when the room moves fast).
+  Dec 10 2026: room photos are sized at the front to 25 % of the screen width (landscape, long side) / 20 % (portrait,
+  short side) on desktop. Below the index each album is one large framed cover (no small floating photos any more);
+  `.rm-glare` = glass light from the screen's top-right corner that grows as the frame turns towards it (`--p × --dir`);
+  `.rm-aura` = **星云 "Nebula"** (owner's name): fixed liquid-light blobs behind the albums in the centred album's own
+  colour — its main colour plus the two neighbouring hues (±16–18°), fairly pure, never a complementary colour. Main
+  colour: project field `nebula` (#hex, backstage 星云颜色) → `NEBULA` by page style (北京 red, 徽州 ink-teal …) → the
+  cover's strongest colour family. `tintFor` / `nebula` / `paint` in home-gallery.js. Glare is a faint touch only (owner). The album index list is no longer on the home page
+  (the nav's "Albums" menu has it). `aboutHTML` = "About" section before the afterword (`site.about`, `site.role`,
+  `site.author` optional; facts counted from the albums). Before this: `.backups/before-home-glow/`. The "Matrix" trial (canvas slideshow with character transitions) was not chosen;
   it is kept locally in `.backups/matrix-home/` (gitignored) and the runnable `../PhotographyWEB-matrix` folder.
 - **Loading screen** (`#loader` markup + `js/loader.js` right after it, `css/loader.css`): starfield, site name, hairline bar with
   real progress (content + the gallery's images, ≥1.4 s, gives up at 10 s). On the home page at 100 % the stars streak (fly forward),
@@ -218,6 +230,13 @@ server has no image library.
 - **Photo layout** (`layoutShots`): auto landscapes alternate between a full-bleed `.panel.shot` and a paper
   `.spread` holding a pair of framed photos (`.frame`, numbered caption underneath); portraits are always framed;
   a leftover photo becomes a `.spread.single`. `fill` forces full-bleed, `fit` forces framed.
+  **Dec 10 2026:** two photos of different shapes side by side share one height (`.spread.pair.even`, grid columns =
+  their aspect ratios, so top and bottom edges line up); two portraits: every other pair on the page lines up that
+  way, the rest keep the stagger. Full-screen photos back to back keep a small gap (`.panel.shot + .panel.shot`).
+  **屏风 folding screen** (`screenHTML`, `.roll.screen`): 3+ portraits in a row (auto/pair/fit, no note/fx) or photos
+  with layout "screen" stand on one strip, pinned, sliding sideways with scroll (handscroll machinery: `sizeRolls`,
+  roll loop). Chapter title + kicker + "NN frames →" on the left, panels fold in a zigzag that flattens mid-screen,
+  progress hairline + clickable mini-map. Phones / reduced motion: swipe (`.screen.native`). Backup: `.backups/before-screen/`.
 - **Paper sections** (`.paper`): light background, dark ink (`--pink*` tokens), serif (`--serif`, system fonts
   only — no web-font download). While a `.paper` section is under the nav the scroll loop sets `body.on-light`,
   which turns the nav type to dark ink.

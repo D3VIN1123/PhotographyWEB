@@ -201,6 +201,7 @@
         ${field('大标题 Big title <em>（封面左下角的大字，留空 = 项目名称）</em>', base + '.place', p.place, { ph: '北京' })}
         ${field('英文名 English name <em>（大字旁的斜体，留空 = 副标题）</em>', base + '.placeEn', p.placeEn, { ph: 'Beijing' })}
         ${field('坐标 Coordinates <em>（封面右上角）</em>', base + '.coords', p.coords, { ph: '39.92°N · 116.39°E' })}
+        ${field('星云颜色 Nebula colour <em>（首页星云的主打色，如 #b8322a；留空 = 按页面风格 / 封面）</em>', base + '.nebula', p.nebula, { ph: '#b8322a' })}
         ${field('简介 Description', base + '.description', p.description, { full: true, area: true })}
         ${field('网址名 URL slug <em>（英文小写，用 - 连接）</em>', base + '.slug', p.slug)}
         <label class="field"><span>页面风格 Page style</span><select data-bind="${base}.theme" data-rerender>
@@ -370,7 +371,8 @@
             <option value="fill" ${lay === 'fill' ? 'selected' : ''}>铺满裁切 Fill</option>
             <option value="wide" ${lay === 'wide' ? 'selected' : ''}>铺满横屏 Full width</option>
             <option value="fit" ${lay === 'fit' ? 'selected' : ''}>完整显示 Fit</option>
-            <option value="pair" ${lay === 'pair' ? 'selected' : ''}>与下一张并排 Pair with next</option></select>`
+            <option value="pair" ${lay === 'pair' ? 'selected' : ''}>与下一张并排 Pair with next</option>
+            <option value="screen" ${lay === 'screen' ? 'selected' : ''}>屏风 Folding screen (相邻的连成一排)</option></select>`
       : kind === 'youtube'
       ? `<select data-ratio="${k}" title="画面比例 Aspect ratio">${['16:9', '9:16', '4:3', '1:1', '21:9'].map(r => `<option ${r === `${ph.w}:${ph.h}` ? 'selected' : ''}>${r}</option>`).join('')}</select>
          <select data-bind="${base}.layout" title="显示方式 Layout">
@@ -421,6 +423,8 @@
       ${field('网站名称 Site title', 'site.title', s.title)}
       ${field('标语 Tagline <em>（显示在名称旁）</em>', 'site.tagline', s.tagline, { ph: 'Photography' })}
       ${field('首页引言 Intro <em>（首页第一屏下方的大字，留空则用标语）</em>', 'site.intro', s.intro, { full: true, area: true, rows: 3, ph: 'A record of light, kept while walking.' })}
+      ${field('关于作者 About <em>（首页底部的作者介绍；英文一段、中文一段，各占一行）</em>', 'site.about', s.about, { full: true, area: true, rows: 5 })}
+      ${field('身份 Role <em>（名字下的一行小字）</em>', 'site.role', s.role, { ph: 'Photographer' })}
       ${field('页脚文字 Footer text', 'site.footer', s.footer, { full: true, area: true, rows: 2 })}
       ${field('邮箱 Email', 'site.email', s.email, { ph: 'hello@example.com' })}
       ${field('Instagram <em>（用户名）</em>', 'site.instagram', s.instagram, { ph: '@yourname' })}

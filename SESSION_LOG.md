@@ -4,6 +4,31 @@ Shared memory between Claude sessions on different computers (Mac + Windows). Ne
 Each entry: date · computer · what changed on the site · what the owner decided or rejected · what is still open.
 Keep entries short (a few lines). Durable rules go in AGENTS.md, not here.
 
+## 2026-12-10 · Mac — 星云
+- Owner named the home-page glow **星云 (Nebula)**. New rule: only the album's main colour + neighbouring hues, purer,
+  no complementary colours; main colour chosen per album (北京 red, 徽州 ink-teal, Paris blue hour, 新疆 ochre,
+  Fuji sky blue, Alps meadow green, 灵隐寺 incense gold, London Thames blue, South Downs grass green, 苏州 celadon,
+  Astra violet, 彩云之南 indigo). Backstage field 星云颜色 overrides per album. Not committed.
+
+## 2026-12-10 · Mac — home page round 2
+- Glow behind the albums now uses the cover's own colours + the album's place colour (was complementary colours).
+- Glass glare on covers reduced to a faint touch. Album index list removed from the home page (still in the Albums menu).
+- New "About" section at the bottom of the home page; backstage fields 关于作者 About / 身份 Role. The bio text is a
+  **draft written by Claude** — owner to rewrite it. Content backup: `.backups/content-before-about.json`. Not committed.
+
+## 2026-12-10 · Mac — album pages: 屏风, aligned pairs, gaps
+- New 屏风 (folding screen, idea from a friend's site): 3+ portraits in a row, or photos set to "屏风 Folding screen"
+  in the backstage, become one sideways-scrolling row (zigzag fold, progress line, mini-map). Automatically only on
+  北京 (白塔) for now; owner to choose more places with the backstage option.
+- Landscape+portrait pairs now line up top and bottom; portrait pairs: every other one lines up, the rest staggered.
+- Small gap between full-screen photos that follow each other. Backup `.backups/before-screen/`. Not committed.
+
+## 2026-12-10 · Mac — home page
+- 时空画廊 opening room: photos at the front = 25 % screen width (landscape long side) / 20 % (portrait short side), desktop.
+- Album section below the index: small floating photos removed; big covers get a glass reflection (light at top-right,
+  stronger as the frame turns towards it); a Gemini-like liquid light behind them takes the complementary colours of
+  the centred cover. Backup: `.backups/before-home-glow/`. Owner to review the look; not committed yet.
+
 ## 2026-12-10 · Mac
 - Set up for a second computer (Windows): `.claude/skills/` and `.claude/launch.json` are now in git; owner's standing
   rules added to AGENTS.md; this log started.

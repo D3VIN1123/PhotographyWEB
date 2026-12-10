@@ -78,7 +78,10 @@ window.HomeLanding = (() => {
     items.forEach((it, i) => {
       it.data = list[i] || it.data;
       const side = i % 2 ? 1 : -1, ph = it.data.ph, ar = ph.w && ph.h ? ph.w / ph.h : 1.5;
-      const w = base * (0.75 + rnd() * 0.5) * (ar < 1 ? 0.78 : 1), h = w / ar;
+      // desktop (owner, Dec 2026): at the front of the room a landscape is 25 % of the screen width on its long side,
+      // a portrait 20 % on its short side. Phones keep the looser sizes.
+      const w = narrow ? base * (0.75 + rnd() * 0.5) * (ar < 1 ? 0.78 : 1) : vw * (ar >= 1 ? 0.25 : 0.20), h = w / ar;
+      if (!narrow) rnd();   // keep the rest of the seeded layout where it was
       it.w = w; it.h = h; it.side = side;
       // lanes: high, middle and low on each wall, so photographs rarely cover one another
       const lane = Math.floor(i / 2) % 3;
@@ -268,7 +271,8 @@ window.HomeLanding = (() => {
   // word, the index lists the albums (hovering one shows its cover floating beside the cursor), and then each album
   // hangs in the room as one large framed photograph with film-edge type, turned a little until it reaches the
   // middle of the screen, with a few of its other photographs floating at other depths around it.
-  let chrome = [], albums = [], peek = null, revealIO = null;
+  let chrome = [], albums = [], peek = null, revealIO = null, aura = null, auraOf = null, auraOn = -1;
+  const tints = new Map();
   function room(bg) {
     document.body.dataset.room = bg.k;
     [el, ...document.querySelectorAll('#view .rm')].forEach(x => x.toggleAttribute('data-onlight', bg.light));
@@ -287,22 +291,16 @@ window.HomeLanding = (() => {
     <section class="rm rm-intro">
       <div class="rm-label rv"><span>Index</span><i></i><b>${pad2(projects.length)} albums</b></div>
       ${intro ? `<p class="statement words rm-statement">${words(intro)}</p>` : ''}
-      <nav class="rm-list" aria-label="Albums">
-        ${projects.map((p, i) => { const pl = placeOf(p), c = coverOf(p); return `<a class="rv" style="--d:${i}" href="/photo/${esc(p.slug)}" data-peek="${c ? esc(c.thumb || c.mid || c.src) : ''}"><b>${pad2(i + 1)}</b><span class="t${isCJK(pl.big) ? ' cjk' : ''}">${esc(pl.big)}</span><em>${esc(pl.en)}</em><span class="c">${esc(pl.coords)}</span><span class="n">${pad2(countOf(p))} fr <i>↗</i></span></a>`; }).join('')}
-      </nav>
-      <div class="rm-peek" aria-hidden="true"><img alt=""></div>
     </section>
-    <section class="rm rm-albums">`;
+    <section class="rm rm-albums">
+      <div class="rm-aura" aria-hidden="true"><i class="b0"></i><i class="b1"></i><i class="b2"></i></div>`;
     projects.forEach((p, i) => {
       const c = coverOf(p); if (!c) return;
       const pl = placeOf(p), flip = i % 2 === 1, ar = c.w && c.h ? c.w / c.h : 1.5;
-      const vis = (p.photos || []).filter(x => kindOf(x) === 'image' && x.src && x !== c);
-      const sats = [0.2, 0.55, 0.85].map(f => vis[Math.floor(f * vis.length)]).filter((x, j, arr) => x && arr.indexOf(x) === j);
       const n = (p.photos || []).filter(x => kindOf(x) === 'image' && x.src).indexOf(c) + 1 || 1;
       h += `
-      <a class="rm-al${flip ? ' flip' : ''}${ar < 1 ? ' tall' : ''}" id="proj-${esc(p.slug)}" href="/photo/${esc(p.slug)}" style="--ar:${ar.toFixed(3)}">
-        <div class="rm-sats" aria-hidden="true">${sats.map((x, j) => `<span class="s${j}" style="--ar:${x.w && x.h ? (x.w / x.h).toFixed(3) : 1.5}">${im(x)}</span>`).join('')}</div>
-        <figure class="rm-ph"><div class="rm-img">${im(c, '', true)}</div>${feFor(p, n, flip ? 'l' : 'r')}</figure>
+      <a class="rm-al${flip ? ' flip' : ''}${ar < 1 ? ' tall' : ''}" id="proj-${esc(p.slug)}" href="/photo/${esc(p.slug)}" style="--ar:${ar.toFixed(3)}" data-tint="${esc(c.thumb || c.mid || c.src)}" data-i="${i}">
+        <figure class="rm-ph"><div class="rm-img">${im(c, '', true)}<i class="rm-glare" aria-hidden="true"></i></div>${feFor(p, n, flip ? 'l' : 'r')}</figure>
         <div class="rm-tx">
           <div class="rm-top"><span>Album ${pad2(i + 1)} / ${pad2(projects.length)}</span><i></i><span>${esc(pl.coords)}</span></div>
           <h2 class="plate-big rm-big${isCJK(pl.big) ? ' cjk' : ''} t-${/^[a-z]+$/.test(p.theme || '') ? p.theme : 'plain'}">${esc(pl.big)}</h2>
@@ -321,6 +319,7 @@ window.HomeLanding = (() => {
     }
     h += `
     </section>
+    ${aboutHTML()}
     <footer class="rm rm-foot">
       <div class="rm-label rv"><span>Afterword</span><i></i><b>${esc(site.title || '')}</b></div>
       <p class="rm-foot-text rv">${text(site.footer || site.tagline || '')}</p>
@@ -328,9 +327,36 @@ window.HomeLanding = (() => {
     </footer>`;
     return h;
   }
+  // about the photographer (Dec 2026): site.about (English and Chinese lines, written in the backstage), the name,
+  // and a few facts counted from the albums themselves
+  function aboutHTML() {
+    const { esc, text, isCJK, placeOf, countOf, projects, content } = api, site = content.site || {};
+    const about = String(site.about || '').trim(); if (!about) return '';
+    const L = about.split(/\n+/).map(t => t.trim()).filter(Boolean);
+    const en = L.filter(t => !isCJK(t)), zh = L.filter(isCJK);
+    const name = site.author || String(site.title || '').replace(/\s*photograph(y|s)\s*$/i, '').trim() || site.title || '';
+    const frames = projects.reduce((n, p) => n + countOf(p), 0);
+    const places = projects.map(p => placeOf(p).en || p.title).filter((x, i, a) => x && a.indexOf(x) === i);
+    return `
+    <section class="rm rm-about" id="about">
+      <div class="rm-label rv"><span>About</span><i></i><b>The photographer</b></div>
+      <div class="rm-ab">
+        <div class="rv">
+          <h2 class="rm-ab-name">${esc(name)}</h2>
+          <div class="rm-ab-role">${esc(site.role || 'Photographer')}</div>
+        </div>
+        <div>
+          <p class="rm-ab-text rv">${en.map(t => text(t)).join('<br>')}${zh.length ? `<span class="zh">${zh.map(t => esc(t)).join('<br>')}</span>` : ''}</p>
+          <div class="rm-ab-facts rv"><span><b>${String(projects.length).padStart(2, '0')}</b>Albums</span><span><b>${frames}</b>Frames</span><span><b>${places.length}</b>Places</span></div>
+          <p class="rm-ab-places rv">${places.map(esc).join(' · ')}</p>
+        </div>
+      </div>
+    </section>`;
+  }
   function setupRest(view) {
     chrome = [...el.querySelectorAll('.sg-top, .sg-foot, .sg-dust.front')];
     albums = [...view.querySelectorAll('.rm-al')].map(e => ({ el: e, p: 9 }));
+    aura = view.querySelector('.rm-aura'); auraOf = null; auraOn = -1;
     peek = view.querySelector('.rm-peek');
     if (revealIO) revealIO.disconnect();
     revealIO = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); revealIO.unobserve(e.target); } }), { threshold: 0.2 });
@@ -353,15 +379,82 @@ window.HomeLanding = (() => {
   }
   // each album frame: --p is where it sits on the screen (-1 below … 0 centred … 1 above), --a = |p|
   function rest(vh) {
-    if (api.reduceMotion) return;
+    let cur = null, best = 2;
     for (const a of albums) {
       const r = a.el.getBoundingClientRect();
       if (r.bottom < -vh * 0.5 || r.top > vh * 1.5) continue;
       const p = Math.max(-1, Math.min(1, ((r.top + r.height / 2) - vh / 2) / (vh * 0.9) * -1));
+      if (Math.abs(p) < best) { best = Math.abs(p); cur = a; }
+      if (api.reduceMotion) continue;
       const k = Math.round(p * 1000) / 1000;
       if (k !== a.p) { a.p = k; a.el.style.setProperty('--p', k); a.el.style.setProperty('--a', Math.abs(k)); }
     }
+    // 星云 behind the albums: on while an album is near the middle, in that album's own colour
+    const on = cur && best < 0.85 ? 1 : 0;
+    if (aura && on !== auraOn) { auraOn = on; aura.classList.toggle('on', !!on); }
+    if (aura && cur && cur !== auraOf) { auraOf = cur; tintFor(cur.el.dataset.tint, api.projects[+cur.el.dataset.i], c => { if (auraOf === cur) paint(c); }); }
   }
+
+  // ---------- 星云 Nebula (owner's name, Dec 10 2026) ----------
+  // The soft glow behind the albums. Rule (owner): only the album's main colour and its close neighbours on the colour
+  // wheel — never a complementary colour — kept fairly pure. The main colour is the album's character, not
+  // necessarily the cover's: Beijing is red. Order: the album's "nebula" field (#hex, backstage) → NEBULA by page
+  // style → the cover's strongest colour family.
+  const NEBULA = {
+    beijing: '#b8322a',   // 宫墙红 palace-wall red
+    huizhou: '#2f7f86',   // 黛青 ink-teal of tiles, ponds and hills
+    paris: '#4a5fa8',     // blue hour over the zinc roofs
+    dian: '#2f4fa0', caiyun: '#2f4fa0', yunnan: '#2f4fa0', indigo: '#2f4fa0',   // 扎染 indigo
+    xinjiang: '#c27a2c',  // 戈壁 ochre
+    fuji: '#3f78c0',      // Fuji sky blue
+    alps: '#3f9a6a',      // alpine meadow green
+    lingyin: '#c7962e',   // incense gold of the temple
+    london: '#3a5d9c',    // the Thames at dusk
+    downs: '#6f9a3c',     // chalk-down grass
+    suzhou: '#3f9686',    // canal celadon
+    astra: '#5a4fb0',     // night-sky violet
+  };
+  const hexHSL = h => { const m = /^#?([0-9a-f]{6})$/i.exec(String(h || '').trim()); if (!m) return null; const n = parseInt(m[1], 16); return hsl(n >> 16, (n >> 8) & 255, n & 255); };
+  function nebula([h, sat]) {
+    const S = Math.round(Math.max(0.55, Math.min(0.8, sat)) * 100);
+    return [`hsl(${Math.round(h)} ${S}% 50%)`, `hsl(${Math.round((h + 344) % 360)} ${S}% 44%)`, `hsl(${Math.round((h + 18) % 360)} ${Math.max(45, S - 8)}% 58%)`];
+  }
+  function tintFor(src, proj, done) {
+    const key = (proj && proj.id) || src; if (!key) return;
+    if (tints.has(key)) { const t = tints.get(key); if (t) done(t); return; }
+    const fixed = proj && (hexHSL(proj.nebula) || hexHSL(NEBULA[proj.theme]));
+    if (fixed) { const t = nebula(fixed); tints.set(key, t); done(t); return; }
+    if (!src) return;
+    tints.set(key, null);
+    const im = new Image();
+    im.onload = () => {   // no colour set: the cover's strongest colour family (hue buckets, weighted by saturation)
+      const B = Array.from({ length: 12 }, () => ({ r: 0, g: 0, b: 0, w: 0 }));
+      try {
+        const cv = document.createElement('canvas'); cv.width = cv.height = 32;
+        const c2 = cv.getContext('2d', { willReadFrequently: true }); c2.drawImage(im, 0, 0, 32, 32);
+        const d = c2.getImageData(0, 0, 32, 32).data;
+        for (let i = 0; i < d.length; i += 4) {
+          const [h, sat, l] = hsl(d[i], d[i + 1], d[i + 2]);
+          if (sat < 0.12 || l < 0.08 || l > 0.94) continue;
+          const w = sat * sat * (1 - Math.abs(l - 0.5)), k = Math.floor(h / 30) % 12;
+          B[k].r += d[i] * w; B[k].g += d[i + 1] * w; B[k].b += d[i + 2] * w; B[k].w += w;
+        }
+      } catch (e) { return; }
+      const top = B.filter(x => x.w > 0).sort((a, b) => b.w - a.w)[0];
+      const t = nebula(top ? hsl(top.r / top.w, top.g / top.w, top.b / top.w) : [30, 0.6, 0.5]);
+      tints.set(key, t); done(t);
+    };
+    im.src = src;
+  }
+  function hsl(r, g, b) {
+    r /= 255; g /= 255; b /= 255;
+    const mx2 = Math.max(r, g, b), mn = Math.min(r, g, b), l = (mx2 + mn) / 2, d = mx2 - mn;
+    if (!d) return [30, 0, l];
+    const s = d / (1 - Math.abs(2 * l - 1));
+    let h = mx2 === r ? ((g - b) / d) % 6 : mx2 === g ? (b - r) / d + 2 : (r - g) / d + 4;
+    return [(h * 60 + 360) % 360, s, l];
+  }
+  function paint(t) { t.forEach((c, i) => aura.style.setProperty('--c' + i, c)); }
 
   // called by the loading screen as the viewer flies in: start at speed, then the usual easing slows it to a drift
   function warp() { if (el && el.isConnected && !api.reduceMotion) { v = 5600; lastT = 0; } }

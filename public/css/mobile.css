@@ -99,3 +99,11 @@
 @media (max-width: 760px) and (hover: none) {
   .frame:hover .clip img { scale: 1; }   /* no sticky hover zoom after a tap */
 }
+
+/* 屏风 on phones (site.css → .screen.native): smaller panels, swipe sideways */
+@media (max-width: 760px) {
+  .scr-head { width: 64vw; }
+  .roll-item.scr-item { width: calc(54vh * var(--ar, .67)); max-width: 82vw; }
+  .scr-item .clip { height: auto; aspect-ratio: var(--ar, .67); }
+  .spread.pair.even .frame { margin-top: 0 !important; }
+}

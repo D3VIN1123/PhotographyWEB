@@ -143,16 +143,52 @@ body.home[data-room="mist"] .rm-big.cjk, body.home[data-room="paper"] .rm-big.cj
 .rm-go b { font-weight: 400; }
 .rm-al:hover .rm-go { background: var(--sg-ink); color: var(--sg-bg); border-color: var(--sg-ink); }
 /* a few of the album's other photographs, at other depths: they move at their own speed as you scroll */
-.rm-sats { position: absolute; inset: 0; pointer-events: none; z-index: 0; }
-.rm-sats span { position: absolute; display: block; aspect-ratio: var(--ar); filter: brightness(.62) saturate(.8); will-change: transform; }
-.rm-sats img { display: block; width: 100%; height: 100%; object-fit: cover; }
-.rm-sats .s0 { width: min(13vw, 220px); left: 2%; top: 4%; transform: translate3d(0, calc(var(--p) * 22vh), 0); opacity: calc(.75 - var(--a) * .5); }
-.rm-sats .s1 { width: min(9vw, 150px); left: 52%; top: 76%; transform: translate3d(0, calc(var(--p) * 26vh), 0); opacity: calc(.6 - var(--a) * .4); }
-.rm-sats .s2 { width: min(7vw, 120px); left: 88%; top: 10%; transform: translate3d(0, calc(var(--p) * 34vh), 0); opacity: calc(.5 - var(--a) * .35); }
-.rm-al.flip .rm-sats .s0 { left: auto; right: 2%; }
-.rm-al.flip .rm-sats .s2 { left: 6%; }
+/* glass light on the album photographs (Dec 2026): the light hangs at the top-right corner of the screen. As a frame
+   turns (--p × --dir, set by rest() in home-gallery.js) its face swings towards or away from that light: facing it,
+   a sheen spreads from the top-right corner, a bright band slides across the glass and its top/right edges catch the
+   light; turned away, the glass goes dark and clear. No fading of the photograph's edges — light only. */
+.rm-glare { --t: calc(var(--p) * var(--dir)); position: absolute; inset: 0; pointer-events: none; mix-blend-mode: screen;
+  background:
+    radial-gradient(90% 70% at 100% 0%, rgba(255, 252, 244, .16), rgba(255, 252, 244, 0) 50%),
+    linear-gradient(225deg, rgba(255, 255, 255, 0) 43%, rgba(255, 255, 255, .22) 47%, rgba(255, 255, 255, 0) 51%) no-repeat;
+  background-size: 100% 100%, 320% 320%;
+  background-position: 0 0, calc(50% - var(--t) * 75%) calc(50% + var(--t) * 75%);
+  box-shadow: inset -1px 1px 0 rgba(255, 255, 255, .35);
+  opacity: clamp(0, calc(.12 + var(--t) * .5), .45); }   /* a faint touch only (owner, Dec 10) */
+.rm-al:hover .rm-glare { opacity: clamp(.12, calc(.2 + var(--t) * .5), .5); }
+
+/* liquid light behind the albums: three slow blobs, coloured against the centred album's cover (tintFor / paint) */
+.rm-aura { position: fixed; inset: -10vh -10vw; z-index: -1; pointer-events: none; opacity: 0; transition: opacity 1.6s ease;
+  filter: blur(min(11vw, 150px)) saturate(1.15); --c0: #3a4f8f; --c1: #5b3f8c; --c2: #2f6f8a; }
+.rm-aura.on { opacity: .5; }
+body.home[data-room="mist"] .rm-aura.on, body.home[data-room="paper"] .rm-aura.on { opacity: .42; }
+.rm-aura i { position: absolute; display: block; border-radius: 42% 58% 63% 37% / 45% 40% 60% 55%; will-change: transform;
+  transition: background-color 2.4s ease; }
+.rm-aura .b0 { width: 46vw; height: 40vh; left: 30vw; top: 62vh; background-color: var(--c0); animation: rm-flow0 26s ease-in-out infinite alternate; }
+.rm-aura .b1 { width: 30vw; height: 34vh; left: 10vw; top: 34vh; background-color: var(--c1); animation: rm-flow1 31s ease-in-out infinite alternate; }
+.rm-aura .b2 { width: 28vw; height: 30vh; left: 66vw; top: 22vh; background-color: var(--c2); animation: rm-flow2 23s ease-in-out infinite alternate; }
+@keyframes rm-flow0 { 0% { transform: translate3d(0, 0, 0) rotate(0deg) scale(1); border-radius: 42% 58% 63% 37% / 45% 40% 60% 55%; }
+  50% { transform: translate3d(-8vw, -6vh, 0) rotate(40deg) scale(1.12); border-radius: 60% 40% 38% 62% / 55% 62% 38% 45%; }
+  100% { transform: translate3d(6vw, -12vh, 0) rotate(90deg) scale(.94); border-radius: 48% 52% 55% 45% / 38% 58% 42% 62%; } }
+@keyframes rm-flow1 { 0% { transform: translate3d(0, 0, 0) rotate(0deg) scale(1); }
+  50% { transform: translate3d(12vw, 10vh, 0) rotate(-50deg) scale(1.18); border-radius: 62% 38% 46% 54% / 48% 60% 40% 52%; }
+  100% { transform: translate3d(4vw, 22vh, 0) rotate(-100deg) scale(.9); } }
+@keyframes rm-flow2 { 0% { transform: translate3d(0, 0, 0) rotate(0deg) scale(1); }
+  50% { transform: translate3d(-10vw, 16vh, 0) rotate(60deg) scale(1.2); border-radius: 38% 62% 58% 42% / 60% 44% 56% 40%; }
+  100% { transform: translate3d(-18vw, 6vh, 0) rotate(120deg) scale(1); } }
+@media (prefers-reduced-motion: reduce) { .rm-aura i { animation: none; } }
 
 /* afterword */
+/* about the photographer (site.about), before the afterword */
+.rm-about { padding-top: 26vh; }
+.rm-ab { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: clamp(40px, 7vw, 140px); margin-top: 10vh; align-items: start; }
+.rm-ab-name { margin: 0; font-family: var(--serif); font-style: italic; font-weight: 400; font-size: clamp(48px, 5.4vw, 96px); line-height: .98; }
+.rm-ab-role { margin-top: 18px; font-family: var(--mono); font-size: 10px; letter-spacing: .26em; text-transform: uppercase; color: var(--sg-ink-2); }
+.rm-ab-text { margin: 0; font-family: var(--serif); font-size: clamp(20px, 1.7vw, 28px); line-height: 1.55; }
+.rm-ab-text .zh { display: block; margin-top: 1.4em; font-family: var(--song); font-size: .78em; letter-spacing: .12em; line-height: 2; color: var(--sg-ink-2); }
+.rm-ab-facts { display: flex; flex-wrap: wrap; gap: 14px 40px; margin-top: 7vh; font-family: var(--mono); font-size: 10px; letter-spacing: .22em; text-transform: uppercase; color: var(--sg-ink-2); }
+.rm-ab-facts b { display: block; margin-bottom: 6px; font-weight: 400; font-size: 22px; letter-spacing: .06em; color: var(--sg-ink); }
+.rm-ab-places { margin-top: 5vh; max-width: 40em; font-family: var(--serif); font-style: italic; font-size: 17px; line-height: 1.7; color: var(--sg-ink-2); }
 .rm-foot { padding-top: 30vh; padding-bottom: 8vh; }
 .rm-foot-text { margin: 10vh 0 14vh; max-width: 26em; font-family: var(--serif); font-size: clamp(22px, 2vw, 32px); line-height: 1.45; }
 .rm-foot-row { display: flex; justify-content: space-between; align-items: center; gap: 20px; font-family: var(--mono); font-size: 10px; letter-spacing: .24em; text-transform: uppercase; color: var(--sg-ink-2); }
@@ -162,6 +198,7 @@ body.home[data-room="mist"] .rm-big.cjk, body.home[data-room="paper"] .rm-big.cj
 @media (max-width: 760px) {
   .rm-intro { padding-top: 16vh; }
   .rm-statement { margin: 8vh 0 10vh; font-size: clamp(26px, 7.4vw, 34px); }
+  .rm-ab { grid-template-columns: 1fr; gap: 6vh; margin-top: 6vh; }
   .rm-list a { grid-template-columns: 34px 1fr auto; gap: 4px 12px; padding: 18px 0; }
   .rm-list em, .rm-list .c { grid-column: 2; }
   .rm-list .n { grid-row: 1; grid-column: 3; }
@@ -172,7 +209,7 @@ body.home[data-room="mist"] .rm-big.cjk, body.home[data-room="paper"] .rm-big.cj
   .rm-al.tall .rm-ph { max-width: 78vw; }
   .rm-ph { transform: translate3d(0, 0, calc(var(--a) * -200px)) rotateY(calc(var(--p) * var(--dir) * 8deg)); }
   .rm-tx { transform: none; opacity: 1; }
-  .rm-sats, .rm-ph .sg-col { display: none; }
+  .rm-ph .sg-col { display: none; }
   .rm-big { font-size: clamp(54px, 16vw, 84px); }
   .rm-foot-row { flex-direction: column; align-items: flex-start; }
 }

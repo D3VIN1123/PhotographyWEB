@@ -596,6 +596,49 @@ body.ui-off .scroll-hint { opacity: 0; }
 .roll-line i { position: absolute; inset: 0; background: var(--accent); transform-origin: left; transform: scaleX(var(--p, 0)); }
 
 /* ============================================================
+   屏风 folding screen (Dec 2026) — three or more portraits in a row, or photos with layout "screen" (screenHTML).
+   Rides on the handscroll: pinned, scrolling down slides the row sideways. Panels share one height, fold in a soft
+   zigzag that straightens in the middle (roll loop in site.js), hairline progress + a small map of the row.
+   ============================================================ */
+.screen .stick { justify-content: center; }
+.screen .roll-track { gap: clamp(36px, 4.2vw, 84px); align-items: flex-start; padding-right: max(var(--gutter), 8vw); }
+.scr-head { flex: none; align-self: center; width: clamp(220px, 21vw, 380px); display: flex; flex-direction: column; gap: 14px; }
+.scr-big { font-family: var(--serif); font-style: italic; font-size: clamp(54px, 5.6vw, 104px); line-height: .95; color: var(--accent); }
+.scr-big.cjk { font-family: var(--song); font-style: normal; font-weight: 700; letter-spacing: .04em; }
+.scr-en { font-family: var(--mono); font-size: clamp(13px, 1.25vw, 22px); letter-spacing: .32em; text-transform: uppercase; color: var(--pink); }
+.scr-n { font-family: var(--mono); font-size: 10px; letter-spacing: .22em; text-transform: uppercase; color: var(--pink-3); }
+.scr-n i { font-style: normal; color: var(--accent); }
+.roll-item.scr-item { height: auto; width: calc(64vh * var(--ar, .67)); margin-top: 0; transform-origin: 50% 50%; will-change: transform; }
+.scr-item .clip { height: 64vh; }
+.scr-num { margin-bottom: 10px; font-family: var(--mono); font-size: 9.5px; letter-spacing: .22em; color: var(--pink-3); }
+.scr-item figcaption { display: flex; align-items: baseline; gap: 12px; }
+.scr-item .scr-pl { margin-left: auto; padding-left: 12px; flex: none; font-family: var(--mono); font-size: 9px; letter-spacing: .18em; text-transform: uppercase; color: var(--pink-3); }
+.scr-foot { position: absolute; left: var(--gutter); right: var(--gutter); bottom: 4.5vh; display: flex; align-items: flex-end; gap: clamp(24px, 3vw, 48px); }
+.scr-bar { position: relative; flex: 1; height: 1px; margin-bottom: 4px; background: color-mix(in srgb, var(--pink) 22%, transparent); }
+.scr-bar i { position: absolute; inset: 0; background: var(--pink); transform-origin: left; transform: scaleX(var(--p, 0)); }
+.scr-map { position: relative; flex: none; display: flex; gap: 3px; height: 54px; padding: 5px; cursor: pointer;
+  outline: 1px solid color-mix(in srgb, var(--pink) 28%, transparent); }
+.scr-map b { display: grid; place-items: center; width: 26px; font-family: var(--serif); font-style: italic; font-weight: 400; font-size: 15px; color: var(--accent); }
+.scr-map b.cjk { font-family: var(--song); font-style: normal; font-weight: 700; }
+.scr-map span { display: block; height: 100%; aspect-ratio: var(--ar, .67); }
+.scr-map img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.scr-win { position: absolute; top: -1px; bottom: -1px; border: 1px solid var(--pink); pointer-events: none;
+  left: calc(var(--p, 0) * (1 - var(--vf, .3)) * 100%); width: calc(var(--vf, .3) * 100%); }
+/* phones and reduced motion: the row is swiped by hand */
+.screen.native .stick { position: static; height: auto; padding: clamp(60px, 10vh, 110px) 0; }
+.screen.native .roll-track { width: 100%; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 18px; transform: none !important; }
+.screen.native .scr-item { transform: none !important; scroll-snap-align: center; }
+.screen.native .scr-head { scroll-snap-align: start; scroll-margin-left: var(--gutter); }
+.screen.native .scr-foot { display: none; }
+
+/* photos of different shapes side by side share one height (columns set from their ratios in site.js) */
+.spread.pair.even .frame { margin-top: 0 !important; }
+
+/* two photographs that fill the screen one after the other keep a small gap between them */
+.panel.shot + .panel.shot, .panel.shot + .stack.full, .stack.full + .panel.shot, .stack.full + .stack.full,
+.panel.cover + .panel.shot { margin-top: clamp(8px, .9vw, 16px); }
+
+/* ============================================================
    Chapter opening — a text block with style "chapter"
    ============================================================ */
 .chapter {

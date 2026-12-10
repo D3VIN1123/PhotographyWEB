@@ -262,14 +262,29 @@
   // framed photos on paper with white space around them.
   //   layout "fill" → always full-bleed · "fit" → always framed on paper
   //   "auto" → landscapes alternate full-bleed / framed pair; portraits are always framed
-  function layoutShots(photos) {
-    const out = []; let alt = 0;
+  function layoutShots(photos, opt) {
+    const out = []; let alt = 0, chap = null;
     const auto = p => p && kindOf(p) === 'image' && (p.layout || 'auto') === 'auto';
+    // 屏风 folding screen (Dec 2026): three or more portraits in a row, or photos marked layout "screen", stand side by
+    // side on one strip that slides sideways as you scroll (screenHTML). Only the main album page asks for it.
+    const scrOK = p => p && kindOf(p) === 'image' && p.src && isPortrait(p) && ['auto', 'pair', 'fit'].includes(p.layout || 'auto') && !p.note && !p.fx;
+    const isImg = p => p && kindOf(p) === 'image' && p.src;
     // "from" is the picture's number on the page (subtitle blocks are not numbered)
     const num = []; photos.reduce((c, p, k) => { num[k] = c; return kindOf(p) === 'text' ? c : c + 1; }, 0);
     for (let i = 0; i < photos.length; i++) {
       const p = photos[i], lay = p.layout || 'auto';
-      if (kindOf(p) !== 'image') { out.push({ type: kindOf(p), items: [p], from: num[i] }); alt = 0; continue; }
+      if (kindOf(p) !== 'image') { if (p.style === 'chapter') chap = p; out.push({ type: kindOf(p), items: [p], from: num[i] }); alt = 0; continue; }
+      if (opt && opt.screens) {
+        let j = i;
+        if (lay === 'screen') { while (isImg(photos[j]) && photos[j].layout === 'screen') j++; }
+        else if (scrOK(p)) {
+          while (scrOK(photos[j])) j++;
+          // a portrait meant to pair with a landscape after the run stays with it (no orphaned landscape)
+          if (j > i && (photos[j - 1].layout === 'pair') && isImg(photos[j]) && !isPortrait(photos[j])) j--;
+          if (j - i < 3) j = i;
+        }
+        if (j - i >= 2) { out.push({ type: 'screen', items: photos.slice(i, j), from: num[i], chap }); i = j - 1; alt = 0; continue; }
+      }
       if (p.fx === 'dawn') { out.push({ type: 'dawn', items: [p], from: num[i] }); alt = 0; continue; }
       if (lay === 'wide') { out.push({ type: 'wide', items: [p], from: num[i] }); alt = 1; continue; }
       if (lay === 'pair' && photos[i + 1] && kindOf(photos[i + 1]) === 'image' && photos[i + 1].src) {   // "pair with the next photo"
@@ -332,6 +347,41 @@
             <figcaption><b>${pad2(j + 1)}</b>${esc(l.label || '')}</figcaption></figure>`).join('')}
         </div>
         <div class="roll-line"><i></i></div>
+      </div>
+    </section>`;
+  }
+
+  // 屏风 folding screen (Dec 2026, after a friend's site): a row of photographs standing side by side like the panels of
+  // a screen. The section is pinned and scrolling down slides the row sideways (it rides on the handscroll machinery:
+  // class "roll", sizeRolls, the roll loop in frame). Added on top of the idea: the panels fold in a gentle zigzag,
+  // like a real 屏风, and straighten as they reach the middle of the screen; a progress hairline and a small map of
+  // the whole row (bottom right; click it to jump). The chapter it belongs to names it on the left.
+  function screenHTML(s, pl) {
+    const L = s.items, ch = s.chap;
+    const big = ch && ch.title ? String(ch.title).split(/\n+/)[0].trim() : pl.big;
+    const en = ch && ch.kicker ? ch.kicker : pl.en;
+    const place = [isCJK(pl.big) ? pl.big : '', pl.en].filter(Boolean).join(' · ');
+    const thumb = x => esc(x.thumb || x.mid || x.src);
+    return `
+    <section class="paper roll screen">
+      <div class="stick">
+        <div class="roll-track">
+          <div class="scr-head reveal">
+            <div class="scr-big${isCJK(big) ? ' cjk' : ''}">${esc(big)}</div>
+            ${en ? `<div class="scr-en">${esc(en)}</div>` : ''}
+            <div class="scr-n">${pad2(L.length)} frames <i>→</i></div>
+          </div>
+          ${L.map((x, k) => `
+          <figure class="frame roll-item scr-item" style="--ar:${((+x.w || 2) / (+x.h || 3)).toFixed(3)}">
+            <div class="scr-num">${pad2(s.from + k + 1)}</div>
+            <div class="clip">${img(x)}</div>
+            <figcaption><b>${pad2(s.from + k + 1)}</b>${capRich(x.caption)}${place ? `<span class="scr-pl">${esc(place)}</span>` : ''}</figcaption>
+          </figure>`).join('')}
+        </div>
+        <div class="scr-foot" aria-hidden="true">
+          <div class="scr-bar"><i></i></div>
+          <div class="scr-map" title="Jump"><b class="${isCJK(big) ? 'cjk' : ''}">${esc(Array.from(big)[0] || '')}</b>${L.map(x => `<span style="--ar:${((+x.w || 2) / (+x.h || 3)).toFixed(3)}"><img src="${thumb(x)}" alt="" loading="lazy" decoding="async"></span>`).join('')}<i class="scr-win"></i></div>
+        </div>
       </div>
     </section>`;
   }
@@ -1446,8 +1496,8 @@
       <p class="statement words">${words(p.description)}</p>
     </section>`;
     }
-    let pairs = 0, singles = 0, chapters = 0;
-    for (const s of layoutShots(photos)) {
+    let pairs = 0, singles = 0, chapters = 0, pps = 0;
+    for (const s of layoutShots(photos, { screens: true })) {
       if (s.type === 'wide') {   // whole photo, as wide as the screen; its height follows the photo
         const x = s.items[0];
         html += `<section class="panel shot wide" style="aspect-ratio:${+x.w || 3}/${+x.h || 2}" data-count="${pad2(s.from + 1)}" data-total="${pad2(total)}" data-cap="${esc(x.caption || '')}"><div class="bg">${img(x)}${fxIn(x)}</div></section>`;
@@ -1462,7 +1512,16 @@
         if (kind === 'ls' || kind === 'sl') {   // two landscapes: pinned while they trade sizes
           const ar = Math.max((+a.w || 3) / (+a.h || 2), (+b.w || 3) / (+b.h || 2)).toFixed(3);
           html += `<section class="paper spread pair swap ${kind}" style="--ar:${ar}"><div class="stick">${frame1(a, s.from)}${frame1(b, s.from + 1)}</div></section>`;
-        } else html += `<section class="paper spread pair ${kind}">${frame1(a, s.from)}${frame1(b, s.from + 1)}</section>`;
+        } else {
+          // photos of different shapes side by side share one height: top and bottom edges line up (columns in
+          // proportion to their aspect ratios). Two portraits: every other pair on the page lines up the same way, the
+          // rest keep their stagger (owner, Dec 2026).
+          const even = kind !== 'pp' || pps++ % 2 === 1;
+          const cols = even ? ` style="grid-template-columns:${((+a.w || 3) / (+a.h || 2)).toFixed(3)}fr ${((+b.w || 3) / (+b.h || 2)).toFixed(3)}fr"` : '';
+          html += `<section class="paper spread pair ${kind}${even ? ' even' : ''}"${cols}>${frame1(a, s.from)}${frame1(b, s.from + 1)}</section>`;
+        }
+      } else if (s.type === 'screen') {
+        html += screenHTML(s, pl);
       } else if (s.type === 'text') {
         html += textHTML(s.items[0], s.items[0].style === 'chapter' ? ++chapters : 0);
       } else if (s.type === 'stack') {
@@ -1627,7 +1686,7 @@
     $$('.frame, .paper .reveal, .chapter, .pa-doodle', view).forEach(el => revealIO.observe(el));
     papers = document.body.classList.contains('theme-dark') ? [] : $$('.paper, [data-onlight]', view).filter(el => !el.closest('.yn-dark') && !el.classList.contains('yn-photo-page'));   // dark sections and photographs keep the light nav
     dawns = $$('.dawn', view).map(el => ({ el, sun: -1 }));
-    rolls = $$('.roll', view).map(el => ({ el, track: $('.roll-track', el), items: $$('.roll-item', el), w: 0, p: -1 }));
+    rolls = $$('.roll', view).map(el => ({ el, track: $('.roll-track', el), items: $$('.roll-item', el), w: 0, p: -1, screen: el.classList.contains('screen') }));
     sizeRolls();
     $$('.chapter svg.contour', view).forEach(drawContour);
     $$('.chapter svg.shibori', view).forEach(drawShibori);
@@ -1876,6 +1935,10 @@
             if (it._cx == null) it._cx = it.offsetLeft + it.offsetWidth / 2;   // cached: reading offsets here would force a layout
             const c = it._cx - shift - vw / 2;
             const im = it._im || (it._im = $('img', it)); if (im) im.style.transform = `translate3d(${(-c * 0.06).toFixed(1)}px,0,0)`;
+            if (ro.screen) {   // 屏风: panels fold in a zigzag, flat in the middle of the screen
+              const k = Math.min(1, Math.abs(c) / (vw * 0.55)), sgn = it._sg || (it._sg = ro.items.indexOf(it) % 2 ? -1 : 1);
+              it.style.transform = `perspective(1600px) rotateY(${(sgn * k * k * 11).toFixed(2)}deg)`;
+            }
           }
         }
       }
@@ -2010,6 +2073,13 @@
   });
 
   // ---------- link handling ----------
+  document.addEventListener('click', e => {   // 屏风 map: click a spot to slide the row there
+    const m = e.target.closest && e.target.closest('.scr-map'); if (!m) return;
+    const ro = rolls.find(r => r.el === m.closest('.roll')); if (!ro || ro.native || !ro.w) return;
+    const r = m.getBoundingClientRect(), vf = +getComputedStyle(ro.el).getPropertyValue('--vf') || 0.3;
+    const p = Math.min(1, Math.max(0, ((e.clientX - r.left) / r.width - vf / 2) / Math.max(0.01, 1 - vf)));
+    cancelSnap(); window.scrollTo({ top: ro.el.getBoundingClientRect().top + window.scrollY + p * ro.w, behavior: reduceMotion ? 'auto' : 'smooth' });
+  });
   document.addEventListener('click', e => {
     const b = e.target.closest('button[data-yn-jump], button[data-yn-top], button[data-yn-river]');
     if (!b) return;
@@ -2038,10 +2108,12 @@
   // a handscroll section is as tall as its strip is wide, so scrolling down unrolls it exactly
   function sizeRolls() {
     for (const ro of rolls) {
-      ro.native = ro.el.classList.contains('yn-river') && (reduceMotion || window.innerWidth <= 760);
+      ro.native = (ro.screen || ro.el.classList.contains('yn-river')) && (reduceMotion || window.innerWidth <= 760);
+      if (ro.screen) ro.el.classList.toggle('native', ro.native);   // phones / reduced motion: swipe the row by hand
       if (ro.native) { ro.w = 0; ro.el.style.height = ''; ro.track.style.transform = ''; continue; }
       ro.w = Math.max(0, ro.track.scrollWidth - window.innerWidth);
       ro.el.style.height = (window.innerHeight + ro.w) + 'px'; ro.p = -1;
+      if (ro.screen) ro.el.style.setProperty('--vf', Math.min(1, window.innerWidth / Math.max(1, ro.track.scrollWidth)).toFixed(4));
       ro.items.forEach(it => { it._cx = null; });
     }
   }
