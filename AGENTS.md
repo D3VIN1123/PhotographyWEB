@@ -136,7 +136,7 @@ public/                THE WHOLE SITE dewentao.com (static, deployed as-is)
     js/site.js         router, templates, threshold, scroll loop, charge, zoom lens (+ home-gallery.js, loader.js)
     data/content.json  all content (written by the backstage)
     uploads/           images (<id>.jpg + <id>_s.jpg thumb + <id>_m.avif display copy); uploads/demo/ = placeholders
-  3d/                  3D section (/3d): index.html · js/scene.js (WebGL) · js/archive.js (UI + album pages) · js/dotfont.js
+  3d/                  3D section (/3d): index.html · js/drive.js (drive + dock parts, textures) · js/scene.js (WebGL) · js/archive.js (UI + album pages) · js/dotfont.js
                        · css/archive.css · data/works.json · uploads/ (3D media, made by the backstage)
 photo/                 photography working files (NOT deployed)
   admin/               backstage UI, served at /admin by server.py — index.html · admin.css · admin.js (photo)
@@ -419,22 +419,38 @@ Home page = **"Archive OS"** (Dec 10 2026): layout and motion follow a screen re
 Arknights concept UI by someone else), branding is the owner's own. Plain WebGL2, no libraries. **Dark mode** throughout.
 Second pass the same day, from the owner's own drawings (HDD front; HDD over a socket; red lines going up):
 
-- **Every file is a 3.5" hard drive** (101.6 × 147 × 26.1 mm, `HX/HY/HZ` in `js/scene.js`): brushed metal body + a glass
-  face over a PCB painted from the owner's drawing (`faceCanvas`: colour screen top, "dot matrix screen" below right, two
-  lens rings, corner screw + tab, ribbon cables to a chip, SATA pins on the bottom edge, chamfered plate lower right),
-  Nothing-style white parts on a dark board. The glass glares from a light at the page's top-right (`uGP`, diagonal
-  streaks in the shader). The selected drive's **colour screen shows the album cover** (image, or a muted looping video),
-  its **dot-matrix screen a log** (`[NO.010] TITLE · COLUMN · YEAR` scrolling + red `X-010 READY_`), `js/dotfont.js` =
-  the 5×7 dot font (also the album titles).
+- **Every file is a 3.5" hard drive** (101.6 × 147 × 26.1 mm). **V2 (Dec 10 2026, owner: "not a sticker — real layers")**:
+  `js/drive.js` (`window.DriveModel`) builds the drive from ~80 parts given in millimetres, in four layers from the top:
+  **L1** on the glass — colour screen, dot-matrix screen, aluminium island with two lens rings, engraved metal plate;
+  **L2** the glass panel (drawn last, blended); **L3** under the glass — flex cables (`flexH/flexV` straight runs + `flexC`
+  90° folds; 12 parallel, evenly spaced conductors), ZIF connectors J1–J5, controller U1 (substrate + gold pads + lid +
+  engraved "DWT A1" plateau + a seam glowing in the nebula colour), shield cans (NAND, PMU), coils, crystal, screws;
+  **L4** the logic board (MacBook-teardown look: dark grey, silver SMD parts, copper pours, silkscreen; every connector,
+  can, coil and crystal is wired to U1 or the SATA pins) in a metal body with an outer rim + a graphite inner border.
+  Back: brushed aluminium, a random barcode sticker and a **QR sticker → https://dewentao.com** (easter egg; matrix in
+  `QR`, made with CoreImage and checked by decoding a screenshot of the rendered drive). All textures are painted once
+  into a 2048² atlas (`atlas()`). **Efficiency:** only the selected drive is built from parts; the rack's drives are one
+  box each wearing `lodCanvas()` (a flat picture of the same parts). Renderer (`js/scene.js`): one rounded-box mesh,
+  instanced; each instance has its own size, corner radius, which axes are rounded (cylinders = rounded in y/z only),
+  texture rectangle and LED pattern (32 floats). Kinds (`K` in drive.js) pick the material in the shader. The glass glare
+  light (`uGP`) is placed from the drive once it is out, so phones (far camera) don't get one flat highlight over the face.
+  The selected drive's **colour screen shows the album cover** (image, or a muted looping video), its **dot-matrix screen
+  a log** (`[NO.010] TITLE · COLUMN · YEAR` scrolling + red `X-010 READY_`), `js/dotfont.js` = the 5×7 dot font (also the
+  album titles). V1 (one painted texture) is in `.backups/before-hdd-v2/`.
 - **星云 Nebula under the rack**: the selected drive's colour (file `nebula`, else its column's) plus the two neighbouring
   hues lights the floor and the drives' lower sides around it only; the rest stays dark. Not applied to a drive taken out.
 - Field / detail as before (←/→ column, ↑/↓ file, wheel, Enter opens, drag = turn, Esc back, `/` index, saved files in
   localStorage `arch-saved`). Columns may hold any number of files (`setColumns`).
 - **Enter album** (button on the sheet, or Enter in detail): the drive squares up, moves to the bottom centre and **plugs into
-  a socket** that rises from below (drive sits `INS` deep, socket a little above the screen's bottom edge); then
+  a dock** (`DriveModel.dock()`: graphite housing, aluminium top plates round the slot, light strips in the album colour
+  with data running along them, front plate "DATA DOCK" with status LEDs, vents, screws, side fins, feet, a cable away),
+  seen turned a little and from above (`PLUG_YAW/PLUG_PITCH`), rising from below (drive sits `INS` deep); then
   **data trails** (`Trails` in archive.js, canvas `#trails`): one line per screen column runs from the socket's bottom edge
   down to the screen edge, along it, then straight up, widening with height until **solid above 75 % of the screen**;
-  the wall holds while the album's first pictures preload (≤ 4 s), then the trails' tails climb out of the top and the
+  once a trail's head is past 75 % it runs 15 % faster (`BOOST`), as do the hold and the tails. Visual test (owner, Dec 10):
+  a glow (`glowPass`: the canvas shrunk and stretched back, drawn behind the trails so the wall keeps its colour) and a
+  glitch (`glitchPass`: slices jump sideways with a red/cyan split) — switch off with `FX` in archive.js.
+  The wall holds while the album's first pictures preload (≤ 4 s), then the trails' tails climb out of the top and the
   album page (`#album`, built underneath, revealed with a stepped `clip-path` that follows the tails) is left behind.
   Leaving the album (← ARCHIVE / Esc / browser back): the page fades, the drive ejects back to the detail view.
 - **Album page** `/3d/<slug>` (History API; served by the server's `SPA` fallback, on GitHub Pages by

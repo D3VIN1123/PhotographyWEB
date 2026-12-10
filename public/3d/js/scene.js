@@ -1,23 +1,26 @@
 /* dewentao.com/3d — the archive field: a dark rack of 3.5" hard drives (WebGL2, no libraries).
-   One rounded-box mesh drawn instanced. Each drive = anodised metal body + a glass face over a PCB (the owner's drawing,
-   painted once into a canvas texture). The selected drive (the "card", always drawn last) has its screens lit: the
-   colour screen shows the album cover (image or video), the dot-matrix screen a log line. A coloured "nebula" glow
-   rises from under the rack around the selected drive. Depth-of-field + bloom post pass.
+   One rounded-box mesh drawn instanced (each instance has its own size, corner radius, which edges are rounded, and a
+   texture rectangle). The rack's drives are one box each wearing a picture of the drive (DriveModel.lodCanvas). The
+   selected drive (the "card") is built from ~80 real parts (js/drive.js): metal body + rim + inner border, logic board,
+   flex cables, controller, shield cans, glass panel, screens and aluminium plates standing on the glass; its colour
+   screen shows the album cover (image or video), its dot-matrix screen a log line. Plugging in, it drops into a dock
+   (also parts). A coloured "nebula" glow rises from under the rack around the selected drive. Depth-of-field + bloom.
    API (window.ArchiveScene): init(canvas) → bool · select(col, file, instant) · setColumns(counts) · setCover(img|video|null, hex)
    · setLog(lines) · setGlow(hex) · open() · close(cb) · plug(cb) · unplug(cb) · drag(dx, dy) · release() · spin()
    · setFrames({field, detail, plug}) · socketRect() → {x0, x1, y, top} (CSS px) · pause(bool) · state() */
 (function () {
   'use strict';
 
+  var DM = window.DriveModel;
   // a 3.5" drive: 101.6 × 147 × 26.1 mm → width 1.0 (local Z), height 1.447 (local Y), thickness 0.257 (local X)
-  var HX = 0.1285, HY = 0.7235, HZ = 0.5, RAD = 0.03;
+  var HX = DM.HX, HY = DM.HY, HZ = DM.HZ, RAD = 0.03;
   var PX = HX * 2 + 0.055, PZ = HZ * 2 + 0.11;          // pitch side by side (X) and row to row (Z)
   var I0 = -26, NI = 62, R0 = -5, NR = 17;
   var FOV = 30 * Math.PI / 180, NEAR = 0.3, FAR = 80;
   var BG = [0.03, 0.03, 0.034];
-  // face texture rectangles (u from the drive's left edge, v from its top), from the owner's drawing
-  var SCREEN = [0.104, 0.082, 0.910, 0.394], DOTS = [0.460, 0.420, 0.900, 0.490];
-  var SOCK = { hx: 0.34, hy: 0.12, hz: 0.74 }, INS = 0.3;   // socket size; how deep the drive sits in it
+  var INS = 0.3;                                         // how deep the drive sits in the dock
+  var PLUG_YAW = -0.34, PLUG_PITCH = 0.2;                // the dock is seen turned a little and from a little above
+  var STRIDE = 32;                                       // floats per instance
 
   /* ---------- small math ---------- */
   function add(a, b) { return [a[0] + b[0], a[1] + b[1], a[2] + b[2]]; }
@@ -113,133 +116,181 @@
   }
 
   /* ---------- shaders ---------- */
-  var VS = [
-    '#version 300 es',
-    'layout(location=0) in vec3 aCore; layout(location=1) in vec3 aDir;',
-    'layout(location=2) in mat4 iModel; layout(location=6) in vec3 iHalf; layout(location=7) in vec4 iParam;',
-    'uniform mat4 uVP; uniform mat4 uLVP; uniform float uR;',
-    'out vec3 vWorld; out vec3 vLocal; out vec3 vLN; out vec3 vHalf; out vec3 vAx; out vec3 vAy; out vec3 vAz;',
-    'out vec4 vParam; out vec4 vLight;',
-    'void main(){',
-    '  vec3 n = normalize(aDir);',
-    '  float r = min(uR, min(iHalf.x, min(iHalf.y, iHalf.z)) * 0.6);',
-    '  vec3 p = aCore * (iHalf - r) + n * r;',
-    '  vec4 w = iModel * vec4(p, 1.0);',
-    '  vWorld = w.xyz; vLocal = p; vLN = n; vHalf = iHalf; vParam = iParam;',
-    '  vAx = iModel[0].xyz; vAy = iModel[1].xyz; vAz = iModel[2].xyz;',
-    '  vLight = uLVP * w;',
-    '  gl_Position = uVP * w;',
-    '}'].join('\n');
+  // instance: model (3–6) · half size (7) · kind, selected, out, seed (8) · radius + which axes are rounded (9)
+  // · texture rectangle on the +x face, or a screen's active area (10) · extra (11: LED pattern)
+  var VS = `#version 300 es
+layout(location=0) in vec3 aCore; layout(location=1) in vec3 aDir; layout(location=2) in vec3 aFace;
+layout(location=3) in mat4 iModel; layout(location=7) in vec3 iHalf; layout(location=8) in vec4 iParam;
+layout(location=9) in vec4 iRM; layout(location=10) in vec4 iUV; layout(location=11) in float iW;
+uniform mat4 uVP; uniform mat4 uLVP;
+out vec3 vWorld; out vec3 vLocal; out vec3 vLN; out vec3 vHalf; out vec3 vAx; out vec3 vAy; out vec3 vAz;
+flat out vec4 vParam; flat out vec4 vUV; flat out float vW; out vec4 vLight;
+void main(){
+  vec3 m = iRM.yzw;
+  vec3 hm = mix(vec3(1e3), iHalf, m);
+  float r = min(iRM.x, min(hm.x, min(hm.y, hm.z)));
+  vec3 dm = aDir * m; float L = length(dm);
+  vec3 p = aCore * (iHalf - r * m) + (L > 1e-4 ? dm / L * r : vec3(0.0));
+  vec3 n = (dot(abs(aFace), m) > 0.5 && L > 1e-4) ? dm / L : aFace;
+  vec4 w = iModel * vec4(p, 1.0);
+  vWorld = w.xyz; vLocal = p; vLN = n; vHalf = iHalf; vParam = iParam; vUV = iUV; vW = iW;
+  vAx = iModel[0].xyz; vAy = iModel[1].xyz; vAz = iModel[2].xyz;
+  vLight = uLVP * w;
+  gl_Position = uVP * w;
+}`;
 
-  var FS = [
-    '#version 300 es',
-    'precision highp float; precision highp sampler2DShadow;',
-    'in vec3 vWorld; in vec3 vLocal; in vec3 vLN; in vec3 vHalf; in vec3 vAx; in vec3 vAy; in vec3 vAz;',
-    'in vec4 vParam; in vec4 vLight;',
-    'uniform vec3 uL; uniform vec3 uGP; uniform vec3 uCam; uniform vec3 uBg; uniform vec2 uFog; uniform float uTime;',
-    'uniform sampler2DShadow uShadow; uniform float uTexel;',
-    'uniform sampler2D uFace; uniform sampler2D uCover; uniform sampler2D uDot; uniform float uCoverAR; uniform float uScreen;',
-    'uniform vec3 uGlow; uniform vec3 uG0; uniform vec3 uG1; uniform vec3 uG2; uniform float uGK;',
-    'uniform vec4 uScr; uniform vec4 uDots;',
-    'out vec4 o;',
-    'float shadowAt(){',
-    '  vec3 p = vLight.xyz / vLight.w * 0.5 + 0.5;',
-    '  if (p.x < 0.0 || p.x > 1.0 || p.y < 0.0 || p.y > 1.0 || p.z > 1.0) return 1.0;',
-    '  float s = 0.0;',
-    '  for (int x = -1; x <= 1; x++) for (int y = -1; y <= 1; y++)',
-    '    s += texture(uShadow, vec3(p.xy + vec2(x, y) * uTexel * 1.5, p.z - 0.0015));',
-    '  return s / 9.0;',
-    '}',
-    'float h1(float n){ return fract(sin(n) * 43758.5453); }',
-    'float box(vec2 p, vec2 a, vec2 b, float e){ vec2 s = smoothstep(a - e, a + e, p) * (1.0 - smoothstep(b - e, b + e, p)); return s.x * s.y; }',
-    'void main(){',
-    '  vec3 ln = normalize(vLN);',
-    '  float kind = vParam.x, sel = vParam.y, out1 = vParam.z;',
-    '  vec3 N = normalize(vAx * ln.x + vAy * ln.y + vAz * ln.z);',
-    '  vec3 V = normalize(uCam - vWorld);',
-    '  vec3 Lg = normalize(uGP - vWorld);',
-    '  float sh = shadowAt();',
-    '  vec2 dd = (vWorld.xz - uGlow.xz) * vec2(0.85, 1.25);',
-    '  float fall = exp(-dot(dd, dd) / 2.4);',
-    '  float nz = 0.5 + 0.5 * sin(vWorld.x * 1.9 + uTime * 0.35) * sin(vWorld.z * 1.3 - uTime * 0.27);',
-    '  vec3 gc = mix(mix(uG1, uG2, nz), uG0, 0.5);',
-    '  float low = exp(-max(vWorld.y, 0.0) * 1.9);',
-    '  vec3 glow = gc * fall * uGK * (0.2 + 2.2 * low) * (1.0 - 0.9 * out1);',   // the rack glows; a drive taken out does not
-    '  vec3 col;',
-    '  if (kind < -0.5 && kind > -1.5) {',
-    '    col = uBg * 0.6 + gc * fall * uGK * 2.1 + gc * exp(-dot(dd, dd) / 0.6) * uGK * 1.4;',
-    '    o = vec4(col, 1.0); return;',
-    '  }',
-    '  vec3 metal = vec3(0.30, 0.30, 0.31);',
-    '  float brush = 0.93 + 0.07 * h1(floor((vLocal.z + vLocal.y * 0.02) * 900.0));',
-    '  float diff = max(dot(N, uL), 0.0);',
-    '  vec3 Hk = normalize(uL + V), Hg = normalize(Lg + V);',
-    '  float glass = 0.0; vec3 emit = vec3(0.0); vec3 base = metal * brush;',
-    '  float specK = 0.35, shin = 26.0;',
-    '  if (kind < -1.5) {',
-    '    base = vec3(0.12, 0.12, 0.13) * brush;',
-    '    if (ln.y > 0.7) {',
-    '      float slot = box(vec2(vLocal.z, vLocal.x), vec2(-vHalf.z * 0.82, -0.07), vec2(vHalf.z * 0.82, 0.07), 0.004);',
-    '      float rim = box(vec2(vLocal.z, vLocal.x), vec2(-vHalf.z * 0.84, -0.085), vec2(vHalf.z * 0.84, 0.085), 0.004) - slot;',
-    '      base = mix(base, vec3(0.01), slot); emit += uG0 * rim * 1.6 * uScreen;',
-    '    }',
-    '    if (ln.x > 0.7) {',
-    '      float line = 1.0 - smoothstep(0.004, 0.009, abs(vLocal.y - 0.02));',
-    '      emit += mix(uG0, vec3(1.0), 0.35) * line * (0.4 + 1.2 * uScreen) * step(abs(vLocal.z), vHalf.z * 0.8);',
-    '      float pins = step(0.5, fract(vLocal.z * 28.0)) * box(vec2(vLocal.z, vLocal.y), vec2(-0.3, -0.075), vec2(0.3, -0.04), 0.002);',
-    '      base = mix(base, vec3(0.55, 0.52, 0.45), pins);',
-    '    }',
-    '  } else if (ln.x > 0.55) {',
-    '    vec2 uv = vec2((vHalf.z - vLocal.z) / (2.0 * vHalf.z), (vHalf.y - vLocal.y) / (2.0 * vHalf.y));',
-    '    vec3 pcb = texture(uFace, uv).rgb;',
-    '    float frame = 1.0 - box(uv, vec2(0.022, 0.016), vec2(0.978, 0.984), 0.002);',
-    '    glass = 1.0 - frame;',
-    '    base = mix(pcb, metal * brush, frame);',
-    '    float on = sel * uScreen;',
-    '    float scr = box(uv, uScr.xy, uScr.zw, 0.0015);',
-    '    if (scr > 0.0 && on > 0.0) {',
-    '      vec2 q = (uv - uScr.xy) / (uScr.zw - uScr.xy);',
-    '      float sa = ((uScr.z - uScr.x) * 2.0 * vHalf.z) / ((uScr.w - uScr.y) * 2.0 * vHalf.y);',
-    '      if (uCoverAR > sa) q.x = 0.5 + (q.x - 0.5) * sa / uCoverAR; else q.y = 0.5 + (q.y - 0.5) * uCoverAR / sa;',
-    '      emit += texture(uCover, q).rgb * scr * on * 0.95;',
-    '      base = mix(base, vec3(0.0), scr * on);',
-    '    }',
-    '    float dts = box(uv, uDots.xy, uDots.zw, 0.0015);',
-    '    if (dts > 0.0 && on > 0.0) {',
-    '      vec2 q = (uv - uDots.xy) / (uDots.zw - uDots.xy);',
-    '      emit += texture(uDot, q).rgb * dts * on * 1.3;',
-    '    }',
-    '    specK = 0.55; shin = 90.0;',
-    // glass glare from the light at the top-right of the page: soft diagonal streaks near that corner
-    '    float dg = (1.0 - uv.x) * 0.8 + uv.y;',
-    '    float facing = 0.35 + 0.65 * max(dot(N, Lg), 0.0);',
-    '    emit += vec3(1.0) * glass * facing * (0.07 * exp(-pow((dg - 0.3) / 0.09, 2.0)) + 0.05 * exp(-pow((dg - 0.47) / 0.025, 2.0))) * (0.3 + 0.7 * out1);',
-    '  } else {',
-    '    if (ln.z > 0.75) {',
-    '      for (int k = 0; k < 2; k++) {',
-    '        vec2 q = vec2(vLocal.x, vLocal.y - (k == 0 ? 0.42 : -0.42) * vHalf.y);',
-    '        float m = 1.0 - smoothstep(0.016, 0.021, length(q));',
-    '        base = mix(base, vec3(0.06), m);',
-    '        base = mix(base, vec3(0.32), m * (1.0 - smoothstep(0.0, 0.01, length(q - vec2(-0.005, 0.006)))));',
-    '      }',
-    '    }',
-    '  }',
-    '  float hemi = 0.5 + 0.5 * N.y;',
-    '  vec3 lit = base * (0.05 + 0.07 * hemi + 0.33 * diff * sh);',
-    '  lit += base * glow * 1.35;',
-    '  lit += base * 0.55 * out1;',
-    '  float sk = pow(max(dot(N, Hk), 0.0), shin) * specK * sh;',
-    '  float sg = pow(max(dot(N, Hg), 0.0), 240.0) * (0.12 + 0.3 * glass);',
-    '  float sheen = pow(max(dot(N, Hg), 0.0), 6.0) * 0.05 * glass;',
-    '  vec3 spec = vec3(sk * 0.7 + sg + sheen);',
-    '  float fr = pow(1.0 - max(dot(N, V), 0.0), 4.0);',
-    '  spec += glass * fr * (0.08 + gc * fall * uGK * 0.5);',
-    '  spec += glow * 0.25 * pow(max(dot(N, vec3(0.0, -1.0, 0.0)) * 0.5 + 0.5, 0.0), 2.0);',
-    '  col = lit + spec + emit;',
-    '  float dist = length(vWorld - uCam);',
-    '  col = mix(col, uBg, smoothstep(uFog.x, uFog.y, dist) * (1.0 - out1));',
-    '  o = vec4(col, 1.0);',
-    '}'].join('\n');
+  var FS = `#version 300 es
+precision highp float; precision highp sampler2DShadow;
+in vec3 vWorld; in vec3 vLocal; in vec3 vLN; in vec3 vHalf; in vec3 vAx; in vec3 vAy; in vec3 vAz;
+flat in vec4 vParam; flat in vec4 vUV; flat in float vW; in vec4 vLight;
+uniform vec3 uL; uniform vec3 uGP; uniform vec3 uCam; uniform vec3 uBg; uniform vec2 uFog; uniform float uTime;
+uniform sampler2DShadow uShadow; uniform float uTexel;
+uniform sampler2D uAtlas; uniform sampler2D uCover; uniform sampler2D uDot; uniform sampler2D uLod;
+uniform float uCoverAR; uniform float uScreen; uniform float uDock; uniform vec4 uBack;
+uniform vec3 uGlow; uniform vec3 uG0; uniform vec3 uG1; uniform vec3 uG2; uniform float uGK;
+out vec4 o;
+float shadowAt(){
+  vec3 p = vLight.xyz / vLight.w * 0.5 + 0.5;
+  if (p.x < 0.0 || p.x > 1.0 || p.y < 0.0 || p.y > 1.0 || p.z > 1.0) return 1.0;
+  float s = 0.0;
+  for (int x = -1; x <= 1; x++) for (int y = -1; y <= 1; y++)
+    s += texture(uShadow, vec3(p.xy + vec2(x, y) * uTexel * 1.5, p.z - 0.0012));
+  return s / 9.0;
+}
+float h1(float n){ return fract(sin(n) * 43758.5453); }
+float box(vec2 p, vec2 a, vec2 b, float e){ vec2 s = smoothstep(a - e, a + e, p) * (1.0 - smoothstep(b - e, b + e, p)); return s.x * s.y; }
+vec3 envAt(vec3 R, vec3 Lg, vec3 tint){
+  float t = smoothstep(-0.25, 0.9, R.y);
+  return vec3(0.012) + vec3(0.12) * t + vec3(0.9) * pow(max(dot(R, Lg), 0.0), 24.0) + tint * smoothstep(0.3, -0.7, R.y);
+}
+float streaks(vec2 uv){ float dg = (1.0 - uv.x) * 0.8 + uv.y; return 0.07 * exp(-pow((dg - 0.3) / 0.09, 2.0)) + 0.05 * exp(-pow((dg - 0.47) / 0.025, 2.0)); }
+void main(){
+  vec3 ln = normalize(vLN);
+  float kind = vParam.x, sel = vParam.y, out1 = vParam.z;
+  vec3 N = normalize(vAx * ln.x + vAy * ln.y + vAz * ln.z);
+  vec3 V = normalize(uCam - vWorld);
+  vec3 Lg = normalize(uGP - vWorld);
+  vec2 dd = (vWorld.xz - uGlow.xz) * vec2(0.85, 1.25);
+  float fall = exp(-dot(dd, dd) / 2.4);
+  float nz = 0.5 + 0.5 * sin(vWorld.x * 1.9 + uTime * 0.35) * sin(vWorld.z * 1.3 - uTime * 0.27);
+  vec3 gc = mix(mix(uG1, uG2, nz), uG0, 0.5);
+  if (kind < -0.5) {
+    o = vec4(uBg * 0.6 + gc * fall * uGK * 2.1 + gc * exp(-dot(dd, dd) / 0.6) * uGK * 1.4, 1.0); return;
+  }
+  int K = int(kind + 0.5);
+  bool front = ln.x > 0.7;
+  bool hasUV = vUV.z > vUV.x;
+  vec2 fuv = vec2((vHalf.z - vLocal.z) / (2.0 * vHalf.z), (vHalf.y - vLocal.y) / (2.0 * vHalf.y));
+  vec2 auv = mix(vUV.xy, vUV.zw, fuv);
+  vec3 R = reflect(-V, N);
+  if (K == 3) {                                   // the glass panel (drawn last, blended, premultiplied)
+    float fr = pow(1.0 - max(dot(N, V), 0.0), 3.0);
+    float hl = pow(max(dot(N, normalize(Lg + V)), 0.0), 320.0) * 0.7 + pow(max(dot(N, normalize(uL + V)), 0.0), 220.0) * 0.25;
+    float st = front ? streaks(fuv) * 1.3 * (0.4 + 0.6 * out1) * (0.35 + 0.65 * max(dot(N, Lg), 0.0)) : 0.0;
+    float side = front ? 0.0 : 1.0;
+    vec3 c = vec3(1.0) * (hl + st) + envAt(R, Lg, vec3(0.0)) * fr * 0.3 + vec3(0.2, 0.27, 0.25) * side * 0.3;
+    o = vec4(c, clamp(0.12 + fr * 0.3 + side * 0.55 + st, 0.0, 0.95)); return;
+  }
+  float sh = shadowAt();
+  float low = exp(-max(vWorld.y, 0.0) * 1.9);
+  vec3 glow = gc * fall * uGK * (0.2 + 2.2 * low) * (1.0 - 0.9 * out1);
+  float brush = 0.93 + 0.07 * h1(floor((vLocal.z + vLocal.y * 0.02) * 900.0));
+  vec3 base = vec3(0.3); float met = 0.0, shin = 30.0, specK = 0.3;
+  vec3 emit = vec3(0.0);
+  if (K == 0) {                                   // a drive in the rack: one box with the drive's picture on its face
+    base = vec3(0.30) * brush; met = 0.45; shin = 40.0;
+    if (front) {
+      base = texture(uLod, fuv).rgb; met = 0.1; shin = 90.0; specK = 0.45;
+      float g = box(fuv, vec2(0.043, 0.03), vec2(0.957, 0.97), 0.002);
+      emit += vec3(1.0) * g * streaks(fuv) * (0.35 + 0.65 * max(dot(N, Lg), 0.0)) * 0.8;
+    }
+  } else if (K == 1) {                            // aluminium (plates, lens rings, lid, rims)
+    base = vec3(0.66, 0.665, 0.67) * brush; met = 0.85; shin = 70.0; specK = 0.45;
+    if (front && hasUV) base = texture(uAtlas, auv).rgb;
+  } else if (K == 2) {                            // logic board
+    base = vec3(0.07, 0.072, 0.078); if (front) base = texture(uAtlas, auv).rgb; met = 0.05; shin = 60.0; specK = 0.35;
+  } else if (K == 4) {                            // flex cable
+    base = vec3(0.8, 0.79, 0.75); if (front && hasUV) base = texture(uAtlas, auv).rgb; shin = 24.0; specK = 0.22;
+  } else if (K == 5) {                            // black plastic / chip substrate
+    base = vec3(0.028); if (front && hasUV) base = texture(uAtlas, auv).rgb; shin = 36.0; specK = 0.3;
+  } else if (K == 6) {                            // colour screen
+    base = vec3(0.012); shin = 160.0; specK = 0.7;
+    if (front) {
+      float scr = box(fuv, vUV.xy, vUV.zw, 0.0015), on = sel * uScreen;
+      if (scr > 0.0 && on > 0.0) {
+        vec2 q = (fuv - vUV.xy) / (vUV.zw - vUV.xy);
+        float sa = ((vUV.z - vUV.x) * 2.0 * vHalf.z) / ((vUV.w - vUV.y) * 2.0 * vHalf.y);
+        if (uCoverAR > sa) q.x = 0.5 + (q.x - 0.5) * sa / uCoverAR; else q.y = 0.5 + (q.y - 0.5) * uCoverAR / sa;
+        emit += texture(uCover, q).rgb * scr * on * 0.95;
+      }
+    }
+  } else if (K == 7) {                            // dot-matrix screen
+    base = vec3(0.01); shin = 140.0; specK = 0.6;
+    if (front) {
+      float dts = box(fuv, vUV.xy, vUV.zw, 0.0015), on = sel * uScreen;
+      emit += texture(uDot, (fuv - vUV.xy) / (vUV.zw - vUV.xy)).rgb * dts * on * 1.3;
+    }
+  } else if (K == 8) {                            // shield can
+    base = vec3(0.55) * brush; if (front && hasUV) base = texture(uAtlas, auv).rgb; met = 0.8; shin = 40.0; specK = 0.4;
+  } else if (K == 9) {                            // gold
+    base = vec3(0.83, 0.63, 0.32); met = 1.0; shin = 50.0; specK = 0.5;
+  } else if (K == 10) {                           // LEDs: 0 steady · 1 breathing · 2 activity · 3 nebula colour
+    vec3 lc = vec3(1.0, 0.17, 0.1); float I = 0.9;
+    if (vW > 0.5 && vW < 1.5) I = 0.4 + 0.6 * (0.5 + 0.5 * sin(uTime * 2.2));
+    else if (vW > 1.5 && vW < 2.5) I = 0.15 + step(0.5, h1(floor(uTime * 9.0) + vLocal.z * 97.0));
+    else if (vW > 2.5) { lc = mix(uG0, vec3(1.0), 0.3); I = 0.55 + 0.45 * sin(uTime * 1.6); }
+    base = lc * 0.15; emit += lc * I; shin = 80.0;
+  } else if (K == 11) {
+    base = vec3(0.8); shin = 25.0;
+  } else if (K == 12) {                           // graphite anodised (inner border, dock)
+    base = vec3(0.08, 0.082, 0.088) * brush; met = 0.55; shin = 50.0; specK = 0.35;
+    if (front && hasUV) base = texture(uAtlas, auv).rgb;
+  } else if (K == 13) {                           // the body: aluminium, stickers on the back
+    base = vec3(0.34) * brush; met = 0.75; shin = 45.0; specK = 0.4;
+    if (ln.x < -0.7) {
+      vec2 buv = vec2((vLocal.z + vHalf.z) / (2.0 * vHalf.z), (vHalf.y - vLocal.y) / (2.0 * vHalf.y));
+      base = texture(uAtlas, mix(uBack.xy, uBack.zw, buv)).rgb;
+      vec2 mm = buv * vec2(101.6, 147.0);
+      float stk = max(box(mm, vec2(12.0, 30.0), vec2(90.0, 62.0), 0.05), box(mm, vec2(58.0, 88.0), vec2(91.0, 129.0), 0.05));
+      met = mix(0.7, 0.0, stk); shin = mix(45.0, 18.0, stk); specK = mix(0.4, 0.15, stk);
+    }
+    if (abs(ln.z) > 0.75) {
+      for (int k = 0; k < 2; k++) {
+        vec2 q = vec2(vLocal.x, vLocal.y - (k == 0 ? 0.42 : -0.42) * vHalf.y);
+        float m = 1.0 - smoothstep(0.016, 0.021, length(q));
+        base = mix(base, vec3(0.06), m);
+        base = mix(base, vec3(0.32), m * (1.0 - smoothstep(0.0, 0.01, length(q - vec2(-0.005, 0.006)))));
+      }
+    }
+  } else if (K == 14) {                           // red anodised
+    base = vec3(0.72, 0.09, 0.07); met = 0.45; shin = 40.0; specK = 0.4;
+  } else if (K == 16) {                           // screws
+    base = vec3(0.42); met = 0.9; shin = 60.0; specK = 0.5;
+    if (front) {
+      vec2 q = vLocal.zy / vHalf.y;
+      float cr = max(box(q, vec2(-0.55, -0.12), vec2(0.55, 0.12), 0.04), box(q, vec2(-0.12, -0.55), vec2(0.12, 0.55), 0.04));
+      base *= 1.0 - 0.8 * cr;
+    }
+  } else if (K == 19) {                           // dock light strips: data running along them
+    base = vec3(0.02); shin = 80.0;
+    float flow = 0.45 + 0.55 * smoothstep(0.55, 1.0, fract(vLocal.z * 5.0 - uTime * 1.8));
+    emit += mix(uG0, vec3(1.0), 0.2) * uDock * flow * 1.4;
+  }
+  float diff = max(dot(N, uL), 0.0), hemi = 0.5 + 0.5 * N.y;
+  vec3 env = envAt(R, Lg, gc * fall * uGK * 0.6 * (1.0 - 0.7 * out1));
+  vec3 dif = base * (1.0 - met * 0.75);
+  vec3 col = dif * (0.05 + 0.07 * hemi + 0.33 * diff * sh) + dif * glow * 1.35 + dif * 0.5 * out1;
+  col += base * met * env * (0.55 + 0.45 * out1);
+  float sk = pow(max(dot(N, normalize(uL + V)), 0.0), shin) * specK * sh;
+  float sg = pow(max(dot(N, normalize(Lg + V)), 0.0), shin * 2.5) * specK * 0.7;
+  col += vec3(sk * 0.6 + sg) * mix(vec3(1.0), base * 1.4, met * 0.5);
+  col += env * pow(1.0 - max(dot(N, V), 0.0), 5.0) * 0.25 * (1.0 - met);
+  col += glow * 0.25 * pow(max(-N.y * 0.5 + 0.5, 0.0), 2.0);
+  col += emit;
+  float dist = length(vWorld - uCam);
+  col = mix(col, uBg, smoothstep(uFog.x, uFog.y, dist) * (1.0 - out1));
+  o = vec4(col, 1.0);
+}`;
 
   var SFS = '#version 300 es\nprecision mediump float;\nout vec4 o;\nvoid main(){ o = vec4(1.0); }';
   var QVS = '#version 300 es\nlayout(location=0) in vec2 aP; out vec2 vUv;\nvoid main(){ vUv = aP * 0.5 + 0.5; gl_Position = vec4(aP, 0.0, 1.0); }';
@@ -269,99 +320,19 @@
     '  o = vec4(col, 1.0);',
     '}'].join('\n');
 
-  /* ---------- the drive's face: the owner's drawing, Nothing-style (white parts on a dark board) ---------- */
-  function faceCanvas() {
-    var W = 1024, H = 1482, c = document.createElement('canvas'); c.width = W; c.height = H;
-    var x = c.getContext('2d');
-    function D(px, py) { return [(px - 147) / 750 * W, (py - 188) / 1000 * H]; }   // drawing coordinates → canvas
-    function line(pts, w, col) {
-      x.beginPath(); x.lineWidth = w; x.strokeStyle = col; x.lineJoin = 'round'; x.lineCap = 'round';
-      pts.forEach(function (p, i) { var d = D(p[0], p[1]); if (i) x.lineTo(d[0], d[1]); else x.moveTo(d[0], d[1]); });
-      x.stroke();
-    }
-    function rect(a, b, fill, stroke, w) {
-      var p = D(a[0], a[1]), q = D(b[0], b[1]);
-      if (fill) { x.fillStyle = fill; x.fillRect(p[0], p[1], q[0] - p[0], q[1] - p[1]); }
-      if (stroke) { x.lineWidth = w || 3; x.strokeStyle = stroke; x.strokeRect(p[0], p[1], q[0] - p[0], q[1] - p[1]); }
-    }
-    function ring(cx, cy, r, w, col, fill) {
-      var p = D(cx, cy), R = r / 750 * W;
-      x.beginPath(); x.arc(p[0], p[1], R, 0, 6.2832);
-      if (fill) { x.fillStyle = fill; x.fill(); }
-      x.lineWidth = w; x.strokeStyle = col; x.stroke();
-    }
-    var seed = 7; function rnd() { seed = (seed * 16807) % 2147483647; return seed / 2147483647; }
-    var g = x.createLinearGradient(0, 0, W, H); g.addColorStop(0, '#141416'); g.addColorStop(1, '#0d0d0f');
-    x.fillStyle = g; x.fillRect(0, 0, W, H);
-    x.lineCap = 'round';
-    for (var i = 0; i < 90; i++) {
-      var sx = rnd() * W, sy = rnd() * H, len = 40 + rnd() * 180, hor = rnd() > 0.5;
-      x.strokeStyle = 'rgba(120,120,128,' + (0.08 + rnd() * 0.1) + ')'; x.lineWidth = 1.5 + rnd() * 1.5;
-      x.beginPath(); x.moveTo(sx, sy);
-      var mx = hor ? sx + len : sx, my = hor ? sy : sy + len; x.lineTo(mx, my);
-      x.lineTo(mx + 20, my + 20); x.stroke();
-      x.fillStyle = 'rgba(150,150,158,.22)'; x.beginPath(); x.arc(sx, sy, 3.5, 0, 6.3); x.fill();
-    }
-    line([[165, 915], [165, 245], [196, 208], [812, 205], [828, 218]], 4, 'rgba(225,225,220,.85)');
-    line([[165, 915], [280, 930]], 4, 'rgba(225,225,220,.85)');
-    ring(847, 228, 23, 5, 'rgba(235,235,230,.95)', '#0b0b0c');
-    ring(847, 228, 9, 3, 'rgba(160,160,160,.8)');
-    var led = D(812, 252); x.fillStyle = '#ff2a2a'; x.beginPath(); x.arc(led[0], led[1], 6, 0, 6.3); x.fill();
-    rect([862, 292], [897, 332], '#d9d9d4');
-    rect([225, 270], [830, 582], '#060607', 'rgba(200,200,200,.45)', 4);
-    rect([278, 582], [433, 608], '#dcdcd7');
-    for (i = 0; i < 9; i++) rect([286 + i * 16, 590], [292 + i * 16, 604], '#9a9a94');
-    for (var k = 0; k < 6; k++) {
-      var x0 = 298 + k * 17;
-      line([[x0, 608], [x0, 755], [x0 + 18, 800], [x0 + 18, 913]], 3.4, 'rgba(232,232,226,.9)');
-    }
-    rect([492, 608], [822, 678], '#060607', 'rgba(200,200,200,.45)', 4);
-    rect([735, 678], [808, 698], '#dcdcd7');
-    for (k = 0; k < 4; k++) {
-      var xk = 748 + k * 16, yk = 928 + k * 12;
-      line([[xk, 698], [xk, 840], [xk - 92, yk], [432, yk]], 3.4, 'rgba(232,232,226,.9)');
-    }
-    ring(240, 677, 37, 5, 'rgba(235,235,230,.95)', '#0a0a0b');
-    ring(240, 677, 20, 3, 'rgba(120,120,125,.9)');
-    ring(245, 797, 41, 5, 'rgba(235,235,230,.95)', '#0a0a0b');
-    ring(245, 797, 22, 3, 'rgba(120,120,125,.9)');
-    rect([288, 913], [432, 995], '#e7e7e2');
-    for (i = 0; i < 4; i++) rect([262, 930 + i * 14], [288, 934 + i * 14], '#bdbdb7');
-    for (i = 0; i < 8; i++) rect([300 + i * 16, 995], [304 + i * 16, 1008], '#bdbdb7');
-    var cp = D(300, 940); x.fillStyle = '#3a3a3a'; x.font = '600 22px ui-monospace, Menlo, monospace'; x.fillText('DWT-A1', cp[0], cp[1]);
-    var cq = D(300, 975); x.font = '500 16px ui-monospace, Menlo, monospace'; x.fillText('ARCHIVE CTRL', cq[0], cq[1]);
-    for (k = 0; k < 8; k++) {
-      var xs = 332 + k * 11, yb = 1080 + k * 6, xe = 470 + k * 24;
-      line([[xs, 1008], [xs, yb], [xs + 40, yb + 30], [xe - 20, yb + 30], [xe, yb + 52], [xe, 1165]], 3, 'rgba(232,232,226,.85)');
-    }
-    rect([445, 1163], [655, 1188], '#cfcfca');
-    for (i = 0; i < 13; i++) rect([452 + i * 15.5, 1167], [459 + i * 15.5, 1186], '#b49a5c');
-    var pl = [[740, 1188], [740, 975], [848, 838], [897, 830], [897, 1188]].map(function (p) { return D(p[0], p[1]); });
-    x.beginPath(); pl.forEach(function (p, i) { if (i) x.lineTo(p[0], p[1]); else x.moveTo(p[0], p[1]); }); x.closePath();
-    x.fillStyle = '#1b1b1e'; x.fill(); x.lineWidth = 3; x.strokeStyle = 'rgba(200,200,200,.35)'; x.stroke();
-    if (window.DotFont) {
-      var a = D(760, 1040); DotFont.draw(x, 'ARCHIVE', a[0], a[1], { pitch: 4.2, on: 'rgba(230,230,225,.75)' });
-      a = D(760, 1075); DotFont.draw(x, 'DRIVE 3.5', a[0], a[1], { pitch: 4.2, on: 'rgba(230,230,225,.75)' });
-      a = D(760, 1140); DotFont.draw(x, 'DW-01', a[0], a[1], { pitch: 3.2, on: 'rgba(230,230,225,.45)' });
-    }
-    x.fillStyle = 'rgba(220,220,215,.55)'; x.font = '500 17px ui-monospace, Menlo, monospace';
-    var t = D(200, 240); x.fillText('DEWEN TAO  ·  3D ARCHIVE', t[0], t[1]);
-    t = D(330, 650); x.fillText('J1', t[0], t[1]);
-    t = D(500, 720); x.fillText('DOT 5x7  LOG', t[0], t[1]);
-    return c;
-  }
-
   /* ---------- state ---------- */
   var gl, cvs, progs = {}, vao, qvao, instBuf, inst, nIdx;
   var fb = {}, W = 0, H = 0, SHW = 2048;
   var slabs = [], counts = [8, 8, 8, 8, 8];
+  var parts = null, dockParts = null, glassParts = null, iCard = 0, iDock = 0, iGlass = 0, nInst = 0;
   var sel = { col: 0, file: 0 }, selSlab = -1;
   var cam = { pos: [0, 5, 8], tgt: [0, 0, 0] };
   var frames = { field: { x: -0.42, y: 0.18 }, detail: { x: -0.44, y: -0.02, h: 0.7 }, plug: { y: -0.45, h: 0.42 } };
   var card = { t: 0, mode: 'field', yaw: 0, pitch: 0, yawTo: 0, pitchTo: 0, spin: 0, cb: null, back: 0, p: 0 };
-  var tex = {}, cover = { el: null, ar: 16 / 9, video: false }, screenOn = 0;
+  var tex = {}, cover = { el: null, ar: 16 / 9, video: false }, screenOn = 0, dockOn = 0;
   var glow = { pos: [0, 0, 0], c: [0.4, 0.5, 1], to: [0.4, 0.5, 1], k: 0 };
   var logState = { lines: ['', ''], t0: 0, last: -1 };
+  var dockPose = null;
   var last = 0, running = false, paused = false, reduce = false, time = 0, lastVP = null;
 
   function compile(vs, fs) {
@@ -378,15 +349,15 @@
     for (var i = 0; i < n; i++) { var info = gl.getActiveUniform(p, i); u[info.name.replace(/\[0\]$/, '')] = gl.getUniformLocation(p, info.name); }
     return { p: p, u: u };
   }
-  function boxMesh() {
+  function boxMesh() {   // per vertex: core corner, rounding direction, face normal
     var P = [[-1, -1], [-1, -0.414], [-1, 0], [1, 0], [1, 0.414], [1, 1]], S = P.length;
     var data = [], idx = [];
     for (var ax = 0; ax < 3; ax++) for (var s = -1; s <= 1; s += 2) {
-      var u = (ax + 1) % 3, v = (ax + 2) % 3, base = data.length / 6;
+      var u = (ax + 1) % 3, v = (ax + 2) % 3, base = data.length / 9;
       for (var j = 0; j < S; j++) for (var i = 0; i < S; i++) {
-        var c = [0, 0, 0], d = [0, 0, 0];
-        c[ax] = s; d[ax] = s; c[u] = P[i][0]; d[u] = P[i][1]; c[v] = P[j][0]; d[v] = P[j][1];
-        data.push(c[0], c[1], c[2], d[0], d[1], d[2]);
+        var c = [0, 0, 0], d = [0, 0, 0], f = [0, 0, 0];
+        c[ax] = s; d[ax] = s; f[ax] = s; c[u] = P[i][0]; d[u] = P[i][1]; c[v] = P[j][0]; d[v] = P[j][1];
+        data.push(c[0], c[1], c[2], d[0], d[1], d[2], f[0], f[1], f[2]);
       }
       for (j = 0; j < S - 1; j++) for (i = 0; i < S - 1; i++) {
         var a = base + j * S + i, b = a + 1, cc = a + S, dd = cc + 1;
@@ -414,7 +385,11 @@
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
-    if (mip) gl.generateMipmap(gl.TEXTURE_2D);
+    if (mip) {
+      gl.generateMipmap(gl.TEXTURE_2D);
+      var ext = gl.getExtension('EXT_texture_filter_anisotropic');
+      if (ext) gl.texParameterf(gl.TEXTURE_2D, ext.TEXTURE_MAX_ANISOTROPY_EXT, Math.min(8, gl.getParameter(ext.MAX_TEXTURE_MAX_ANISOTROPY_EXT)));
+    }
     return t;
   }
   function makeFb(color, depth) {
@@ -443,6 +418,30 @@
     fb.b1 = makeTex(fb.bw, fb.bh, gl.RGBA8, gl.RGBA, gl.UNSIGNED_BYTE, gl.LINEAR); fb.f1 = makeFb(fb.b1);
     fb.b2 = makeTex(fb.bw, fb.bh, gl.RGBA8, gl.RGBA, gl.UNSIGNED_BYTE, gl.LINEAR); fb.f2 = makeFb(fb.b2);
   }
+
+  /* ---------- instances ---------- */
+  function qRot(q, v) {
+    var x = q[0], y = q[1], z = q[2], w = q[3];
+    var tx = 2 * (y * v[2] - z * v[1]), ty = 2 * (z * v[0] - x * v[2]), tz = 2 * (x * v[1] - y * v[0]);
+    return [v[0] + w * tx + (y * tz - z * ty), v[1] + w * ty + (z * tx - x * tz), v[2] + w * tz + (x * ty - y * tx)];
+  }
+  var NOUV = [0, 0, 0, 0];
+  function put(k, q, p, half, kind, selF, out, seed, r, m, uv, w) {
+    var o = k * STRIDE;
+    writeModel(inst, o, q, p);
+    inst[o + 16] = half[0]; inst[o + 17] = half[1]; inst[o + 18] = half[2];
+    inst[o + 19] = kind; inst[o + 20] = selF; inst[o + 21] = out; inst[o + 22] = seed;
+    inst[o + 23] = r; inst[o + 24] = m[0]; inst[o + 25] = m[1]; inst[o + 26] = m[2];
+    inst[o + 27] = uv[0]; inst[o + 28] = uv[1]; inst[o + 29] = uv[2]; inst[o + 30] = uv[3];
+    inst[o + 31] = w || 0;
+  }
+  function putParts(first, list, q, p, out, selF) {
+    for (var i = 0; i < list.length; i++) {
+      var pt = list[i], pq = pt.a ? qMul(q, qAxis([1, 0, 0], pt.a)) : q;
+      put(first + i, pq, add(p, qRot(q, pt.c)), pt.h, pt.k, selF, out, 0.5, pt.r, pt.m, pt.uv || NOUV, pt.w);
+    }
+  }
+  var ONE = [1, 1, 1];
 
   /* ---------- field ---------- */
   function fieldTop(i, r) {
@@ -526,11 +525,11 @@
     if (span > room - p * 2) {      // scroll the first line like a ticker
       var cyc = span + room * 0.4, sp = 40;
       var off = -(((now - logState.t0) / 1000 * sp) % cyc) + p;
-      DotFont.draw(x, l1, off, p, { pitch: p, r: 2.3, on: '#f4f4ef' });
-      DotFont.draw(x, l1, off + cyc, p, { pitch: p, r: 2.3, on: '#f4f4ef' });
-    } else DotFont.draw(x, l1, p, p, { pitch: p, r: 2.3, on: '#f4f4ef' });
+      DotFont.draw(x, l1, off, p * 1.5, { pitch: p, r: 2.3, on: '#f4f4ef' });
+      DotFont.draw(x, l1, off + cyc, p * 1.5, { pitch: p, r: 2.3, on: '#f4f4ef' });
+    } else DotFont.draw(x, l1, p, p * 1.5, { pitch: p, r: 2.3, on: '#f4f4ef' });
     var blink = Math.floor(now / 500) % 2 ? '_' : ' ';
-    DotFont.draw(x, l2 + blink, p, p * 10, { pitch: p, r: 2.3, on: '#ff3b30' });
+    DotFont.draw(x, l2 + blink, p, p * 10.5, { pitch: p, r: 2.3, on: '#ff3b30' });
     gl.bindTexture(gl.TEXTURE_2D, tex.dot);
     gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, c);
   }
@@ -590,48 +589,39 @@
     var p0 = mix3(fp.p, lift, ease(clamp(t / 0.45, 0, 1)));
     var cp = mix3(p0, dpose.p, ease(clamp((t - 0.25) / 0.75, 0, 1)));
     var cq = qSlerp(fp.q, dpose.q, ease(clamp((t - 0.15) / 0.85, 0, 1)));
-    // plugging: square up, move over the socket (centre, bottom of the screen), then drop in — leaving a gap
+    // plugging: turn to the dock's angle, move over it (centre, bottom of the screen), then drop in
     var pl = card.p, sockY = 1, gapDrop = 0;
+    var seat = screenPose({ x: 0, y: frames.plug.y, h: frames.plug.h }, aspect, PLUG_YAW, PLUG_PITCH);
+    var up = qRot(seat.q, [0, 1, 0]);
     if (pl > 0) {
-      var pf = frames.plug;
-      var hover = screenPose({ x: 0, y: pf.y + 0.12, h: pf.h }, aspect, 0, 0);
-      var seat = screenPose({ x: 0, y: pf.y, h: pf.h }, aspect, 0, 0);
+      var hover = { p: add(seat.p, scl(up, INS + 0.08)), q: seat.q };
       var a1 = ease(clamp(pl / 0.6, 0, 1)), a2 = easeOut(clamp((pl - 0.62) / 0.38, 0, 1));
       cp = mix3(mix3(cp, hover.p, a1), seat.p, a2);
       cq = qSlerp(cq, hover.q, a1);
       sockY = 1 - easeOut(clamp((pl - 0.12) / 0.5, 0, 1));
       gapDrop = a2;
     }
-    var sp = screenPose({ x: 0, y: frames.plug.y, h: frames.plug.h }, aspect, 0, 0);
-    var sockP = sub(sp.p, scl(sp.a.cy, HY - INS + SOCK.hy + sockY * 1.6));
-    var sockQ = sp.q;
+    dockPose = { p: sub(seat.p, scl(up, HY - INS + sockY * 1.6)), q: seat.q };
 
     screenOn = damp(screenOn, 1, 3, dt);
+    dockOn = damp(dockOn, 0.25 + 0.75 * clamp((pl - 0.9) / 0.1, 0, 1), 4, dt);
     for (var c = 0; c < 3; c++) glow.c[c] = damp(glow.c[c], glow.to[c], 3, dt);
     glow.pos = mix3(glow.pos, [fp.p[0], 0, fp.p[2]], 1 - Math.exp(-6 * dt));
     glow.k = damp(glow.k, (1.0 - 0.35 * e) * (1 + 0.5 * gapDrop), 2.5, dt);
     if (cover.video && cover.el && cover.el.readyState >= 2) uploadCover(cover.el);
     if (window.DotFont && (now - logState.last > 60)) { logState.last = now; drawDots(now); }
 
+    var Q0 = [0, 0, 0, 1], HALF = [HX, HY, HZ];
     for (k = 0; k < slabs.length; k++) {
       s = slabs[k];
-      var o = k * 24, pp = slabPos(s);
+      var pp = slabPos(s);
       if (k === selSlab) pp = [pp[0], -5, pp[2]];
-      writeModel(inst, o, [0, 0, 0, 1], pp);
-      inst[o + 16] = HX; inst[o + 17] = HY; inst[o + 18] = HZ;
-      inst[o + 19] = 0; inst[o + 20] = 0; inst[o + 21] = 0; inst[o + 22] = s.seed;
+      put(k, Q0, pp, HALF, 0, 0, 0, s.seed, RAD, ONE, NOUV, 0);
     }
-    var g = slabs.length * 24;
-    writeModel(inst, g, [0, 0, 0, 1], [cam.tgt[0], -0.02, cam.tgt[2]]);
-    inst[g + 16] = 80; inst[g + 17] = 0.02; inst[g + 18] = 80; inst[g + 19] = -1; inst[g + 20] = 0; inst[g + 21] = 0; inst[g + 22] = 0;
-    var ci = (slabs.length + 1) * 24;
-    writeModel(inst, ci, cq, cp);
-    inst[ci + 16] = HX; inst[ci + 17] = HY; inst[ci + 18] = HZ;
-    inst[ci + 19] = 0; inst[ci + 20] = 1; inst[ci + 21] = e; inst[ci + 22] = 0.5;
-    var si = (slabs.length + 2) * 24;
-    writeModel(inst, si, sockQ, sockP);
-    inst[si + 16] = SOCK.hx; inst[si + 17] = SOCK.hy; inst[si + 18] = SOCK.hz;
-    inst[si + 19] = -2; inst[si + 20] = 0; inst[si + 21] = 1; inst[si + 22] = 0;
+    put(slabs.length, Q0, [cam.tgt[0], -0.02, cam.tgt[2]], [80, 0.02, 80], -1, 0, 0, 0, 0, [0, 0, 0], NOUV, 0);
+    putParts(iCard, parts, cq, cp, e, 1);
+    putParts(iDock, dockParts, dockPose.q, dockPose.p, 1, 0);
+    putParts(iGlass, glassParts, cq, cp, e, 1);
     gl.bindBuffer(gl.ARRAY_BUFFER, instBuf);
     gl.bufferSubData(gl.ARRAY_BUFFER, 0, inst);
 
@@ -639,7 +629,10 @@
     lastVP = vp;
     var L = norm(add(add(scl(b.r, -0.5), scl(b.f, -0.35)), [0, 1.05, 0]));
     var ax = camAxes();
-    var GP = add(cam.pos, add(add(scl(ax.cx, 4.5), scl(ax.cy, 3.6)), scl(ax.cz, -1.2)));   // glare light: top-right
+    // glare light at the top-right: placed from the camera in the field, from the drive once it is out (so a far camera
+    // on a phone sees the same glare as a desktop one instead of one flat highlight over the whole face)
+    var GP = mix3(add(cam.pos, add(add(scl(ax.cx, 4.5), scl(ax.cy, 3.6)), scl(ax.cz, -1.2))),
+                  add(cp, add(add(scl(ax.cx, 4.5), scl(ax.cy, 3.6)), scl(ax.cz, 2.8))), e);
     var lc = add(anchor, scl(b.f, 3));
     var lview = lookAt(add(lc, scl(L, 22)), lc, [0, 1, 0]);
     var lvp = mul(ortho(-12, 12, -12, 12, 1, 50), lview);
@@ -654,8 +647,7 @@
     gl.colorMask(false, false, false, false);
     gl.useProgram(progs.shadow.p);
     gl.uniformMatrix4fv(progs.shadow.u.uVP, false, lvp);
-    gl.uniform1f(progs.shadow.u.uR, RAD);
-    gl.drawElementsInstanced(gl.TRIANGLES, nIdx, gl.UNSIGNED_SHORT, 0, cardOut ? slabs.length + 1 : slabs.length + 2);
+    drawRange(0, cardOut ? slabs.length + 1 : iDock);
     gl.colorMask(true, true, true, true);
 
     gl.bindFramebuffer(gl.FRAMEBUFFER, fb.ms);
@@ -666,7 +658,6 @@
     gl.useProgram(P.p);
     gl.uniformMatrix4fv(U.uVP, false, vp);
     gl.uniformMatrix4fv(U.uLVP, false, lvp);
-    gl.uniform1f(U.uR, RAD);
     gl.uniform3fv(U.uL, L); gl.uniform3fv(U.uGP, GP);
     gl.uniform3fv(U.uCam, cam.pos);
     gl.uniform3fv(U.uBg, BG);
@@ -675,13 +666,14 @@
     gl.uniform1f(U.uTexel, 1 / SHW);
     gl.uniform1f(U.uCoverAR, cover.ar);
     gl.uniform1f(U.uScreen, screenOn);
+    gl.uniform1f(U.uDock, dockOn);
+    gl.uniform4fv(U.uBack, DM.backUV());
     gl.uniform3fv(U.uGlow, glow.pos);
     gl.uniform3fv(U.uG0, g0); gl.uniform3fv(U.uG1, g1); gl.uniform3fv(U.uG2, g2);
     gl.uniform1f(U.uGK, glow.k * (0.92 + 0.08 * Math.sin(time * 1.3)));
-    gl.uniform4fv(U.uScr, SCREEN); gl.uniform4fv(U.uDots, DOTS);
     bindTextures(U);
-    gl.drawElementsInstanced(gl.TRIANGLES, nIdx, gl.UNSIGNED_SHORT, 0, slabs.length + 1);
-    if (!cardOut) drawOne(slabs.length + 1);
+    if (cardOut) drawRange(0, slabs.length + 1);
+    else { drawRange(0, iDock); drawGlass(); }
 
     gl.bindFramebuffer(gl.READ_FRAMEBUFFER, fb.ms);
     gl.bindFramebuffer(gl.DRAW_FRAMEBUFFER, fb.resolve);
@@ -718,33 +710,44 @@
     gl.uniform1f(C.u.uWash, Math.min(1, 0.55 * e + 0.35 * card.p));
     gl.uniform1f(C.u.uBloom, 0.55);
     gl.drawArrays(gl.TRIANGLES, 0, 3);
-    if (cardOut) {           // the card (and the socket) over the blurred picture, sharp
+    if (cardOut) {           // the drive (and the dock) over the blurred picture, sharp
       gl.bindVertexArray(vao);
       gl.clear(gl.DEPTH_BUFFER_BIT);
       gl.enable(gl.DEPTH_TEST); gl.enable(gl.CULL_FACE);
       gl.useProgram(P.p);
       bindTextures(U);
-      drawOne(slabs.length + 1);
-      if (card.p > 0) drawOne(slabs.length + 2);
+      drawRange(iCard, parts.length + (card.p > 0 ? dockParts.length : 0));
+      drawGlass();
     }
     gl.activeTexture(gl.TEXTURE0);
   }
+  function drawGlass() {
+    gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA); gl.depthMask(false);
+    drawRange(iGlass, glassParts.length);
+    gl.depthMask(true); gl.disable(gl.BLEND);
+  }
   function bindTextures(U) {
     gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, fb.shadowTex); gl.uniform1i(U.uShadow, 0);
-    gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, tex.face); gl.uniform1i(U.uFace, 1);
+    gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, tex.atlas); gl.uniform1i(U.uAtlas, 1);
     gl.activeTexture(gl.TEXTURE2); gl.bindTexture(gl.TEXTURE_2D, tex.cover); gl.uniform1i(U.uCover, 2);
     gl.activeTexture(gl.TEXTURE3); gl.bindTexture(gl.TEXTURE_2D, tex.dot); gl.uniform1i(U.uDot, 3);
+    gl.activeTexture(gl.TEXTURE4); gl.bindTexture(gl.TEXTURE_2D, tex.lod); gl.uniform1i(U.uLod, 4);
   }
-  function drawOne(index) {
-    var stride = 96, off = index * stride;
+  function pointInstances(first) {
+    var B = STRIDE * 4, off = first * B;
     gl.bindBuffer(gl.ARRAY_BUFFER, instBuf);
-    for (var c = 0; c < 4; c++) gl.vertexAttribPointer(2 + c, 4, gl.FLOAT, false, stride, off + c * 16);
-    gl.vertexAttribPointer(6, 3, gl.FLOAT, false, stride, off + 64);
-    gl.vertexAttribPointer(7, 4, gl.FLOAT, false, stride, off + 76);
-    gl.drawElementsInstanced(gl.TRIANGLES, nIdx, gl.UNSIGNED_SHORT, 0, 1);
-    for (c = 0; c < 4; c++) gl.vertexAttribPointer(2 + c, 4, gl.FLOAT, false, stride, c * 16);
-    gl.vertexAttribPointer(6, 3, gl.FLOAT, false, stride, 64);
-    gl.vertexAttribPointer(7, 4, gl.FLOAT, false, stride, 76);
+    for (var c = 0; c < 4; c++) gl.vertexAttribPointer(3 + c, 4, gl.FLOAT, false, B, off + c * 16);
+    gl.vertexAttribPointer(7, 3, gl.FLOAT, false, B, off + 64);
+    gl.vertexAttribPointer(8, 4, gl.FLOAT, false, B, off + 76);
+    gl.vertexAttribPointer(9, 4, gl.FLOAT, false, B, off + 92);
+    gl.vertexAttribPointer(10, 4, gl.FLOAT, false, B, off + 108);
+    gl.vertexAttribPointer(11, 1, gl.FLOAT, false, B, off + 124);
+  }
+  function drawRange(first, count) {
+    if (count <= 0) return;
+    if (first) pointInstances(first);
+    gl.drawElementsInstanced(gl.TRIANGLES, nIdx, gl.UNSIGNED_SHORT, 0, count);
+    if (first) pointInstances(0);
   }
   function fire() { if (card.cb) { var cb = card.cb; card.cb = null; cb(); } }
 
@@ -752,6 +755,7 @@
   var API = {
     init: function (canvas) {
       cvs = canvas;
+      if (!DM) return false;
       gl = canvas.getContext('webgl2', { antialias: true, alpha: false, powerPreference: 'high-performance' });
       if (!gl) return false;
       reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -765,21 +769,21 @@
       var mesh = boxMesh(); nIdx = mesh.idx.length;
       vao = gl.createVertexArray(); gl.bindVertexArray(vao);
       var vb = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, vb); gl.bufferData(gl.ARRAY_BUFFER, mesh.data, gl.STATIC_DRAW);
-      gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 3, gl.FLOAT, false, 24, 0);
-      gl.enableVertexAttribArray(1); gl.vertexAttribPointer(1, 3, gl.FLOAT, false, 24, 12);
+      for (var a = 0; a < 3; a++) { gl.enableVertexAttribArray(a); gl.vertexAttribPointer(a, 3, gl.FLOAT, false, 36, a * 12); }
       var ib = gl.createBuffer(); gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, ib); gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, mesh.idx, gl.STATIC_DRAW);
       for (var r = R0; r < R0 + NR; r++) for (var i = I0; i < I0 + NI; i++) {
         var bt = fieldTop(i, r);
         slabs.push({ i: i, r: r, base: bt, top: bt, to: bt, delay: 0, seed: hash(i + 0.3, r + 0.7) });
       }
-      inst = new Float32Array((slabs.length + 3) * 24);
+      var drv = DM.drive();
+      parts = drv.opaque; glassParts = drv.glass; dockParts = DM.dock();
+      iCard = slabs.length + 1; iDock = iCard + parts.length; iGlass = iDock + dockParts.length;
+      nInst = iGlass + glassParts.length;
+      inst = new Float32Array(nInst * STRIDE);
       instBuf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, instBuf);
       gl.bufferData(gl.ARRAY_BUFFER, inst.byteLength, gl.DYNAMIC_DRAW);
-      for (var c = 0; c < 4; c++) {
-        gl.enableVertexAttribArray(2 + c); gl.vertexAttribPointer(2 + c, 4, gl.FLOAT, false, 96, c * 16); gl.vertexAttribDivisor(2 + c, 1);
-      }
-      gl.enableVertexAttribArray(6); gl.vertexAttribPointer(6, 3, gl.FLOAT, false, 96, 64); gl.vertexAttribDivisor(6, 1);
-      gl.enableVertexAttribArray(7); gl.vertexAttribPointer(7, 4, gl.FLOAT, false, 96, 76); gl.vertexAttribDivisor(7, 1);
+      [3, 4, 5, 6, 7, 8, 9, 10, 11].forEach(function (l) { gl.enableVertexAttribArray(l); gl.vertexAttribDivisor(l, 1); });
+      pointInstances(0);
       qvao = gl.createVertexArray(); gl.bindVertexArray(qvao);
       var qb = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, qb);
       gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
@@ -791,9 +795,10 @@
       gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_COMPARE_FUNC, gl.LEQUAL);
       fb.shadow = makeFb(null, fb.shadowTex);
 
-      tex.face = imgTex(faceCanvas(), true);
+      tex.atlas = imgTex(DM.atlas(), true);
+      tex.lod = imgTex(DM.lodCanvas(), true);
       tex.cover = imgTex(placeholderCover([0.3, 0.4, 0.9]), false);
-      dotCanvas = document.createElement('canvas'); dotCanvas.width = 528; dotCanvas.height = 126;
+      dotCanvas = document.createElement('canvas'); dotCanvas.width = 528; dotCanvas.height = 114;
       tex.dot = imgTex(dotCanvas, false);
 
       API.select(0, 0, true);
@@ -851,17 +856,13 @@
     release: function () { card.pitchTo = 0; },
     spin: function () { if (card.mode === 'detail') card.spin = Math.PI * 2; },
     setFrames: function (f) { for (var k in f) frames[k] = f[k]; },
-    // where the socket is on screen (CSS px) — the data trails start from its bottom edge
+    // where the seated dock is on screen (CSS px) — the data trails start from its bottom edge
     socketRect: function () {
-      if (!lastVP) return null;
-      var aspect = W / H, sp = screenPose({ x: 0, y: frames.plug.y, h: frames.plug.h }, aspect, 0, 0);
-      var c0 = add(sub(sp.p, scl(sp.a.cy, HY - INS + SOCK.hy)), scl(sp.a.cz, SOCK.hx));
-      var bl = sub(add(c0, scl(sp.a.cx, -SOCK.hz)), scl(sp.a.cy, SOCK.hy));
-      var br = sub(add(c0, scl(sp.a.cx, SOCK.hz)), scl(sp.a.cy, SOCK.hy));
-      var tl = add(c0, scl(sp.a.cy, SOCK.hy));
-      var a = xform(lastVP, bl), b2 = xform(lastVP, br), t2 = xform(lastVP, tl);
-      var cw = cvs.clientWidth, ch = cvs.clientHeight;
-      return { x0: (a[0] * 0.5 + 0.5) * cw, x1: (b2[0] * 0.5 + 0.5) * cw, y: (0.5 - a[1] * 0.5) * ch, top: (0.5 - t2[1] * 0.5) * ch };
+      if (!lastVP || !dockPose) return null;
+      var D = DM.DOCK, q = dockPose.q, o = dockPose.p, cw = cvs.clientWidth, ch = cvs.clientHeight;
+      function scr(v) { var s = xform(lastVP, add(o, qRot(q, v))); return [(s[0] * 0.5 + 0.5) * cw, (0.5 - s[1] * 0.5) * ch]; }
+      var b1 = scr([D.hx, D.bottom, D.hz]), b2 = scr([D.hx, D.bottom, -D.hz]), t1 = scr([D.hx, D.top, D.hz]), t2 = scr([D.hx, D.top, -D.hz]);
+      return { x0: Math.min(b1[0], b2[0]), x1: Math.max(b1[0], b2[0]), y: Math.max(b1[1], b2[1]), top: Math.min(t1[1], t2[1]) };
     },
     pause: function (on) { paused = !!on; if (!on) last = 0; },
     state: function () { return card.mode; }

@@ -341,9 +341,46 @@
   /* ---------- the data trails: from the socket to the bottom edge, then straight up, solid above 75 % ---------- */
   var Trails = (function () {
     var cv = $('trails'), x = cv.getContext('2d'), W, H, dpr, raf = 0;
+    // visual test (Dec 2026): a glow round the trails and a digital glitch. Set either to false to turn it off.
+    var FX = { glow: true, glitch: true };
+    var BOOST = 1.15;   // once a trail has climbed past 75 % of the screen, it (and the rest of the hand-off) runs 15 % faster
+    var gA = document.createElement('canvas'), gB = document.createElement('canvas'), xa = gA.getContext('2d'), xb = gB.getContext('2d');
     function size() {
       dpr = Math.min(devicePixelRatio || 1, 2); W = innerWidth; H = innerHeight;
       cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+      gA.width = Math.max(1, Math.round(W / 4)); gA.height = Math.max(1, Math.round(H / 4));
+      gB.width = Math.max(1, Math.round(W / 14)); gB.height = Math.max(1, Math.round(H / 14));
+    }
+    function glowPass() {      // the trails, shrunk and stretched back (= blurred), laid behind them: a halo that keeps their colour
+      xa.clearRect(0, 0, gA.width, gA.height); xa.drawImage(cv, 0, 0, gA.width, gA.height);
+      xb.clearRect(0, 0, gB.width, gB.height); xb.drawImage(gA, 0, 0, gB.width, gB.height);
+      x.setTransform(1, 0, 0, 1, 0, 0);
+      x.globalCompositeOperation = 'destination-over';
+      x.globalAlpha = 1; x.drawImage(gA, 0, 0, cv.width, cv.height);
+      x.globalAlpha = 0.9; x.drawImage(gB, 0, 0, cv.width, cv.height);
+      x.globalAlpha = 1; x.globalCompositeOperation = 'source-over';
+    }
+    var gs = { next: 0, until: 0, cuts: [] };
+    function glitchPass(now, hot, c) {   // now and then: a few horizontal slices jump sideways, with a red / cyan split
+      if (now > gs.next) {
+        gs.cuts = []; var n = 1 + Math.floor(Math.random() * 4);
+        for (var i = 0; i < n; i++) {
+          gs.cuts.push({ y: Math.random() * H, h: 2 + Math.random() * (Math.random() < 0.3 ? 40 : 12), dx: (Math.random() - 0.5) * 70 });
+        }
+        gs.until = now + 50 + Math.random() * 110; gs.next = now + 140 + Math.random() * 520;
+      }
+      if (now > gs.until) return;
+      x.setTransform(1, 0, 0, 1, 0, 0);
+      gs.cuts.forEach(function (g) {
+        var sy = Math.round(g.y * dpr), sh = Math.max(1, Math.round(g.h * dpr)), dx = Math.round(g.dx * dpr);
+        if (sy + sh > cv.height) sh = cv.height - sy;
+        if (sh <= 0) return;
+        x.drawImage(cv, 0, sy, cv.width, sh, dx, sy, cv.width, sh);
+        x.globalCompositeOperation = 'lighter';
+        x.fillStyle = 'rgba(255,40,60,.35)'; x.fillRect(dx - 4 * dpr, sy, cv.width, Math.max(1, dpr));
+        x.fillStyle = 'rgba(40,230,255,.35)'; x.fillRect(dx + 4 * dpr, sy + sh - Math.max(1, dpr), cv.width, Math.max(1, dpr));
+        x.globalCompositeOperation = 'source-over';
+      });
     }
     function sm(a, b, v) { var t = Math.max(0, Math.min(1, (v - a) / (b - a))); return t * t * (3 - 2 * t); }
     function eio(t) { t = Math.max(0, Math.min(1, t)); return t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2; }
@@ -362,7 +399,9 @@
         var a = Math.max(0, yb - r.y), b = Math.abs(cx - sx), cc = H + 40;
         T.push({ sx: sx, cx: cx, yb: yb, a: a, b: b, L: a + b + cc, d: Math.abs(f - 0.5) * 2 * 260 + Math.random() * 160, w0: 1.1 + Math.random() * 0.8 });
       }
-      var t0 = performance.now(), ready = false, rel = 0, topAt = 0, HEAD = reduce ? 250 : 1250, TAIL = reduce ? 250 : 1050;
+      var t0 = performance.now(), ready = false, rel = 0, topAt = 0, HEAD = reduce ? 250 : 1250, TAIL = (reduce ? 250 : 1050) / BOOST;
+      var prev = t0, fx = !reduce;
+      T.forEach(function (p) { p.vt = -p.d; });
       o.ready.then(function () { ready = true; });
       function at(p, s) {       // point at arc length s along a trail's path
         if (s <= p.a) return [p.sx, p.yb - p.a + s];
@@ -370,13 +409,14 @@
         return [p.cx, p.yb - (s - p.a - p.b)];
       }
       function draw(now) {
-        var t = now - t0, maxHead = 0;
+        var dt = now - prev, maxHead = 0; prev = now;
         x.setTransform(dpr, 0, 0, dpr, 0, 0);
         x.clearRect(0, 0, W, H);
         var allTop = true, clip = [];
         for (var i = 0; i < T.length; i++) {
           var p = T[i];
-          var hs = p.L * eio((t - p.d) / HEAD);
+          var hs = p.L * eio(p.vt / HEAD);
+          p.vt += dt * (p.yb - (hs - p.a - p.b) < H * 0.25 ? BOOST : 1);   // faster once the head is past 75 % of the screen
           if (hs < p.L - 1) allTop = false;
           var ts = Math.max(0, hs - 180);
           ts = Math.min(ts, p.a + p.b);                         // the body waits at the corner until the album is ready
@@ -416,7 +456,9 @@
           maxHead = Math.max(maxHead, hs);
         }
         if (allTop && !topAt) topAt = now;
-        if (topAt && ready && !rel && now - topAt > (reduce ? 0 : 380)) rel = now;   // hold the solid wall a moment
+        if (topAt && ready && !rel && now - topAt > (reduce ? 0 : 380 / BOOST)) rel = now;   // hold the solid wall a moment
+        if (fx && FX.glow) glowPass();
+        if (fx && FX.glitch) glitchPass(now, hot, c);
         o.onReveal(clip, colW, H);
         var done = rel && clip.every(function (y) { return y <= -30; });
         if (done) { cv.classList.remove('on'); x.clearRect(0, 0, W, H); o.onDone(); return; }
@@ -555,8 +597,8 @@
     if (!hasGL) return;
     var phone = innerWidth <= 760;
     S.setFrames(phone
-      ? { field: { x: -0.1, y: 0.34 }, detail: { x: 0, y: 0.5, h: 0.24 }, plug: { y: -0.4, h: 0.3 } }
-      : { field: { x: -0.5, y: 0.2 }, detail: { x: -0.44, y: -0.03, h: 0.66 }, plug: { y: -0.45, h: 0.42 } });
+      ? { field: { x: -0.1, y: 0.34 }, detail: { x: 0, y: 0.5, h: 0.24 }, plug: { y: -0.33, h: 0.28 } }
+      : { field: { x: -0.5, y: 0.2 }, detail: { x: -0.44, y: -0.03, h: 0.66 }, plug: { y: -0.36, h: 0.4 } });
   }
 
   /* ---------- input ---------- */

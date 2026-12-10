@@ -4,6 +4,15 @@ Shared memory between Claude sessions on different computers (Mac + Windows). Ne
 Each entry: date · computer · what changed on the site · what the owner decided or rejected · what is still open.
 Keep entries short (a few lines). Durable rules go in AGENTS.md, not here.
 
+## 2026-12-10 · Mac — 3d: hard drive V2 (real layers), stickers, dock, trail effects
+- Owner: "not a sticker" → the open drive is now ~80 real 3D parts in four layers (screens + metal plates on the glass /
+  glass / flex cables, chip, cans / logic board) inside a rim + inner border; MacBook-teardown board, Nothing-style white
+  parts. Flex cables have straight, parallel, evenly spaced conductors and real 90° folds; every node is wired to something.
+- Back: random barcode sticker + QR sticker that scans to dewentao.com (easter egg; checked by decoding the render).
+- Dock rebuilt (light strips in album colour, labelled front plate, LEDs, vents, fins). Trails: 15 % faster past 75 %,
+  glow + glitch as a visual test (`FX` in archive.js turns them off). Rack drives stay one box each (fast).
+- Open: owner to say whether the glow/glitch stay. Works still placeholders. Branch not merged to main.
+
 ## 2026-12-10 · Mac — 3d: hard drives, plug-in transition, album pages, 3D backstage tab
 - Owner's drawings → every file is now a 3.5" HDD (metal + glass + PCB, Nothing-style; colour screen = album cover, dot-matrix
   screen = log). Whole /3d is dark; nebula glow under the selected drive only. "Enter album" plugs the drive into a socket
