@@ -211,6 +211,19 @@ void main(){
     base = vec3(0.30) * brush; met = 0.45; shin = 40.0;
     if (front) {
       base = texture(uLod, fuv).rgb; met = 0.1; shin = 90.0; specK = 0.45;
+      if (sel > 0.0) {                            // the selected drive in the hall: cover + log on the same box's screens
+        vec4 sr = vec4(10.8 / 101.6, 10.8 / 147.0, 90.8 / 101.6, 52.8 / 147.0);
+        float scr = box(fuv, sr.xy, sr.zw, 0.0015);
+        if (scr > 0.0) {
+          vec2 q = (fuv - sr.xy) / (sr.zw - sr.xy), sz = (sr.zw - sr.xy) * vec2(101.6, 147.0);
+          float sa = sz.x / sz.y;
+          if (uCoverAR > sa) q.x = 0.5 + (q.x - 0.5) * sa / uCoverAR; else q.y = 0.5 + (q.y - 0.5) * uCoverAR / sa;
+          base = mix(base, vec3(0.012), scr); emit += texture(uCover, q).rgb * scr * uScreen * 0.95;
+        }
+        vec4 dr = vec4(45.2 / 101.6, 62.2 / 147.0, 91.4 / 101.6, 72.2 / 147.0);
+        float dts = box(fuv, dr.xy, dr.zw, 0.0015);
+        if (dts > 0.0) { base = mix(base, vec3(0.01), dts); emit += texture(uDot, (fuv - dr.xy) / (dr.zw - dr.xy)).rgb * dts * uScreen * 1.3; }
+      }
       float g = box(fuv, vec2(0.043, 0.03), vec2(0.957, 0.97), 0.002);
       emit += vec3(1.0) * g * streaks(fuv) * (0.35 + 0.65 * max(dot(N, Lg), 0.0)) * 0.8;
     }
@@ -352,7 +365,7 @@ void main(){
     '}'].join('\n');
 
   /* ---------- state ---------- */
-  var gl, cvs, progs = {}, vao, qvao, instBuf, inst, nIdx;
+  var gl, cvs, progs = {}, vao, qvao, instBuf, inst, nIdx, nIdxLow;
   var fb = {}, W = 0, H = 0, SHW = 2048;
   var slabs = [], counts = [8, 8, 8, 8, 8];
   var parts = null, dockParts = null, glassParts = null, iCard = 0, iDock = 0, iGlass = 0, nInst = 0;
@@ -380,9 +393,8 @@ void main(){
     for (var i = 0; i < n; i++) { var info = gl.getActiveUniform(p, i); u[info.name.replace(/\[0\]$/, '')] = gl.getUniformLocation(p, info.name); }
     return { p: p, u: u };
   }
-  function boxMesh() {   // per vertex: core corner, rounding direction, face normal
-    var P = [[-1, -1], [-1, -0.414], [-1, 0], [1, 0], [1, 0.414], [1, 1]], S = P.length;
-    var data = [], idx = [];
+  function boxMesh(P) {   // per vertex: core corner, rounding direction, face normal
+    var S = P.length, data = [], idx = [];
     for (var ax = 0; ax < 3; ax++) for (var s = -1; s <= 1; s += 2) {
       var u = (ax + 1) % 3, v = (ax + 2) % 3, base = data.length / 9;
       for (var j = 0; j < S; j++) for (var i = 0; i < S; i++) {
@@ -642,19 +654,24 @@ void main(){
     if (cover.video && cover.el && cover.el.readyState >= 2) uploadCover(cover.el);
     if (window.DotFont && (now - logState.last > 60)) { logState.last = now; drawDots(now); }
 
+    // efficiency: in the hall every drive, the selected one too, is one box wearing the drive's picture; the drive built
+    // from parts (≈200 boxes + glass) is drawn only once it is lifted out (or plugged)
+    var cardOut = card.t > 0.02 || card.p > 0;
     var Q0 = [0, 0, 0, 1], HALF = [HX, HY, HZ];
     for (k = 0; k < slabs.length; k++) {
       s = slabs[k];
       var pp = slabPos(s);
-      if (k === selSlab) pp = [pp[0], -5, pp[2]];
-      put(k, Q0, pp, HALF, 0, 0, 0, s.seed, RAD, ONE, NOUV, 0);
+      if (k === selSlab && cardOut) pp = [pp[0], -5, pp[2]];
+      put(k, Q0, pp, HALF, 0, k === selSlab ? 1 : 0, 0, s.seed, RAD, ONE, NOUV, 0);
     }
     put(slabs.length, Q0, [cam.tgt[0], -0.02, cam.tgt[2]], [80, 0.02, 80], -1, 0, 0, 0, 0, [0, 0, 0], NOUV, 0);
-    putParts(iCard, parts, cq, cp, e, 1);
-    putParts(iDock, dockParts, dockPose.q, dockPose.p, 1, 0);
-    putParts(iGlass, glassParts, cq, cp, e, 1);
     gl.bindBuffer(gl.ARRAY_BUFFER, instBuf);
-    gl.bufferSubData(gl.ARRAY_BUFFER, 0, inst);
+    if (cardOut) {
+      putParts(iCard, parts, cq, cp, e, 1);
+      if (card.p > 0) putParts(iDock, dockParts, dockPose.q, dockPose.p, 1, 0);
+      putParts(iGlass, glassParts, cq, cp, e, 1);
+      gl.bufferSubData(gl.ARRAY_BUFFER, 0, inst);
+    } else gl.bufferSubData(gl.ARRAY_BUFFER, 0, inst, 0, (slabs.length + 1) * STRIDE);   // only the hall's boxes
 
     var proj = persp(FOV, aspect, NEAR, FAR), view = lookAt(cam.pos, cam.tgt, [0, 1, 0]), vp = mul(proj, view);
     lastVP = vp;
@@ -670,7 +687,6 @@ void main(){
     var g0 = glow.c, g1 = hueShift(g0, 17), g2 = hueShift(g0, -17);
 
     gl.bindVertexArray(vao);
-    var cardOut = card.t > 0.02 || card.p > 0;
     gl.bindFramebuffer(gl.FRAMEBUFFER, fb.shadow);
     gl.viewport(0, 0, SHW, SHW);
     gl.clear(gl.DEPTH_BUFFER_BIT);
@@ -678,7 +694,7 @@ void main(){
     gl.colorMask(false, false, false, false);
     gl.useProgram(progs.shadow.p);
     gl.uniformMatrix4fv(progs.shadow.u.uVP, false, lvp);
-    drawRange(0, cardOut ? slabs.length + 1 : iDock);
+    drawRange(0, slabs.length + 1, true);
     gl.colorMask(true, true, true, true);
 
     gl.bindFramebuffer(gl.FRAMEBUFFER, fb.ms);
@@ -703,8 +719,7 @@ void main(){
     gl.uniform3fv(U.uG0, g0); gl.uniform3fv(U.uG1, g1); gl.uniform3fv(U.uG2, g2);
     gl.uniform1f(U.uGK, glow.k * (0.92 + 0.08 * Math.sin(time * 1.3)));
     bindTextures(U);
-    if (cardOut) drawRange(0, slabs.length + 1);
-    else { drawRange(0, iDock); drawGlass(); }
+    drawRange(0, slabs.length + 1, true);
 
     gl.bindFramebuffer(gl.READ_FRAMEBUFFER, fb.ms);
     gl.bindFramebuffer(gl.DRAW_FRAMEBUFFER, fb.resolve);
@@ -774,10 +789,11 @@ void main(){
     gl.vertexAttribPointer(10, 4, gl.FLOAT, false, B, off + 108);
     gl.vertexAttribPointer(11, 1, gl.FLOAT, false, B, off + 124);
   }
-  function drawRange(first, count) {
+  function drawRange(first, count, low) {
     if (count <= 0) return;
     if (first) pointInstances(first);
-    gl.drawElementsInstanced(gl.TRIANGLES, nIdx, gl.UNSIGNED_SHORT, 0, count);
+    if (low) gl.drawElementsInstanced(gl.TRIANGLES, nIdxLow, gl.UNSIGNED_SHORT, nIdx * 2, count);
+    else gl.drawElementsInstanced(gl.TRIANGLES, nIdx, gl.UNSIGNED_SHORT, 0, count);
     if (first) pointInstances(0);
   }
   function fire() { if (card.cb) { var cb = card.cb; card.cb = null; cb(); } }
@@ -797,7 +813,13 @@ void main(){
         progs.comp = compile(QVS, COMP);
       } catch (err) { console.error(err); return false; }
 
-      var mesh = boxMesh(); nIdx = mesh.idx.length;
+      // two meshes in one buffer: the rounded box (300 triangles) for the drive taken out, its parts and the dock; a
+      // bevelled one (108 triangles) for the hall's ~1000 drives, where a 0.3 mm rounding is far below a pixel
+      var m1 = boxMesh([[-1, -1], [-1, -0.414], [-1, 0], [1, 0], [1, 0.414], [1, 1]]), m2 = boxMesh([[-1, -1], [-1, 0], [1, 0], [1, 1]]);
+      var nv1 = m1.data.length / 9, d = new Float32Array(m1.data.length + m2.data.length), ix = new Uint16Array(m1.idx.length + m2.idx.length);
+      d.set(m1.data); d.set(m2.data, m1.data.length); ix.set(m1.idx);
+      for (var q = 0; q < m2.idx.length; q++) ix[m1.idx.length + q] = m2.idx[q] + nv1;
+      var mesh = { data: d, idx: ix }; nIdx = m1.idx.length; nIdxLow = m2.idx.length;
       vao = gl.createVertexArray(); gl.bindVertexArray(vao);
       var vb = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, vb); gl.bufferData(gl.ARRAY_BUFFER, mesh.data, gl.STATIC_DRAW);
       for (var a = 0; a < 3; a++) { gl.enableVertexAttribArray(a); gl.vertexAttribPointer(a, 3, gl.FLOAT, false, 36, a * 12); }

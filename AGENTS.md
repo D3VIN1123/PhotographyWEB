@@ -429,8 +429,10 @@ Second pass the same day, from the owner's own drawings (HDD front; HDD over a s
   can, coil and crystal is wired to U1 or the SATA pins) in a metal body with an outer rim + a graphite inner border.
   Back: brushed aluminium, a random barcode sticker and a **QR sticker → https://dewentao.com** (easter egg; matrix in
   `QR`, made with CoreImage and checked by decoding a screenshot of the rendered drive). All textures are painted once
-  into a 2048² atlas (`atlas()`). **Efficiency:** only the selected drive is built from parts; the rack's drives are one
-  box each wearing `lodCanvas()` (a flat picture of the same parts). Renderer (`js/scene.js`): one rounded-box mesh,
+  into a 2048² atlas (`atlas()`). **Efficiency:** in the hall every drive — the selected one too — is one box wearing
+  `lodCanvas()` (a flat picture of the same parts; the selected box shows the cover and the log on its screens, `sel` on
+  kind 0), drawn with a bevelled 108-triangle mesh (`nIdxLow`) instead of the 300-triangle rounded one. The drive built
+  from parts (+ glass, + dock) is uploaded and drawn only once it lifts out (`cardOut`). Renderer (`js/scene.js`): one rounded-box mesh,
   instanced; each instance has its own size, corner radius, which axes are rounded (cylinders = rounded in y/z only),
   texture rectangle and LED pattern (32 floats). Kinds (`K` in drive.js) pick the material in the shader. The glass glare
   light (`uGP`) is placed from the drive once it is out, so phones (far camera) don't get one flat highlight over the face.
