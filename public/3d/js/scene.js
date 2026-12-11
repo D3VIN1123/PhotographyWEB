@@ -178,6 +178,12 @@ void main(){
     o = vec4(uBg * 0.6 + gc * fall * uGK * 2.1 + gc * exp(-dot(dd, dd) / 0.6) * uGK * 1.4, 1.0); return;
   }
   int K = int(kind + 0.5);
+  if ((K == 1 || K == 11 || K == 12) && vW > 9.5) {   // chamfered plate: cut the corner (w = corner + 10 × size in mm)
+    float cn = mod(vW, 10.0), cc = floor(vW / 10.0) * 0.0098425;
+    float sz = cn < 2.5 ? vLocal.z + vHalf.z : vHalf.z - vLocal.z;
+    float sy = (cn > 1.5 && cn < 3.5) ? vHalf.y - vLocal.y : vLocal.y + vHalf.y;
+    if (sz + sy < cc) discard;
+  }
   bool front = ln.x > 0.7;
   bool hasUV = vUV.z > vUV.x;
   vec2 fuv = vec2((vHalf.z - vLocal.z) / (2.0 * vHalf.z), (vHalf.y - vLocal.y) / (2.0 * vHalf.y));
@@ -188,8 +194,12 @@ void main(){
     float hl = pow(max(dot(N, normalize(Lg + V)), 0.0), 320.0) * 0.7 + pow(max(dot(N, normalize(uL + V)), 0.0), 220.0) * 0.25;
     float st = front ? streaks(fuv) * 1.3 * (0.4 + 0.6 * out1) * (0.35 + 0.65 * max(dot(N, Lg), 0.0)) : 0.0;
     float side = front ? 0.0 : 1.0;
-    vec3 c = vec3(1.0) * (hl + st) + envAt(R, Lg, vec3(0.0)) * fr * 0.3 + vec3(0.2, 0.27, 0.25) * side * 0.3;
-    o = vec4(c, clamp(0.12 + fr * 0.3 + side * 0.55 + st, 0.0, 0.95)); return;
+    // edge catch-light: a hairline where the glass's bevel meets the light, brighter towards the top-right
+    vec2 ed = min(fuv, 1.0 - fuv) * vec2(2.0 * vHalf.z, 2.0 * vHalf.y) / 0.0098425;   // distance to the edge in mm
+    float edge = front ? (1.0 - smoothstep(0.15, 0.6, min(ed.x, ed.y))) * (0.25 + 0.75 * (1.0 - fuv.x) * (1.0 - fuv.y)) : 0.0;
+    float sky = front ? 0.035 * smoothstep(1.0, 0.0, fuv.y) * (0.4 + 0.6 * (1.0 - fuv.x)) : 0.0;          // soft reflection of the room
+    vec3 c = vec3(1.0) * (hl + st + edge * 0.55 + sky) + envAt(R, Lg, vec3(0.0)) * fr * 0.3 + vec3(0.2, 0.27, 0.25) * side * 0.3;
+    o = vec4(c, clamp(0.1 + fr * 0.3 + side * 0.55 + st + edge * 0.4 + sky, 0.0, 0.95)); return;
   }
   float sh = shadowAt();
   float low = exp(-max(vWorld.y, 0.0) * 1.9);
@@ -240,8 +250,23 @@ void main(){
     else if (vW > 1.5 && vW < 2.5) I = 0.15 + step(0.5, h1(floor(uTime * 9.0) + vLocal.z * 97.0));
     else if (vW > 2.5) { lc = mix(uG0, vec3(1.0), 0.3); I = 0.55 + 0.45 * sin(uTime * 1.6); }
     base = lc * 0.15; emit += lc * I; shin = 80.0;
-  } else if (K == 11) {
-    base = vec3(0.8); shin = 25.0;
+  } else if (K == 11) {                           // white cover plate (Nothing)
+    base = vec3(0.86, 0.855, 0.84); if (front && hasUV) base = texture(uAtlas, auv).rgb; shin = 28.0; specK = 0.25;
+  } else if (K == 20 || K == 21) {                // glyph lights: a white diffuser glowing; the coil carries a glyph ring
+    float I = (0.62 + 0.18 * sin(uTime * 1.3)) * (0.7 + 0.6 * uDock) * sel;
+    vec3 wc = vec3(1.0, 0.98, 0.94);
+    if (K == 20) {
+      float ac = abs(vLocal.y) / vHalf.y;
+      base = vec3(0.9); emit += wc * I * (1.0 - 0.45 * ac * ac) * (front ? 1.0 : 0.55); shin = 40.0; specK = 0.2;
+    } else {
+      base = vec3(0.86); if (front && hasUV) base = texture(uAtlas, auv).rgb; shin = 30.0; specK = 0.25;
+      if (front) {
+        float rr = length(vLocal.zy) / vHalf.y;
+        float ring = smoothstep(0.895, 0.912, rr) * (1.0 - smoothstep(0.963, 0.978, rr));
+        float arc = 0.5 + 0.5 * cos(atan(vLocal.z, vLocal.y) - uTime * 1.1);
+        emit += wc * ring * I * (0.55 + 0.45 * arc);
+      }
+    }
   } else if (K == 12) {                           // graphite anodised (inner border, dock)
     base = vec3(0.08, 0.082, 0.088) * brush; met = 0.55; shin = 50.0; specK = 0.35;
     if (front && hasUV) base = texture(uAtlas, auv).rgb;

@@ -4,6 +4,13 @@ Shared memory between Claude sessions on different computers (Mac + Windows). Ne
 Each entry: date · computer · what changed on the site · what the owner decided or rejected · what is still open.
 Keep entries short (a few lines). Durable rules go in AGENTS.md, not here.
 
+## 2026-12-11 · Mac — 3d: hard drive V3 front (clean Nothing look)
+- Owner found V2 too ugly/bloated. New front: screens untouched (owner: they must never move); one white chamfered cover
+  plate with a coil disk + glyph ring, diagonal + vertical glyph strips, three straight flex cables, chip window, V1-style
+  chamfered engraved plate, engraved bottom bar, thin rim, clearer glass edge. Fewer parts than V2.
+- V2 saved for rollback: `.backups/hdd-v2-layered/` + git tag `3d-hdd-v2-layered` (tags are local until pushed with tags).
+- Open: owner's verdict on V3.
+
 ## 2026-12-10 · Mac — 3d: hard drive V2 (real layers), stickers, dock, trail effects
 - Owner: "not a sticker" → the open drive is now ~80 real 3D parts in four layers (screens + metal plates on the glass /
   glass / flex cables, chip, cans / logic board) inside a rim + inner border; MacBook-teardown board, Nothing-style white

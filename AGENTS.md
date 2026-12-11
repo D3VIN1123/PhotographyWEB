@@ -437,6 +437,16 @@ Second pass the same day, from the owner's own drawings (HDD front; HDD over a s
   The selected drive's **colour screen shows the album cover** (image, or a muted looping video), its **dot-matrix screen
   a log** (`[NO.010] TITLE · COLUMN · YEAR` scrolling + red `X-010 READY_`), `js/dotfont.js` = the 5×7 dot font (also the
   album titles). V1 (one painted texture) is in `.backups/before-hdd-v2/`.
+  **V3 front (Dec 11 2026, owner: V2 "too ugly, too bloated"; Nothing-style, transparent, screens must not move):** the two
+  screens stay exactly where they are (colour 9–92.6 × 9–57 mm, dots 44–92.6 × 61–73.4 mm — **never move them**). Around
+  them: thin 2 mm rim + graphite inner border; camera island (two lenses); three straight white flex cables (F1–F3); the
+  controller in a window bottom-left; one white cover plate chamfered bottom-left holding a coil disk with a glowing
+  **glyph ring** (moving arc) plus a diagonal and a vertical **glyph strip** (white light, brighter when plugged); an
+  engraved aluminium plate chamfered top-left (V1-style "ARCHIVE DRIVE 3.5") and an engraved bar along the bottom; glass
+  with an edge catch-light and a soft reflection. Chamfers: part option `ch: [corner, mm]` (1 BR · 2 TR · 3 TL · 4 BL) —
+  the shader discards the corner (`w = corner + 10 × mm`, kinds METAL/WHITE/GRAPH) and a thin wall part closes it.
+  **V2 (layered, busier) is kept**: `.backups/hdd-v2-layered/` and git tag `3d-hdd-v2-layered` — to go back, restore
+  `public/3d/js/drive.js` + `scene.js` from either.
 - **星云 Nebula under the rack**: the selected drive's colour (file `nebula`, else its column's) plus the two neighbouring
   hues lights the floor and the drives' lower sides around it only; the rest stays dark. Not applied to a drive taken out.
 - Field / detail as before (←/→ column, ↑/↓ file, wheel, Enter opens, drag = turn, Esc back, `/` index, saved files in
