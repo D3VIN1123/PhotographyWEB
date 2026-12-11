@@ -353,11 +353,11 @@
   }
   var driveCache = null;
   // V4 (Dec 11 2026): the owner's drawing, colours as drawn. Layers, top down: silver shell → glass + screens → parts → board.
-  var C = { RIM: '#3c3c3c', SHELL: '#b6b6b6', BAND: '#8a8a8a', CONN: '#c8c8c8', PAD: '#f5b041', CAP1: '#552a74', CAP2: '#8e3fd6',
+  var C = { RIM: '#3c3c3c', SHELL: '#b6b6b6', BAND: '#8a8a8a', CONN: '#c8c8c8', FLEX: '#f19a38', CAPEND: '#d2d2d0', CLIP: '#9c9c9c', SOLDER: '#bdbdbd', PAD: '#f5b041', CAP1: '#552a74', CAP2: '#8e3fd6',
             COINBG: '#555555', COIN: '#d9d7d2', SLOT: '#151515' };
   function drive() {
     if (driveCache) return driveCache;
-    var o = [], g = [], PL = [0, 1, 1], B = 16.6, SH = [24.4, 25.8];   // B = top of the board; SH = shell thickness
+    var o = [], g = [], PL = [0, 1, 1], B = 18.7, SH = [24.4, 25.8];   // B = top of the board (4.9 mm under the glass); SH = shell thickness
     function paint(X0, Y0, X1, Y1, Z0, Z1, hex, opt) { opt = opt || {}; opt.rgb = hex; if (opt.r == null) opt.r = 0; return P(o, K.PAINT, X0, Y0, X1, Y1, Z0, Z1, opt); }
     function diamond(cx, cy, s, Z0, Z1, hex) { return paint(cx - s / 2, cy - s / 2, cx + s / 2, cy + s / 2, Z0, Z1, hex, { a: Math.PI / 4 }); }
     function coin(cx, cy, Z0) {
@@ -367,12 +367,12 @@
       paint(cx - 3.4, cy + 2.3, cx - 2.0, cy + 2.9, Z0 + 0.75, Z0 + 0.8, C.SLOT, { a: -0.5 });
     }
     // case: body, dark rim, black board
-    P(o, K.BODY, 0, 0, 101.6, 147, 0, 15.6, { r: 2.2 });
+    P(o, K.BODY, 0, 0, 101.6, 147, 0, B - 1, { r: 2.2 });
     paint(0, 0, 101.6, 2, 15, SH[1], C.RIM, { r: 0.6 });
     paint(0, 145, 101.6, 147, 15, SH[1], C.RIM, { r: 0.6 });
     paint(0, 2, 2, 145, 15, SH[1], C.RIM, { r: 0.6 });
     paint(99.6, 2, 101.6, 145, 15, SH[1], C.RIM, { r: 0.6 });
-    P(o, K.PCB, 2, 2, 99.6, 145, 15.6, B, { uv: 'pcb', r: 0 });
+    P(o, K.PCB, 2, 2, 99.6, 145, B - 1, B, { uv: 'pcb', r: 0 });
     P(o, K.RED, 101.0, 14, 103.8, 23, 9, 17, { r: 0.6 });                         // pull tab
     P(o, K.BLACK, 26, 141, 62, 148.8, 3, 15, { r: 0.4 });                         // SATA data
     P(o, K.GOLD, 28, 148.5, 60, 148.95, 6.5, 11.5, { r: 0 });
@@ -381,19 +381,33 @@
     // under the glass: the lower-left board (grey shields + silver flex), orange flex to both screens, two controllers
     P(o, K.PCB, 1.8, 78, 68.9, 145, B, B + 0.3, { uv: 'lower', r: 0 });
     coin(7.2, 83.3, B + 0.3);
-    P(o, K.FLEX, 14.4, 56.9, 32.3, 78.2, B + 0.3, B + 0.55, { uv: 'flexOV', r: 0 });  // colour screen flex
+    P(o, K.FLEX, 14.4, 57.9, 32.3, 78.2, B + 0.3, B + 0.55, { uv: 'flexOV', r: 0 });  // colour screen flex
     P(o, K.FLEX, 35, 64.2, 40.5, 79.6, B + 0.3, B + 0.55, { uv: 'flexOV', r: 0 });    // dot-matrix flex
     P(o, K.FLEX, 13.2, 78, 32.3, 95, B + 0.55, B + 0.8, { uv: 'flexOL', r: 0 });
     P(o, K.FLEX, 32.3, 78, 42.4, 95, B + 0.55, B + 0.8, { uv: 'flexOH', r: 0 });
-    paint(14.4, 56.9, 32.3, 59.8, B + 0.3, B + 1.0, C.CONN, { r: 0.2 });                // connectors at the screens
-    paint(40.5, 63.5, 44, 70.4, B + 0.3, B + 1.0, C.CONN, { r: 0.2 });
+    // both flexes bend up to their screen: riser → connector under the glass → tab through the glass into the screen's edge
+    paint(14.4, 57.6, 32.3, 57.9, B + 0.3, 22.6, C.FLEX);
+    paint(14.0, 55.2, 32.7, 57.9, 22.6, 23.6, C.CONN, { r: 0.2 });
+    paint(15.0, 56.2, 31.7, 57.2, 23.6, 24.42, C.FLEX);
+    paint(40.5, 64.4, 40.8, 69.6, B + 0.3, 22.6, C.FLEX);
+    paint(40.5, 63.5, 44.8, 70.4, 22.6, 23.6, C.CONN, { r: 0.2 });
+    paint(43.2, 64.6, 44.4, 69.4, 23.6, 24.42, C.FLEX);
     [78.3, 87.6].forEach(function (y) {                                                 // controllers ×2
       P(o, K.BLACK, 42.4, y, 52.6, y + 7.2, B + 0.3, B + 1.3, { r: 0.25 });
       paint(42.2, y + 2, 42.9, y + 5.2, B + 0.3, B + 0.9, C.PAD);
       paint(52.1, y + 2, 52.8, y + 5.2, B + 0.3, B + 0.9, C.PAD);
     });
     [[78.2, C.CAP1], [88.6, C.CAP2]].forEach(function (c) {                              // purple capacitors, lying down
-      paint(68.7, c[0], 90.3, c[0] + 5.8, B, B + 5.8, c[1], { r: 2.9, m: [1, 1, 0] });
+      var y = c[0];                                                                     // body (4.2 mm tall, low poly)
+      paint(70.9, y, 88.1, y + 5.8, B + 0.3, B + 4.5, c[1], { r: 2.1, m: [1, 1, 0] });
+      [[68.7, 71.1], [87.9, 90.3]].forEach(function (e) {                               // fuse-style metal end caps…
+        paint(e[0], y - 0.2, e[1], y + 6.0, B + 0.1, B + 4.7, C.CAPEND, { r: 2.3, m: [1, 1, 0] });
+        var x0 = e[0] + 0.5, x1 = e[1] - 0.5;                                           // …held by a clip socket
+        paint(x0 - 0.5, y - 0.9, x1 + 0.5, y + 6.7, B, B + 0.06, C.SOLDER);
+        paint(x0, y - 0.7, x1, y + 6.5, B, B + 0.5, C.CLIP);
+        paint(x0, y - 0.7, x1, y - 0.25, B, B + 3.4, C.CLIP);
+        paint(x0, y + 6.05, x1, y + 6.5, B, B + 3.4, C.CLIP);
+      });
     });
     // glass
     P(g, K.GLASS, 2, 2, 99.6, 145, 23.6, 24.4, { r: 0.6 });

@@ -454,8 +454,10 @@ Second pass the same day, from the owner's own drawings (HDD front; HDD over a s
   parallel conductors as the silver flex) from both screens (grey connectors) to **two black controllers** with orange pads;
   **two purple capacitors** (#552a74, #8e3fd6) as lying cylinders; the lower-left board (`lower` texture: grey shields,
   silver flex across + quarter turn + down, striped connector, engraved label); two silver "coins" on dark squares; the
-  rest is **bare black PCB** (#1b1b1b) with neat rows of 0402 resistors/capacitors. Dark rim #3c3c3c. The board sits
-  lower in the case (top at 16.6 mm) so the 5.8 mm capacitors fit under the glass. Chamfer sizes are in 0.1 mm.
+  rest is **bare black PCB** (#1b1b1b) with neat rows of 0402 resistors/capacitors. Dark rim #3c3c3c. Board top at
+  18.7 mm = 4.9 mm under the glass (owner: 30 % shallower than the first V4). Each orange flex bends up at its screen
+  (riser → grey connector under the glass → tab through the glass into the screen edge). Capacitors are fuse-style:
+  purple body, metal end caps, each end held in a clip socket on a solder pad. Chamfer sizes are in 0.1 mm.
 - **星云 Nebula under the rack**: the selected drive's colour (file `nebula`, else its column's) plus the two neighbouring
   hues lights the floor and the drives' lower sides around it only; the rest stays dark. Not applied to a drive taken out.
 - Field / detail as before (←/→ column, ↑/↓ file, wheel, Enter opens, drag = turn, Esc back, `/` index, saved files in
