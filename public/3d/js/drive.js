@@ -12,7 +12,7 @@
   'use strict';
   var HX = 0.1285, HY = 0.7235, HZ = 0.5, MM = 1 / 101.6;
   var K = { METAL: 1, PCB: 2, GLASS: 3, FLEX: 4, BLACK: 5, SCREEN: 6, DOTS: 7, CAN: 8, GOLD: 9, LED: 10, WHITE: 11,
-            GRAPH: 12, BODY: 13, RED: 14, SCREW: 16, DOCKLED: 19, GLYPH: 20, COIL: 21 };
+            GRAPH: 12, BODY: 13, RED: 14, SCREW: 16, DOCKLED: 19, GLYPH: 20, COIL: 21, PAINT: 22 };
   // QR for https://dewentao.com (made with CoreImage, error correction M, checked by decoding it back)
   var QR = ['1111111010101110001111111', '1000001010110010001000001', '1011101011100110001011101', '1011101000011101101011101',
             '1011101010100110001011101', '1000001001101110001000001', '1111111010101010101111111', '0000000001111101100000000',
@@ -37,9 +37,10 @@
   reg('canB', 1620, 600, 216, 288);  // 18 × 24 mm
   reg('dock', 0, 1100, 1024, 180);
   reg('flexC', 0, 1300, 128, 128);  // a 90° fold: conductors enter on the left, leave at the top
-  reg('w1', 1100, 920, 410, 510);    // 41 × 51 mm white cover plate
-  reg('coil', 1530, 920, 280, 280);  // 28 mm disk
-  reg('bar', 1100, 1450, 590, 70);   // 59 × 7 mm
+  reg('lower', 1100, 920, 640, 640); // 67.1 × 67 mm: the board's lower-left (grey shields, silver flex, connector)
+  reg('flexOV', 200, 1300, 128, 256); // orange flex, conductors running up/down
+  reg('flexOH', 340, 1300, 256, 128); // orange flex, conductors running left/right
+  reg('flexOL', 340, 1440, 256, 128); // the same, lighter orange
 
   var seed = 11;
   function rnd() { seed = (seed * 16807) % 2147483647; return seed / 2147483647; }
@@ -99,38 +100,32 @@
   function silk(x, text, a, b, size) { x.fillStyle = 'rgba(225,225,218,.78)'; mono(x, size || 1.1, 600); x.fillText(text, a, b); }
   function via(x, a, b) { x.fillStyle = '#3a3b3f'; x.beginPath(); x.arc(a, b, 0.32, 0, 6.3); x.fill(); x.fillStyle = '#0c0c0d'; x.beginPath(); x.arc(a, b, 0.13, 0, 6.3); x.fill(); }
 
+  function grid(x, x0, y0, cols, rows, px, py, vert) {   // a neat array of 0402 parts, like a real board
+    for (var r = 0; r < rows; r++) for (var c = 0; c < cols; c++) smd(x, x0 + c * px, y0 + r * py, vert, (r + c) % 3 !== 0);
+  }
   function paintPCB(x) {
-    inReg(x, 'pcb', 94.4, 139.8, 3.6, 3.6, function (x) {
-      x.fillStyle = '#17181a'; x.fillRect(3.6, 3.6, 94.4, 139.8);
-      [[26, 60, 44, 78], [70, 73, 93, 104], [4, 97, 27, 131], [27, 127, 70, 143.4]].forEach(function (z) {
-        x.fillStyle = '#1d1e21'; x.fillRect(z[0], z[1], z[2] - z[0], z[3] - z[1]);
-        x.strokeStyle = 'rgba(255,255,255,.025)'; x.lineWidth = 0.12;
-        for (var t = z[0]; t < z[2]; t += 0.7) { x.beginPath(); x.moveTo(t, z[1]); x.lineTo(t, z[3]); x.stroke(); }
-      });
-      for (var i = 0; i < 2600; i++) { x.fillStyle = 'rgba(255,255,255,' + rnd() * 0.035 + ')'; x.fillRect(3.6 + rnd() * 94.4, 3.6 + rnd() * 139.8, 0.25, 0.25); }
-      var TR = '#383b40';
-      bundle(x, [[16, 103.6], [16, 96.4]], 8, 0.8, 0.26, TR);                      // U1 → camera island
-      bundle(x, [[23.4, 111], [28, 111]], 8, 0.7, 0.24, TR);                       // U1 → under the white plate
-      bundle(x, [[8, 59], [93.6, 59]], 6, 0.5, 0.18, TR);                          // bus under the colour screen
-      bundle(x, [[75, 73.4], [75, 104]], 4, 0.6, 0.22, TR);                        // beside F2
-      bundle(x, [[89.4, 73.4], [89.4, 90], [91, 91.6], [91, 104]], 4, 0.6, 0.22, TR);
-      bundle(x, [[6.4, 99], [6.4, 127], [9, 129.6], [27, 129.6], [68, 129.6]], 3, 0.6, 0.22, TR);
-      bundle(x, [[36, 139], [36, 143.4]], 10, 0.9, 0.3, TR);                        // → SATA data
-      bundle(x, [[72, 139], [72, 143.4]], 5, 0.6, 0.3, TR);                         // → SATA power
-      for (i = 0; i < 8; i++) { via(x, 74.2 + (i % 2) * 1.4, 76 + Math.floor(i / 2) * 6.5); via(x, 29 + i * 1.6, 75.6); }
-      x.fillStyle = '#9a9a96';
-      for (i = 0; i < 16; i++) { x.fillRect(8.4, 104.6 + i * 0.8, 0.5, 0.4); x.fillRect(23.1, 104.6 + i * 0.8, 0.5, 0.4); }
-      smdField(x, 27, 72, 43, 76.6, 1.4);
-      smdField(x, 72, 76, 77, 103, 1.4);
-      smdField(x, 87.5, 75, 92.4, 89, 1.4);
-      smdField(x, 22, 120, 26.5, 130, 1.4);
-      smdField(x, 4.4, 62, 8.4, 95, 1.5);
-      smdField(x, 10, 58, 90, 60.6, 1.3);
-      [[93.6, 70], [93.6, 72], [60, 141], [61.6, 141]].forEach(function (t) { x.fillStyle = '#c3a35e'; x.beginPath(); x.arc(t[0], t[1], 0.45, 0, 6.3); x.fill(); });
-      silk(x, 'U1', 9, 103.2); silk(x, 'F1', 26.5, 63.6); silk(x, 'F2', 87, 102.6); silk(x, 'F3', 22.4, 124);
-      silk(x, 'DWT-35 MLB  REV 4.0', 7, 141.6, 1.0); silk(x, '820-03540-A', 72.4, 75.2, 0.8);
-      x.strokeStyle = 'rgba(225,225,218,.5)'; x.lineWidth = 0.15;
-      x.strokeRect(8.6, 103.6, 14.8, 14.8);
+    inReg(x, 'pcb', 97.6, 143, 2, 2, function (x) {
+      x.fillStyle = '#1b1b1b'; x.fillRect(2, 2, 97.6, 143);
+      for (var i = 0; i < 2600; i++) { x.fillStyle = 'rgba(255,255,255,' + rnd() * 0.025 + ')'; x.fillRect(2 + rnd() * 97.6, 2 + rnd() * 143, 0.25, 0.25); }
+      var TR = '#262627';
+      bundle(x, [[8, 12], [8, 76]], 4, 0.6, 0.2, TR);
+      bundle(x, [[12, 5.5], [32, 5.5]], 3, 0.6, 0.2, TR);
+      bundle(x, [[46, 59], [92, 59]], 3, 0.5, 0.18, TR);
+      bundle(x, [[46, 75.6], [92, 75.6]], 3, 0.5, 0.18, TR);
+      bundle(x, [[70, 96.4], [92, 96.4]], 2, 0.5, 0.18, TR);
+      // neat rows of resistors and capacitors on the bare black board
+      grid(x, 3.6, 3.6, 14, 2, 1.6, 1.5, false);            // top-left strip, above the colour screen
+      grid(x, 3.4, 12, 3, 9, 1.5, 1.6, true);               // left column
+      grid(x, 3.4, 30, 3, 9, 1.5, 1.6, true);
+      grid(x, 3.4, 48, 3, 9, 1.5, 1.6, true);
+      grid(x, 3.4, 66, 3, 6, 1.5, 1.6, true);
+      grid(x, 46, 58.1, 28, 2, 1.65, 1.3, false);           // between the two screens
+      grid(x, 46, 74.2, 28, 2, 1.65, 1.4, false);           // under the dot-matrix screen
+      grid(x, 70, 85.6, 13, 2, 1.6, 1.3, false);            // between the purple capacitors
+      grid(x, 70, 95.6, 15, 2, 1.55, 1.2, false);           // under them
+      grid(x, 15.6, 61.4, 1, 0, 1, 1, false);
+      for (i = 0; i < 6; i++) { via(x, 12.6, 14 + i * 9); via(x, 44.5 + i * 8, 77.6); via(x, 92.8, 76.4 + i * 3.4); }
+      silk(x, 'C1', 91, 81); silk(x, 'C2', 91, 91.4); silk(x, 'R1-R28', 46, 61.4, 0.8); silk(x, 'DWT-35 MLB REV 5.0', 4, 9.2, 0.9);
     });
   }
   function paintFlex(x) {
@@ -164,57 +159,54 @@
     x.restore();
   }
   function paintPlates(x) {
-    inReg(x, 'plateL', 14, 35, 0, 0, function (x) {
-      brushed(x, 0, 0, 14, 35, '#d3d4d2', '#b9bab8', 60, 0.05);
-      for (var i = 0; i < 900; i++) { x.fillStyle = 'rgba(0,0,0,' + rnd() * 0.06 + ')'; x.fillRect(rnd() * 14, rnd() * 35, 0.12, 0.12); }
-      x.fillStyle = '#4b4c4e'; mono(x, 1.0, 700); x.textAlign = 'center';
-      x.fillText('REC', 7, 15.9); mono(x, 0.65, 600); x.fillText('ACT  0.2W', 7, 17);
-      mono(x, 1.0, 700); x.fillText('PWR', 7, 31.6); mono(x, 0.65, 600); x.fillText('LINK 6G', 7, 32.6);
-      x.fillStyle = '#e0302a'; x.beginPath(); x.arc(11.6, 33.4, 0.5, 0, 6.3); x.fill();
-      x.textAlign = 'left';
-    });
-    inReg(x, 'plateR', 21.6, 34, 0, 0, function (x) {   // chamfered top-left (cut in the shader), engraved
-      brushed(x, 0, 0, 21.6, 34, '#d0d1cf', '#b4b5b3', 70, 0.05);
-      var ink = '#3f4042';
-      x.strokeStyle = 'rgba(60,61,63,.45)'; x.lineWidth = 0.12;
-      x.beginPath(); x.moveTo(8.9, 0.9); x.lineTo(20.7, 0.9); x.lineTo(20.7, 33.1); x.lineTo(0.9, 33.1); x.lineTo(0.9, 8.9); x.closePath(); x.stroke();
-      dots(x, 'ARCHIVE', 2.3, 10.2, 0.42, ink);
-      dots(x, 'DRIVE', 2.3, 13.8, 0.42, ink);
-      dots(x, '3.5', 2.3, 17.6, 0.95, ink);
-      x.fillStyle = ink; x.fillRect(2.3, 25.4, 17, 0.12);
-      mono(x, 1.0, 700); x.fillText('DW-35', 4.4, 27.6);
-      mono(x, 0.75, 600); x.fillText('SATA III  6 Gb/s', 4.4, 29.1); x.fillText('DEWENTAO.COM', 4.4, 30.4);
-      x.fillStyle = '#e0302a'; x.beginPath(); x.arc(17.2, 4.4, 0.6, 0, 6.3); x.fill();
-    });
-    inReg(x, 'bar', 59, 7, 0, 0, function (x) {
-      brushed(x, 0, 0, 59, 7, '#cfd0ce', '#b6b7b5', 50, 0.05);
-      dots(x, 'DEWEN TAO', 3.6, 2.45, 0.3, '#3f4042');
-      x.fillStyle = '#3f4042'; x.fillRect(21.2, 1.4, 0.12, 4.2);
-      mono(x, 0.95, 700); x.fillText('ARCHIVE DRIVE  ·  DW-35  ·  1 ALBUM', 22.6, 3.3);
-      mono(x, 0.72, 600); x.fillText('SATA III 6Gb/s  ·  DEWENTAO.COM  ·  DESIGNED IN THE ARCHIVE', 22.6, 5.0);
-    });
-    inReg(x, 'w1', 41, 51, 0, 0, function (x) {          // white cover plate, chamfered bottom-left
-      x.fillStyle = '#e7e6e1'; x.fillRect(0, 0, 41, 51);
-      for (var i = 0; i < 1600; i++) { x.fillStyle = 'rgba(0,0,0,' + rnd() * 0.035 + ')'; x.fillRect(rnd() * 41, rnd() * 51, 0.15, 0.15); }
-      x.strokeStyle = 'rgba(0,0,0,.09)'; x.lineWidth = 0.14;
-      x.beginPath(); x.moveTo(1.4, 1.4); x.lineTo(39.6, 1.4); x.lineTo(39.6, 49.6); x.lineTo(10.6, 49.6); x.lineTo(1.4, 40.4); x.closePath(); x.stroke();
-      x.fillStyle = 'rgba(40,40,42,.62)'; mono(x, 0.9, 700); x.fillText('DW-35 · DATA COIL', 3.2, 4.6);
-      mono(x, 0.65, 600); x.fillText('ARCHIVE LINK  ·  TX/RX', 3.2, 5.9);
-      dots(x, '01', 3.2, 7.4, 0.32, 'rgba(40,40,42,.55)');
-      for (var a = 0; a < 3; a++) for (var b = 0; b < 6; b++) { x.fillStyle = 'rgba(0,0,0,.16)'; x.beginPath(); x.arc(31.2 + a * 1.1, 39.6 + b * 1.1, 0.28, 0, 6.3); x.fill(); }
-      x.strokeStyle = 'rgba(0,0,0,.12)'; x.lineWidth = 0.12;
-      x.beginPath(); x.moveTo(14, 47.3); x.lineTo(29, 47.3); x.stroke();
-      x.fillStyle = 'rgba(40,40,42,.5)'; mono(x, 0.6, 600); x.fillText('HANDLE WITH CARE  ·  ESD', 14, 48.6);
-    });
-    inReg(x, 'coil', 28, 28, 0, 0, function (x) {
-      x.fillStyle = '#17181a'; x.fillRect(0, 0, 28, 28);
-      x.fillStyle = '#e9e8e3'; x.beginPath(); x.arc(14, 14, 14, 0, 6.3); x.fill();
-      x.strokeStyle = 'rgba(0,0,0,.17)'; x.lineWidth = 0.09;
-      for (var r = 4.6; r < 11.8; r += 0.42) { x.beginPath(); x.arc(14, 14, r, 0, 6.3); x.stroke(); }
-      x.fillStyle = '#dcdbd6'; x.beginPath(); x.arc(14, 14, 4.2, 0, 6.3); x.fill();
-      dots(x, 'DW', 11.9, 12.95, 0.3, 'rgba(40,40,42,.65)');
-      x.fillStyle = '#f7f6f2'; x.beginPath(); x.arc(14, 14, 13.65, 0, 6.3); x.arc(14, 14, 12.55, 0, 6.3, true); x.fill();
-      x.strokeStyle = 'rgba(0,0,0,.2)'; x.lineWidth = 0.12; x.beginPath(); x.arc(14, 14, 13.85, 0, 6.3); x.stroke();
+    function oflex(name, vert, c0, c1) {      // orange flex with fine, parallel, evenly spaced conductors
+      var r = R[name]; x.save(); x.translate(r.x, r.y);
+      x.fillStyle = c0; x.fillRect(0, 0, r.w, r.h);
+      x.fillStyle = c1; var n = vert ? r.w : r.h;
+      for (var p = 3; p < n - 3; p += 4) { if (vert) x.fillRect(p, 0, 1.6, r.h); else x.fillRect(0, p, r.w, 1.6); }
+      x.restore();
+    }
+    oflex('flexOV', true, '#f19a38', '#e08a2c'); oflex('flexOH', false, '#f19a38', '#e08a2c'); oflex('flexOL', false, '#f2a93c', '#e39a33');
+    inReg(x, 'lower', 67.1, 67, 1.8, 78, function (x) {
+      x.fillStyle = '#7d7e80'; x.fillRect(1.8, 78, 67.1, 67);
+      for (var i = 0; i < 2200; i++) { x.fillStyle = 'rgba(255,255,255,' + rnd() * 0.04 + ')'; x.fillRect(1.8 + rnd() * 67.1, 78 + rnd() * 67, 0.2, 0.2); }
+      x.fillStyle = '#6b6c6e'; x.fillRect(1.8, 100.3, 21.2, 44.7);                     // left shield
+      x.fillStyle = '#8b8c8e'; x.fillRect(23, 100.3, 34.3, 44.7);                      // middle shield
+      x.strokeStyle = 'rgba(0,0,0,.25)'; x.lineWidth = 0.15; x.strokeRect(1.8, 100.3, 21.2, 44.7); x.strokeRect(23, 100.3, 34.3, 44.7);
+      x.strokeStyle = 'rgba(0,0,0,.18)'; x.lineWidth = 0.12;                           // grouped traces under the middle shield
+      for (var k = 0; k < 6; k++) {
+        var x0 = 26 + k * 0.7;
+        x.beginPath(); x.moveTo(x0, 101); x.lineTo(x0, 112); x.lineTo(x0 + 3, 115); x.lineTo(x0 + 3, 130); x.lineTo(x0 + 6, 133); x.lineTo(x0 + 6, 144); x.stroke();
+        x0 = 36 + k * 0.7;
+        x.beginPath(); x.moveTo(x0, 101); x.lineTo(x0, 118); x.lineTo(x0 - 4, 122); x.lineTo(x0 - 4, 144); x.stroke();
+      }
+      x.fillStyle = '#58595b'; x.fillRect(2.4, 116, 1.8, 10); x.fillStyle = '#9fa0a2'; for (k = 0; k < 9; k++) x.fillRect(2.6, 116.6 + k * 1.05, 1.4, 0.4);
+      [[5.4, 105], [5.4, 108.7], [19.6, 135]].forEach(function (c) { x.strokeStyle = 'rgba(0,0,0,.35)'; x.lineWidth = 0.18; x.beginPath(); x.arc(c[0], c[1], 0.9, 0, 6.3); x.stroke(); });
+      [[61.6, 80.6], [63.8, 83.3]].forEach(function (c) { x.fillStyle = '#6f7072'; x.beginPath(); x.arc(c[0], c[1], 1.1, 0, 6.3); x.fill(); x.strokeStyle = 'rgba(0,0,0,.35)'; x.stroke(); });
+      // the silver flex: across the board, a quarter turn, then down — fine parallel conductors throughout
+      var cx = 50.1, cy = 107.2, r0 = 7.2, r1 = 17;
+      x.fillStyle = '#bcbdbf';
+      x.beginPath(); x.moveTo(1.8, cy - r1); x.lineTo(cx, cy - r1); x.arc(cx, cy, r1, -Math.PI / 2, 0); x.lineTo(cx + r1, 145);
+      x.lineTo(cx + r0, 145); x.lineTo(cx + r0, cy); x.arc(cx, cy, r0, 0, -Math.PI / 2, true); x.lineTo(1.8, cy - r0); x.closePath(); x.fill();
+      x.strokeStyle = 'rgba(80,82,86,.45)'; x.lineWidth = 0.09;
+      for (var rr = r0 + 0.3; rr < r1 - 0.1; rr += 0.36) {
+        x.beginPath(); x.moveTo(1.8, cy - rr); x.lineTo(cx, cy - rr); x.arc(cx, cy, rr, -Math.PI / 2, 0); x.lineTo(cx + rr, 145); x.stroke();
+      }
+      x.strokeStyle = 'rgba(0,0,0,.3)'; x.lineWidth = 0.2;
+      x.beginPath(); x.moveTo(1.8, cy - r1); x.lineTo(cx, cy - r1); x.arc(cx, cy, r1, -Math.PI / 2, 0); x.lineTo(cx + r1, 145); x.stroke();
+      x.beginPath(); x.moveTo(1.8, cy - r0); x.lineTo(cx, cy - r0); x.arc(cx, cy, r0, -Math.PI / 2, 0); x.lineTo(cx + r0, 145); x.stroke();
+      x.strokeStyle = 'rgba(70,72,76,.22)'; x.lineWidth = 0.08;                       // outer layers of the flex showing above
+      for (rr = r1 + 0.6; rr < 29; rr += 0.4) { x.beginPath(); x.arc(cx, cy, rr, -Math.PI / 2 + 0.25, -0.05); x.stroke(); }
+      // the board's edge strip by the shell, and the flex connector
+      x.fillStyle = '#1b1b1b'; x.fillRect(67.1, 78, 1.8, 67);
+      x.fillStyle = '#d4d4d2'; x.fillRect(66.4, 105, 2.5, 22);
+      x.fillStyle = 'rgba(90,90,92,.6)'; for (k = 0; k < 60; k++) x.fillRect(66.4, 105.2 + k * 0.36, 2.5, 0.14);
+      // a dark label plate with engraved text (vertical)
+      x.fillStyle = '#4c4d4f'; x.fillRect(47.6, 124, 9.4, 21);
+      x.save(); x.translate(50, 143.5); x.rotate(-Math.PI / 2); x.fillStyle = 'rgba(220,220,215,.75)';
+      mono(x, 0.85, 600); x.fillText('DWT35 · ARCHIVE', 0, 0); x.fillText('DEWEN TAO STUDIO', 0, 1.3); x.fillText('3D ARCHIVE DRIVE', 0, 2.6); x.fillText('DEWENTAO.COM', 0, 3.9);
+      x.restore();
+      x.save(); x.translate(4.2, 143.6); x.rotate(-Math.PI / 2); x.fillStyle = 'rgba(30,30,32,.5)'; mono(x, 1.4, 700); x.fillText('DW', 0, 0); x.restore();
     });
   }
   function paintChip(x) {
@@ -338,17 +330,18 @@
       c: [-HX + (Z0 + Z1) / 2 * MM, HY - (Y0 + Y1) / 2 * MM, HZ - (X0 + X1) / 2 * MM],
       h: [(Z1 - Z0) / 2 * MM, (Y1 - Y0) / 2 * MM, (X1 - X0) / 2 * MM],
       r: r * MM, m: o.m || (r > 0 ? [1, 1, 1] : [0, 0, 0]), a: o.a || 0, w: o.w || 0,
-      uv: o.uv ? R[o.uv].uv : (o.inset || null), uvName: o.uv || ''
+      uv: o.uv ? R[o.uv].uv : o.rgb ? hexf(o.rgb) : (o.inset || null), uvName: o.uv || '', rgb: o.rgb || ''
     };
     list.push(part);
     if (o.ch) {   // chamfer [corner 1 BR · 2 TR · 3 TL · 4 BL, size mm]: the shader cuts the corner, a thin wall closes it
       var cn = o.ch[0], c = o.ch[1], L = c * Math.SQRT2, t = 0.3;
-      part.w = cn + 10 * c; part.ch = o.ch;
+      part.w = cn + 10 * Math.round(c * 10); part.ch = o.ch;
       var mx = cn === 1 || cn === 2 ? X1 - c / 2 : X0 + c / 2, my = cn === 2 || cn === 3 ? Y0 + c / 2 : Y1 - c / 2;
       P(list, k, mx - L / 2, my - t / 2, mx + L / 2, my + t / 2, Z0, Z1, { r: 0, a: cn === 1 || cn === 3 ? Math.PI / 4 : -Math.PI / 4 });
     }
     return part;
   }
+  function hexf(h) { var n = parseInt(h.replace('#', ''), 16); return [(n >> 16 & 255) / 255, (n >> 8 & 255) / 255, (n & 255) / 255, -1]; }
   function cyl(list, k, cx, cy, rad, Z0, Z1, o) { o = o || {}; o.r = rad; o.m = [0, 1, 1]; return P(list, k, cx - rad, cy - rad, cx + rad, cy + rad, Z0, Z1, o); }
   function flexRun(list, X0, Y0, X1, Y1, vert, lift) { return P(list, K.FLEX, X0, Y0, X1, Y1, 21.5 + (lift || 0), 21.8 + (lift || 0), { uv: vert ? 'flexV' : 'flexH', r: 0 }); }
   function fold(list, X0, Y0, w, ang) {   // a flex folded through 90° (texture: left → top; ang turns it in the face)
@@ -359,56 +352,67 @@
     P(list, K.METAL, latch[0], latch[1], latch[2], latch[3], 22.6, 22.85, { r: 0.1 });
   }
   var driveCache = null;
+  // V4 (Dec 11 2026): the owner's drawing, colours as drawn. Layers, top down: silver shell → glass + screens → parts → board.
+  var C = { RIM: '#3c3c3c', SHELL: '#b6b6b6', BAND: '#8a8a8a', CONN: '#c8c8c8', PAD: '#f5b041', CAP1: '#552a74', CAP2: '#8e3fd6',
+            COINBG: '#555555', COIN: '#d9d7d2', SLOT: '#151515' };
   function drive() {
     if (driveCache) return driveCache;
-    var o = [], g = [], PL = [0, 1, 1];
-    // layer 4 — body, thin rim, inner border, logic board
-    P(o, K.BODY, 0, 0, 101.6, 147, 0, 20.6, { r: 2.2 });
-    P(o, K.METAL, 0, 0, 101.6, 2, 20.1, 26.1, { r: 0.6 });
-    P(o, K.METAL, 0, 145, 101.6, 147, 20.1, 26.1, { r: 0.6 });
-    P(o, K.METAL, 0, 0, 2, 147, 20.1, 26.1, { r: 0.6 });
-    P(o, K.METAL, 99.6, 0, 101.6, 147, 20.1, 26.1, { r: 0.6 });
-    P(o, K.GRAPH, 1.9, 1.9, 99.7, 3.6, 20.4, 23.6, { r: 0.3 });
-    P(o, K.GRAPH, 1.9, 143.4, 99.7, 145.1, 20.4, 23.6, { r: 0.3 });
-    P(o, K.GRAPH, 1.9, 3.6, 3.6, 143.4, 20.4, 23.6, { r: 0.3 });
-    P(o, K.GRAPH, 98, 3.6, 99.7, 143.4, 20.4, 23.6, { r: 0.3 });
-    P(o, K.PCB, 3.6, 3.6, 98, 143.4, 20.4, 21.4, { uv: 'pcb', r: 0 });
+    var o = [], g = [], PL = [0, 1, 1], B = 16.6, SH = [24.4, 25.8];   // B = top of the board; SH = shell thickness
+    function paint(X0, Y0, X1, Y1, Z0, Z1, hex, opt) { opt = opt || {}; opt.rgb = hex; if (opt.r == null) opt.r = 0; return P(o, K.PAINT, X0, Y0, X1, Y1, Z0, Z1, opt); }
+    function diamond(cx, cy, s, Z0, Z1, hex) { return paint(cx - s / 2, cy - s / 2, cx + s / 2, cy + s / 2, Z0, Z1, hex, { a: Math.PI / 4 }); }
+    function coin(cx, cy, Z0) {
+      paint(cx - 5.25, cy - 5.3, cx + 5.25, cy + 5.3, Z0, Z0 + 0.15, C.COINBG, { r: 0.3, m: PL });
+      cyl(o, K.PAINT, cx, cy, 4.6, Z0 + 0.15, Z0 + 0.75, { rgb: C.COIN });
+      paint(cx + 1.6, cy - 3.3, cx + 3.0, cy - 2.7, Z0 + 0.75, Z0 + 0.8, C.SLOT, { a: -0.5 });
+      paint(cx - 3.4, cy + 2.3, cx - 2.0, cy + 2.9, Z0 + 0.75, Z0 + 0.8, C.SLOT, { a: -0.5 });
+    }
+    // case: body, dark rim, black board
+    P(o, K.BODY, 0, 0, 101.6, 147, 0, 15.6, { r: 2.2 });
+    paint(0, 0, 101.6, 2, 15, SH[1], C.RIM, { r: 0.6 });
+    paint(0, 145, 101.6, 147, 15, SH[1], C.RIM, { r: 0.6 });
+    paint(0, 2, 2, 145, 15, SH[1], C.RIM, { r: 0.6 });
+    paint(99.6, 2, 101.6, 145, 15, SH[1], C.RIM, { r: 0.6 });
+    P(o, K.PCB, 2, 2, 99.6, 145, 15.6, B, { uv: 'pcb', r: 0 });
     P(o, K.RED, 101.0, 14, 103.8, 23, 9, 17, { r: 0.6 });                         // pull tab
     P(o, K.BLACK, 26, 141, 62, 148.8, 3, 15, { r: 0.4 });                         // SATA data
     P(o, K.GOLD, 28, 148.5, 60, 148.95, 6.5, 11.5, { r: 0 });
     P(o, K.BLACK, 64, 141, 80, 148.8, 3, 15, { r: 0.4 });                         // SATA power
     P(o, K.GOLD, 66, 148.5, 78, 148.95, 6.5, 11.5, { r: 0 });
-    // layer 3 — under the glass: three flex cables, the controller, a white cover plate with the coil and glyph lights
-    flexRun(o, 22.5, 64.5, 44.5, 70.5, false);                                    // F1 camera island → dot screen
-    flexRun(o, 78, 72.8, 86, 104.6, true);                                        // F2 dot screen → under the plate
-    zif(o, 10.4, 118.2, 21.6, 121, [10.7, 120.0, 21.3, 120.8]);                   // F3 controller → SATA
-    flexRun(o, 11, 120.6, 21, 131.4, true);
-    P(o, K.BLACK, 9, 104, 23, 118, 21.4, 21.95, { uv: 'sub', r: 0.3 });           // U1 substrate
-    P(o, K.METAL, 10.8, 105.8, 21.2, 116.2, 21.95, 22.5, { r: 0.6 });             // lid
-    P(o, K.LED, 12.2, 107.2, 19.8, 114.8, 22.5, 22.62, { r: 1.1, m: PL, w: 3 });  // glowing seam
-    P(o, K.METAL, 12.6, 107.6, 19.4, 114.4, 22.5, 22.95, { uv: 'lid', r: 0.8, m: PL });
-    P(o, K.WHITE, 27, 77, 68, 128, 21.6, 22.5, { uv: 'w1', r: 2.4, m: PL, ch: [4, 10] });
-    cyl(o, K.COIL, 47.5, 101.5, 14, 22.5, 23.05, { uv: 'coil' });
-    P(o, K.GLYPH, 30, 119.9, 39, 121.1, 22.5, 22.95, { r: 0.6, a: -Math.PI / 4 });   // diagonal glyph by the chamfer
-    P(o, K.GLYPH, 63.6, 84, 64.8, 108, 22.5, 22.95, { r: 0.6 });                     // vertical glyph
-    cyl(o, K.LED, 63.4, 121.4, 0.8, 22.5, 22.8, { w: 2 });
-    [[30.8, 80.6], [64.2, 80.4], [64.2, 124.4]].forEach(function (s) { cyl(o, K.SCREW, s[0], s[1], 1.0, 22.5, 22.85); });
-    // layer 2 — glass
-    P(g, K.GLASS, 3.6, 3.6, 98, 143.4, 23.6, 24.4, { r: 0.6 });
-    // layer 1 — on the glass: the two screens (fixed), camera island, engraved metal plates
+    // under the glass: the lower-left board (grey shields + silver flex), orange flex to both screens, two controllers
+    P(o, K.PCB, 1.8, 78, 68.9, 145, B, B + 0.3, { uv: 'lower', r: 0 });
+    coin(7.2, 83.3, B + 0.3);
+    P(o, K.FLEX, 14.4, 56.9, 32.3, 78.2, B + 0.3, B + 0.55, { uv: 'flexOV', r: 0 });  // colour screen flex
+    P(o, K.FLEX, 35, 64.2, 40.5, 79.6, B + 0.3, B + 0.55, { uv: 'flexOV', r: 0 });    // dot-matrix flex
+    P(o, K.FLEX, 13.2, 78, 32.3, 95, B + 0.55, B + 0.8, { uv: 'flexOL', r: 0 });
+    P(o, K.FLEX, 32.3, 78, 42.4, 95, B + 0.55, B + 0.8, { uv: 'flexOH', r: 0 });
+    paint(14.4, 56.9, 32.3, 59.8, B + 0.3, B + 1.0, C.CONN, { r: 0.2 });                // connectors at the screens
+    paint(40.5, 63.5, 44, 70.4, B + 0.3, B + 1.0, C.CONN, { r: 0.2 });
+    [78.3, 87.6].forEach(function (y) {                                                 // controllers ×2
+      P(o, K.BLACK, 42.4, y, 52.6, y + 7.2, B + 0.3, B + 1.3, { r: 0.25 });
+      paint(42.2, y + 2, 42.9, y + 5.2, B + 0.3, B + 0.9, C.PAD);
+      paint(52.1, y + 2, 52.8, y + 5.2, B + 0.3, B + 0.9, C.PAD);
+    });
+    [[78.2, C.CAP1], [88.6, C.CAP2]].forEach(function (c) {                              // purple capacitors, lying down
+      paint(68.7, c[0], 90.3, c[0] + 5.8, B, B + 5.8, c[1], { r: 2.9, m: [1, 1, 0] });
+    });
+    // glass
+    P(g, K.GLASS, 2, 2, 99.6, 145, 23.6, 24.4, { r: 0.6 });
+    // on the glass: the two screens (fixed) and, on top of everything, the silver shell
     P(o, K.SCREEN, 9, 9, 92.6, 57, 24.4, 25.6, { r: 1.2, inset: [1.8 / 83.6, 1.8 / 48, 1 - 1.8 / 83.6, 1 - 4.2 / 48] });
     P(o, K.DOTS, 44, 61, 92.6, 73.4, 24.4, 25.4, { r: 0.8, inset: [1.2 / 48.6, 1.2 / 12.4, 1 - 1.2 / 48.6, 1 - 1.2 / 12.4] });
-    P(o, K.METAL, 9, 61, 23, 96, 24.4, 25.3, { uv: 'plateL', r: 6, m: PL });
-    cyl(o, K.METAL, 16, 70.5, 4.4, 25.3, 26.0);
-    cyl(o, K.BLACK, 16, 70.5, 3.2, 26.0, 26.08);
-    cyl(o, K.LED, 16, 70.5, 1.0, 26.08, 26.16, { w: 0 });
-    cyl(o, K.METAL, 16, 86, 4.8, 25.3, 26.0);
-    cyl(o, K.BLACK, 16, 86, 3.6, 26.0, 26.08);
-    cyl(o, K.LED, 16, 86, 1.1, 26.08, 26.16, { w: 1 });
-    P(o, K.METAL, 71, 104, 92.6, 138, 24.4, 25.0, { uv: 'plateR', r: 1.4, m: PL, ch: [3, 8] });
-    [[90.4, 106.2], [73.2, 135.8], [90.4, 135.8]].forEach(function (s) { cyl(o, K.SCREW, s[0], s[1], 0.9, 25.0, 25.35); });
-    P(o, K.METAL, 9, 131, 68, 138, 24.4, 25.0, { uv: 'bar', r: 1.2, m: PL });
-    [[10.8, 134.5], [66.2, 134.5]].forEach(function (s) { cyl(o, K.SCREW, s[0], s[1], 0.8, 25.0, 25.3); });
+    paint(33.5, 2, 99.6, 7.4, SH[0], SH[1], C.SHELL, { ch: [4, 5] });
+    paint(94.2, 7.4, 99.6, 98.1, SH[0], SH[1], C.SHELL);
+    paint(68.9, 98.1, 99.6, 145, SH[0], SH[1], C.SHELL, { ch: [3, 6] });
+    diamond(94.2, 7.4, 2.4, SH[0], SH[1], C.SHELL);
+    diamond(94.2, 98.1, 3.6, SH[0], SH[1], C.SHELL);
+    var BZ = [SH[1], SH[1] + 0.05];                                                     // the darker band, inset along the edge
+    paint(38.8, 4.0, 97.2, 5.4, BZ[0], BZ[1], C.BAND, { ch: [4, 1.4] });
+    paint(34.6, 2.75, 38.9, 4.15, BZ[0], BZ[1], C.BAND, { a: -Math.PI / 4 });
+    paint(95.8, 5.4, 97.2, 102.6, BZ[0], BZ[1], C.BAND);
+    paint(77.4, 101.2, 95.8, 102.6, BZ[0], BZ[1], C.BAND);
+    paint(72.6, 102.7, 78.0, 104.1, BZ[0], BZ[1], C.BAND, { a: Math.PI / 4 });
+    paint(72.4, 105.5, 73.8, 145, BZ[0], BZ[1], C.BAND);
+    coin(85.5, 137.4, BZ[1]);
     driveCache = { opaque: o, glass: g };
     return driveCache;
   }
@@ -472,13 +476,13 @@
       if (p.uvName) {
         x.save(); x.clip(); x.shadowColor = 'transparent';
         var g = R[p.uvName]; x.drawImage(A, g.x, g.y, g.w, g.h, -w / 2, -h / 2, w, h); x.restore();
-      } else { x.fillStyle = col[p.k] || '#888'; x.fill(); }
+      } else { x.fillStyle = p.rgb || col[p.k] || '#888'; x.fill(); }
       x.restore();
     });
     // the glass: a faint sheen and the glare from the top-right
     var gl = x.createLinearGradient(101.6, 0, 40, 90);
     gl.addColorStop(0, 'rgba(255,255,255,.14)'); gl.addColorStop(0.35, 'rgba(255,255,255,.03)'); gl.addColorStop(0.36, 'rgba(255,255,255,0)');
-    x.fillStyle = gl; x.fillRect(3.6, 3.6, 94.4, 139.8);
+    x.fillStyle = gl; x.fillRect(2, 2, 97.6, 143);
     return c;
   }
 

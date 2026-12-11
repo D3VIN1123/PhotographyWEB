@@ -446,7 +446,16 @@ Second pass the same day, from the owner's own drawings (HDD front; HDD over a s
   with an edge catch-light and a soft reflection. Chamfers: part option `ch: [corner, mm]` (1 BR · 2 TR · 3 TL · 4 BL) —
   the shader discards the corner (`w = corner + 10 × mm`, kinds METAL/WHITE/GRAPH) and a thin wall part closes it.
   **V2 (layered, busier) is kept**: `.backups/hdd-v2-layered/` and git tag `3d-hdd-v2-layered` — to go back, restore
-  `public/3d/js/drive.js` + `scene.js` from either.
+  `public/3d/js/drive.js` + `scene.js` from either. V3 likewise: `.backups/hdd-v3-clean/`, tag `3d-hdd-v3-clean`.
+  **V4 = current (Dec 11 2026): built exactly from the owner's drawing, with the drawing's colours** (`C` in drive.js; flat-
+  colour kind `PAINT`, colour carried in the instance's uv slot, lit flat in the shader so colours stay as drawn). Top down:
+  **silver shell** (#b6b6b6, darker inset band #8a8a8a, chamfers) running from the bottom-right up the right side and over
+  the top — the topmost layer; **glass + the two screens**; under the glass: **orange flex** (#f19a38 / #f2a93c, same fine
+  parallel conductors as the silver flex) from both screens (grey connectors) to **two black controllers** with orange pads;
+  **two purple capacitors** (#552a74, #8e3fd6) as lying cylinders; the lower-left board (`lower` texture: grey shields,
+  silver flex across + quarter turn + down, striped connector, engraved label); two silver "coins" on dark squares; the
+  rest is **bare black PCB** (#1b1b1b) with neat rows of 0402 resistors/capacitors. Dark rim #3c3c3c. The board sits
+  lower in the case (top at 16.6 mm) so the 5.8 mm capacitors fit under the glass. Chamfer sizes are in 0.1 mm.
 - **星云 Nebula under the rack**: the selected drive's colour (file `nebula`, else its column's) plus the two neighbouring
   hues lights the floor and the drives' lower sides around it only; the rest stays dark. Not applied to a drive taken out.
 - Field / detail as before (←/→ column, ↑/↓ file, wheel, Enter opens, drag = turn, Esc back, `/` index, saved files in

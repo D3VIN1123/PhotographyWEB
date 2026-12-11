@@ -178,8 +178,8 @@ void main(){
     o = vec4(uBg * 0.6 + gc * fall * uGK * 2.1 + gc * exp(-dot(dd, dd) / 0.6) * uGK * 1.4, 1.0); return;
   }
   int K = int(kind + 0.5);
-  if ((K == 1 || K == 11 || K == 12) && vW > 9.5) {   // chamfered plate: cut the corner (w = corner + 10 × size in mm)
-    float cn = mod(vW, 10.0), cc = floor(vW / 10.0) * 0.0098425;
+  if ((K == 1 || K == 11 || K == 12 || K == 22) && vW > 9.5) {   // chamfered plate: cut the corner (w = corner + 10 × size in 0.1 mm)
+    float cn = mod(vW, 10.0), cc = floor(vW / 10.0) * 0.00098425;
     float sz = cn < 2.5 ? vLocal.z + vHalf.z : vHalf.z - vLocal.z;
     float sy = (cn > 1.5 && cn < 3.5) ? vHalf.y - vLocal.y : vLocal.y + vHalf.y;
     if (sz + sy < cc) discard;
@@ -250,6 +250,8 @@ void main(){
     else if (vW > 1.5 && vW < 2.5) I = 0.15 + step(0.5, h1(floor(uTime * 9.0) + vLocal.z * 97.0));
     else if (vW > 2.5) { lc = mix(uG0, vec3(1.0), 0.3); I = 0.55 + 0.45 * sin(uTime * 1.6); }
     base = lc * 0.15; emit += lc * I; shin = 80.0;
+  } else if (K == 22) {                           // flat colour, as drawn by the owner (shell, rim, capacitors, pads…)
+    base = vUV.rgb; met = 0.0; shin = 40.0; specK = 0.25;
   } else if (K == 11) {                           // white cover plate (Nothing)
     base = vec3(0.86, 0.855, 0.84); if (front && hasUV) base = texture(uAtlas, auv).rgb; shin = 28.0; specK = 0.25;
   } else if (K == 20 || K == 21) {                // glyph lights: a white diffuser glowing; the coil carries a glyph ring
@@ -312,6 +314,10 @@ void main(){
   col += env * pow(1.0 - max(dot(N, V), 0.0), 5.0) * 0.25 * (1.0 - met);
   col += glow * 0.25 * pow(max(-N.y * 0.5 + 0.5, 0.0), 2.0);
   col += emit;
+  if (K == 22 || K == 2 || K == 4) {              // keep the drawing's colours: mostly flat light, a little shape and gloss
+    col = base * (0.78 + 0.32 * diff * sh - 0.08 * (1.0 - hemi)) * mix(1.0, 0.55, 1.0 - out1) + base * glow * 1.35
+        + vec3(sk * 0.5 + sg * 0.8) + emit;
+  }
   float dist = length(vWorld - uCam);
   col = mix(col, uBg, smoothstep(uFog.x, uFog.y, dist) * (1.0 - out1));
   o = vec4(col, 1.0);

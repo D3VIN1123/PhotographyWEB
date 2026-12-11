@@ -4,6 +4,12 @@ Shared memory between Claude sessions on different computers (Mac + Windows). Ne
 Each entry: date · computer · what changed on the site · what the owner decided or rejected · what is still open.
 Keep entries short (a few lines). Durable rules go in AGENTS.md, not here.
 
+## 2026-12-11 · Mac — 3d: hard drive V4, exactly the owner's drawing
+- Owner sent a coloured layout drawing: "make the HDD exactly the same, keep all colours". Built it: silver top shell
+  (topmost), glass + screens, orange flex to both screens ending at two black controllers, purple capacitors as 3D
+  cylinders, grey/silver lower-left board, black PCB with neat rows of resistors/capacitors. Screens kept in place.
+- V3 saved too (`.backups/hdd-v3-clean/`, tag `3d-hdd-v3-clean`); V2 as before.
+
 ## 2026-12-11 · Mac — 3d: hard drive V3 front (clean Nothing look)
 - Owner found V2 too ugly/bloated. New front: screens untouched (owner: they must never move); one white chamfered cover
   plate with a coil disk + glyph ring, diagonal + vertical glyph strips, three straight flex cables, chip window, V1-style
