@@ -29,30 +29,38 @@
     <button type="button" id="openIndex" class="tbtn"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="9.5" cy="6.5" r="4.2"/><path d="M6.4 9.6 2 14"/></svg>INDEX<i id="savedN"></i><kbd>/</kbd></button>
   </nav>
 
-  <!-- field mode: choosing a file — one panel: column, file, open -->
+  <!-- field mode: choosing a file (Dec 12 2026: the older spread layout, clearer, with the file's short info) -->
   <section class="field" aria-live="polite">
-    <div class="nav" id="fileinfo">
-      <div class="nv-col">
-        <button type="button" class="sq" id="prevCol" aria-label="Previous column">←</button>
-        <div class="nv-colname"><span class="lbl">COLUMN <b id="colIdx">01</b>/<span id="colTotal">05</span></span><b id="colName"></b></div>
-        <button type="button" class="sq" id="nextCol" aria-label="Next column">→</button>
+    <div class="fileinfo" id="fileinfo">
+      <p class="crumb">INTERNAL DATABASE <i>/</i> <span id="crumbCol"></span></p>
+      <h2>FILE NUMBER: <span id="fileNo" class="scr">X-001</span></h2>
+      <div class="rule"><i></i></div>
+      <div class="fi-body">
+        <p class="fi-name"><b id="fileTitle"></b><span id="fileZh" class="zh"></span><span class="bar"></span></p>
+        <p class="fi-meta" id="fileMeta"></p>
+        <p class="fi-abs" id="fileAbs"></p>
+        <button type="button" class="access" id="access"><span>OPEN FILE</span><small>打开档案</small><kbd>↵</kbd></button>
       </div>
-      <div class="nv-file">
-        <p class="lbl"><span id="crumbCol"></span> <i>/</i> FILE</p>
-        <h2 id="fileNo" class="scr">X-001</h2>
-        <p class="nv-name"><b id="fileTitle"></b><span id="fileZh" class="zh"></span><span class="bar"></span></p>
-        <p class="nv-meta" id="fileMeta"></p>
-        <p class="nv-abs" id="fileAbs"></p>
-      </div>
-      <div class="nv-files">
+    </div>
+
+    <div class="counter">
+      <p>ARCHIVE <i>/</i> SELECT</p>
+      <div class="big"><span class="roll" id="roll"><b id="fileIdx">01</b></span><i>/</i><small id="fileTotal">08</small></div>
+    </div>
+
+    <div class="navbar">
+      <div class="files">
         <button type="button" class="sq" id="prevFile" aria-label="Previous file">↑</button>
         <div class="ticks" id="ticks"></div>
         <button type="button" class="sq" id="nextFile" aria-label="Next file">↓</button>
-        <span class="cnt"><span class="roll" id="roll"><b id="fileIdx">01</b></span>/<small id="fileTotal">08</small></span>
       </div>
-      <button type="button" class="access" id="access"><span>OPEN FILE</span><small>打开档案</small><kbd>↵</kbd></button>
+      <div class="cols">
+        <button type="button" class="sq" id="prevCol" aria-label="Previous column">←</button>
+        <div><p>COLUMN <span id="colIdx">01</span> / <span id="colTotal">05</span></p><b id="colName"></b></div>
+        <button type="button" class="sq" id="nextCol" aria-label="Next column">→</button>
+      </div>
+      <p class="keys"><span><kbd>↑</kbd><kbd>↓</kbd> FILE</span><span><kbd>←</kbd><kbd>→</kbd> COLUMN</span><span><kbd>↵</kbd> OPEN</span><span><kbd>/</kbd> INDEX</span></p>
     </div>
-    <p class="keys"><span><kbd>←</kbd><kbd>→</kbd> COLUMN</span><span><kbd>↑</kbd><kbd>↓</kbd> FILE</span><span><kbd>↵</kbd> OPEN</span></p>
   </section>
 
   <!-- detail mode: one file open -->
