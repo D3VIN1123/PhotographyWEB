@@ -521,7 +521,7 @@ void main(){
     return { f: f, r: r, u: u };
   }
   function fieldCamera(anchor, aspect) {
-    var b = camBasis(), t = Math.tan(FOV / 2), fr = frames.field, dist = DIST * (aspect < 1 ? 1.3 : 1);
+    var b = camBasis(), t = Math.tan(FOV / 2), fr = frames.field, dist = DIST * 0.9 * (aspect < 1 ? 1.3 : 1);   // 0.9: the hall 10 % closer (owner, Dec 12)
     var a = -fr.x * dist * t * aspect, bb = -fr.y * dist * t;
     var pos = add(sub(anchor, scl(b.f, dist)), add(scl(b.r, a), scl(b.u, bb)));
     return { pos: pos, tgt: add(pos, b.f) };

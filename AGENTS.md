@@ -465,11 +465,12 @@ Second pass the same day, from the owner's own drawings (HDD front; HDD over a s
 - Field / detail as before (←/→ column, ↑/↓ file, wheel, Enter opens, drag = turn, Esc back, `/` index, saved files in
   localStorage `arch-saved`).
   **Hall interface (Dec 12 2026, owner: too many small links, hard to navigate):** one navigator panel (`.nav`, right of
-  the drive; bottom sheet on phones): column ← name →, file number + English/Chinese name, ↑ ticks ↓ n/N, and one white
+  the drive; bottom sheet on phones): column ← name →, file number + English/Chinese name, a short info line (tag / tools / year / status) and the abstract (3 lines,
+  2 on phones), ↑ ticks ↓ n/N, and one white
   **OPEN FILE** button. Every other clickable thing is the same hairline box that fills with ink on hover (`.tbtn`, `.sq`,
   `.back`); top right only INDEX (saved count ★n inside; the saved list is a chip in the index); footer = status +
   PHOTOGRAPHY. Old layout: `.backups/before-ui-simplify/`. The selected drive rises to 1.92 (`retarget`), so the colour
-  screen's bottom border shows above its neighbours (owner). A reload or a `/3d#X-0nn` address always lands in the hall
+  screen's bottom border shows above its neighbours (owner). Hall camera 10 % closer (`DIST * 0.9` in `fieldCamera`). A reload or a `/3d#X-0nn` address always lands in the hall
   (that drive is only picked out, not opened; the address is cleaned to `/3d`). `/3d/<slug>` still opens the album. Columns may hold any number of files (`setColumns`).
 - **Enter album** (button on the sheet, or Enter in detail): the drive squares up, moves to the bottom centre and **plugs into
   a dock** (`DriveModel.dock()`: graphite housing, aluminium top plates round the slot, light strips in the album colour

@@ -78,6 +78,8 @@
     scramble($('fileNo'), f.code);
     $('fileTitle').textContent = f.title || '';
     $('fileZh').textContent = f.zh || '';
+    $('fileMeta').innerHTML = [f.tag, f.tools, f.year, f.status].filter(Boolean).map(esc).join('<i>/</i>');
+    $('fileAbs').textContent = f.abstract || '';
     var b = $('fileIdx');
     b.textContent = pad(st.file + 1);
     b.classList.remove('in-up', 'in-down'); void b.offsetWidth;
@@ -674,7 +676,7 @@
     if (!hasGL) return;
     var phone = innerWidth <= 760;
     S.setFrames(phone
-      ? { field: { x: -0.1, y: 0.34 }, detail: { x: 0, y: 0.5, h: 0.24 }, plug: { y: -0.33, h: 0.28 } }
+      ? { field: { x: -0.1, y: 0.42 }, detail: { x: 0, y: 0.5, h: 0.24 }, plug: { y: -0.33, h: 0.28 } }
       : { field: { x: -0.5, y: 0.2 }, detail: { x: -0.44, y: -0.03, h: 0.66 }, plug: { y: -0.36, h: 0.4 } });
   }
 

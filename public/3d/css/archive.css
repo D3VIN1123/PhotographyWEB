@@ -56,7 +56,7 @@ body.dragging #gl { cursor: grabbing; }
 body.mode-detail .field > * { opacity: 0; transform: translateY(8px); pointer-events: none; }
 body.mode-detail .field button { pointer-events: none; }
 
-.nav { left: 56vw; top: 50%; width: 340px; margin-top: -168px; padding: 16px 18px 18px; pointer-events: auto;
+.nav { left: 56vw; top: 50%; width: 340px; margin-top: -222px; padding: 16px 18px 18px; pointer-events: auto;
        background: rgba(8, 8, 9, .5); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); box-shadow: inset 0 0 0 1px var(--hair); }
 .nav::before, .nav::after { content: ""; position: absolute; width: 9px; height: 9px; border: 0 solid var(--ink); pointer-events: none; }
 .nav::before { left: -1px; top: -1px; border-width: 1.5px 0 0 1.5px; }
@@ -73,7 +73,13 @@ body.mode-detail .field button { pointer-events: none; }
 .nv-name .zh { font: 500 12px/1 var(--zh); letter-spacing: .06em; color: var(--mut); transition: opacity .2s; }
 .nv-name .bar { position: absolute; left: 0; top: 2px; width: 46px; height: 8px; background: var(--ink); opacity: 0; transform: scaleX(.2);
                 transform-origin: left; transition: opacity .15s, transform .25s var(--e); }
-.nav.fast .nv-name b, .nav.fast .nv-name .zh { opacity: 0; }
+.nv-meta { margin: 14px 0 0; font: 500 9px/1.5 var(--mono); letter-spacing: .12em; color: var(--mut); }
+.nv-meta i { font-style: normal; margin: 0 .7em; color: var(--faint); }
+.nv-meta:empty, .nv-abs:empty { display: none; }
+.nv-abs { margin: 8px 0 0; font: 400 11.5px/1.75 var(--zh); color: var(--ink2); letter-spacing: .03em;
+          display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; }
+.nav.fast .nv-name b, .nav.fast .nv-name .zh, .nav.fast .nv-meta, .nav.fast .nv-abs { opacity: 0; }
+.nv-meta, .nv-abs { transition: opacity .2s; }
 .nav.fast .nv-name .bar { opacity: 1; transform: none; }
 .nv-files { display: flex; align-items: center; gap: 10px; }
 .ticks { flex: 1; display: flex; align-items: center; height: 32px; min-width: 0; }
@@ -242,6 +248,8 @@ body.no-gl #gl { background: radial-gradient(60% 50% at 30% 70%, #1a1d2c, #07070
   .nv-file { padding: 12px 0 10px; }
   .nv-file h2 { font-size: 26px; margin-top: 8px; }
   .nv-name { margin-top: 8px; min-height: 0; flex-direction: row; align-items: baseline; gap: 10px; }
+  .nv-meta { margin-top: 8px; }
+  .nv-abs { -webkit-line-clamp: 2; font-size: 11px; line-height: 1.6; }
   .access { margin-top: 12px; height: 46px; }
   .access kbd, .keys { display: none; }
   .foot p { bottom: 16px; }
