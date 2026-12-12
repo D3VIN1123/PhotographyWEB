@@ -32,17 +32,30 @@ body.dragging #gl { cursor: grabbing; }
               background: linear-gradient(rgba(7, 7, 8, 0), rgba(7, 7, 8, .55) 55%, rgba(7, 7, 8, .8)); transition: opacity .5s var(--e); }
 body.mode-detail .ui::before, body.mode-album .ui::before { opacity: 0; }
 
-/* ---------- brand + top right ---------- */
-.brand { position: absolute; left: 42px; top: 86px; line-height: 1; pointer-events: auto; }
-.brand a { display: block; }
-.brand b { display: block; font-size: 33px; font-weight: 800; letter-spacing: -.005em; }
-.brand span { display: block; font-size: 14.5px; font-weight: 500; letter-spacing: .005em; margin-top: 1px; }
-.brand em { display: block; font-style: normal; font-size: 28px; font-weight: 400; letter-spacing: .005em; margin-top: 2px; }
-.brand em b { display: inline; font-size: inherit; margin-left: .22em; }
+/* ===================== hall composition (Dec 12 2026) =====================
+   A 12-column grid (48 px margins, 24 px gutters) and three bands:
+   header   brand ············································ INDEX      closed by a hairline at --hy
+   stage    the drive, centred in columns 1–6 │ the file info in columns 8–12, both on the stage's centre line
+   rail     counter ············ ↑ files ↓ ············ ← column →  opened by a matching hairline
+   footer   status ··············· key hints ··············· PHOTOGRAPHY
+   The drive's place on screen is set to the same grid in archive.js (frames → field). */
+:root { --m: 48px; --g: 24px; --cw: calc((100vw - 2 * var(--m) + var(--g)) / 12); --hy: 120px; --rb: 66px; }
 
-/* Dec 12 2026 (owner: too many small links, hard to find your way): one look for everything clickable — a hairline box
-   that fills with ink on hover; one obvious white "OPEN FILE"; everything else is quiet mono text. */
-.top { position: absolute; right: 42px; top: 88px; }
+.brand { position: absolute; left: var(--m); top: 40px; line-height: 1; pointer-events: auto; }
+.brand a { display: block; }
+.brand b { display: block; font-size: 26px; font-weight: 800; letter-spacing: -.005em; }
+.brand span { display: block; font-size: 11.5px; font-weight: 500; letter-spacing: .02em; margin-top: 3px; }
+.brand em { display: block; font-style: normal; font-size: 22px; font-weight: 400; letter-spacing: .005em; margin-top: 3px; }
+.brand em b { display: inline; font-size: inherit; margin-left: .22em; }
+.top { position: absolute; right: var(--m); top: 55px; }
+
+/* hairlines that close the header and open the rail, with end ticks: the page's measuring frame */
+.hline, .rail { --tick: var(--ink2); }
+.hline { position: absolute; left: var(--m); right: var(--m); top: var(--hy); height: 1px; background: var(--hair); transition: opacity .5s var(--e); }
+.hline::before, .hline::after, .rail::before, .rail::after { content: ""; position: absolute; top: -3px; width: 1px; height: 7px; background: var(--tick); }
+.hline::before, .rail::before { left: 0; } .hline::after, .rail::after { right: 0; }
+body.mode-detail .hline, body.mode-album .hline { opacity: 0; }
+
 .tbtn, .sq { display: inline-flex; align-items: center; justify-content: center; box-shadow: inset 0 0 0 1px var(--line);
              transition: background .2s, color .2s, box-shadow .2s; }
 .tbtn:hover, .sq:hover { background: var(--ink); color: #0b0b0c; box-shadow: inset 0 0 0 1px var(--ink); }
@@ -51,40 +64,42 @@ body.mode-detail .ui::before, body.mode-album .ui::before { opacity: 0; }
 .tbtn i { font-style: normal; margin-left: 10px; color: var(--mut); letter-spacing: .04em; }
 .tbtn kbd, .tbtn:hover kbd { margin-left: 12px; color: inherit; border-color: currentColor; opacity: .55; }
 .sq { width: 32px; height: 32px; flex: none; font: 400 14px/1 var(--mono); }
-.lbl { font: 500 9px/1 var(--mono); letter-spacing: .16em; color: var(--mut); }
-.lbl i { font-style: normal; margin: 0 .5em; color: var(--faint); }
+.lbl { margin: 0; font: 500 9px/1 var(--mono); letter-spacing: .16em; color: var(--mut); }
+.lbl i { font-style: normal; margin: 0 .6em; color: var(--faint); }
+.lbl b { font-weight: 500; color: var(--ink); }
 
-/* ---------- field (Dec 12 2026: back to the spread layout, owner — the one-panel widget was too small for the info) ----------
-   file info beside the drive (number, name, info line, abstract, one white OPEN FILE), the big counter bottom-left,
-   one bar along the bottom: files ↑ ticks ↓ · column ← name → · key hints. */
+/* ---------- field ---------- */
 .field > * { position: absolute; transition: opacity .45s var(--e), transform .6s var(--e); }
 body.mode-detail .field > * { opacity: 0; transform: translateY(8px); pointer-events: none; }
 body.mode-detail .field button { pointer-events: none; }
 
-.fileinfo { left: 50.5vw; top: clamp(150px, 33vh, calc(100vh - 500px)); width: min(500px, 44vw); pointer-events: auto; }
-.crumb { margin: 0 0 16px; font: 500 10px/1 var(--mono); letter-spacing: .16em; color: var(--mut); }
-.crumb i, .counter p i { font-style: normal; margin: 0 1em; color: var(--faint); }
+/* stage, right: columns 8–12, centred on the stage's centre line */
+.fileinfo { left: calc(var(--m) + 7 * var(--cw)); width: calc(5 * var(--cw) - var(--g)); top: calc(50vh - 22px); transform: translateY(-50%);
+            pointer-events: auto; }
+body.mode-detail .field > .fileinfo { transform: translateY(calc(-50% + 8px)); }
+.crumb { margin: 0 0 14px; font: 500 10px/1 var(--mono); letter-spacing: .16em; color: var(--mut); }
+.crumb i { font-style: normal; margin: 0 1em; color: var(--faint); }
 .crumb span { font-family: var(--zh); letter-spacing: .1em; color: var(--ink2); }
-.fileinfo h2 { margin: 0; font-size: 26px; font-weight: 700; letter-spacing: .01em; white-space: nowrap; }
+.fileinfo h2 { margin: 0; font-size: 28px; font-weight: 700; letter-spacing: .01em; white-space: nowrap; }
 .fileinfo h2 .scr { font-family: var(--mono); font-weight: 700; }
 .scr { display: inline-block; min-width: 4.4em; }
-.rule { position: relative; height: 1px; margin: 24px 0 0 41px; background: var(--line); }
-.rule i { position: absolute; left: -41px; top: -1px; width: 4px; height: 4px; background: var(--ink); }
-.fi-body { margin: 20px 0 0 41px; }
+.rule { position: relative; height: 1px; margin: 22px 0 0; background: var(--line); }
+.rule i { position: absolute; left: 0; top: -3px; width: 7px; height: 7px; background: var(--ink); }
+.fi-body { margin: 22px 0 0; }
 .fi-name { position: relative; margin: 0; display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 16px; min-height: 20px; }
-.fi-name b { font-size: 17px; font-weight: 700; letter-spacing: .02em; text-transform: uppercase; transition: opacity .2s; }
+.fi-name b { font-size: 18px; font-weight: 700; letter-spacing: .02em; text-transform: uppercase; transition: opacity .2s; }
 .fi-name .zh { font: 500 13px/1 var(--zh); letter-spacing: .08em; color: var(--ink2); transition: opacity .2s; }
 .fi-name .bar { position: absolute; left: 0; top: 5px; width: 46px; height: 8px; background: var(--ink); opacity: 0; transform: scaleX(.2);
                 transform-origin: left; transition: opacity .15s, transform .25s var(--e); }
 .fi-meta { margin: 14px 0 0; font: 500 10px/1.6 var(--mono); letter-spacing: .12em; color: var(--mut); }
 .fi-meta i { font-style: normal; margin: 0 .8em; color: var(--faint); }
-.fi-abs { margin: 12px 0 0; max-width: 440px; font: 400 13.5px/1.85 var(--zh); color: var(--ink2); letter-spacing: .03em;
-          display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; }
+.fi-abs { margin: 12px 0 0; max-width: 34em; font: 400 13.5px/1.85 var(--zh); color: var(--ink2); letter-spacing: .03em;
+          display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; min-height: 5.55em; }
 .fi-meta:empty, .fi-abs:empty { display: none; }
 .fi-meta, .fi-abs { transition: opacity .2s; }
 .fileinfo.fast .fi-name b, .fileinfo.fast .fi-name .zh, .fileinfo.fast .fi-meta, .fileinfo.fast .fi-abs { opacity: 0; }
 .fileinfo.fast .fi-name .bar { opacity: 1; transform: none; }
-.access { position: relative; display: inline-flex; align-items: center; width: 300px; height: 48px; margin-top: 26px; padding: 0 14px 0 18px;
+.access { position: relative; display: inline-flex; align-items: center; width: 300px; height: 48px; margin-top: 28px; padding: 0 14px 0 18px;
           background: var(--ink); color: #0b0b0c; font: 700 11px/1 var(--mono); letter-spacing: .2em; overflow: hidden; transition: background .25s; }
 .access small { font: 600 10px/1 var(--zh); letter-spacing: .12em; margin-left: 14px; opacity: .55; }
 .access kbd { margin-left: auto; color: #0b0b0c; border-color: rgba(0, 0, 0, .3); height: 18px; min-width: 22px; font-size: 10px; }
@@ -93,40 +108,40 @@ body.mode-detail .field button { pointer-events: none; }
 @keyframes glint { 0%, 70% { left: -40%; } 100% { left: 130%; } }
 .access:hover { background: #fff; }
 
-.counter { left: 42px; bottom: 98px; }
-.counter p { margin: 0 0 14px; font: 600 9.5px/1 var(--mono); letter-spacing: .16em; }
-.counter .big { display: flex; align-items: baseline; }
-.counter .roll { display: inline-block; height: 44px; overflow: hidden; }
-.counter .roll b { display: block; font: 400 44px/44px var(--sans); letter-spacing: .01em; }
-.counter .roll b.in-up { animation: rollUp .32s var(--e); }
-.counter .roll b.in-down { animation: rollDown .32s var(--e); }
+/* rail: three groups on one baseline — left edge, centre, right edge */
+.rail { left: var(--m); right: var(--m); bottom: var(--rb); padding-top: 18px; border-top: 1px solid var(--hair);
+        display: grid; grid-template-columns: 1fr auto 1fr; align-items: end; }
+.rail .lbl { margin-bottom: 12px; }
+.r-count .big { display: flex; align-items: baseline; height: 32px; }
+.r-count .roll { display: inline-block; height: 34px; overflow: hidden; align-self: flex-end; }
+.r-count .roll b { display: block; font: 400 34px/34px var(--sans); letter-spacing: .01em; }
+.r-count .roll b.in-up { animation: rollUp .32s var(--e); }
+.r-count .roll b.in-down { animation: rollDown .32s var(--e); }
 @keyframes rollUp { from { transform: translateY(100%); opacity: 0; } }
 @keyframes rollDown { from { transform: translateY(-100%); opacity: 0; } }
-.counter .big i { font-style: normal; font-size: 17px; color: var(--mut); margin: 0 14px 0 20px; }
-.counter small { font-size: 15px; color: var(--mut); }
-
-.navbar { left: 250px; bottom: 82px; display: grid; grid-template-columns: auto auto; column-gap: 64px; row-gap: 22px; align-items: center; }
+.r-count .big i { font-style: normal; font-size: 15px; color: var(--mut); margin: 0 12px 0 16px; }
+.r-count small { font-size: 14px; color: var(--mut); }
+.r-files { text-align: center; }
 .files, .cols { display: flex; align-items: center; }
 .ticks { display: flex; align-items: center; margin: 0 14px; height: 32px; }
-.ticks i { width: 17px; height: 32px; display: grid; place-items: center; cursor: pointer; pointer-events: auto; }
+.ticks i { width: 18px; height: 32px; display: grid; place-items: center; cursor: pointer; pointer-events: auto; }
 .ticks i::before { content: ""; width: 1px; height: 10px; background: var(--faint); transition: height .3s var(--e), background .3s; }
 .ticks i:hover::before { background: var(--ink2); height: 15px; }
 .ticks i.on::before { height: 24px; width: 2px; background: var(--ink); }
-.cols div { width: 150px; margin: 0 16px; }
-.cols p { margin: 0 0 6px; font: 500 9px/1 var(--mono); letter-spacing: .14em; color: var(--mut); }
-.cols b { font: 500 13px/1 var(--zh); letter-spacing: .08em; }
-.keys { grid-column: 1 / -1; margin: 0; display: flex; gap: 28px; font: 500 8.5px/1 var(--mono); letter-spacing: .14em; color: var(--mut); }
+.r-cols { justify-self: end; text-align: right; }
+.cols b { min-width: 132px; margin: 0 14px; text-align: center; font: 500 13px/1 var(--zh); letter-spacing: .08em; white-space: nowrap; }
+
+/* footer line: status · key hints · photography */
+.keys { left: 0; right: 0; bottom: 26px; margin: 0; display: flex; justify-content: center; gap: 28px; font: 500 8.5px/1 var(--mono); letter-spacing: .14em; color: var(--mut); pointer-events: none; }
 .keys span { display: flex; align-items: center; }
 .keys kbd { margin: 0 4px 0 0; }
 .keys span kbd:last-of-type { margin-right: 9px; }
-
-/* ---------- footer ---------- */
-.foot p { position: absolute; margin: 0; bottom: 34px; font: 500 8.5px/1 var(--mono); letter-spacing: .14em; color: var(--mut); display: flex; align-items: center; }
-.status { left: 42px; }
+.foot p { position: absolute; margin: 0; bottom: 26px; font: 500 8.5px/1 var(--mono); letter-spacing: .14em; color: var(--mut); display: flex; align-items: center; height: 15px; }
+.status { left: var(--m); }
 .status i { font-style: normal; margin: 0 1em; color: var(--faint); }
 .status .dotr { width: 5px; height: 5px; border-radius: 50%; background: var(--red); margin-right: 10px; animation: blink 1.6s steps(2) infinite; }
 @keyframes blink { 50% { opacity: .25; } }
-.foot .right { right: 42px; }
+.foot .right { right: var(--m); }
 .foot .right a { color: var(--ink2); }
 .foot .right a:hover { color: var(--ink); }
 
@@ -135,7 +150,7 @@ body.mode-detail .field button { pointer-events: none; }
 .detail { pointer-events: none; }
 body.mode-detail .detail > * { opacity: 1; transform: none; pointer-events: auto; transition-delay: .55s; }
 body.mode-detail .detail .sheet { transition-delay: .7s; }
-.back { left: 42px; top: 217px; height: 32px; padding: 0 10px 0 12px; font: 600 10px/1 var(--mono); letter-spacing: .14em; transform: translateX(-10px);
+.back { left: calc(var(--m) + 210px); top: 55px; height: 32px; padding: 0 10px 0 12px; font: 600 10px/1 var(--mono); letter-spacing: .14em; transform: translateX(-10px);
         display: flex; align-items: center; box-shadow: inset 0 0 0 1px var(--line); transition: background .2s, color .2s; }
 .back span { margin-left: 12px; }
 .back kbd { margin-left: 16px; color: inherit; border-color: currentColor; opacity: .55; }
@@ -240,12 +255,14 @@ body.no-gl #gl { background: radial-gradient(60% 50% at 30% 70%, #1a1d2c, #07070
   .top { right: 42px; }
   .sheet { left: auto; right: 42px; width: 400px; }
   .save { flex-basis: 300px; }
-  .fileinfo { width: 420px; }
-  .navbar { column-gap: 36px; }
+  :root { --m: 36px; }
 }
 @media (max-height: 700px) and (min-width: 761px) {
-  .brand { top: 40px; } .top { top: 42px; }
-  .sheet { top: 120px; } .back { top: 140px; }
+  :root { --hy: 100px; --rb: 56px; }
+  .brand { top: 28px; } .top { top: 40px; }
+  .brand b { font-size: 22px; } .brand em { font-size: 19px; }
+  .keys, .foot p { bottom: 20px; }
+  .sheet { top: 120px; } .back { top: 40px; }
   .side { top: auto; bottom: 120px; }
 }
 
@@ -256,21 +273,24 @@ body.no-gl #gl { background: radial-gradient(60% 50% at 30% 70%, #1a1d2c, #07070
   .top { right: 18px; top: 24px; }
   .tbtn kbd { display: none; }
   .ui::before { height: 470px; background: linear-gradient(rgba(7, 7, 8, 0), rgba(7, 7, 8, .7) 30%, rgba(7, 7, 8, .88)); }
-  .fileinfo { left: 18px; right: 18px; top: auto; bottom: 132px; width: auto; }
+  :root { --m: 16px; }
+  .hline { display: none; }
+  .fileinfo { left: 18px; right: 18px; top: auto; bottom: 124px; width: auto; transform: none; }
+  body.mode-detail .field > .fileinfo { transform: translateY(8px); }
   .crumb { margin-bottom: 10px; }
   .fileinfo h2 { font-size: 20px; }
-  .rule { margin: 14px 0 0 0; } .rule i { left: 0; top: -4px; }
+  .rule { margin-top: 14px; }
   .fi-body { margin: 12px 0 0; }
   .fi-name b { font-size: 14px; }
   .fi-meta { margin-top: 8px; font-size: 9px; }
-  .fi-abs { margin-top: 6px; font-size: 12px; line-height: 1.65; -webkit-line-clamp: 2; }
+  .fi-abs { margin-top: 6px; font-size: 12px; line-height: 1.65; -webkit-line-clamp: 2; min-height: 0; }
   .access { width: 100%; margin-top: 14px; height: 46px; }
-  .access kbd, .keys, .counter { display: none; }
-  .navbar { left: 12px; right: 12px; bottom: 44px; grid-template-columns: auto 1fr; column-gap: 10px; }
-  .ticks { margin: 0 4px; } .ticks i { width: 11px; }
+  .access kbd, .keys, .r-count, .rail .lbl, .rail::before, .rail::after { display: none; }
+  .rail { left: 12px; right: 12px; bottom: 42px; padding-top: 10px; grid-template-columns: auto 1fr; column-gap: 8px; }
+  .r-cols { justify-self: stretch; }
   .cols { justify-content: flex-end; }
-  .cols div { width: auto; flex: 1; margin: 0 8px; text-align: center; }
-  .cols p { font-size: 8px; }
+  .cols b { flex: 1; min-width: 0; margin: 0 8px; }
+  .ticks { margin: 0 4px; } .ticks i { width: 11px; }
   .foot p { bottom: 16px; }
   .status { left: 18px; } .foot .right { right: 18px; }
   body.mode-detail .brand, body.mode-detail .top, body.mode-detail .foot { opacity: 0; pointer-events: none; }

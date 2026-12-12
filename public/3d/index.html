@@ -17,6 +17,7 @@
 <canvas id="gl" aria-hidden="true"></canvas>
 
 <div class="ui">
+  <div class="hline" aria-hidden="true"></div>
   <header class="brand">
     <a href="/3d" aria-label="Dewen Tao — 3D archive">
       <b>DEWEN TAO</b>
@@ -43,24 +44,30 @@
       </div>
     </div>
 
-    <div class="counter">
-      <p>ARCHIVE <i>/</i> SELECT</p>
-      <div class="big"><span class="roll" id="roll"><b id="fileIdx">01</b></span><i>/</i><small id="fileTotal">08</small></div>
-    </div>
-
-    <div class="navbar">
-      <div class="files">
-        <button type="button" class="sq" id="prevFile" aria-label="Previous file">↑</button>
-        <div class="ticks" id="ticks"></div>
-        <button type="button" class="sq" id="nextFile" aria-label="Next file">↓</button>
+    <!-- the bottom rail: counter · files · column, margin to margin under one hairline -->
+    <div class="rail">
+      <div class="r-count counter">
+        <p class="lbl">ARCHIVE <i>/</i> SELECT</p>
+        <div class="big"><span class="roll" id="roll"><b id="fileIdx">01</b></span><i>/</i><small id="fileTotal">08</small></div>
       </div>
-      <div class="cols">
-        <button type="button" class="sq" id="prevCol" aria-label="Previous column">←</button>
-        <div><p>COLUMN <span id="colIdx">01</span> / <span id="colTotal">05</span></p><b id="colName"></b></div>
-        <button type="button" class="sq" id="nextCol" aria-label="Next column">→</button>
+      <div class="r-files">
+        <p class="lbl">FILE</p>
+        <div class="files">
+          <button type="button" class="sq" id="prevFile" aria-label="Previous file">↑</button>
+          <div class="ticks" id="ticks"></div>
+          <button type="button" class="sq" id="nextFile" aria-label="Next file">↓</button>
+        </div>
       </div>
-      <p class="keys"><span><kbd>↑</kbd><kbd>↓</kbd> FILE</span><span><kbd>←</kbd><kbd>→</kbd> COLUMN</span><span><kbd>↵</kbd> OPEN</span><span><kbd>/</kbd> INDEX</span></p>
+      <div class="r-cols">
+        <p class="lbl">COLUMN <b id="colIdx">01</b> / <span id="colTotal">05</span></p>
+        <div class="cols">
+          <button type="button" class="sq" id="prevCol" aria-label="Previous column">←</button>
+          <b id="colName"></b>
+          <button type="button" class="sq" id="nextCol" aria-label="Next column">→</button>
+        </div>
+      </div>
     </div>
+    <p class="keys"><span><kbd>↑</kbd><kbd>↓</kbd> FILE</span><span><kbd>←</kbd><kbd>→</kbd> COLUMN</span><span><kbd>↵</kbd> OPEN</span><span><kbd>/</kbd> INDEX</span></p>
   </section>
 
   <!-- detail mode: one file open -->

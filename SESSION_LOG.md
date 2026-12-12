@@ -13,6 +13,8 @@ Keep entries short (a few lines). Durable rules go in AGENTS.md, not here.
 - Hall camera 10 % closer; the panel shows the file's short info again (tag / tools / year / status + abstract).
 - Owner: the one-panel widget was too small → back to the older spread layout, clearer (bigger name, info line,
   abstract, white OPEN FILE, boxed buttons, one bottom bar, dark strip behind it).
+- Hall composition redesigned on a 12-column grid: header / stage / rail / footer bands with matching hairlines; drive
+  centred in the left 7 columns, info in the right 5 on the same centre line; rail = counter · files · column.
 
 ## 2026-12-11 · Mac — 3d: lighter hall
 - Owner asked for a lighter landing page. The selected drive in the hall was the full part model all the time; now it

@@ -672,12 +672,16 @@
   }
 
   /* ---------- layout → where the scene puts things ---------- */
+  function stageX() {   // the drive sits in the middle of grid columns 1–7 (the stage's left side; the info has 8–12), in -1…1
+    var m = innerWidth <= 1180 ? 36 : 48, cw = (innerWidth - 2 * m + 24) / 12;
+    return (m + 3.5 * cw) / innerWidth * 2 - 1 - 0.1;   // − 0.1: the camera aims at the drive's top corner; its face sits right of it
+  }
   function frames() {
     if (!hasGL) return;
     var phone = innerWidth <= 760;
     S.setFrames(phone
       ? { field: { x: -0.1, y: 0.42 }, detail: { x: 0, y: 0.5, h: 0.24 }, plug: { y: -0.33, h: 0.28 } }
-      : { field: { x: -0.5, y: 0.2 }, detail: { x: -0.44, y: -0.03, h: 0.66 }, plug: { y: -0.36, h: 0.4 } });
+      : { field: { x: stageX(), y: 0.16 }, detail: { x: -0.44, y: -0.03, h: 0.66 }, plug: { y: -0.36, h: 0.4 } });
   }
 
   /* ---------- input ---------- */
