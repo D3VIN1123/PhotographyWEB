@@ -463,14 +463,25 @@ Second pass the same day, from the owner's own drawings (HDD front; HDD over a s
 - **星云 Nebula under the rack**: the selected drive's colour (file `nebula`, else its column's) plus the two neighbouring
   hues lights the floor and the drives' lower sides around it only; the rest stays dark. Not applied to a drive taken out.
 - Field / detail as before (←/→ column, ↑/↓ file, wheel, Enter opens, drag = turn, Esc back, `/` index, saved files in
-  localStorage `arch-saved`). Columns may hold any number of files (`setColumns`).
+  localStorage `arch-saved`).
+  **Hall interface (Dec 12 2026, owner: too many small links, hard to navigate):** one navigator panel (`.nav`, right of
+  the drive; bottom sheet on phones): column ← name →, file number + English/Chinese name, ↑ ticks ↓ n/N, and one white
+  **OPEN FILE** button. Every other clickable thing is the same hairline box that fills with ink on hover (`.tbtn`, `.sq`,
+  `.back`); top right only INDEX (saved count ★n inside; the saved list is a chip in the index); footer = status +
+  PHOTOGRAPHY. Old layout: `.backups/before-ui-simplify/`. The selected drive rises to 1.92 (`retarget`), so the colour
+  screen's bottom border shows above its neighbours (owner). Columns may hold any number of files (`setColumns`).
 - **Enter album** (button on the sheet, or Enter in detail): the drive squares up, moves to the bottom centre and **plugs into
   a dock** (`DriveModel.dock()`: graphite housing, aluminium top plates round the slot, light strips in the album colour
   with data running along them, front plate "DATA DOCK" with status LEDs, vents, screws, side fins, feet, a cable away),
   seen turned a little and from above (`PLUG_YAW/PLUG_PITCH`), rising from below (drive sits `INS` deep); then
   **data trails** (`Trails` in archive.js, canvas `#trails`): one line per screen column runs from the socket's bottom edge
   down to the screen edge, along it, then straight up, widening with height until **solid above 75 % of the screen**;
-  once a trail's head is past 75 % it runs 15 % faster (`BOOST`), as do the hold and the tails. A glow (`glowPass`) and a
+  once a trail's head is past 75 % it runs 15 % faster (`BOOST`), as do the hold and the tails.
+  **Trails V2 (Dec 12 2026, owner gave free hand, same move):** traces nested like a circuit (45° corners, never cross:
+  the innermost column exits nearest the socket's edge and turns highest), columns over the dock shoot straight up out
+  of it, hex glyphs run up inside the columns (`glyphStrip`), the solid band carries a READING X-0nn / nnn% / blocks
+  readout tied to the real preload (holds at 92 % until the pictures are in), one scan line down the finished wall, and a
+  bright edge on each column's tail as it uncovers the album. A glow (`glowPass`) and a
   glitch (`glitchPass`) were tried as a visual test and **turned off by the owner** (Dec 10); the code stays, `FX` in archive.js.
   The wall holds while the album's first pictures preload (≤ 4 s), then the trails' tails climb out of the top and the
   album page (`#album`, built underneath, revealed with a stepped `clip-path` that follows the tails) is left behind.

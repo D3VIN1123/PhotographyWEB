@@ -76,7 +76,8 @@
     var c = cols[st.col], f = cur();
     $('crumbCol').textContent = c.zh;
     scramble($('fileNo'), f.code);
-    $('fileZh').textContent = f.zh || f.title;
+    $('fileTitle').textContent = f.title || '';
+    $('fileZh').textContent = f.zh || '';
     var b = $('fileIdx');
     b.textContent = pad(st.file + 1);
     b.classList.remove('in-up', 'in-down'); void b.offsetWidth;
@@ -150,7 +151,7 @@
     $('save').classList.toggle('on', on);
     $('saveLabel').textContent = on ? '− REMOVE FROM SAVED' : '+ SAVE ARCHIVE';
     $('saveZh').textContent = on ? '已收藏' : '收藏档案';
-    $('savedN').textContent = saved.length ? pad(saved.length) : '';
+    $('savedN').textContent = saved.length ? '★' + saved.length : '';
   }
   function renderDetail() {
     var f = cur(), c = cols[st.col];
@@ -385,78 +386,155 @@
     function sm(a, b, v) { var t = Math.max(0, Math.min(1, (v - a) / (b - a))); return t * t * (3 - 2 * t); }
     function eio(t) { t = Math.max(0, Math.min(1, t)); return t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2; }
     function rgb(hex) { var n = parseInt(String(hex).replace('#', ''), 16) || 0x5577ee; return [n >> 16 & 255, n >> 8 & 255, n & 255]; }
-    // o: { color, rect(), ready: Promise, onReveal(clipPolygon), onDone() }
+    // o: { color, rect(), ready: Promise, label, onReveal(clipPolygon), onDone() }
+    // V2 (Dec 12 2026): the same move — out of the socket, along the bottom edge, straight up, filling the screen — drawn
+    // like a circuit: nested traces with 45° corners that never cross, the columns over the dock shooting straight up out
+    // of it, data glyphs running up inside the columns, a scan line and a live READING readout on the solid wall (tied to
+    // the album's real preload), a bright edge on each column as it climbs away and uncovers the album.
+    function glyphStrip(cw, h, c, lum) {
+      var g = document.createElement('canvas'), gw = Math.max(4, Math.round(cw * dpr)), gh = Math.round(h * 2 * dpr);
+      g.width = gw; g.height = gh;
+      var q = g.getContext('2d'), row = 10 * dpr, HEX = '0123456789ABCDEF';
+      q.font = '600 ' + (8.5 * dpr) + 'px ' + getComputedStyle(document.body).getPropertyValue('--mono');
+      q.textAlign = 'center'; q.textBaseline = 'middle';
+      var dark = lum > 90 ? 'rgba(0,0,0,.34)' : 'rgba(255,255,255,.2)';
+      for (var y = row / 2, k = 0; y < gh / 2; y += row, k++) {
+        if (Math.random() < 0.18) continue;                       // gaps between bytes
+        var hot = Math.random() < 0.1;
+        q.fillStyle = hot ? 'rgba(255,255,255,.8)' : dark;
+        var ch = HEX[Math.floor(Math.random() * 16)];
+        q.fillText(ch, gw / 2, y); q.fillText(ch, gw / 2, y + gh / 2);   // the strip repeats once, so it can wrap
+      }
+      return g;
+    }
     function run(o) {
       size();
       cv.classList.add('on');
-      var r = o.rect() || { x0: W * 0.4, x1: W * 0.6, y: H * 0.9 };
+      var r = o.rect() || { x0: W * 0.42, x1: W * 0.58, y: H * 0.9, top: H * 0.78 };
       var N = Math.max(36, Math.round(W / (W < 760 ? 9 : 12))), colW = W / N;
       var c = rgb(o.color), hot = [Math.min(255, c[0] + 140), Math.min(255, c[1] + 140), Math.min(255, c[2] + 140)];
-      var T = [];
-      for (var i = 0; i < N; i++) {
-        var f = (i + 0.5) / N, sx = r.x0 + (r.x1 - r.x0) * f, cx = (i + 0.5) * colW;
-        var yb = H - 1.5 - Math.random() * 5;
-        var a = Math.max(0, yb - r.y), b = Math.abs(cx - sx), cc = H + 40;
-        T.push({ sx: sx, cx: cx, yb: yb, a: a, b: b, L: a + b + cc, d: Math.abs(f - 0.5) * 2 * 260 + Math.random() * 160, w0: 1.1 + Math.random() * 0.8 });
-      }
+      var lum = 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2], ink = lum > 140 ? '11,11,12' : '246,245,240';
+      var strip = glyphStrip(colW, H, c, lum);
+      var T = [], i, k;
+      for (i = 0; i < N; i++) T.push({ cx: (i + 0.5) * colW, w0: 1 + Math.random() * 0.5, off: Math.random() * H, spd: 0.05 + Math.random() * 0.07 });
+      // three groups: left of the socket, right of it, over it
+      var xm = (r.x0 + r.x1) / 2, L = [], R = [];
+      T.forEach(function (p) { if (p.cx < r.x0) L.push(p); else if (p.cx > r.x1) R.push(p); else p.mid = true; });
+      L.reverse();                                                // innermost (nearest the socket) first
+      [[L, -1], [R, 1]].forEach(function (gr) {
+        var list = gr[0], dir = gr[1], n = list.length; if (!n) return;
+        var yTop = Math.min(H - 12, r.y + 12), yBot = H - 3, pitch = n > 1 ? (yBot - yTop) / (n - 1) : 0;
+        list.forEach(function (p, k) {
+          // innermost: exits nearest the socket's edge, turns highest, climbs first; outermost: from the middle, lowest
+          var sx = dir < 0 ? r.x0 + (xm - r.x0) * (k + 0.5) / n : r.x1 - (r.x1 - xm) * (k + 0.5) / n;
+          var yl = yTop + pitch * k, e = Math.max(1, Math.min(7, (yl - r.y) * 0.8, Math.abs(sx - p.cx) / 2));
+          p.pts = [[sx, r.y], [sx, yl - e], [sx + dir * e, yl], [p.cx - dir * e, yl], [p.cx, yl - e]];
+          p.d = k * (W < 760 ? 9 : 5) + Math.random() * 60;
+        });
+      });
+      T.forEach(function (p) {
+        if (p.mid) { p.pts = [[p.cx, r.top + 2]]; p.d = 120 + Math.random() * 120; }
+        p.seg = [0];
+        for (var j = 1; j < p.pts.length; j++) p.seg.push(p.seg[j - 1] + Math.hypot(p.pts[j][0] - p.pts[j - 1][0], p.pts[j][1] - p.pts[j - 1][1]));
+        p.lc = p.seg[p.seg.length - 1];                         // where the climb starts (arc length)
+        p.yc = p.pts[p.pts.length - 1][1];                      // …and at what height
+        p.L = p.lc + p.yc + 40;
+        p.vt = -p.d;
+      });
       var t0 = performance.now(), ready = false, rel = 0, topAt = 0, HEAD = reduce ? 250 : 1250, TAIL = (reduce ? 250 : 1050) / BOOST;
-      var prev = t0, fx = !reduce;
-      T.forEach(function (p) { p.vt = -p.d; });
+      var prev = t0, fx = !reduce, prog = 0, hud = 0;
       o.ready.then(function () { ready = true; });
       function at(p, s) {       // point at arc length s along a trail's path
-        if (s <= p.a) return [p.sx, p.yb - p.a + s];
-        if (s <= p.a + p.b) return [p.sx + (p.cx - p.sx) * ((s - p.a) / (p.b || 1)), p.yb];
-        return [p.cx, p.yb - (s - p.a - p.b)];
+        if (s >= p.lc) return [p.cx, p.yc - (s - p.lc)];
+        for (var j = 1; j < p.seg.length; j++) if (s <= p.seg[j]) {
+          var f = (s - p.seg[j - 1]) / ((p.seg[j] - p.seg[j - 1]) || 1), a = p.pts[j - 1], b = p.pts[j];
+          return [a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f];
+        }
+        return p.pts[p.pts.length - 1];
       }
+      function lead(p, s0, s1) {  // the trace between two arc lengths, corners included
+        var q = at(p, s0); x.moveTo(q[0], q[1]);
+        for (var j = 1; j < p.seg.length; j++) if (p.seg[j] > s0 && p.seg[j] < s1) x.lineTo(p.pts[j][0], p.pts[j][1]);
+        q = at(p, s1); x.lineTo(q[0], q[1]);
+      }
+      function wid(p, y) { var u = (H - y) / H, s = Math.pow(sm(0.04, 0.75, u), 1.5); return p.w0 + (colW + 0.8 - p.w0) * s; }
+      var u50 = 0.04; while (u50 < 1 && Math.pow(sm(0.04, 0.75, u50), 1.5) < 0.55) u50 += 0.01;
+      var yGlyph = H * (1 - u50);                                // glyphs only where a column is at least half wide
       function draw(now) {
-        var dt = now - prev, maxHead = 0; prev = now;
+        var dt = now - prev; prev = now;
         x.setTransform(dpr, 0, 0, dpr, 0, 0);
         x.clearRect(0, 0, W, H);
-        var allTop = true, clip = [];
+        var allTop = true, clip = [], up = 0;
         for (var i = 0; i < T.length; i++) {
           var p = T[i];
           var hs = p.L * eio(p.vt / HEAD);
-          p.vt += dt * (p.yb - (hs - p.a - p.b) < H * 0.25 ? BOOST : 1);   // faster once the head is past 75 % of the screen
+          p.vt += dt * (p.yc - (hs - p.lc) < H * 0.25 ? BOOST : 1);   // faster once the head is past 75 % of the screen
           if (hs < p.L - 1) allTop = false;
-          var ts = Math.max(0, hs - 180);
-          ts = Math.min(ts, p.a + p.b);                         // the body waits at the corner until the album is ready
-          if (rel) ts = p.a + p.b + (p.L - p.a - p.b) * eio((now - rel - p.d * 0.5) / TAIL);
+          up += Math.max(0, Math.min(1, (hs - p.lc) / (p.L - p.lc)));
+          var ts = Math.max(0, hs - 160);
+          ts = Math.min(ts, p.lc);                                // the body waits at the corner until the album is ready
+          if (rel) ts = p.lc + (p.L - p.lc) * eio((now - rel - p.d * 0.5) / TAIL);
           if (hs <= 0) { clip.push(H); continue; }
-          // lead-in (socket → bottom edge → column): thin lines
-          x.lineWidth = p.w0; x.lineCap = 'round'; x.lineJoin = 'round';
-          var lead = Math.min(hs, p.a + p.b);
-          if (lead > ts) {
-            x.strokeStyle = 'rgba(' + hot + ',.95)';
-            x.beginPath();
-            var q = at(p, ts); x.moveTo(q[0], q[1]);
-            if (ts < p.a && lead > p.a) x.lineTo(p.sx, p.yb);
-            q = at(p, lead); x.lineTo(q[0], q[1]);
-            x.stroke();
+          var hl = Math.min(hs, p.lc);
+          if (hl > ts) {                                          // the trace: thin, bright, a packet at its head
+            x.lineWidth = p.w0; x.lineCap = 'butt'; x.lineJoin = 'miter';
+            x.strokeStyle = 'rgba(' + hot + ',.9)';
+            x.beginPath(); lead(p, ts, hl); x.stroke();
+            if (hs < p.lc) { var hq = at(p, hs); x.fillStyle = '#fff'; x.fillRect(hq[0] - 1.5, hq[1] - 1.5, 3, 3); }
           }
-          // the climb: widens with height, solid (full column width) above 75 % of the screen
-          if (hs > p.a + p.b) {
-            var yTop = p.yb - (hs - p.a - p.b), yLow = p.yb - Math.max(0, ts - p.a - p.b);
-            yTop = Math.max(-40, yTop);
-            var steps = 18, half = [], k;
+          if (hs > p.lc) {                                        // the climb: widens with height, solid above 75 %
+            var yTop = Math.max(-40, p.yc - (hs - p.lc)), yLow = p.yc - Math.max(0, ts - p.lc);
+            var steps = 16, half = [], k2;
             x.beginPath();
-            for (k = 0; k <= steps; k++) {
-              var y = yLow + (yTop - yLow) * (k / steps), u = (H - y) / H;
-              var s = Math.pow(sm(0.04, 0.75, u), 1.5), w = p.w0 + (colW + 0.8 - p.w0) * s;
+            for (k2 = 0; k2 <= steps; k2++) {
+              var y = yLow + (yTop - yLow) * (k2 / steps), w = wid(p, y);
               half.push([y, w / 2]);
-              if (k) x.lineTo(p.cx - w / 2, y); else x.moveTo(p.cx - w / 2, y);
+              if (k2) x.lineTo(p.cx - w / 2, y); else x.moveTo(p.cx - w / 2, y);
             }
-            for (k = steps; k >= 0; k--) x.lineTo(p.cx + half[k][1], half[k][0]);
+            for (k2 = steps; k2 >= 0; k2--) x.lineTo(p.cx + half[k2][1], half[k2][0]);
             x.closePath();
             var g = x.createLinearGradient(0, yLow, 0, yTop);
-            g.addColorStop(0, 'rgba(' + c + ',.55)'); g.addColorStop(Math.min(1, Math.max(0, (yLow - H * 0.25) / Math.max(1, yLow - yTop))), 'rgba(' + c + ',1)'); g.addColorStop(1, 'rgba(' + c + ',1)');
+            g.addColorStop(0, 'rgba(' + c + ',.5)'); g.addColorStop(Math.min(1, Math.max(0, (yLow - H * 0.25) / Math.max(1, yLow - yTop))), 'rgba(' + c + ',1)'); g.addColorStop(1, 'rgba(' + c + ',1)');
             x.fillStyle = g; x.fill();
-            if (yTop > 0) { x.fillStyle = 'rgba(' + hot + ',1)'; x.fillRect(p.cx - half[steps][1], yTop, half[steps][1] * 2, 3); }
+            var ga = Math.max(yTop, 0), gb = Math.min(yLow, yGlyph);  // data running up inside the column
+            if (fx && gb - ga > 2) {
+              p.off = (p.off + dt * p.spd * (rel ? 2.2 : 1)) % H;
+              var sy = (ga + p.off) % H;
+              x.drawImage(strip, 0, sy * dpr, strip.width, (gb - ga) * dpr, p.cx - colW / 2, ga, colW, gb - ga);
+            }
+            if (yTop > 0) { x.fillStyle = 'rgba(' + hot + ',1)'; x.fillRect(p.cx - half[steps][1], yTop, half[steps][1] * 2, 2.5); }
+            if (rel && yLow < H && yLow > -30) { x.fillStyle = 'rgba(' + hot + ',.95)'; x.fillRect(p.cx - half[0][1], yLow - 1.5, half[0][1] * 2, 1.5); }
           }
-          clip.push(rel ? Math.min(H, yLowOf(p, ts)) : H);
-          maxHead = Math.max(maxHead, hs);
+          clip.push(rel ? Math.min(H, p.yc - Math.max(0, ts - p.lc)) : H);
+        }
+        // the readout on the wall: how much of the file has come through (waits for the album's pictures at 92 %)
+        var target = Math.min(up / T.length, ready ? 1 : 0.92);
+        prog += (target - prog) * Math.min(1, dt / 140);
+        if (ready && allTop && target >= 1 && prog > 0.985) prog = 1;
+        hud += ((rel ? 0 : sm(0.55, 0.9, up / T.length)) - hud) * Math.min(1, dt / (rel ? 70 : 160));
+        if (hud > 0.01) {
+          var cxm = W / 2, cym = Math.max(84, H * 0.13), bw = Math.min(300, W * 0.62);
+          x.globalAlpha = hud;
+          x.fillStyle = 'rgba(' + ink + ',.86)'; x.textAlign = 'center'; x.textBaseline = 'alphabetic';
+          var mono = getComputedStyle(document.body).getPropertyValue('--mono');
+          x.font = '600 10px ' + mono; if ('letterSpacing' in x) x.letterSpacing = '3px';
+          x.fillText('READING ' + (o.label || ''), cxm, cym - 46);
+          x.font = '700 ' + (W < 760 ? 46 : 64) + 'px ' + mono; if ('letterSpacing' in x) x.letterSpacing = '0px';
+          x.fillText(String(Math.floor(prog * 100)).padStart(3, '0') + '%', cxm, cym + 12);
+          x.fillStyle = 'rgba(' + ink + ',.22)'; x.fillRect(cxm - bw / 2, cym + 32, bw, 2);
+          x.fillStyle = 'rgba(' + ink + ',.9)'; x.fillRect(cxm - bw / 2, cym + 32, bw * prog, 2);
+          x.font = '600 9px ' + mono; if ('letterSpacing' in x) x.letterSpacing = '2px';
+          x.fillStyle = 'rgba(' + ink + ',.6)';
+          x.fillText(prog >= 1 ? 'MOUNTED · OPENING' : 'STREAMING · ' + Math.round(prog * 4096) + ' / 4096 BLOCKS', cxm, cym + 56);
+          if ('letterSpacing' in x) x.letterSpacing = '0px';
+          x.globalAlpha = 1;
         }
         if (allTop && !topAt) topAt = now;
-        if (topAt && ready && !rel && now - topAt > (reduce ? 0 : 380 / BOOST)) rel = now;   // hold the solid wall a moment
+        if (topAt && fx) {                                        // one scan line down the finished wall
+          var sp = (now - topAt) / 520;
+          if (sp < 1) { var sy2 = eio(sp) * H; x.fillStyle = 'rgba(255,255,255,' + (0.55 * (1 - sp)) + ')'; x.fillRect(0, sy2 - 1, W, 2); }
+        }
+        if (topAt && ready && !rel && prog >= 1 && now - topAt > (reduce ? 0 : 520 / BOOST)) rel = now;   // hold the solid wall a moment
         if (fx && FX.glow) glowPass();
         if (fx && FX.glitch) glitchPass(now, hot, c);
         o.onReveal(clip, colW, H);
@@ -464,7 +542,6 @@
         if (done) { cv.classList.remove('on'); x.clearRect(0, 0, W, H); o.onDone(); return; }
         raf = requestAnimationFrame(draw);
       }
-      function yLowOf(p, ts) { return p.yb - Math.max(0, ts - p.a - p.b); }
       cancelAnimationFrame(raf);
       raf = requestAnimationFrame(draw);
     }
@@ -493,7 +570,7 @@
     var go = function () {
       if (hasGL) S.setLog(logLines(f, 'MOUNTED · STREAMING'));
       Trails.run({
-        color: glowOf(f), rect: function () { return hasGL && S.socketRect(); }, ready: ready,
+        color: glowOf(f), rect: function () { return hasGL && S.socketRect(); }, ready: ready, label: f.code,
         onReveal: function (ys, w, h) { al.style.clipPath = clipPoly(ys, w, h); },
         onDone: function () { al.style.clipPath = ''; setMode('album'); if (hasGL) S.pause(true); }
       });
@@ -612,7 +689,6 @@
     $('enter').onclick = enterAlbum;
     $('spin').onclick = function () { if (hasGL) S.spin(); };
     $('openIndex').onclick = function () { openIndex(); };
-    $('openSaved').onclick = function () { openIndex('saved'); };
     $('closeIndex').onclick = closeIndex;
     $('index').addEventListener('click', function (e) { if (e.target === this) closeIndex(); });
     $('q').addEventListener('input', renderIndex);

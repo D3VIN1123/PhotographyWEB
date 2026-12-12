@@ -501,7 +501,7 @@ void main(){
         ridge = ridge * ridge * (3 - 2 * ridge);
         to = s.base + (1.18 + 0.08 * hash(s.i * 3, s.r) - s.base) * ridge;
         if (s.i >= 0 && s.i < n) to = 1.22 + 0.05 * hash(s.i, 7);
-        if (s.i === sel.file) to = 1.5;
+        if (s.i === sel.file) to = 1.92;                 // high enough to show the colour screen's bottom border (owner)
       } else if (Math.abs(s.r - sel.col) === 1) {
         to = s.base * 0.85;
       }

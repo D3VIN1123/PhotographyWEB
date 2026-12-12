@@ -4,6 +4,12 @@ Shared memory between Claude sessions on different computers (Mac + Windows). Ne
 Each entry: date · computer · what changed on the site · what the owner decided or rejected · what is still open.
 Keep entries short (a few lines). Durable rules go in AGENTS.md, not here.
 
+## 2026-12-12 · Mac — 3d: simpler hall, higher drive, new data-flow transition
+- Hall UI: one navigator panel + one white OPEN FILE button; all other controls the same hairline boxes; removed the
+  separate counter / ticks / column bar / key row / clock clutter (backup `.backups/before-ui-simplify/`).
+- Selected drive rises higher (shows the colour screen's bottom border).
+- Transition V2: circuit-style traces, glyphs streaming in the columns, READING % readout on the wall, scan line.
+
 ## 2026-12-11 · Mac — 3d: lighter hall
 - Owner asked for a lighter landing page. The selected drive in the hall was the full part model all the time; now it
   is one box like the rest until it lifts out (cover + log still on its screens), and the ~1000 rack drives use a
