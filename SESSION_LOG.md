@@ -9,6 +9,7 @@ Keep entries short (a few lines). Durable rules go in AGENTS.md, not here.
   separate counter / ticks / column bar / key row / clock clutter (backup `.backups/before-ui-simplify/`).
 - Selected drive rises higher (shows the colour screen's bottom border).
 - Transition V2: circuit-style traces, glyphs streaming in the columns, READING % readout on the wall, scan line.
+- Reload always lands in the hall (owner): `#X-0nn` only picks the drive, never opens it.
 
 ## 2026-12-11 · Mac — 3d: lighter hall
 - Owner asked for a lighter landing page. The selected drive in the hall was the full part model all the time; now it

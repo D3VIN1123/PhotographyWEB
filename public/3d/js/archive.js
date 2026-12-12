@@ -822,7 +822,9 @@
     tick(); setInterval(tick, 1000);
     if (at) { showAlbumNow(cur()); return; }
     if (slug) history.replaceState(null, '', '/3d');
-    var h = decodeURIComponent(location.hash.slice(1));
-    if (h) setTimeout(function () { openId(h); }, 700);
+    // a reload (or a /3d#X-0nn link) always lands in the hall: the named drive is only picked out in the rack, not opened
+    var h = decodeURIComponent(location.hash.slice(1)), hat = h && find(function (f) { return f.code === h || f.slug === h; });
+    if (hat) { st.col = hat[0]; st.file = hat[1]; renderField(0); }
+    if (location.hash) history.replaceState(null, '', '/3d');
   }).catch(function (err) { console.error('works.json', err); });
 })();
