@@ -60,6 +60,15 @@
     }
     return o;
   }
+  function inHull(p, x, y) {          // point in the convex hull of a few points (monotone chain, then same-side test)
+    p = p.slice().sort(function (a, b) { return a[0] - b[0] || a[1] - b[1]; });
+    var cr = function (o, a, b) { return (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0]); }, lo = [], hi = [], i;
+    for (i = 0; i < p.length; i++) { while (lo.length > 1 && cr(lo[lo.length - 2], lo[lo.length - 1], p[i]) <= 0) lo.pop(); lo.push(p[i]); }
+    for (i = p.length - 1; i >= 0; i--) { while (hi.length > 1 && cr(hi[hi.length - 2], hi[hi.length - 1], p[i]) <= 0) hi.pop(); hi.push(p[i]); }
+    var h = lo.slice(0, -1).concat(hi.slice(0, -1));
+    for (i = 0; i < h.length; i++) if (cr(h[i], h[(i + 1) % h.length], [x, y]) < 0) return false;
+    return h.length > 2;
+  }
   function xform(m, p) {
     var x = m[0] * p[0] + m[4] * p[1] + m[8] * p[2] + m[12], y = m[1] * p[0] + m[5] * p[1] + m[9] * p[2] + m[13];
     var w = m[3] * p[0] + m[7] * p[1] + m[11] * p[2] + m[15];
@@ -612,15 +621,13 @@ void main(){
       }
     }
     if (card.mode === 'plugging') {
-      // Dec 13 2026 — the ceremony, on one clock (card.c, seconds): lift out of the rack (0–1.3) · one slow full turn that
-      // shows the back and its QR sticker (0.55–2.25) · glide over the dock, hold, drop in (1.95–4.15) · seated
-      card.c += dt * spd / 0.75;   // Dec 13: the whole ceremony 25 % shorter (owner); times below are the unscaled clock
+      // Dec 13 2026 — one clock (card.c, seconds): lift out of the rack (0–1.3) while it already glides over the dock,
+      // then drops in (0.35–4.15) — the original move, only calmer. A full turn showing the back was tried the same day
+      // and taken out by the owner (too much motion). card.c runs 1/0.75 fast: the whole hand-off is 25 % shorter.
+      card.c += dt * spd / 0.75;
       if (card.t < 1) card.t = Math.max(card.t, Math.min(1, card.c / 1.3));
-      var tu = clamp((card.c - 0.55) / 1.7, 0, 1);
-      card.yaw = card.fromDetail ? damp(card.yaw, 0, 10, dt) : Math.PI * 2 * tu * tu * tu * (tu * (tu * 6 - 15) + 10);
-      if (tu >= 1) card.yaw = 0;
-      card.pitch = damp(card.pitch, 0, 10, dt); card.yawTo = 0; card.pitchTo = 0;
-      card.p = clamp((card.c - (card.fromDetail ? 0 : 1.95)) / 2.2, 0, 1);
+      card.yaw = damp(card.yaw, 0, 10, dt); card.pitch = damp(card.pitch, 0, 10, dt); card.yawTo = 0; card.pitchTo = 0;
+      card.p = clamp((card.c - (card.fromDetail ? 0 : 0.35)) / 3.8, 0, 1);
       if (card.p >= 1) { card.p = 1; card.mode = 'plugged'; card.seat = time; fire(); }
     }
     if (card.mode === 'unplugging') {
@@ -649,7 +656,7 @@ void main(){
     var up = qRot(seat.q, [0, 1, 0]);
     if (pl > 0) {
       var hover = { p: add(seat.p, scl(up, INS + 0.08)), q: seat.q };
-      var a1 = ease(clamp(pl / 0.52, 0, 1)), a2 = ease(clamp((pl - 0.66) / 0.34, 0, 1));   // glide · hold over the slot · drop
+      var a1 = ease(clamp(pl / 0.6, 0, 1)), a2 = easeOut(clamp((pl - 0.62) / 0.38, 0, 1));   // glide over the slot · drop in
       cp = mix3(mix3(cp, hover.p, a1), seat.p, a2);
       cq = qSlerp(cq, hover.q, a1);
       sockY = 1 - easeOut(clamp((pl - 0.12) / 0.5, 0, 1));
@@ -930,6 +937,26 @@ void main(){
       function scr(v) { var s = xform(lastVP, add(o, qRot(q, v))); return [(s[0] * 0.5 + 0.5) * cw, (0.5 - s[1] * 0.5) * ch]; }
       var b1 = scr([D.hx, D.bottom, D.hz]), b2 = scr([D.hx, D.bottom, -D.hz]), t1 = scr([D.hx, D.top, D.hz]), t2 = scr([D.hx, D.top, -D.hz]);
       return { x0: Math.min(b1[0], b2[0]), x1: Math.max(b1[0], b2[0]), y: Math.max(b1[1], b2[1]), top: Math.min(t1[1], t2[1]) };
+    },
+    // which drive in the rack is under a screen point (CSS px)? Each box's outline on screen = the hull of its 8 projected
+    // corners; of the boxes hit, the one nearest the camera wins. Returns { col, file } or null.
+    pick: function (px, py) {
+      if (!lastVP || card.t > 0.02 || card.p > 0) return null;
+      var cw = cvs.clientWidth, ch = cvs.clientHeight, best = null, bd = 1e9;
+      for (var k = 0; k < slabs.length; k++) {
+        var s = slabs[k], c = slabPos(s), pts = [], m = lastVP, behind = false;
+        for (var n = 0; n < 8; n++) {
+          var v = [c[0] + (n & 1 ? HX : -HX), c[1] + (n & 2 ? HY : -HY), c[2] + (n & 4 ? HZ : -HZ)];
+          if (m[3] * v[0] + m[7] * v[1] + m[11] * v[2] + m[15] < 0.05) { behind = true; break; }   // behind the camera: skip
+          var q = xform(m, v);
+          pts.push([(q[0] * 0.5 + 0.5) * cw, (0.5 - q[1] * 0.5) * ch]);
+        }
+        if (behind || !inHull(pts, px, py)) continue;
+        var dv = sub(c, cam.pos), d = Math.hypot(dv[0], dv[1], dv[2]);
+        if (d < bd) { bd = d; best = s; }
+      }
+      if (!best || best.r < 0 || best.r >= counts.length || best.i < 0 || best.i >= counts[best.r]) return null;   // the rest of the field is scenery
+      return { col: best.r, file: best.i };
     },
     pause: function (on) { paused = !!on; if (!on) last = 0; },
     state: function () { return card.mode; }

@@ -4,6 +4,14 @@ Shared memory between Claude sessions on different computers (Mac + Windows). Ne
 Each entry: date · computer · what changed on the site · what the owner decided or rejected · what is still open.
 Keep entries short (a few lines). Durable rules go in AGENTS.md, not here.
 
+## 2026-12-13 · Mac · 3d: two columns, click a drive, loader, calmer hand-off
+- Rack trimmed to Environments + Game Design (8 drives each); Characters / Animation / Experiments are idle columns
+  (`published: false`, content kept, backstage switch per column) — owner: bring them back in later updates.
+- Click a drive to pick it out; click the picked-out one to open. One-time hint on the first visit.
+- Hand-off: the full turn is gone (owner: too much motion) — straight glide + drop like before, same total ~7.4 s.
+- New loading screen "PROJECTBASE" for /3d: code manifest with real steps, wireframe icosahedron, glyphs, % bar.
+- Open: owner to check phone performance; nothing pushed yet.
+
 ## 2026-12-13 · Mac · 3d: quit to hall, preview deck, slower mount ceremony
 - Leaving an album now lands directly in the hall (no eject sequence).
 - File panel in the hall got a preview deck: 3 more pieces of the album; a tile opens the album at that piece.

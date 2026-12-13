@@ -485,8 +485,9 @@ Second pass the same day, from the owner's own drawings (HDD front; HDD over a s
   stop (detail sheet + 360° view) is no longer on the path (its code stays: `open()`, `.detail`). **Any click / key /
   wheel during the hand-off skips to the album** (`skipPlay`, `Trails.stop`, `S.skipPlug`; hint `.skiphint`). Leaving the
   album lands **straight in the hall** (`S.home()`: drive back in its slot at once, no eject; owner, Dec 13) at `/3d`.
-  **Ceremony (Dec 13, owner: slower, ceremonial, geeky):** one clock `card.c` in scene.js — lift (0–1.3 s), one slow
-  full turn showing the back + QR (0.55–2.25 s), glide over the dock, hold, drop in (1.95–4.15 s); then the mount lines
+  **Ceremony (Dec 13, owner: slower, ceremonial, geeky):** one clock `card.c` in scene.js — lift (0–1.3 s) while it
+  already glides over the dock, then drops in (0.35–4.15 s; a full turn showing the back was tried and removed by the
+  owner — too much motion; the original move, only calmer); then the mount lines
   land (~1.1 s) and the trails run (HEAD 2000 ms, wall held 950 ms, TAIL 1500 ms). Owner then found ~10 s slow: every
   timing × `PACE` 0.75 (archive.js; scene clock `card.c` runs at 1/0.75) → about 7.4 s, all skippable.
   `Boot` in archive.js (`#boot`): typed boot log bottom-left (ACQUIRE · EXTRACT · VERIFY · ALIGN · SEAT · MOUNT ·
@@ -497,6 +498,18 @@ Second pass the same day, from the owner's own drawings (HDD front; HDD over a s
   (not the cover; image / video (plays on hover) / YouTube poster), empty slots say NO SIGNAL, "+n" on the third if
   there are more; filled after flipping settles (220 ms), revealed with a stepped scan; a tile opens the album and
   scrolls to that piece (`focusMedia`, figures carry `data-mid`). Before: `.backups/before-ceremony/`.
+  **Click a drive** (Dec 13): `S.pick(x, y)` (scene.js: hull of each box's 8 projected corners, nearest wins, boxes
+  behind the camera skipped, scenery boxes outside the real columns ignored) — clicking the picked-out drive opens it,
+  another drive gets picked out; the cursor turns to a hand over drives. **One-time hint** `.hint1` (first visit only,
+  localStorage `arch-hinted`, shown 3 s after load, gone after the first move / click / open).
+  **Idle columns** (Dec 13, owner: not enough works for 40): a column with `published: false` is left out of the page,
+  the numbering and `build_pages.py`, but kept in works.json (backstage: column switch 显示这一列). Now shown:
+  Environments + Game Design, 8 drives each; Characters, Animation, Experiments idle. Numbers X-001… restart from these.
+  **Loading screen "PROJECTBASE"** (`#ld3`, `js/loader3d.js`, CSS at the end of archive.css): `</>` header, typed
+  `$ archive --mount projectbase`, a build manifest whose lines turn `[ OK ]` on real steps (the four scripts by their
+  globals; works.json, WebGL, first cover via `Loader3D.step()` from archive.js), a turning wireframe icosahedron with
+  vertex numbers that draws in with progress, flickering code glyphs on a grid, hairline bar + big %; ≥ 1.6 s, gives up
+  at 10 s, leaves with a stepped wipe upwards. Before these: `.backups/before-rack-trim/`.
   **Wheel in the hall:** one drive per mouse-wheel notch; a trackpad needs `WHEEL_STEP` (150 px) per drive and at most
   one drive per `WHEEL_GAP` (230 ms), so momentum can't run through the rack. Before: `.backups/before-ux-direct/`.
 - **Enter album** (button on the sheet, or Enter in detail; now straight from the hall, see Flow): the drive squares up, moves to the bottom centre and **plugs into

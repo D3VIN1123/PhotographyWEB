@@ -6,6 +6,8 @@
   'use strict';
 
   var $ = function (id) { return document.getElementById(id); };
+  function ld(k) { if (window.Loader3D) window.Loader3D.step(k); }   // tells the loading screen (js/loader3d.js) a step is done
+  ld('ui');
   var body = document.body, S = window.ArchiveScene, hasGL = false;
   var site = {}, cols = [], all = [];
   var st = { col: 0, file: 0, mode: 'field', tab: 0 };
@@ -47,12 +49,12 @@
     return ['[NO.' + f.no + '] ' + t + '  ·  ' + (cols[f.col].en || '').toUpperCase() + '  ·  ' + (f.year || ''), f.code + ' ' + (state || 'READY')];
   }
   function showOnDrive(f) {
-    if (!hasGL) return;
+    if (!hasGL) { ld('cover'); return; }
     S.setGlow(glowOf(f));
     S.setLog(logLines(f));
     clearTimeout(coverTimer);
     var m = coverOf(f);
-    if (!m) { S.setCover(null, glowOf(f)); return; }
+    if (!m) { S.setCover(null, glowOf(f)); ld('cover'); return; }
     S.setCover(null, glowOf(f));
     coverTimer = setTimeout(function () {       // let fast flipping pass before loading anything
       var key = m.id, el = coverEls[key];
@@ -61,11 +63,12 @@
         el = document.createElement('video');
         el.muted = true; el.loop = true; el.playsInline = true; el.preload = 'auto'; el.src = m.src;
         el.play().catch(function () {});
+        el.addEventListener('loadeddata', function () { ld('cover'); }, { once: true });
         coverEls[key] = el;
         if (cur() === f) S.setCover(el, glowOf(f));
       } else {
         el = new Image(); el.decoding = 'async';
-        el.onload = function () { coverEls[key] = el; if (cur() === f) S.setCover(el, glowOf(f)); };
+        el.onload = el.onerror = function () { ld('cover'); if (!el.naturalWidth) return; coverEls[key] = el; if (cur() === f) S.setCover(el, glowOf(f)); };
         el.src = m.thumb && innerWidth < 760 ? m.thumb : imgSrc(m);
       }
     }, 160);
@@ -172,13 +175,13 @@
     }
     i = Math.max(0, Math.min(cols[st.col].files.length - 1, i));
     if (i === st.file && !wrapCols) return;
-    st.file = i; noteStep(); renderField(dir);
+    st.file = i; noteStep(); renderField(dir); Hint.done();
   }
   function goCol(c) {
     if (st.mode !== 'field') return;
     c = (c + cols.length) % cols.length;
     if (c === st.col) return;
-    st.col = c; st.file = Math.min(st.file, cols[c].files.length - 1);
+    st.col = c; st.file = Math.min(st.file, cols[c].files.length - 1); Hint.done();
     renderField(0);
   }
 
@@ -660,7 +663,7 @@
       line('ACQUIRE', f.code + ' · RACK ' + pad(f.col + 1) + '/' + pad(cols[f.col].files.indexOf(f) + 1) + ' · ' + (c.en || '').toUpperCase(), 'OK', 300);
       later(150, function () { goal = 0.08; });
       later(750, function () { line('EXTRACT', '3.5" DRIVE · 101.6 × 147 × 26.1 MM', 'LIFTED', 500); goal = 0.16; });
-      later(1450, function () { line('VERIFY', 'CRC32 ' + crc.slice(0, 4) + '·' + crc.slice(4) + ' · QR → DEWENTAO.COM', 'PASS', 650); goal = 0.3; });
+      later(1450, function () { line('VERIFY', 'CRC32 ' + crc.slice(0, 4) + '·' + crc.slice(4) + ' · SMART 100 %', 'PASS', 650); goal = 0.3; });
       later(2250, function () { line('ALIGN', 'DOCK DD-01 · YAW −19.5° · PITCH 11.5°', 'LOCK', 700); goal = 0.42; });
       later(3200, function () { line('SEAT', 'SATA III 6.0 GB/S · 7 PIN + 15 PIN', 'LINK', 800); goal = 0.55; });
     }
@@ -681,6 +684,23 @@
   // data trails fill the screen. The old middle stop (detail sheet + 360° view) repeated what the hall and album show.
   // Any click / key / wheel during the hand-off skips to the album (skipPlay). The album page is built only once the
   // trails' wall is solid (no DOM work or picture decoding while things move), the 3D scene pauses as the wall lifts.
+  /* ---------- one-time hint (Dec 13 2026): first visit only, gone after the first move ---------- */
+  var Hint = (function () {
+    var KEY = 'arch-hinted', el = null, t = 0;
+    function seen() { try { return !!localStorage.getItem(KEY); } catch (e) { return true; } }
+    function show() {
+      if (seen()) return;
+      el = document.querySelector('.hint1');
+      t = setTimeout(function () { if (el && st.mode === 'field') el.classList.add('on'); }, 3000);   // after the loading screen
+    }
+    function done() {
+      clearTimeout(t);
+      try { localStorage.setItem(KEY, '1'); } catch (e) { /* private mode */ }
+      if (el) { el.classList.remove('on'); el = null; }
+    }
+    return { show: show, done: done };
+  })();
+
   var playing = null, built = null;
   function showAlbumLayer(f) {
     var al = $('album');
@@ -691,7 +711,7 @@
     if (st.mode !== 'detail' && st.mode !== 'field') return;
     var f = cur(), al = $('album');
     if (st.mode === 'field') renderDetail();
-    setMode('plug');
+    setMode('plug'); Hint.done();
     playing = f; built = null;
     al.style.clipPath = 'polygon(0 0,0 0,0 0)';
     var ready = preload(f);
@@ -923,7 +943,12 @@
       down = { x: e.clientX, y: e.clientY, sx: e.clientX, sy: e.clientY, t: performance.now() };
       if (st.mode === 'detail') { body.classList.add('dragging'); cvs.setPointerCapture(e.pointerId); }
     });
+    var hoverAt = 0;
     cvs.addEventListener('pointermove', function (e) {
+      if (!down && st.mode === 'field' && hasGL && e.pointerType === 'mouse') {   // a hand over the drives (cheap: ≤ 16 boxes)
+        var nowM = performance.now();
+        if (nowM - hoverAt > 50) { hoverAt = nowM; cvs.style.cursor = S.pick(e.clientX, e.clientY) ? 'pointer' : ''; }
+      }
       if (!down) return;
       if (st.mode === 'detail' && hasGL) S.drag(e.clientX - down.x, e.clientY - down.y);
       down.x = e.clientX; down.y = e.clientY;
@@ -933,6 +958,15 @@
       body.classList.remove('dragging');
       if (st.mode === 'detail') { if (hasGL) S.release(); down = null; return; }
       var dx = e.clientX - down.sx, dy = e.clientY - down.sy;
+      // Dec 13 2026: click / tap a drive — the picked-out one opens, another one gets picked out
+      if (st.mode === 'field' && hasGL && Math.max(Math.abs(dx), Math.abs(dy)) < 8 && performance.now() - down.t < 600) {
+        var hit = S.pick(e.clientX, e.clientY);
+        if (hit) {
+          if (hit.col === st.col && hit.file === st.file) enterAlbum();
+          else if (cols[hit.col] && cols[hit.col].files[hit.file]) { var dir = hit.col === st.col ? (hit.file > st.file ? 1 : -1) : 0; st.col = hit.col; st.file = hit.file; renderField(dir); Hint.done(); }
+          down = null; return;
+        }
+      }
       if (st.mode === 'field' && e.pointerType !== 'mouse' && Math.max(Math.abs(dx), Math.abs(dy)) > 36) {
         if (Math.abs(dy) > Math.abs(dx)) goFile(st.file + (dy < 0 ? 1 : -1), true);
         else goCol(st.col + (dx < 0 ? 1 : -1));
@@ -952,11 +986,13 @@
   /* ---------- start ---------- */
   fetch('/3d/data/works.json', { cache: 'no-cache' }).then(function (r) { return r.json(); }).then(function (data) {
     var n = 0;
+    ld('works');
     site = data.site || {};
     var br = document.querySelector('.brand a');
     if (site.title) br.querySelector('b').textContent = site.title;
     if (site.subtitle) br.querySelector('span').textContent = site.subtitle;
-    cols = (data.columns || []).map(function (c) {
+    // a column with published: false is idle (Dec 13 2026: only Environments + Game Design are shown for now)
+    cols = (data.columns || []).filter(function (c) { return c.published !== false; }).map(function (c) {
       return Object.assign({}, c, { files: (c.files || []).filter(function (f) { return f.published !== false; }) });
     }).filter(function (c) { return c.files.length; });
     cols.forEach(function (c, ci) {
@@ -969,6 +1005,7 @@
     if (!cols.length) return;
     hasGL = !!(S && S.init($('gl')));
     if (!hasGL) body.classList.add('no-gl');
+    ld('gl');
     if (hasGL) S.setColumns(cols.map(function (c) { return c.files.length; }));
     frames();
     buildChips(); wire();
@@ -976,7 +1013,8 @@
     if (at) { st.col = at[0]; st.file = at[1]; }
     renderField(0); renderSave();
     tick(); setInterval(tick, 1000);
-    if (at) { showAlbumNow(cur()); return; }
+    if (!slug) Hint.show();
+    if (at) { ld('cover'); showAlbumNow(cur()); return; }
     if (slug) history.replaceState(null, '', '/3d');
     // a reload (or a /3d#X-0nn link) always lands in the hall: the named drive is only picked out in the rack, not opened
     var h = decodeURIComponent(location.hash.slice(1)), hat = h && find(function (f) { return f.code === h || f.slug === h; });
