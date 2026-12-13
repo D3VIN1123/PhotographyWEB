@@ -4,6 +4,12 @@ Shared memory between Claude sessions on different computers (Mac + Windows). Ne
 Each entry: date · computer · what changed on the site · what the owner decided or rejected · what is still open.
 Keep entries short (a few lines). Durable rules go in AGENTS.md, not here.
 
+## 2026-12-14 · Mac · photo: 时空画廊 on phones = drifting wall; desktop walls closer to the middle
+- Owner dropped the gyroscope room (pushed as 3c7fa5e) for a sideways pan: upright touch screens get photos in columns on
+  two walls drifting left → right, scroll moves them along. Gyro version kept in .backups/gyro-room/.
+- Desktop room: far photos lean 12 % towards the vanishing point; a gap of ≥ 9 % of the width always stays in the middle.
+- Open: owner to try it on a real phone.
+
 ## 2026-12-13 · Mac · 3d: quit to hall, preview deck, slower mount ceremony
 - Leaving an album now lands directly in the hall (no eject sequence).
 - File panel in the hall got a preview deck: 3 more pieces of the album; a tile opens the album at that piece.

@@ -27,7 +27,7 @@ window.HomeLanding = (() => {
   // photographs from every album, interleaved so neighbours come from different places
   function pick() {
     const { projects, coverOf, kindOf } = api;
-    const want = isLook() ? 36 : innerWidth <= 760 ? 24 : 40, per = Math.max(3, Math.ceil(want / Math.max(1, projects.length)));
+    const want = isPan() ? 30 : innerWidth <= 760 ? 24 : 40, per = Math.max(3, Math.ceil(want / Math.max(1, projects.length)));
     const lists = projects.map((p, pi) => {
       const vis = (p.photos || []).filter(x => kindOf(x) === 'image' && x.src);
       const num = new Map(vis.map((x, i) => [x, i + 1]));
@@ -64,10 +64,8 @@ window.HomeLanding = (() => {
         <canvas class="sg-dust front" aria-hidden="true"></canvas>
         <div class="sg-top"><span>A photographic record</span><i></i><span>${esc(site.title || '')}</span></div>
         <div class="sg-info" aria-live="polite"></div>
-        <div class="sg-aim" aria-hidden="true"><i></i></div>
         <div class="sg-foot">
           <span class="sg-hint">Hover a photograph · scroll to go deeper</span>
-          <button class="sg-gyro" type="button" hidden aria-label="Tilt the phone to look around"><i></i>Tilt · 转动</button>
           <div class="sg-bgs" role="group" aria-label="Room colour">${BGS.map(b => `<button type="button" data-bg="${b.k}" style="--c:${b.c}" aria-label="${b.k}"${b === bg ? ' class="on"' : ''}><i></i><span>${b.zh}</span></button>`).join('')}</div>
         </div>
       </div>
@@ -76,7 +74,7 @@ window.HomeLanding = (() => {
 
   // place every photograph in the room: two loose walls either side of a corridor, at even steps in depth
   function layout() {
-    if (look) return layoutLook();
+    if (pan) return layoutPan();
     const vw = innerWidth, vh = innerHeight, narrow = vw <= 760, rnd = seeded(41);
     const list = pick(), N = items.length, base = narrow ? vw * 0.66 : Math.min(390, vw * 0.28);
     lens = narrow ? 1900 : 1100;
@@ -192,21 +190,19 @@ window.HomeLanding = (() => {
     el = view.querySelector('#sg'); if (!el) return;
     stick = el.querySelector('.sg-stick'); world = el.querySelector('.sg-world'); info = el.querySelector('.sg-info');
     items = [...el.querySelectorAll('.sg-it')].map(e => ({ el: e, data: null, o: -1 }));
-    look = isLook(); el.classList.toggle('look', look); gazeIt = null; dragYaw = 0;
+    pan = isPan(); el.classList.toggle('pan', pan); panV = 0;
     layout();
     Dust.setup(el);
     items.forEach(it => {
-      it.el.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse' && !look) setHov(it); });
+      it.el.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse' && !pan) setHov(it); });
       it.el.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse' && hov === it) setHov(null); });
       it.el.addEventListener('click', e => {
         e.stopPropagation();
-        if (look) tapAt = performance.now();
         if (!fine() && hov !== it) { setHov(it); return; }   // a phone: the first tap shows the album, the second enters
         api.go('/photo/' + it.data.p.slug);
       });
     });
     el.addEventListener('click', () => setHov(null));
-    setupLook();
     el.querySelectorAll('.sg-bgs button').forEach(b => b.addEventListener('click', e => {
       e.stopPropagation(); const bg = BGS.find(x => x.k === b.dataset.bg);
       el.dataset.bg = bg.k; room(bg); Dust.colour();
@@ -246,8 +242,8 @@ window.HomeLanding = (() => {
   addEventListener('pointermove', e => { mx = e.clientX / innerWidth - 0.5; my = e.clientY / innerHeight - 0.5; }, { passive: true });
   addEventListener('resize', () => {
     if (!el || !el.isConnected) return;
-    const m = isLook();   // turning the phone (or reshaping the window) swaps room <-> look-around on the spot
-    if (m !== look) { look = m; el.classList.toggle('look', m); setHov(null); gazeIt = null; items.forEach(it => { it.o = -1; }); world.style.transform = ''; }
+    const m = isPan();   // turning the phone swaps room <-> drifting wall on the spot
+    if (m !== pan) { pan = m; el.classList.toggle('pan', m); setHov(null); items.forEach(it => { it.o = -1; }); world.style.transform = ''; }
     layout(); Dust.size();
   });
 
@@ -262,7 +258,7 @@ window.HomeLanding = (() => {
     v += (target - v) * Math.min(1, dt * (hov ? 4 : 1.2));
     travel += v * dt;
     cx += (mx - cx) * Math.min(1, dt * 2.4); cy += (my - cy) * Math.min(1, dt * 2.4);
-    if (look) { tickLook(t, dt, vw, vh, r); return; }
+    if (pan) { tickPan(t, dt, vw, vh, r); return; }
     const T = travel + scrollP * DEPTH * 0.55;
     rest(vh);
     // the dust keeps drifting forward as you read on below the gallery
@@ -280,117 +276,77 @@ window.HomeLanding = (() => {
       let o = Math.max(0, Math.min(far, near));   // only the nearer half of the room is lit
       if (it === hov) { o = Math.max(o, 0.98); }
       o = Math.round(o * keep * 100) / 100;
-      it.el.style.transform = `translate3d(${(it.x - it.w / 2).toFixed(1)}px,${(it.y - it.h / 2).toFixed(1)}px,${z.toFixed(1)}px) rotateY(${it.ry.toFixed(1)}deg)`;
+      // the far ends of the two walls lean in towards the vanishing point (owner, Dec 14: up to 12 % closer), but each
+      // wall keeps at least 4.5 % of the screen width clear of the middle, so the corridor stays open
+      const fz = Math.min(1, Math.max(0, -z / (DEPTH * 0.4))), kz = lens / (lens - z), gap = vw * 0.045 / kz;
+      let x = it.x * (1 - 0.12 * fz);
+      if (Math.abs(x) - it.w / 2 < gap) x = Math.sign(it.x) * Math.min(Math.abs(it.x), it.w / 2 + gap);
+      it.el.style.transform = `translate3d(${(x - it.w / 2).toFixed(1)}px,${(it.y - it.h / 2).toFixed(1)}px,${z.toFixed(1)}px) rotateY(${it.ry.toFixed(1)}deg)`;
       if (o !== it.o) { it.o = o; it.el.style.opacity = o; it.el.style.pointerEvents = o > 0.35 ? '' : 'none'; it.el.style.visibility = o ? '' : 'hidden'; }
     }
     if (hov && info.classList.contains('show')) placeInfo(vw, vh);
   }
 
-  // ---------- the room around you (Dec 13 2026): 时空画廊 on tall screens ----------
-  // Screens taller than wide (isLook): the photographs hang all around you on a curved wall (±80° to either side, five
-  // heights) and still drift towards you. The phone is a window into the room: turning or tilting it turns your view
-  // (gyroscope, deviceorientation — iPhones ask once, through the "Tilt to look" button), dragging sideways does the
-  // same, and when nothing moves it the view sways slowly by itself. The ring in the middle of the screen is your gaze:
-  // hold a photograph in it for a moment and it lights up with its album underneath; a tap enters.
-  // A deck version (one photograph at a time) was tried first and rejected: .backups/deck-demo/.
-  let look = false, tapAt = -1e9, aim = null, gyroBtn = null, yaw = 0, pitch = 0, dragYaw = 0, lastIn = -1e9, gazeIt = null, gazeT = 0;
-  const G = { on: false, a0: null, b0: 0, yaw: 0, pitch: 0 };
-  // phones and tablets held upright only (a touch screen, taller than wide); every mouse screen keeps the room (owner)
+  // ---------- the drifting wall (Dec 14 2026): 时空画廊 on upright phones ----------
+  // Touch screens held upright: the photographs hang in columns — the photos of a column share one vertical axis — on
+  // two walls at different depths, and the whole room drifts slowly from left to right; scrolling the page moves it on
+  // at the pace of the finger. The far wall slides slower than the near one (parallax). A tap shows the album card,
+  // a second tap enters. Mouse screens (any shape) and landscape keep the room.
+  // Tried first and dropped by the owner: a gyroscope "look around" room (.backups/gyro-room/) and a one-photo deck
+  // (.backups/deck-demo/).
+  let pan = false, panAuto = 0, panV = 0, panLen = [1, 1];
   const touch = () => matchMedia('(pointer: coarse)').matches || navigator.maxTouchPoints > 0;
-  const isLook = () => innerWidth / innerHeight < 0.75 && touch();
-  const EYE = 1100;   // the CSS perspective: where the eye stands
-  const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
-  function layoutLook() {
-    const vw = innerWidth, vh = innerHeight, rnd = seeded(77), N = items.length, list = pick();
-    lens = EYE; const stage = el && el.querySelector('.sg-stage'); if (stage) stage.style.perspective = EYE + 'px';
+  const isPan = () => innerWidth / innerHeight < 0.75 && touch();
+  const LAYERS = [0, -760];   // near wall, far wall
+  function layoutPan() {
+    const vw = innerWidth, vh = innerHeight, rnd = seeded(23), list = pick();
+    lens = 1100; const stage = el && el.querySelector('.sg-stage'); if (stage) stage.style.perspective = lens + 'px';
+    // two photographs per column
+    const cols = []; let cur = null;
     items.forEach((it, i) => {
       it.data = list[i] || it.data;
-      const ph = it.data.ph, ar = ph.w && ph.h ? ph.w / ph.h : 1.5, side = i % 2 ? 1 : -1;
-      const w = (ar >= 1 ? vw * 0.5 : vw * 0.36) * (0.85 + rnd() * 0.3), h = w / ar;
-      it.w = w; it.h = h; it.side = side;
-      it.th = (((i * 0.618034) % 1) * 2 - 1) * 62;   // angle around you, spread evenly (golden ratio)
-      it.y = ([0, 2, 4, 1, 3][i % 5] - 2) * 0.17 * vh + (rnd() - 0.5) * 0.05 * vh;
-      it.z0 = (i / N) * DEPTH + rnd() * (DEPTH / N) * 0.5;
-      it.el.style.width = w.toFixed(0) + 'px'; it.el.style.height = h.toFixed(0) + 'px';
-      it.el.insertAdjacentHTML('beforeend', it.fe ? '' : feHTML(it.data, side)); it.fe = true;
+      if (!cur || cur.length >= 2) { cur = []; cols.push(cur); }
+      cur.push(it);
     });
-  }
-  // the gyroscope: turning the phone (compass) and tilting it left/right turn the view; tilting it back looks up
-  const wrap = a => ((a + 540) % 360) - 180;
-  function onTilt(e) {
-    if (e.beta == null) return;
-    G.on = true; lastIn = performance.now();
-    if (gyroBtn && !gyroBtn.hidden) gyroBtn.hidden = true;
-    if (G.a0 == null) { G.a0 = e.alpha || 0; G.b0 = e.beta; }
-    G.yaw = -wrap((e.alpha || 0) - G.a0) + (e.gamma || 0) * 1.1;
-    G.pitch = (e.beta - G.b0) * 0.7;
-    G.b0 += (e.beta - G.b0) * 0.004;   // slowly forgets how the phone is held, so the view drifts back level
-  }
-  let tiltBound = false;
-  function bindTilt() { if (tiltBound) return; tiltBound = true; addEventListener('deviceorientation', onTilt); }
-  function setupLook() {
-    aim = el.querySelector('.sg-aim'); gyroBtn = el.querySelector('.sg-gyro');
-    const DOE = window.DeviceOrientationEvent;
-    if (DOE && typeof DOE.requestPermission === 'function') {   // iPhone: needs a tap to ask
-      gyroBtn.hidden = !!G.on;
-      gyroBtn.addEventListener('click', e => {
-        e.stopPropagation();
-        DOE.requestPermission().then(s => { if (s === 'granted') { bindTilt(); gyroBtn.hidden = true; } }).catch(() => { gyroBtn.hidden = true; });
+    const S = vw * 0.92, count = [0, 0];   // near columns this far apart; the far wall's columns show in the gaps
+    cols.forEach((c, ci) => {
+      const layer = ci % 2, k = lens / (lens - LAYERS[layer]), scale = layer ? 1.05 : 1, n = count[layer]++;
+      const xc = (n * S + (layer ? S * 0.5 : 0)) / k, z = LAYERS[layer] + (rnd() - 0.5) * 80, g = 50 * scale;
+      c.forEach(it => {
+        const ph = it.data.ph, ar = ph.w && ph.h ? ph.w / ph.h : 1.5;
+        it.w = (ar >= 1 ? vw * 0.58 : vw * 0.4) * scale * (0.92 + rnd() * 0.16); it.h = it.w / ar;
       });
-    } else if (DOE) bindTilt();
-    // drag sideways to look around (vertical moves still scroll the page)
-    const st = el.querySelector('.sg-stick'); let px = null, moved = 0;
-    st.addEventListener('pointerdown', e => { if (look) { px = e.clientX; moved = 0; } });
-    addEventListener('pointermove', e => {
-      if (px == null || !look) return;
-      const dx = e.clientX - px; px = e.clientX; moved += Math.abs(dx);
-      dragYaw = clamp(dragYaw - dx / innerWidth * 80, -75, 75); lastIn = performance.now();
-    }, { passive: true });
-    const up = () => { px = null; };
-    addEventListener('pointerup', up); addEventListener('pointercancel', up);
-    st.addEventListener('click', e => { if (moved > 12) { e.stopPropagation(); e.preventDefault(); } moved = 0; }, true);   // a drag is not a tap
+      const H = c.reduce((s, it) => s + it.h, 0) + g * (c.length - 1);
+      let y = (-0.03 * vh + (rnd() - 0.5) * 0.06 * vh) / k - H / 2;
+      c.forEach((it, j) => {
+        it.layer = layer; it.z = z; it.side = j % 2 ? 1 : -1;
+        it.x0 = xc + (rnd() - 0.5) * 12;   // all but on the column's axis
+        it.y = y + it.h / 2; y += it.h + g;
+        it.el.style.width = it.w.toFixed(0) + 'px'; it.el.style.height = it.h.toFixed(0) + 'px';
+        it.el.insertAdjacentHTML('beforeend', it.fe ? '' : feHTML(it.data, it.side)); it.fe = true;
+      });
+    });
+    panLen = [Math.max(1, count[0]) * S, Math.max(1, count[1]) * S / (lens / (lens - LAYERS[1]))];
   }
-  function tickLook(t, dt, vw, vh, r) {
-    const T = travel + scrollP * DEPTH * 0.35;
+  function tickPan(t, dt, vw, vh, r) {
     rest(vh);
-    Dust.draw(T + Math.max(0, vh - r.bottom) * 1.1, dt, t);
+    Dust.draw(travel + Math.max(0, vh - r.bottom) * 1.1, dt, t);
     if (!visible) return;
     if (el._keep !== 1) { el._keep = 1; chrome.forEach(c => { c.style.opacity = 1; }); }
-    // where you look: gyroscope + drag + the mouse (tall desktop windows); idle → a slow sway
-    const idle = performance.now() - lastIn > 4000 && !G.on;
-    const sway = idle && !api.reduceMotion ? Math.sin(t / 1000 * 0.11) * 24 : 0;
-    const yT = clamp(G.yaw + dragYaw + sway + cx * 40, -75, 75), pT = clamp(G.pitch - cy * 14, -24, 24);
-    const k0 = Math.min(1, dt * 4); yaw += (yT - yaw) * k0; pitch += (pT - pitch) * k0;
-    world.style.transform = `translateZ(${EYE}px) rotateX(${pitch.toFixed(2)}deg) rotateY(${yaw.toFixed(2)}deg)`;
-    const sp = Math.sin(pitch * Math.PI / 180), cp = Math.cos(pitch * Math.PI / 180);
-    let best = null, bd = 1e9;
+    world.style.transform = 'translateZ(0)';
+    // the drift: slow, slower still while a photograph is chosen; the fly-in from the loading screen starts it fast
+    const base = api.reduceMotion ? 0 : vw * 0.035 * (hov ? 0.15 : 1);
+    panV += (base - panV) * Math.min(1, dt * 1.4);
+    panAuto += panV * dt;
+    const off = panAuto + Math.max(0, Math.min(r.height - vh, -r.top));   // + the scroll, px for px
     for (const it of items) {
-      const z = ((it.z0 + T) % DEPTH + DEPTH) % DEPTH - DEPTH + NEAR;   // the drift, as in the room
-      const dist = 380 - z * 0.42;                                     // ≈ 330 (passing you) … 4500 (far)
-      const th = it.th * Math.PI / 180, rel = (it.th - yaw) * Math.PI / 180;
-      const y = it.y * (0.55 + 0.45 * Math.min(2.4, dist / EYE));
-      const far = clamp((4500 - dist) / 1100, 0, 1), near = clamp((dist - 420) / 380, 0, 1), side = clamp((Math.cos(rel) - 0.3) / 0.3, 0, 1);
-      let o = Math.min(far, near) * side;
-      if (it === hov) o = Math.max(o, side > 0 ? 0.98 : 0);
-      o = Math.round(o * 100) / 100;
-      if (o > 0) it.el.style.transform = `translate3d(${(dist * Math.sin(th) - it.w / 2).toFixed(1)}px,${(y - it.h / 2).toFixed(1)}px,${(-dist * Math.cos(th)).toFixed(1)}px) rotateY(${(-it.th).toFixed(1)}deg)`;
-      if (o !== it.o) { it.o = o; it.el.style.opacity = o; it.el.style.pointerEvents = o > 0.35 ? '' : 'none'; it.el.style.visibility = o ? '' : 'hidden'; }
-      if (o < 0.6) continue;
-      // gaze: where its centre lands on the screen
-      const xr = dist * Math.sin(rel), zr = -dist * Math.cos(rel);
-      const y2 = y * cp - zr * sp, z2 = y * sp + zr * cp, k = EYE / -z2;
-      if (!(k > 0)) continue;
-      const X = xr * k, Y = y2 * k, inside = it.w * k > vw * 0.26 && Math.abs(X) < it.w * k / 2 && Math.abs(Y) < it.h * k / 2;   // near enough to read
-      const dd = Math.hypot(X, Y); if (inside && dd < bd) { bd = dd; best = it; }
+      const L = panLen[it.layer], k = lens / (lens - it.z);
+      const x = ((it.x0 + off) % L + L) % L - L / 2, sx = x * k;
+      const ry = Math.max(-12, Math.min(12, -sx / vw * 16));   // a column turns a little towards you as it passes
+      it.el.style.transform = `translate3d(${(x - it.w / 2).toFixed(1)}px,${(it.y - it.h / 2).toFixed(1)}px,${it.z.toFixed(1)}px) rotateY(${ry.toFixed(1)}deg)`;
+      const o = it === hov ? 1 : it.layer ? 0.55 : 1;
+      if (o !== it.o) { it.o = o; it.el.style.opacity = o; it.el.style.pointerEvents = ''; it.el.style.visibility = ''; }
     }
-    // hold a photograph in the ring for a moment → it lights up with its album
-    if (best !== gazeIt) { gazeIt = best; gazeT = 0; }
-    else gazeT += dt;
-    const g = gazeIt ? Math.min(1, gazeT / 0.9) : 0;
-    aim.style.setProperty('--g', g.toFixed(3));
-    aim.classList.toggle('on', !!gazeIt);
-    if (gazeIt && g >= 1 && hov !== gazeIt) setHov(gazeIt);
-    else if (!gazeIt && hov && gazeT > 1.2 && performance.now() - tapAt > 4000) setHov(null);
     if (hov && info.classList.contains('show')) placeInfo(vw, vh);
   }
 
@@ -595,7 +551,7 @@ window.HomeLanding = (() => {
   function paint(t) { t.forEach((c, i) => aura.style.setProperty('--c' + i, c)); }
 
   // called by the loading screen as the viewer flies in: start at speed, then the usual easing slows it to a drift
-  function warp() { if (el && el.isConnected && !api.reduceMotion) { v = 5600; lastT = 0; } }
+  function warp() { if (el && el.isConnected && !api.reduceMotion) { v = 5600; lastT = 0; panV = innerWidth * 2.2; } }
 
   return { html, after, setup, warp };
 })();
