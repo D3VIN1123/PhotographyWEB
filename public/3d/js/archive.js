@@ -91,6 +91,53 @@
     buildTicks();
     if (hasGL) S.select(st.col, st.file);
     showOnDrive(f);
+    renderDeck(f);
+  }
+
+  /* ---------- preview deck (Dec 13 2026): three more pieces of the album beside the drive, so a file can be judged
+     before it is opened. Tiles are filled only once flipping settles; a tile opens the album at that piece. ---------- */
+  var deckTimer = null, focusMedia = null;
+  function deckList(f) {
+    var cv = coverOf(f);
+    return (f.media || []).filter(function (m) {
+      return m !== cv && (m.type === 'image' || m.type === 'video' || (m.type === 'youtube' && m.thumb));
+    });
+  }
+  function renderDeck(f) {
+    var d = $('deck'); if (!d) return;
+    var list = deckList(f), show = list.slice(0, 3), n = (f.media || []).filter(function (m) { return m.type !== 'text'; }).length;
+    $('deckN').textContent = n ? pad(n) + (n === 1 ? ' ITEM' : ' ITEMS') : 'EMPTY';
+    var html = '';
+    for (var i = 0; i < 3; i++) {
+      var m = show[i], k = pad(i + 1);
+      if (!m) { html += '<span class="dk off"><span class="dk-m"></span><span class="dk-l"><b>' + k + '</b>NO SIGNAL</span></span>'; continue; }
+      var kind = m.type === 'image' ? 'IMG' : m.type === 'video' ? 'VID ▸' : 'YT ▸';
+      var more = i === 2 && list.length > 3 ? '<em>+' + (list.length - 3) + '</em>' : '';
+      html += '<button type="button" class="dk" data-i="' + i + '" aria-label="Open the album at piece ' + k + '"><span class="dk-m"></span>' + more +
+        '<span class="dk-l"><b>' + k + '</b>' + kind + '</span></button>';
+    }
+    d.innerHTML = html;
+    d.classList.remove('in');
+    clearTimeout(deckTimer);
+    deckTimer = setTimeout(function () {          // let fast flipping pass before loading anything
+      if (cur() !== f) return;
+      [].forEach.call(d.querySelectorAll('button.dk'), function (b) {
+        var m = show[+b.dataset.i], box = b.firstChild, el;
+        if (m.type === 'video') {
+          el = document.createElement('video');
+          el.muted = true; el.loop = true; el.playsInline = true; el.preload = 'metadata'; el.src = m.src;
+          if (m.thumb) el.poster = m.thumb;
+          b.onmouseenter = function () { el.play().catch(function () {}); };
+          b.onmouseleave = function () { el.pause(); };
+        } else {
+          el = new Image(); el.decoding = 'async'; el.alt = '';
+          el.src = m.type === 'youtube' ? m.thumb : (m.thumb || imgSrc(m));
+        }
+        box.appendChild(el);
+        b.onclick = function () { focusMedia = m.id; enterAlbum(); };
+      });
+      d.classList.add('in');
+    }, 220);
   }
   function buildTicks() {
     var t = $('ticks'), n = cols[st.col].files.length;
@@ -228,6 +275,9 @@
     return box;
   }
   function mediaHTML(m, n) {
+    return mediaHTML0(m, n).replace(/^<(figure|div) class="/, '<$1 data-mid="' + esc(m.id || '') + '" class="');
+  }
+  function mediaHTML0(m, n) {
     var cap = m.caption ? '<figcaption><span>' + pad(n) + '</span>' + esc(m.caption).replace(/\n/g, '<br>') + '</figcaption>'
                         : '<figcaption><span>' + pad(n) + '</span></figcaption>';
     var cls = 'm ' + (m.layout === 'full' ? 'full' : m.layout === 'pair' ? 'pair' : (m.layout === 'fit' ? 'fit' : 'auto'));
@@ -443,8 +493,9 @@
         p.L = p.lc + p.yc + 40;
         p.vt = -p.d;
       });
-      var t0 = performance.now(), ready = false, rel = 0, topAt = 0, HEAD = reduce ? 250 : 1250, TAIL = (reduce ? 250 : 1050) / BOOST;
-      var prev = t0, fx = !reduce, prog = 0, hud = 0;
+      var t0 = performance.now(), ready = false, rel = 0, topAt = 0, HEAD = reduce ? 250 : 2000, TAIL = (reduce ? 250 : 1500) / BOOST;   // Dec 13: slower, calmer (was 1250 / 1050)
+      var prev = t0, fx = !reduce, prog = 0, hud = 0, lastClip = '';
+      var mono = getComputedStyle(document.body).getPropertyValue('--mono');   // read once: a style read every frame cost a recalc
       o.ready.then(function () { ready = true; });
       function at(p, s) {       // point at arc length s along a trail's path
         if (s >= p.lc) return [p.cx, p.yc - (s - p.lc)];
@@ -518,7 +569,6 @@
           var cxm = W / 2, cym = Math.max(84, H * 0.13), bw = Math.min(300, W * 0.62);
           x.globalAlpha = hud;
           x.fillStyle = 'rgba(' + ink + ',.86)'; x.textAlign = 'center'; x.textBaseline = 'alphabetic';
-          var mono = getComputedStyle(document.body).getPropertyValue('--mono');
           x.font = '600 10px ' + mono; if ('letterSpacing' in x) x.letterSpacing = '3px';
           x.fillText('READING ' + (o.label || ''), cxm, cym - 46);
           x.font = '700 ' + (W < 760 ? 46 : 64) + 'px ' + mono; if ('letterSpacing' in x) x.letterSpacing = '0px';
@@ -531,15 +581,15 @@
           if ('letterSpacing' in x) x.letterSpacing = '0px';
           x.globalAlpha = 1;
         }
-        if (allTop && !topAt) topAt = now;
+        if (allTop && !topAt) { topAt = now; if (o.onWall) o.onWall(); }   // the wall is solid: build the album behind it
         if (topAt && fx) {                                        // one scan line down the finished wall
-          var sp = (now - topAt) / 520;
+          var sp = (now - topAt) / 900;
           if (sp < 1) { var sy2 = eio(sp) * H; x.fillStyle = 'rgba(255,255,255,' + (0.55 * (1 - sp)) + ')'; x.fillRect(0, sy2 - 1, W, 2); }
         }
-        if (topAt && ready && !rel && prog >= 1 && now - topAt > (reduce ? 0 : 520 / BOOST)) rel = now;   // hold the solid wall a moment
+        if (topAt && ready && !rel && prog >= 1 && now - topAt > (reduce ? 0 : 950)) { rel = now; if (o.onRelease) o.onRelease(); }   // hold the solid wall a moment
         if (fx && FX.glow) glowPass();
         if (fx && FX.glitch) glitchPass(now, hot, c);
-        o.onReveal(clip, colW, H);
+        if (rel) o.onReveal(clip, colW, H);                    // the album only needs its clip once the tails climb
         var done = rel && clip.every(function (y) { return y <= -30; });
         if (done) { cv.classList.remove('on'); x.clearRect(0, 0, W, H); o.onDone(); return; }
         raf = requestAnimationFrame(draw);
@@ -564,34 +614,117 @@
   // Dec 13 2026 (UX pass): OPEN FILE goes straight from the hall to the album — the drive lifts, plugs in, the data
   // trails fill the screen. The old middle stop (detail sheet + 360° view) repeated what the hall and album already show.
   // Any click / key / wheel during the hand-off skips to the album (skipPlay).
-  var playing = null;
+  /* ---------- mount sequence overlay (Dec 13 2026): a boot log bottom-left and a sector map bottom-right, typed out
+     while the drive lifts, turns and seats; the data trails then rise over both ---------- */
+  var Boot = (function () {
+    var el = $('boot'), log = $('bootLog'), map = $('bootMap'), clk = $('bootClk'), timers = [], tick = 0, t0 = 0, fill = 0, goal = 0;
+    var CELLS = 24 * 6;
+    function hex(str, n) { var h = 2166136261; for (var i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 16777619); } return ('00000000' + (h >>> 0).toString(16).toUpperCase()).slice(-n); }
+    function later(ms, fn) { timers.push(setTimeout(fn, reduce ? 0 : ms)); }
+    function line(tag, text, ok, okDelay) {
+      var li = document.createElement('li');
+      li.innerHTML = '<span class="k">' + tag + '</span><span class="v"></span><span class="ok"></span>';
+      log.appendChild(li);
+      while (log.children.length > 7) log.removeChild(log.firstChild);
+      var v = li.children[1], i = 0;
+      var typer = setInterval(function () { i += 2; v.textContent = text.slice(0, i); if (i >= text.length) clearInterval(typer); }, reduce ? 1 : 14);
+      timers.push(typer);
+      if (ok) later(okDelay || 380, function () { li.children[2].textContent = ok; li.classList.add('done'); });
+    }
+    function build() {
+      if (map.children.length) return;
+      var h = '';
+      for (var i = 0; i < CELLS; i++) h += '<i></i>';
+      map.innerHTML = h;
+    }
+    function loop() {
+      var c = map.children, want = Math.round(goal * CELLS);
+      for (var n = 0; n < 4 && fill < want; n++) {           // light a few free sectors per tick
+        var k = Math.floor(Math.random() * CELLS);
+        if (!c[k].className) { c[k].className = 'on'; fill++; }
+      }
+      var hot = c[Math.floor(Math.random() * CELLS)]; if (hot.className === 'on') { hot.className = 'on hot'; setTimeout(function () { if (hot.className === 'on hot') hot.className = 'on'; }, 180); }
+      clk.textContent = 'T+' + ((performance.now() - t0) / 1000).toFixed(2).padStart(5, '0') + 's';
+    }
+    function start(f) {
+      stop();
+      build();
+      [].forEach.call(map.children, function (i) { i.className = ''; });
+      fill = 0; goal = 0; t0 = performance.now(); log.innerHTML = '';
+      el.style.setProperty('--nb', glowOf(f));
+      $('bootId').textContent = f.code;
+      el.classList.add('on');
+      tick = setInterval(loop, 50);
+      var c = cols[f.col], crc = hex(f.slug || f.code, 8);
+      line('ACQUIRE', f.code + ' · RACK ' + pad(f.col + 1) + '/' + pad(cols[f.col].files.indexOf(f) + 1) + ' · ' + (c.en || '').toUpperCase(), 'OK', 300);
+      later(150, function () { goal = 0.08; });
+      later(750, function () { line('EXTRACT', '3.5" DRIVE · 101.6 × 147 × 26.1 MM', 'LIFTED', 500); goal = 0.16; });
+      later(1450, function () { line('VERIFY', 'CRC32 ' + crc.slice(0, 4) + '·' + crc.slice(4) + ' · QR → DEWENTAO.COM', 'PASS', 650); goal = 0.3; });
+      later(2250, function () { line('ALIGN', 'DOCK DD-01 · YAW −19.5° · PITCH 11.5°', 'LOCK', 700); goal = 0.42; });
+      later(3200, function () { line('SEAT', 'SATA III 6.0 GB/S · 7 PIN + 15 PIN', 'LINK', 800); goal = 0.55; });
+    }
+    function mounted(f) {
+      var n = (f.media || []).filter(function (m) { return m.type !== 'text'; }).length;
+      line('MOUNT', '/ARCHIVE/' + String(f.slug || f.code).toUpperCase(), 'OK', 260);
+      goal = 0.8;
+      later(420, function () { line('STREAM', pad(n) + ' MEDIA · 4096 BLOCKS → DISPLAY', '▮▮▮', 300); goal = 1; });
+    }
+    function stop() {
+      timers.forEach(function (t) { clearTimeout(t); clearInterval(t); }); timers = [];
+      clearInterval(tick); el.classList.remove('on');
+    }
+    return { start: start, mounted: mounted, stop: stop };
+  })();
+
+  // Dec 13 2026 (UX pass): OPEN FILE goes straight from the hall to the album — the drive lifts, turns once, plugs in, the
+  // data trails fill the screen. The old middle stop (detail sheet + 360° view) repeated what the hall and album show.
+  // Any click / key / wheel during the hand-off skips to the album (skipPlay). The album page is built only once the
+  // trails' wall is solid (no DOM work or picture decoding while things move), the 3D scene pauses as the wall lifts.
+  var playing = null, built = null;
+  function showAlbumLayer(f) {
+    var al = $('album');
+    if (built !== f) { buildAlbum(f); built = f; }
+    al.classList.add('on'); al.setAttribute('aria-hidden', 'false');
+  }
   function enterAlbum() {
     if (st.mode !== 'detail' && st.mode !== 'field') return;
     var f = cur(), al = $('album');
     if (st.mode === 'field') renderDetail();
     setMode('plug');
-    playing = f;
-    buildAlbum(f);
+    playing = f; built = null;
     al.style.clipPath = 'polygon(0 0,0 0,0 0)';
-    al.classList.add('on'); al.setAttribute('aria-hidden', 'false');
     var ready = preload(f);
     history.pushState({ album: f.slug }, '', '/3d/' + encodeURIComponent(f.slug));
+    document.title = f.title + ' — ' + (site.title || 'Dewen Tao') + ' 3D';
     var go = function () {
+      if (playing !== f) return;
       if (hasGL) S.setLog(logLines(f, 'MOUNTED · STREAMING'));
       Trails.run({
         color: glowOf(f), rect: function () { return hasGL && S.socketRect(); }, ready: ready, label: f.code,
+        onWall: function () { Boot.stop(); showAlbumLayer(f); },
+        onRelease: function () { if (hasGL) S.pause(true); },
         onReveal: function (ys, w, h) { al.style.clipPath = clipPoly(ys, w, h); },
-        onDone: function () { playing = null; al.style.clipPath = ''; setMode('album'); if (hasGL) S.pause(true); }
+        onDone: function () { playing = null; al.style.clipPath = ''; setMode('album'); if (hasGL) S.pause(true); jumpToFocus(); }
       });
     };
-    if (hasGL) { S.setLog(logLines(f, 'MOUNTING')); S.plug(go); } else go();
+    Boot.start(f);
+    var seated = function () { if (playing !== f) return; Boot.mounted(f); setTimeout(go, reduce ? 0 : 1100); };   // let the mount lines land
+    if (hasGL) { S.setLog(logLines(f, 'MOUNTING')); S.plug(seated); } else setTimeout(seated, reduce ? 0 : 1200);
+  }
+  function jumpToFocus() {
+    if (!focusMedia) return;
+    var al = $('album'), el = al.querySelector('[data-mid="' + String(focusMedia).replace(/"/g, '') + '"]');
+    focusMedia = null;
+    if (el) al.scrollTo({ top: el.getBoundingClientRect().top + al.scrollTop - 90, behavior: reduce ? 'auto' : 'smooth' });
   }
   function skipPlay() {
     if (!playing || st.mode !== 'plug') return;
+    var f = playing;
     playing = null;
-    Trails.stop();
-    if (hasGL) { S.skipPlug(); S.setLog(logLines(cur(), 'MOUNTED')); }
-    var al = $('album'); al.style.clipPath = ''; setMode('album'); if (hasGL) S.pause(true);
+    Trails.stop(); Boot.stop();
+    if (hasGL) { S.skipPlug(); S.setLog(logLines(f, 'MOUNTED')); }
+    showAlbumLayer(f);
+    var al = $('album'); al.style.clipPath = ''; setMode('album'); if (hasGL) S.pause(true); jumpToFocus();
   }
   function showAlbumNow(f) {           // opened by address: no transition
     var al = $('album');
@@ -624,19 +757,12 @@
     al.classList.add('leaving');
     if (vidObs) vidObs.disconnect();
     [].forEach.call(al.querySelectorAll('video'), function (v) { v.pause(); });
-    if (hasGL) S.pause(false);
+    built = null;
+    // Dec 13 2026: quitting an album lands straight in the hall — the drive is back in its slot, no eject sequence
+    if (hasGL) { S.home(); S.pause(false); }
+    setMode('field'); renderField(0);
     setTimeout(function () {
       al.classList.remove('on', 'leaving'); al.setAttribute('aria-hidden', 'true'); al.innerHTML = '';
-      renderDetail();
-      if (hasGL && S.state() === 'plugged') {     // eject straight back into the rack
-        setMode('plug');
-        S.setLog(logLines(f, 'EJECT'));
-        S.unplug(function () { setMode('field'); renderField(0); S.setLog(logLines(f)); }, true);
-        setTimeout(function () { if (st.mode === 'plug') { setMode('field'); renderField(0); } }, 2600);
-      } else {
-        if (hasGL) S.close();
-        setMode('field'); renderField(0);
-      }
     }, 500);
   }
 

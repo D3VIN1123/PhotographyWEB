@@ -372,7 +372,7 @@ void main(){
   var sel = { col: 0, file: 0 }, selSlab = -1;
   var cam = { pos: [0, 5, 8], tgt: [0, 0, 0] };
   var frames = { field: { x: -0.42, y: 0.18 }, detail: { x: -0.44, y: -0.02, h: 0.7 }, plug: { y: -0.45, h: 0.42 } };
-  var card = { t: 0, mode: 'field', yaw: 0, pitch: 0, yawTo: 0, pitchTo: 0, spin: 0, cb: null, back: 0, p: 0 };
+  var card = { t: 0, mode: 'field', yaw: 0, pitch: 0, yawTo: 0, pitchTo: 0, spin: 0, cb: null, back: 0, p: 0, c: 0 };
   var tex = {}, cover = { el: null, ar: 16 / 9, video: false }, screenOn = 0, dockOn = 0;
   var glow = { pos: [0, 0, 0], c: [0.4, 0.5, 1], to: [0.4, 0.5, 1], k: 0 };
   var logState = { lines: ['', ''], t0: 0, last: -1 };
@@ -612,10 +612,16 @@ void main(){
       }
     }
     if (card.mode === 'plugging') {
-      if (card.t < 1) card.t = Math.min(1, card.t + dt / 0.7 * spd);   // straight from the rack: lift out on the way to the dock
-      card.p += dt / 1.25 * spd;
-      card.yaw = damp(card.yaw, 0, 10, dt); card.pitch = damp(card.pitch, 0, 10, dt); card.yawTo = 0; card.pitchTo = 0;
-      if (card.p >= 1) { card.p = 1; card.mode = 'plugged'; fire(); }
+      // Dec 13 2026 — the ceremony, on one clock (card.c, seconds): lift out of the rack (0–1.3) · one slow full turn that
+      // shows the back and its QR sticker (0.55–2.25) · glide over the dock, hold, drop in (1.95–4.15) · seated
+      card.c += dt * spd;
+      if (card.t < 1) card.t = Math.max(card.t, Math.min(1, card.c / 1.3));
+      var tu = clamp((card.c - 0.55) / 1.7, 0, 1);
+      card.yaw = card.fromDetail ? damp(card.yaw, 0, 10, dt) : Math.PI * 2 * tu * tu * tu * (tu * (tu * 6 - 15) + 10);
+      if (tu >= 1) card.yaw = 0;
+      card.pitch = damp(card.pitch, 0, 10, dt); card.yawTo = 0; card.pitchTo = 0;
+      card.p = clamp((card.c - (card.fromDetail ? 0 : 1.95)) / 2.2, 0, 1);
+      if (card.p >= 1) { card.p = 1; card.mode = 'plugged'; card.seat = time; fire(); }
     }
     if (card.mode === 'unplugging') {
       card.p -= dt / 0.9 * spd;
@@ -643,7 +649,7 @@ void main(){
     var up = qRot(seat.q, [0, 1, 0]);
     if (pl > 0) {
       var hover = { p: add(seat.p, scl(up, INS + 0.08)), q: seat.q };
-      var a1 = ease(clamp(pl / 0.6, 0, 1)), a2 = easeOut(clamp((pl - 0.62) / 0.38, 0, 1));
+      var a1 = ease(clamp(pl / 0.52, 0, 1)), a2 = ease(clamp((pl - 0.66) / 0.34, 0, 1));   // glide · hold over the slot · drop
       cp = mix3(mix3(cp, hover.p, a1), seat.p, a2);
       cq = qSlerp(cq, hover.q, a1);
       sockY = 1 - easeOut(clamp((pl - 0.12) / 0.5, 0, 1));
@@ -902,7 +908,9 @@ void main(){
       if (card.mode === 'field') { if (cb) cb(); return; }
       card.mode = 'closing'; card.back = 0; card.cb = cb || null; card.yawTo = 0; card.pitchTo = 0; card.spin = 0; card.p = 0;
     },
-    plug: function (cb) { card.mode = 'plugging'; card.cb = cb || null; card.spin = 0; },
+    plug: function (cb) { card.fromDetail = card.mode === 'detail'; card.mode = 'plugging'; card.c = 0; card.cb = cb || null; card.spin = 0; },
+    // back to the hall at once (leaving an album): the drive is simply in its slot again, the camera settles back
+    home: function () { card.mode = 'field'; card.t = 0; card.p = 0; card.home = false; card.cb = null; card.yaw = 0; card.pitch = 0; card.yawTo = 0; card.pitchTo = 0; card.spin = 0; },
     unplug: function (cb, home) {   // home: eject and go straight back into the rack (cb fires once it is in)
       card.t = 1; if (card.p <= 0) card.p = 1;
       card.mode = 'unplugging'; card.cb = cb || null; card.home = !!home; card.yaw = 0; card.pitch = 0; card.yawTo = 0; card.pitchTo = 0;

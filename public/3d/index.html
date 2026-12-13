@@ -40,6 +40,8 @@
         <p class="fi-name"><b id="fileTitle"></b><span id="fileZh" class="zh"></span><span class="bar"></span></p>
         <p class="fi-meta" id="fileMeta"></p>
         <p class="fi-abs" id="fileAbs"></p>
+        <div class="deck-h"><span>PREVIEW <i>/</i> 预览</span><span id="deckN"></span></div>
+        <div class="deck" id="deck"></div>
         <button type="button" class="access" id="access"><span>OPEN FILE</span><small>打开档案</small><kbd>↵</kbd></button>
       </div>
     </div>
@@ -128,6 +130,18 @@
 <!-- album page (/3d/<slug>): revealed behind the data trails -->
 <main class="album" id="album" aria-hidden="true"></main>
 <canvas id="trails" aria-hidden="true"></canvas>
+
+<!-- mount sequence: typed while the drive lifts, turns and plugs in (archive.js → Boot) -->
+<div class="boot" id="boot" aria-hidden="true">
+  <div class="b-log">
+    <p class="b-h"><span>MOUNT SEQUENCE <i>/</i> <b id="bootId">X-000</b></span><span id="bootClk">T+00.00s</span></p>
+    <ol id="bootLog"></ol>
+  </div>
+  <div class="b-map">
+    <p class="b-h"><span>SECTOR MAP</span><span>24 × 6</span></p>
+    <div id="bootMap"></div>
+  </div>
+</div>
 
 <div class="toast" id="toast"></div>
 <p class="skiphint" aria-hidden="true">CLICK OR PRESS ANY KEY TO SKIP</p>

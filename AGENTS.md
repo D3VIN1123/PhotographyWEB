@@ -484,7 +484,18 @@ Second pass the same day, from the owner's own drawings (HDD front; HDD over a s
   the drive lifts out on its way to the dock (`plugging` also raises `card.t`), plugs in, the trails run. The old middle
   stop (detail sheet + 360° view) is no longer on the path (its code stays: `open()`, `.detail`). **Any click / key /
   wheel during the hand-off skips to the album** (`skipPlay`, `Trails.stop`, `S.skipPlug`; hint `.skiphint`). Leaving the
-  album ejects the drive straight back into the rack (`S.unplug(cb, home)`) and the address is `/3d` again.
+  album lands **straight in the hall** (`S.home()`: drive back in its slot at once, no eject; owner, Dec 13) at `/3d`.
+  **Ceremony (Dec 13, owner: slower, ceremonial, geeky):** one clock `card.c` in scene.js — lift (0–1.3 s), one slow
+  full turn showing the back + QR (0.55–2.25 s), glide over the dock, hold, drop in (1.95–4.15 s); then the mount lines
+  land (~1.1 s) and the trails run (HEAD 2000 ms, wall held 950 ms, TAIL 1500 ms) — about 10 s, all skippable.
+  `Boot` in archive.js (`#boot`): typed boot log bottom-left (ACQUIRE · EXTRACT · VERIFY · ALIGN · SEAT · MOUNT ·
+  STREAM) + a 24×6 sector map bottom-right in the file's nebula colour; the trails rise over both. Smoothness: the
+  album DOM is built only once the trails' wall is solid (`onWall`), the 3D scene pauses as the wall lifts
+  (`onRelease`), the album clip is written only while tails climb, no style reads per frame.
+  **Preview deck** (`renderDeck`, `#deck` in `.fileinfo` between abstract and OPEN FILE): three more media of the file
+  (not the cover; image / video (plays on hover) / YouTube poster), empty slots say NO SIGNAL, "+n" on the third if
+  there are more; filled after flipping settles (220 ms), revealed with a stepped scan; a tile opens the album and
+  scrolls to that piece (`focusMedia`, figures carry `data-mid`). Before: `.backups/before-ceremony/`.
   **Wheel in the hall:** one drive per mouse-wheel notch; a trackpad needs `WHEEL_STEP` (150 px) per drive and at most
   one drive per `WHEEL_GAP` (230 ms), so momentum can't run through the rack. Before: `.backups/before-ux-direct/`.
 - **Enter album** (button on the sheet, or Enter in detail; now straight from the hall, see Flow): the drive squares up, moves to the bottom centre and **plugs into
