@@ -87,6 +87,26 @@ body.home[data-room="paper"] { --sg-bg: #ebe8e1; --sg-ink: #1f1e1b; --sg-ink-2: 
   .sg-stage { transition: none; }
 }
 
+/* ---------- the room around you (Dec 13 2026): 时空画廊 on tall screens (width < ¾ of the height; .sg.look, tickLook) ----------
+   Photographs on a curved wall around you; gyroscope / drag turn the view; the ring in the middle is your gaze. */
+.sg.look { height: 200vh; }
+.sg.look .sg-col { display: none; }
+.sg.look .sg-stick { touch-action: pan-y; }
+.sg-aim, .sg-gyro { display: none; }
+.sg.look .sg-aim { display: block; position: absolute; z-index: 2; left: 50%; top: 50%; width: 30px; height: 30px; margin: -15px 0 0 -15px; pointer-events: none;
+  border-radius: 50%; box-shadow: 0 0 0 1px color-mix(in srgb, var(--sg-ink) 30%, transparent); opacity: .7; transition: opacity .6s ease, transform .6s cubic-bezier(.2, .7, .2, 1); }
+.sg.look .sg-aim i { position: absolute; inset: -1px; border-radius: 50%;   /* the gaze filling up round the ring */
+  background: conic-gradient(var(--sg-ink) calc(var(--g, 0) * 360deg), transparent 0);
+  -webkit-mask: radial-gradient(circle, transparent 13.5px, #000 14px); mask: radial-gradient(circle, transparent 13.5px, #000 14px); }
+.sg.look .sg-aim::after { content: ''; position: absolute; left: 50%; top: 50%; width: 3px; height: 3px; margin: -1.5px; border-radius: 50%; background: var(--sg-ink); opacity: .8; }
+.sg.look .sg-aim.on { transform: scale(1.25); opacity: 1; }
+.sg.look.hov .sg-aim { opacity: 0; }
+.sg.look .sg-gyro:not([hidden]) { display: inline-flex; align-items: center; gap: 8px; height: 30px; padding: 0 14px 0 10px; margin-right: auto; border-radius: 999px; cursor: pointer;
+  border: 1px solid color-mix(in srgb, var(--sg-ink) 35%, transparent); background: none; color: var(--sg-ink);
+  font-family: var(--mono); font-size: 9px; letter-spacing: .14em; text-transform: uppercase; white-space: nowrap; }
+.sg.look .sg-gyro i { width: 9px; height: 14px; border: 1px solid currentColor; border-radius: 2px; animation: sg-tilt 2.4s ease-in-out infinite; }
+@keyframes sg-tilt { 0%, 100% { transform: rotate(-18deg); } 50% { transform: rotate(18deg); } }
+
 /* ============================================================
    The rest of the home page, in the same room (after() / rest() in home-gallery.js)
    ============================================================ */

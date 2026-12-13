@@ -30,6 +30,17 @@ Keep entries short (a few lines). Durable rules go in AGENTS.md, not here.
   uses the same), photos no longer dissolve before the index (no empty screen), shorter fly-in (175vh), album card box
   hidden until a photo is tapped. Desktop unchanged. Backup `.backups/before-gallery-phone/`.
 - Open: owner to look on a real phone (both changes).
+- Owner: phone room still wastes the screen → asked for a separate portrait version. Built option 1 "the deck"
+  (DEMO, not committed): screens with width < ¾ height get `.sg.deck` — one photo large in front, the next ones
+  waiting behind (smaller, dimmer, stepping up and to alternate sides), hold 3.5 s → glide past; scroll pulls the
+  deck too; album + caption under the front photo (no tap card); one tap enters. Swaps live with rotation.
+  Rejected ideas: vertical shaft, zigzag column. Backup before it: `.backups/before-deck/`.
+- Owner: the deck "feels a bit weird" (one big image covering the screen) → asked for gyroscope ideas. Deck replaced
+  (kept in `.backups/deck-demo/`) by **the room around you** (DEMO, not committed): tall screens get `.sg.look` — 36
+  photos on a curved wall ±62° around you, still drifting closer; gyroscope (compass turn + left/right tilt = look
+  around, tilt back = look up; iPhone asks via a "Tilt · 转动" button), sideways drag, idle sway; a gaze ring in the
+  centre — hold a readable photo in it 0.9 s → it glows + album card; tap enters. Rotating swaps room ↔ look live.
+  Owner: publish it for phones only (touch + upright); landscape and every mouse screen keep the 时空画廊 room.
 
 ## 2026-12-12 · Mac — 3d: simpler hall, higher drive, new data-flow transition
 - Hall UI: one navigator panel + one white OPEN FILE button; all other controls the same hairline boxes; removed the

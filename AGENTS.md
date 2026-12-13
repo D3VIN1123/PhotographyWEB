@@ -240,7 +240,13 @@ server has no image library.
   Dec 10 2026: room photos are sized at the front to 25 % of the screen width (landscape, long side) / 20 % (portrait,
   short side) on desktop. Phones (Dec 13 2026, own branch in `layout()`): ≈40 % / 29 %, walls at the screen
   edges, five heights (order 0-2-4-1-3), deeper camera (`lens` 1900, CSS perspective set from JS, dust shares it), photos do
-  not dissolve before the index, `.sg` 175vh. Below the index each album is one large framed cover (no small floating photos any more);
+  not dissolve before the index, `.sg` 175vh.
+  **The room around you** (Dec 13 2026, phones/tablets held upright: `isLook()` = touch screen and width < ¾ height, `.sg.look`, `layoutLook` / `tickLook` /
+  `setupLook` / `onTilt`): 36 photos on a curved wall (±62°, five heights) around the eye (`EYE` = CSS perspective; the
+  world is rotated about the eye: `translateZ(EYE) rotateX(pitch) rotateY(yaw)`), drifting closer as in the room. Yaw/pitch
+  from the gyroscope (deviceorientation; iOS permission via `.sg-gyro`), sideways drag, mouse, idle sway. `.sg-aim` = gaze
+  ring: a readable photo held in it 0.9 s → `setHov` (glow + `.sg-info` card); tap enters. Rotating swaps room ↔ look live.
+  Mouse screens (any shape) keep the room (owner). A one-photo "deck" was tried first and rejected (`.backups/deck-demo/`). Wide screens keep the room. Below the index each album is one large framed cover (no small floating photos any more);
   `.rm-glare` = glass light from the screen's top-right corner that grows as the frame turns towards it (`--p × --dir`);
   `.rm-aura` = **星云 "Nebula"** (owner's name): fixed liquid-light blobs behind the albums in the centred album's own
   colour — its main colour plus the two neighbouring hues (±16–18°), fairly pure, never a complementary colour. Main
