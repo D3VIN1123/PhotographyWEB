@@ -109,7 +109,9 @@ row was written: photos added / removed / reordered, captions, title, cover…) 
   Album slugs must not be `css`, `js`, `data` or `uploads` (those are folders under /photo/). Sections beside
   `/photo`: `/3d` (started Dec 2026); `/art`, `/design` maybe later.
   Changing a slug changes an album's address: add the old one to `OLD_SLUGS`.
-- Desktop-first, with a phone layout in `public/photo/css/mobile.css` (loaded last; `max-width: 760px`): album tabs hidden
+- 时空集 pages have their own phone block at the end of `css/spatial.css` (Dec 13 2026: chapter = vertical poster —
+  strip down the left edge, seal + vertical title right, drawing in between; photos hang alternately left/right; frames tilt
+  on the scroll axis via `.clip`). Desktop-first, with a phone layout in `public/photo/css/mobile.css` (loaded last; `max-width: 760px`): album tabs hidden
   (brand pill leads home), every side-by-side layout stacked, full-screen shots shown whole via `--ar` on `.panel.shot`.
 
 ## Run
@@ -236,7 +238,9 @@ server has no image library.
   slow forward drift, film-edge type, hover glow + album card, room-colour swatches; `Dust` = light motes on two canvases
   behind/in front of the photos, projected with the same camera, streaking when the room moves fast).
   Dec 10 2026: room photos are sized at the front to 25 % of the screen width (landscape, long side) / 20 % (portrait,
-  short side) on desktop. Below the index each album is one large framed cover (no small floating photos any more);
+  short side) on desktop. Phones (Dec 13 2026, own branch in `layout()`): ≈40 % / 29 %, walls at the screen
+  edges, five heights (order 0-2-4-1-3), deeper camera (`lens` 1900, CSS perspective set from JS, dust shares it), photos do
+  not dissolve before the index, `.sg` 175vh. Below the index each album is one large framed cover (no small floating photos any more);
   `.rm-glare` = glass light from the screen's top-right corner that grows as the frame turns towards it (`--p × --dir`);
   `.rm-aura` = **星云 "Nebula"** (owner's name): fixed liquid-light blobs behind the albums in the centred album's own
   colour — its main colour plus the two neighbouring hues (±16–18°), fairly pure, never a complementary colour. Main

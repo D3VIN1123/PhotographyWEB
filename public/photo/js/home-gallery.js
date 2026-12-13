@@ -16,6 +16,7 @@ window.HomeLanding = (() => {
     { k: 'paper', zh: '宣', c: '#ebe8e1', light: true },
   ];
   const DEPTH = 10000, NEAR = 120, PERSP = 900;
+  let lens = 1100;   // camera perspective in px (CSS perspective of .sg-stage, the dust uses the same); phones see deeper
   let api, el, stick, world, info, items = [], raf = 0, lastT = 0, travel = 0, v = 0, scrollP = 0;
   let mx = 0, my = 0, cx = 0, cy = 0, hov = null, hovT = 0, visible = true, io = null;
   const fine = () => matchMedia('(hover: hover) and (pointer: fine)').matches;
@@ -75,9 +76,26 @@ window.HomeLanding = (() => {
   function layout() {
     const vw = innerWidth, vh = innerHeight, narrow = vw <= 760, rnd = seeded(41);
     const list = pick(), N = items.length, base = narrow ? vw * 0.66 : Math.min(390, vw * 0.28);
+    lens = narrow ? 1900 : 1100;
+    const stage = el && el.querySelector('.sg-stage'); if (stage) stage.style.perspective = lens + 'px';
     items.forEach((it, i) => {
       it.data = list[i] || it.data;
       const side = i % 2 ? 1 : -1, ph = it.data.ph, ar = ph.w && ph.h ? ph.w / ph.h : 1.5;
+      if (narrow) {
+        // phones, portrait (Dec 13 2026): a tall, narrow room. The two walls stand close to the edges of the screen
+        // and the photographs hang on them in five heights instead of three, small enough (landscape long side ≈ 40 %
+        // of the width, portrait short side ≈ 29 %) that the corridor down the middle stays open to look along.
+        const w = (ar >= 1 ? vw * 0.40 : vw * 0.29) * (0.88 + rnd() * 0.24), h = w / ar;
+        it.w = w; it.h = h; it.side = side;
+        const lane = [0, 2, 4, 1, 3][Math.floor(i / 2) % 5];   // neighbours on the same wall never hang at the next height, so they overlap less
+        it.x = side * (vw * 0.5 - w * 0.3 - vw * rnd() * 0.08);   // the nearest ones pass out past the edges of the screen
+        it.y = ((lane - 2) * 0.2 + (rnd() - 0.5) * 0.08) * vh;
+        it.z0 = (i / N) * DEPTH + rnd() * (DEPTH / N) * 0.6;
+        it.ry = -side * (12 + rnd() * 12);
+        it.el.style.width = w.toFixed(0) + 'px'; it.el.style.height = h.toFixed(0) + 'px';
+        it.el.insertAdjacentHTML('beforeend', it.fe ? '' : feHTML(it.data, side)); it.fe = true;
+        return;
+      }
       // desktop (owner, Dec 2026): at the front of the room a landscape is 25 % of the screen width on its long side,
       // a portrait 20 % on its short side. Phones keep the looser sizes.
       const w = narrow ? base * (0.75 + rnd() * 0.5) * (ar < 1 ? 0.78 : 1) : vw * (ar >= 1 ? 0.25 : 0.20), h = w / ar;
@@ -100,7 +118,6 @@ window.HomeLanding = (() => {
   // discs. Motes far away are drawn behind the photographs, the nearest few in front of them. When the room
   // moves fast (the fly-in from the loading screen) they stretch into streaks.
   const Dust = (() => {
-    const P = 1100;
     let back, front, bx, fx, W = 0, H = 0, dpr = 1, motes = [], ink = '236,232,223', lastT = -1, sprite = null;
     function setup(root) {
       back = root.querySelector('.sg-dust.back'); front = root.querySelector('.sg-dust.front');
@@ -145,8 +162,8 @@ window.HomeLanding = (() => {
         // the same camera turn as the photographs (rotateY after rotateX, about the room's centre)
         const y1 = y0 * cxx - z * sx, z1 = y0 * sx + z * cxx;
         const x2 = x0 * cyy + z1 * sy, z2 = -x0 * sy + z1 * cyy;
-        if (o <= 0.01 || z2 > P - 40) { m.px = NaN; continue; }
-        const k = P / (P - z2), X = W / 2 + x2 * k, Y = H / 2 + y1 * k;
+        if (o <= 0.01 || z2 > lens - 40) { m.px = NaN; continue; }
+        const k = lens / (lens - z2), X = W / 2 + x2 * k, Y = H / 2 + y1 * k;
         if (X < -60 || X > W + 60 || Y < -60 || Y > H + 60) { m.px = NaN; continue; }
         const c = z2 > -520 ? fx : bx, rad = m.r * k;
         if (fast > 0 && m.px === m.px) {
@@ -240,7 +257,8 @@ window.HomeLanding = (() => {
     Dust.draw(T + Math.max(0, vh - r.bottom) * 1.1, dt, t);
     if (!visible) return;
     // at the end of the gallery the photographs dissolve into the distance and the room is left empty
-    const q = Math.min(1, Math.max(0, (scrollP - 0.68) / 0.3)), keep = 1 - q * q * (3 - 2 * q);
+    // (phones: they stay, and the room scrolls away with them, so no empty screen comes before the index)
+    const q = vw <= 760 ? 0 : Math.min(1, Math.max(0, (scrollP - 0.68) / 0.3)), keep = 1 - q * q * (3 - 2 * q);
     if (keep !== el._keep) { el._keep = keep; chrome.forEach(c => { c.style.opacity = keep; }); }
     // the camera: a slight turn towards the mouse; scrolling flies further in
     world.style.transform = `translateZ(0) rotateY(${(cx * 7).toFixed(2)}deg) rotateX(${(-cy * 5).toFixed(2)}deg)`;

@@ -4,6 +4,19 @@ Shared memory between Claude sessions on different computers (Mac + Windows). Ne
 Each entry: date · computer · what changed on the site · what the owner decided or rejected · what is still open.
 Keep entries short (a few lines). Durable rules go in AGENTS.md, not here.
 
+## 2026-12-13 · Mac — photo: 时空集 and 时空画廊 on phones
+- Phones (≤760px) only, desktop untouched. Chapter opening = vertical poster: textile strip down the left edge, seal +
+  vertical title on the right (size fits the title's length, `--n` set in spatialChapterHTML), line drawing in the
+  empty half between them, kicker + text below. Photos hang alternately left/right (pairs 88 %, portraits 72–80 %),
+  pairs kept close; frames no longer skew sideways — the picture tilts on the scroll axis (rotateX on `.clip`).
+- Checked all 9 时空集 albums at 375 and 320 px: no overflow, no overlaps. Backup `.backups/before-spatial-phone/`.
+- 时空画廊 (home) on phones — owner: "the big issue". Room photos were 2/3 of the screen wide in a narrow corridor →
+  pile-up. Now: own phone layout in `layout()` (landscape ≈40 % / portrait ≈29 % of the width, walls at the screen edges,
+  five heights in the order 0-2-4-1-3 so neighbours don't overlap), deeper camera on phones (`lens` 1900 vs 1100, dust
+  uses the same), photos no longer dissolve before the index (no empty screen), shorter fly-in (175vh), album card box
+  hidden until a photo is tapped. Desktop unchanged. Backup `.backups/before-gallery-phone/`.
+- Open: owner to look on a real phone (both changes).
+
 ## 2026-12-12 · Mac — 3d: simpler hall, higher drive, new data-flow transition
 - Hall UI: one navigator panel + one white OPEN FILE button; all other controls the same hairline boxes; removed the
   separate counter / ticks / column bar / key row / clock clutter (backup `.backups/before-ui-simplify/`).

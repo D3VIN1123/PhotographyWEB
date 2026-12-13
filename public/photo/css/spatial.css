@@ -93,15 +93,40 @@ body.spatial .chapter.xj-ch { position: relative; min-height: 78vh; padding: 20v
 .xj-strip.check .b { opacity: .38; }
 .plate-big.cjk.t-alps { --gold: linear-gradient(178deg, #ffffff 0%, #f1e6ea 48%, #d6a6b0 100%); }
 
+/* ---------- phones, portrait (Dec 13 2026): the room read top to bottom ----------
+   Chapter opening = a vertical poster: the textile strip runs down the left edge the whole height of the chapter,
+   the seal and the vertical title stand on the right, the line drawing fills the empty half between them, then the
+   English kicker and the text underneath. Photographs hang alternately left and right instead of one even stack;
+   a pair stays close together. Frames tilt towards you on the up-down axis (the direction you scroll); only the
+   picture tilts, the film-edge type and caption stay flat. */
 @media (max-width: 760px) {
-  body.spatial .chapter.xj-ch { min-height: 90svh; padding: 18vh var(--gutter) 12vh; }
-  .xj-in { margin-left: 0; flex-wrap: wrap; gap: 16px 16px; max-width: none; }
-  .xj-strip { height: 34vh; width: 20px; }
-  .xj-sketch { top: 22vh; right: var(--gutter); width: 38vw; translate: none; }
-  .xj-title { font-size: clamp(54px, 15vw, 78px); }
-  .xj-side { flex: 1 1 100%; }
+  body.spatial .chapter.xj-ch { display: block; min-height: 100svh; padding: calc(var(--nav-h) + 3vh + 15px + 5vh) var(--gutter) 10vh; }
+  .xj-in { margin: 0; max-width: none; display: grid; grid-template-columns: 18px minmax(0, 1fr); grid-template-rows: auto auto auto;
+    column-gap: 22px; row-gap: 0; align-items: start; }
+  .xj-strip { grid-column: 1; grid-row: 1 / -1; align-self: stretch; width: 18px; height: auto; min-height: 60svh; }
+  .xj-num { grid-column: 2; grid-row: 1; justify-self: end; width: 30px; height: 30px; font-size: 13px; }
+  .xj-title { grid-column: 2; grid-row: 2; justify-self: end; margin-top: 18px; min-height: 30svh;
+    font-size: min(26vw, 112px, calc(40svh / (var(--n, 2) * 1.3))); letter-spacing: .3em; }
+  .xj-side { grid-column: 2; grid-row: 3; max-width: none; padding-top: 6vh; gap: 16px; }
+  .xj-kicker { font-size: clamp(30px, 9vw, 40px); }
+  .xj-text { font-size: 15.5px; line-height: 2; }
+  .xj-sketch { left: calc(var(--gutter) + 40px); right: auto; top: calc(var(--nav-h) + 3vh + 15px + 5vh + 64px);
+    width: min(44vw, 30svh); translate: none; }
   .xj-meta span:nth-of-type(2), .xj-meta i:nth-of-type(2) { display: none; }
-  body.spatial .frame { rotate: y calc(var(--p, 0) * 6deg); translate: none; }
+
+  /* photographs hang left and right */
+  body.spatial .spread, body.spatial[data-theme] .spread { padding: 8vh var(--gutter); gap: 4.5vh; }
+  body.spatial .spread.pair .frame:first-child { width: 88%; justify-self: start !important; }
+  body.spatial .spread.pair .frame:last-child { width: 88%; justify-self: end !important; }
+  body.spatial .spread.pair .frame.tall { width: 72%; }
+  body.spatial .spread.single.l .frame.tall { width: 80%; justify-self: start !important; margin: 0; }
+  body.spatial .spread.single.r .frame.tall { width: 80%; justify-self: end !important; margin: 0; }
+  body.spatial .spread.single.note .snote { padding-left: 12%; }
+  body.spatial .spread.single.note.r .snote { padding: 0 12% 0 0; justify-self: start; }
+
+  /* turning: the picture tilts on the scroll axis, nothing moves sideways */
+  body.spatial .frame, body.spatial .spread.single.r .frame, body.spatial .spread.pair .frame:nth-child(2) { rotate: none; translate: none; will-change: auto; }
+  body.spatial .frame .clip { transform: perspective(900px) rotateX(calc(var(--p, 0) * -9deg)); transform-origin: 50% 50%; }
 }
 @media (prefers-reduced-motion: reduce) {
   .xj-strip { transition: none; clip-path: none; }

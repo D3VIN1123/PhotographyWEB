@@ -68,12 +68,17 @@ body.home[data-room="paper"] { --sg-bg: #ebe8e1; --sg-ink: #1f1e1b; --sg-ink-2: 
 .sg-i-go { margin-top: 22px; font-family: var(--mono); font-size: 9.5px; letter-spacing: .24em; text-transform: uppercase; color: var(--sg-ink-2); }
 
 @media (max-width: 760px) {
-  .sg { height: 200vh; }
+  .sg { height: 175vh; }   /* shorter fly-in, so the albums come up without an empty screen between */
   .sg-hint { display: none; }
   .sg-foot { justify-content: flex-end; }
   .sg-bgs button span { display: none; }
   .sg-bgs button { padding: 0 8px; }
-  .sg-info { left: var(--pad); right: var(--pad); top: auto; bottom: calc(var(--pad) + 44px); width: auto; padding: 18px; background: color-mix(in srgb, var(--sg-bg) 82%, transparent); }
+  /* the album card: only there once a photograph is tapped (its box used to show, empty, all the time) */
+  .sg-info { left: var(--pad); right: var(--pad); top: auto; bottom: calc(var(--pad) + 44px); width: auto; padding: 18px;
+    background: color-mix(in srgb, var(--sg-bg) 82%, transparent); opacity: 0; visibility: hidden; transition: opacity .6s ease, visibility 0s .6s; }
+  .sg-info.show { opacity: 1; visibility: visible; transition: opacity .6s ease; }
+  .sg-i-big { margin-top: 12px; font-size: 44px; } .sg-i-big.cjk { font-size: 48px; }
+  .sg-i-cap { margin-top: 14px; font-size: 15px; } .sg-i-go { margin-top: 14px; }
   .sg-col { display: none; }
   .sg-top span:last-child, .sg-top i { display: none; }
   .sg-fe { font-size: 7.5px; }
@@ -196,7 +201,8 @@ body.home[data-room="mist"] .rm-aura.on, body.home[data-room="paper"] .rm-aura.o
 .rm-foot-row a:hover { color: var(--sg-ink); }
 
 @media (max-width: 760px) {
-  .rm-intro { padding-top: 16vh; }
+  .rm-intro { padding-top: 2vh; padding-bottom: 4vh; }
+  .rm-intro:not(:has(.rm-statement)) + .rm-albums .rm-al:first-of-type { padding-top: 6vh; }
   .rm-statement { margin: 8vh 0 10vh; font-size: clamp(26px, 7.4vw, 34px); }
   .rm-ab { grid-template-columns: 1fr; gap: 6vh; margin-top: 6vh; }
   .rm-list a { grid-template-columns: 34px 1fr auto; gap: 4px 12px; padding: 18px 0; }

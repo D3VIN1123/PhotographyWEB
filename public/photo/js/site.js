@@ -1298,7 +1298,7 @@
       <div class="xj-in">
         ${S.strip(n)}
         <div class="xj-num reveal"><span>${NUMERALS[n - 1] || n}</span></div>
-        ${t ? `<h2 class="xj-title reveal" style="--d:1">${esc(t)}</h2>` : ''}
+        ${t ? `<h2 class="xj-title reveal" style="--d:1;--n:${Math.max(1, [...t].length)}">${esc(t)}</h2>` : ''}
         <div class="xj-side">
           ${x.kicker ? `<div class="xj-kicker reveal" style="--d:2">${esc(x.kicker)}</div>` : ''}
           ${x.caption ? `<p class="xj-text words">${words(x.caption)}</p>` : ''}
