@@ -612,13 +612,18 @@ void main(){
       }
     }
     if (card.mode === 'plugging') {
+      if (card.t < 1) card.t = Math.min(1, card.t + dt / 0.7 * spd);   // straight from the rack: lift out on the way to the dock
       card.p += dt / 1.25 * spd;
       card.yaw = damp(card.yaw, 0, 10, dt); card.pitch = damp(card.pitch, 0, 10, dt); card.yawTo = 0; card.pitchTo = 0;
       if (card.p >= 1) { card.p = 1; card.mode = 'plugged'; fire(); }
     }
     if (card.mode === 'unplugging') {
       card.p -= dt / 0.9 * spd;
-      if (card.p <= 0) { card.p = 0; card.mode = 'detail'; fire(); }
+      if (card.home) card.t = Math.max(0, card.t - dt / 1.1 * spd);     // back to the rack in one move
+      if (card.p <= 0) {
+        card.p = 0;
+        if (card.home) { card.home = false; card.mode = 'closing'; card.back = 1; } else { card.mode = 'detail'; fire(); }
+      }
     }
     if (card.mode === 'detail') {
       if (card.spin > 0) { var st = Math.min(card.spin, dt * 2.6); card.spin -= st; card.yawTo += st; }
@@ -898,10 +903,11 @@ void main(){
       card.mode = 'closing'; card.back = 0; card.cb = cb || null; card.yawTo = 0; card.pitchTo = 0; card.spin = 0; card.p = 0;
     },
     plug: function (cb) { card.mode = 'plugging'; card.cb = cb || null; card.spin = 0; },
-    unplug: function (cb) {
+    unplug: function (cb, home) {   // home: eject and go straight back into the rack (cb fires once it is in)
       card.t = 1; if (card.p <= 0) card.p = 1;
-      card.mode = 'unplugging'; card.cb = cb || null;
+      card.mode = 'unplugging'; card.cb = cb || null; card.home = !!home; card.yaw = 0; card.pitch = 0; card.yawTo = 0; card.pitchTo = 0;
     },
+    skipPlug: function () { card.t = 1; card.p = 1; card.mode = 'plugged'; card.cb = null; },   // the visitor skipped the hand-off
     drag: function (dx, dy) {
       if (card.mode !== 'detail') return;
       card.yawTo += dx * 0.006; card.pitchTo = clamp(card.pitchTo + dy * 0.005, -0.5, 0.5);

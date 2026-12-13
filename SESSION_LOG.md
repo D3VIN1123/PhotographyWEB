@@ -4,6 +4,13 @@ Shared memory between Claude sessions on different computers (Mac + Windows). Ne
 Each entry: date · computer · what changed on the site · what the owner decided or rejected · what is still open.
 Keep entries short (a few lines). Durable rules go in AGENTS.md, not here.
 
+## 2026-12-13 · Mac · 3d: fewer steps to an album, precise wheel
+- Wheel in the hall: one drive per notch / per 150 px of trackpad travel (owner: 1:1 was too fast).
+- UX pass (owner asked for a UX designer's view): OPEN FILE goes straight from the hall to the album (no detail sheet
+  in between); the plug-in + data trails can be skipped with any click / key / wheel; back ejects straight into the rack.
+- Pushed earlier: the five hall commits and the backstage Megastructure Scene commit (the latter still waits for a push).
+- Open: in works.json the first Characters entry (characters-01) is also titled "Megastructure Scene" — owner's data, left as is.
+
 ## 2026-12-13 · Mac — photo: 时空集 and 时空画廊 on phones
 - Phones (≤760px) only, desktop untouched. Chapter opening = vertical poster: textile strip down the left edge, seal +
   vertical title on the right (size fits the title's length, `--n` set in spatialChapterHTML), line drawing in the

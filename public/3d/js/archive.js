@@ -204,7 +204,7 @@
       return true;
     }
     st.col = at[0]; st.file = at[1]; renderField(0);
-    setTimeout(open, hasGL ? 450 : 0);
+    setTimeout(enterAlbum, hasGL ? 450 : 0);
     return true;
   }
 
@@ -547,7 +547,8 @@
       cancelAnimationFrame(raf);
       raf = requestAnimationFrame(draw);
     }
-    return { run: run };
+    function stop() { cancelAnimationFrame(raf); cv.classList.remove('on'); x.setTransform(1, 0, 0, 1, 0, 0); x.clearRect(0, 0, cv.width, cv.height); }
+    return { run: run, stop: stop };
   })();
 
   function clipPoly(ys, colW, H) {
@@ -560,10 +561,16 @@
     return 'polygon(' + pts.join(',') + ')';
   }
 
+  // Dec 13 2026 (UX pass): OPEN FILE goes straight from the hall to the album — the drive lifts, plugs in, the data
+  // trails fill the screen. The old middle stop (detail sheet + 360° view) repeated what the hall and album already show.
+  // Any click / key / wheel during the hand-off skips to the album (skipPlay).
+  var playing = null;
   function enterAlbum() {
-    if (st.mode !== 'detail') return;
+    if (st.mode !== 'detail' && st.mode !== 'field') return;
     var f = cur(), al = $('album');
+    if (st.mode === 'field') renderDetail();
     setMode('plug');
+    playing = f;
     buildAlbum(f);
     al.style.clipPath = 'polygon(0 0,0 0,0 0)';
     al.classList.add('on'); al.setAttribute('aria-hidden', 'false');
@@ -574,10 +581,17 @@
       Trails.run({
         color: glowOf(f), rect: function () { return hasGL && S.socketRect(); }, ready: ready, label: f.code,
         onReveal: function (ys, w, h) { al.style.clipPath = clipPoly(ys, w, h); },
-        onDone: function () { al.style.clipPath = ''; setMode('album'); if (hasGL) S.pause(true); }
+        onDone: function () { playing = null; al.style.clipPath = ''; setMode('album'); if (hasGL) S.pause(true); }
       });
     };
     if (hasGL) { S.setLog(logLines(f, 'MOUNTING')); S.plug(go); } else go();
+  }
+  function skipPlay() {
+    if (!playing || st.mode !== 'plug') return;
+    playing = null;
+    Trails.stop();
+    if (hasGL) { S.skipPlug(); S.setLog(logLines(cur(), 'MOUNTED')); }
+    var al = $('album'); al.style.clipPath = ''; setMode('album'); if (hasGL) S.pause(true);
   }
   function showAlbumNow(f) {           // opened by address: no transition
     var al = $('album');
@@ -604,8 +618,8 @@
   function leaveAlbum(push) {
     if (st.mode !== 'album') return;
     var al = $('album'), f = cur();
-    if (push) history.pushState(null, '', '/3d#' + f.code);
-    else history.replaceState(null, '', '/3d#' + f.code);
+    if (push) history.pushState(null, '', '/3d');
+    else history.replaceState(null, '', '/3d');
     document.title = '3D Archive — Dewen Tao';
     al.classList.add('leaving');
     if (vidObs) vidObs.disconnect();
@@ -614,12 +628,14 @@
     setTimeout(function () {
       al.classList.remove('on', 'leaving'); al.setAttribute('aria-hidden', 'true'); al.innerHTML = '';
       renderDetail();
-      if (hasGL && S.state() === 'plugged') {
+      if (hasGL && S.state() === 'plugged') {     // eject straight back into the rack
         setMode('plug');
         S.setLog(logLines(f, 'EJECT'));
-        S.unplug(function () { setMode('detail'); S.setLog(logLines(f)); });
+        S.unplug(function () { setMode('field'); renderField(0); S.setLog(logLines(f)); }, true);
+        setTimeout(function () { if (st.mode === 'plug') { setMode('field'); renderField(0); } }, 2600);
       } else {
-        setMode('field'); open();
+        if (hasGL) S.close();
+        setMode('field'); renderField(0);
       }
     }, 500);
   }
@@ -690,7 +706,7 @@
     $('nextFile').onclick = function () { goFile(st.file + 1); };
     $('prevCol').onclick = function () { goCol(st.col - 1); };
     $('nextCol').onclick = function () { goCol(st.col + 1); };
-    $('access').onclick = open;
+    $('access').onclick = enterAlbum;
     $('back').onclick = close;
     $('enter').onclick = enterAlbum;
     $('spin').onclick = function () { if (hasGL) S.spin(); };
@@ -725,7 +741,8 @@
       } else if (slug && st.mode === 'album' && slug !== cur().slug) {
         var at2 = find(function (f) { return f.slug === slug; });
         if (at2) { st.col = at2[0]; st.file = at2[1]; showAlbumNow(cur()); }
-      } else if (!slug && st.mode === 'album') leaveAlbum(false);
+      } else if (!slug && st.mode === 'plug' && playing) { skipPlay(); leaveAlbum(false); }   // back during the hand-off
+      else if (!slug && st.mode === 'album') leaveAlbum(false);
     });
 
     document.addEventListener('keydown', function (e) {
@@ -737,7 +754,7 @@
       }
       if (e.key === '/') { e.preventDefault(); openIndex(); return; }
       if (st.mode === 'album') { if (e.key === 'Escape') { e.preventDefault(); leaveAlbum(true); } return; }
-      if (st.mode === 'plug') return;
+      if (st.mode === 'plug') { skipPlay(); return; }
       if (st.mode === 'detail') {
         if (e.key === 'Escape' || e.key === 'Backspace') { e.preventDefault(); close(); }
         if (e.key === 'Enter') { e.preventDefault(); enterAlbum(); }
@@ -749,23 +766,29 @@
       else if (e.key === 'ArrowDown') { e.preventDefault(); goFile(st.file + 1); }
       else if (e.key === 'ArrowLeft') { e.preventDefault(); goCol(st.col - 1); }
       else if (e.key === 'ArrowRight') { e.preventDefault(); goCol(st.col + 1); }
-      else if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); }
+      else if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); enterAlbum(); }
     });
 
-    // wheel: flip through the files (across columns); fast flipping collapses the title
-    var acc = 0, lastWheel = 0;
+    // wheel: one drive per step (Dec 13 2026, owner: 1:1 was too fast to be precise). A mouse-wheel notch = one drive;
+    // a trackpad needs WHEEL_STEP px of travel per drive and at most one drive per WHEEL_GAP ms, so the swipe's own
+    // momentum can't run through the rack.
+    var WHEEL_STEP = 150, WHEEL_GAP = 230, acc = 0, lastWheel = 0, lastStep = 0;
     addEventListener('wheel', function (e) {
+      if (st.mode === 'plug') { skipPlay(); return; }
       if (indexOpen() || st.mode !== 'field') return;
       e.preventDefault();
-      var now = performance.now();
-      if (now - lastWheel > 260) acc = 0;
+      var now = performance.now(), dy = e.deltaMode === 1 ? e.deltaY * 40 : e.deltaY;
+      if (now - lastWheel > 200) acc = 0;           // a new gesture
       lastWheel = now;
-      acc += e.deltaMode === 1 ? e.deltaY * 30 : e.deltaY;
-      while (Math.abs(acc) >= 70) {
-        var d = acc > 0 ? 1 : -1; acc -= d * 70;
+      var notch = e.deltaMode === 1 || (Math.abs(dy) >= 100 && Number.isInteger(dy));   // a mouse wheel's click-step
+      acc += dy;
+      if (now - lastStep < (notch ? 90 : WHEEL_GAP)) return;
+      if (notch || Math.abs(acc) >= WHEEL_STEP) {
+        var d = acc > 0 ? 1 : -1; acc = 0; lastStep = now;
         goFile(st.file + d, true);
       }
     }, { passive: false });
+    addEventListener('pointerdown', function () { if (st.mode === 'plug') skipPlay(); });
 
     // pointer: drag the open drive to look at it; swipe the field on touch screens
     var cvs = $('gl'), down = null;

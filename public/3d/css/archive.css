@@ -399,3 +399,8 @@ body.mode-plug #gl, body.mode-album #gl { cursor: default; }
   .al-logs { grid-template-columns: 1fr; gap: 40px; }
   .enter { margin-top: 18px; }
 }
+
+/* hand-off to the album: it can be skipped (Dec 13 2026) */
+.skiphint { position: fixed; left: 0; right: 0; bottom: 26px; margin: 0; text-align: center; z-index: 60; pointer-events: none;
+            font: 500 8.5px/1 var(--mono); letter-spacing: .2em; color: var(--mut); opacity: 0; transition: opacity .4s var(--e); }
+body.mode-plug .skiphint { opacity: 1; transition-delay: .6s; }

@@ -480,7 +480,14 @@ Second pass the same day, from the owner's own drawings (HDD front; HDD over a s
   `.backups/before-composition/`. The selected drive rises to 1.92 (`retarget`), so the colour
   screen's bottom border shows above its neighbours (owner). Hall camera 10 % closer (`DIST * 0.9` in `fieldCamera`). A reload or a `/3d#X-0nn` address always lands in the hall
   (that drive is only picked out, not opened; the address is cleaned to `/3d`). `/3d/<slug>` still opens the album. Columns may hold any number of files (`setColumns`).
-- **Enter album** (button on the sheet, or Enter in detail): the drive squares up, moves to the bottom centre and **plugs into
+- **Flow (Dec 13 2026, UX pass):** hall → **OPEN FILE** (or Enter, or a pick in the index) goes **straight to the album**:
+  the drive lifts out on its way to the dock (`plugging` also raises `card.t`), plugs in, the trails run. The old middle
+  stop (detail sheet + 360° view) is no longer on the path (its code stays: `open()`, `.detail`). **Any click / key /
+  wheel during the hand-off skips to the album** (`skipPlay`, `Trails.stop`, `S.skipPlug`; hint `.skiphint`). Leaving the
+  album ejects the drive straight back into the rack (`S.unplug(cb, home)`) and the address is `/3d` again.
+  **Wheel in the hall:** one drive per mouse-wheel notch; a trackpad needs `WHEEL_STEP` (150 px) per drive and at most
+  one drive per `WHEEL_GAP` (230 ms), so momentum can't run through the rack. Before: `.backups/before-ux-direct/`.
+- **Enter album** (button on the sheet, or Enter in detail; now straight from the hall, see Flow): the drive squares up, moves to the bottom centre and **plugs into
   a dock** (`DriveModel.dock()`: graphite housing, aluminium top plates round the slot, light strips in the album colour
   with data running along them, front plate "DATA DOCK" with status LEDs, vents, screws, side fins, feet, a cable away),
   seen turned a little and from above (`PLUG_YAW/PLUG_PITCH`), rising from below (drive sits `INS` deep); then
