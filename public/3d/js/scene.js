@@ -380,6 +380,7 @@ void main(){
   var parts = null, dockParts = null, glassParts = null, iCard = 0, iDock = 0, iGlass = 0, nInst = 0;
   var sel = { col: 0, file: 0 }, selSlab = -1;
   var cam = { pos: [0, 5, 8], tgt: [0, 0, 0] };
+  var intro = { on: 0, t: 0, from: null };
   var frames = { field: { x: -0.42, y: 0.18 }, detail: { x: -0.44, y: -0.02, h: 0.7 }, plug: { y: -0.45, h: 0.42 } };
   var card = { t: 0, mode: 'field', yaw: 0, pitch: 0, yawTo: 0, pitchTo: 0, spin: 0, cb: null, back: 0, p: 0, c: 0 };
   var tex = {}, cover = { el: null, ar: 16 / 9, video: false }, screenOn = 0, dockOn = 0;
@@ -598,13 +599,20 @@ void main(){
     for (var k = 0; k < slabs.length; k++) {
       var s = slabs[k];
       if (s.delay > 0) { s.delay -= dt; continue; }
-      s.top = damp(s.top, s.to, reduce ? 30 : 7, dt);
+      s.top = damp(s.top, s.to, reduce ? 30 : intro.on ? 3.2 : 7, dt);
     }
 
     var anchor = add(slabPos(slabs[selSlab]), [0, HY, HZ]);
     var want = fieldCamera(anchor, aspect), b = camBasis(), dz = ease(card.t);
     want.pos = add(want.pos, add(scl(b.f, dz * 0.4), [0, dz * 0.4, 0]));
     var ck = reduce ? 40 : 4.2;
+    if (intro.on === 1) { intro.on = 2; intro.t = 0; intro.from = add(want.pos, add(scl(b.f, -7.5), [0, 3.2, 0])); }
+    if (intro.on === 2) {            // fly-in after the loading screen: one long eased glide down into the hall
+      intro.t += dt / 2.6;
+      var ip = clamp(intro.t, 0, 1), ie = 1 - Math.pow(1 - ip, 3) * (1 - ip * 0.35);   // soft start, long settle
+      cam.pos = mix3(intro.from, want.pos, ie);
+      if (ip >= 1) intro.on = 0;
+    } else
     cam.pos = [damp(cam.pos[0], want.pos[0], ck, dt), damp(cam.pos[1], want.pos[1], ck, dt), damp(cam.pos[2], want.pos[2], ck, dt)];
     cam.tgt = add(cam.pos, b.f);
 
@@ -957,6 +965,14 @@ void main(){
       }
       if (!best || best.r < 0 || best.r >= counts.length || best.i < 0 || best.i >= counts[best.r]) return null;   // the rest of the field is scenery
       return { col: best.r, file: best.i };
+    },
+    // Dec 13 2026: the hall's entrance after the loading screen — the camera glides in from further back and higher up,
+    // and the drives rise out of the floor in a wave from the selected one
+    intro: function () {
+      if (reduce || !slabs.length) return;
+      intro.on = 1;
+      var o = slabs[selSlab] || slabs[0];
+      slabs.forEach(function (s) { s.top = s.to - 1.3; s.delay = 0.25 + Math.hypot(s.i - o.i, (s.r - o.r) * 1.6) * 0.03; });
     },
     pause: function (on) { paused = !!on; if (!on) last = 0; },
     state: function () { return card.mode; }

@@ -10,6 +10,7 @@ Keep entries short (a few lines). Durable rules go in AGENTS.md, not here.
 - Click a drive to pick it out; click the picked-out one to open. One-time hint on the first visit.
 - Hand-off: the full turn is gone (owner: too much motion) — straight glide + drop like before, same total ~7.4 s.
 - New loading screen "PROJECTBASE" for /3d: code manifest with real steps, wireframe icosahedron, glyphs, % bar.
+  Its exit is now a smooth fly-in into the hall (camera glide + drives rising), not the stepped wipe (owner: too jerky).
 - Open: owner to check phone performance; nothing pushed yet.
 
 ## 2026-12-13 · Mac · 3d: quit to hall, preview deck, slower mount ceremony

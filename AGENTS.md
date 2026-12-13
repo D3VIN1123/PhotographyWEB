@@ -509,7 +509,9 @@ Second pass the same day, from the owner's own drawings (HDD front; HDD over a s
   `$ archive --mount projectbase`, a build manifest whose lines turn `[ OK ]` on real steps (the four scripts by their
   globals; works.json, WebGL, first cover via `Loader3D.step()` from archive.js), a turning wireframe icosahedron with
   vertex numbers that draws in with progress, flickering code glyphs on a grid, hairline bar + big %; ≥ 1.6 s, gives up
-  at 10 s, leaves with a stepped wipe upwards. Before these: `.backups/before-rack-trim/`.
+  at 10 s. Leaving (owner: the stepped wipe felt jerky) is one smooth move: the text drifts up and fades, the wireframe
+  flies past, the screen dissolves (1.1 s) while `ArchiveScene.intro()` glides the camera in from further back and higher
+  (2.6 s, eased) and the drives rise from the floor in a wave from the selected one; the hall's UI fades in last (`body.intro`). Before these: `.backups/before-rack-trim/`.
   **Wheel in the hall:** one drive per mouse-wheel notch; a trackpad needs `WHEEL_STEP` (150 px) per drive and at most
   one drive per `WHEEL_GAP` (230 ms), so momentum can't run through the rack. Before: `.backups/before-ux-direct/`.
 - **Enter album** (button on the sheet, or Enter in detail; now straight from the hall, see Flow): the drive squares up, moves to the bottom centre and **plugs into

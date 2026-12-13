@@ -3,7 +3,8 @@
    globals), works.json, the WebGL scene (shaders + texture atlas), the first cover on the drive. archive.js reports the
    last three through window.Loader3D.step(name). Never faster than ~1.6 s, gives up waiting after 10 s.
    Look: a turning wireframe icosahedron with vertex numbers, faint code glyphs that flicker on a grid, a typed
-   manifest, one hairline bar. Leaves with a stepped wipe upwards (like the data trails). */
+   manifest, one hairline bar. Leaves smoothly (Dec 13, owner: the stepped wipe felt jerky): the text drifts away, the
+   wireframe flies past the viewer, the screen dissolves while the hall's camera glides in (ArchiveScene.intro). */
 (function () {
   'use strict';
   var L = document.getElementById('ld3'); if (!L) return;
@@ -28,7 +29,7 @@
   window.Loader3D = { step: function (k) { done[k] = true; } };
 
   // ---------- background: a glyph grid that flickers + a wireframe icosahedron ----------
-  var W, H, dpr, cells = [], G = 26;
+  var W, H, dpr, cells = [], G = 26, zoom = 1;
   var RUNES = '</>{}[]();=>#*+-:/\\|01xyzvf∆◇▲⌘∑λ'.split('');
   function size() {
     dpr = Math.min(devicePixelRatio || 1, 2); W = innerWidth; H = innerHeight;
@@ -55,7 +56,7 @@
       else if ((i * 7) % 11 === 0) { x.fillStyle = 'rgba(236,235,231,.05)'; x.fillRect(q.x - 0.5, q.y - 0.5, 1, 1); }
     }
     // the wireframe: right half of the screen, turning slowly, vertex indices beside the points
-    var R = Math.min(W, H) * (W < 760 ? 0.2 : 0.17), cx = W < 760 ? W / 2 : W * 0.7, cy = W < 760 ? H * 0.3 : H * 0.46;
+    var R = Math.min(W, H) * (W < 760 ? 0.2 : 0.17) * zoom, cx = W < 760 ? W / 2 : W * 0.7, cy = W < 760 ? H * 0.3 : H * 0.46;
     var ay = s * 0.45, ax = 0.42 + Math.sin(s * 0.3) * 0.15, P = [];
     for (var k = 0; k < 12; k++) {
       var v = V[k], x1 = v[0] * Math.cos(ay) + v[2] * Math.sin(ay), z1 = -v[0] * Math.sin(ay) + v[2] * Math.cos(ay);
@@ -76,7 +77,7 @@
       x.fillStyle = front ? '#ecebe7' : 'rgba(236,235,231,.3)'; x.fillRect(p[0] - 1.5, p[1] - 1.5, 3, 3);
       if (front && W >= 760) { x.fillStyle = 'rgba(236,235,231,.45)'; x.fillText('v' + k, p[0] + 6, p[1] - 6); }
     });
-    if (W >= 760) {                                                  // a caption under the mesh, like a viewport overlay
+    if (W >= 760 && zoom === 1) {                                    // a caption under the mesh, like a viewport overlay
       x.fillStyle = 'rgba(236,235,231,.35)'; x.textAlign = 'center';
       x.fillText('ICOSPHERE · 12 v · 30 e · 20 f · ROT ' + ((ay * 57.3) % 360).toFixed(1) + '°', cx, cy + R + 34);
     }
@@ -102,9 +103,21 @@
     if (shown >= 1) { out = true; setTimeout(leave, reduce ? 0 : 420); return; }
     requestAnimationFrame(frame);
   }
+  var flyFrom = 0;
   function leave() {
+    if (window.ArchiveScene && window.ArchiveScene.intro) window.ArchiveScene.intro();
+    document.body.classList.add('intro');
     L.classList.add('out');
-    setTimeout(function () { L.remove(); window.Loader3D = { step: function () {} }; }, reduce ? 0 : 800);
+    flyFrom = performance.now();
+    if (!reduce) requestAnimationFrame(fly);
+    setTimeout(function () { document.body.classList.remove('intro'); }, reduce ? 0 : 1300);
+    setTimeout(function () { L.remove(); window.Loader3D = { step: function () {} }; }, reduce ? 0 : 1250);
+  }
+  function fly(now) {               // the wireframe keeps turning and rushes towards the viewer as the screen clears
+    var p = Math.min(1, (now - flyFrom) / 1100);
+    zoom = 1 + 2.6 * p * p;
+    draw(now);
+    if (p < 1) requestAnimationFrame(fly);
   }
   requestAnimationFrame(frame);
 })();
