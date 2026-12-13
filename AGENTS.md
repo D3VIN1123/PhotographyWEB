@@ -487,7 +487,8 @@ Second pass the same day, from the owner's own drawings (HDD front; HDD over a s
   album lands **straight in the hall** (`S.home()`: drive back in its slot at once, no eject; owner, Dec 13) at `/3d`.
   **Ceremony (Dec 13, owner: slower, ceremonial, geeky):** one clock `card.c` in scene.js — lift (0–1.3 s), one slow
   full turn showing the back + QR (0.55–2.25 s), glide over the dock, hold, drop in (1.95–4.15 s); then the mount lines
-  land (~1.1 s) and the trails run (HEAD 2000 ms, wall held 950 ms, TAIL 1500 ms) — about 10 s, all skippable.
+  land (~1.1 s) and the trails run (HEAD 2000 ms, wall held 950 ms, TAIL 1500 ms). Owner then found ~10 s slow: every
+  timing × `PACE` 0.75 (archive.js; scene clock `card.c` runs at 1/0.75) → about 7.4 s, all skippable.
   `Boot` in archive.js (`#boot`): typed boot log bottom-left (ACQUIRE · EXTRACT · VERIFY · ALIGN · SEAT · MOUNT ·
   STREAM) + a 24×6 sector map bottom-right in the file's nebula colour; the trails rise over both. Smoothness: the
   album DOM is built only once the trails' wall is solid (`onWall`), the 3D scene pauses as the wall lifts

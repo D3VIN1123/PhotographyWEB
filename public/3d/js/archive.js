@@ -493,7 +493,7 @@
         p.L = p.lc + p.yc + 40;
         p.vt = -p.d;
       });
-      var t0 = performance.now(), ready = false, rel = 0, topAt = 0, HEAD = reduce ? 250 : 2000, TAIL = (reduce ? 250 : 1500) / BOOST;   // Dec 13: slower, calmer (was 1250 / 1050)
+      var t0 = performance.now(), ready = false, rel = 0, topAt = 0, HEAD = reduce ? 250 : 2000 * PACE, TAIL = (reduce ? 250 : 1500 * PACE) / BOOST;   // Dec 13: slower, calmer (was 1250 / 1050)
       var prev = t0, fx = !reduce, prog = 0, hud = 0, lastClip = '';
       var mono = getComputedStyle(document.body).getPropertyValue('--mono');   // read once: a style read every frame cost a recalc
       o.ready.then(function () { ready = true; });
@@ -583,10 +583,10 @@
         }
         if (allTop && !topAt) { topAt = now; if (o.onWall) o.onWall(); }   // the wall is solid: build the album behind it
         if (topAt && fx) {                                        // one scan line down the finished wall
-          var sp = (now - topAt) / 900;
+          var sp = (now - topAt) / (900 * PACE);
           if (sp < 1) { var sy2 = eio(sp) * H; x.fillStyle = 'rgba(255,255,255,' + (0.55 * (1 - sp)) + ')'; x.fillRect(0, sy2 - 1, W, 2); }
         }
-        if (topAt && ready && !rel && prog >= 1 && now - topAt > (reduce ? 0 : 950)) { rel = now; if (o.onRelease) o.onRelease(); }   // hold the solid wall a moment
+        if (topAt && ready && !rel && prog >= 1 && now - topAt > (reduce ? 0 : 950 * PACE)) { rel = now; if (o.onRelease) o.onRelease(); }   // hold the solid wall a moment
         if (fx && FX.glow) glowPass();
         if (fx && FX.glitch) glitchPass(now, hot, c);
         if (rel) o.onReveal(clip, colW, H);                    // the album only needs its clip once the tails climb
@@ -616,18 +616,19 @@
   // Any click / key / wheel during the hand-off skips to the album (skipPlay).
   /* ---------- mount sequence overlay (Dec 13 2026): a boot log bottom-left and a sector map bottom-right, typed out
      while the drive lifts, turns and seats; the data trails then rise over both ---------- */
+  var PACE = 0.75;   // Dec 13 2026: the hand-off ~10 s felt slow again → every timing × 0.75 (≈ 7.5 s)
   var Boot = (function () {
     var el = $('boot'), log = $('bootLog'), map = $('bootMap'), clk = $('bootClk'), timers = [], tick = 0, t0 = 0, fill = 0, goal = 0;
     var CELLS = 24 * 6;
     function hex(str, n) { var h = 2166136261; for (var i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 16777619); } return ('00000000' + (h >>> 0).toString(16).toUpperCase()).slice(-n); }
-    function later(ms, fn) { timers.push(setTimeout(fn, reduce ? 0 : ms)); }
+    function later(ms, fn) { timers.push(setTimeout(fn, reduce ? 0 : ms * PACE)); }
     function line(tag, text, ok, okDelay) {
       var li = document.createElement('li');
       li.innerHTML = '<span class="k">' + tag + '</span><span class="v"></span><span class="ok"></span>';
       log.appendChild(li);
       while (log.children.length > 7) log.removeChild(log.firstChild);
       var v = li.children[1], i = 0;
-      var typer = setInterval(function () { i += 2; v.textContent = text.slice(0, i); if (i >= text.length) clearInterval(typer); }, reduce ? 1 : 14);
+      var typer = setInterval(function () { i += 2; v.textContent = text.slice(0, i); if (i >= text.length) clearInterval(typer); }, reduce ? 1 : 11);
       timers.push(typer);
       if (ok) later(okDelay || 380, function () { li.children[2].textContent = ok; li.classList.add('done'); });
     }
@@ -708,8 +709,8 @@
       });
     };
     Boot.start(f);
-    var seated = function () { if (playing !== f) return; Boot.mounted(f); setTimeout(go, reduce ? 0 : 1100); };   // let the mount lines land
-    if (hasGL) { S.setLog(logLines(f, 'MOUNTING')); S.plug(seated); } else setTimeout(seated, reduce ? 0 : 1200);
+    var seated = function () { if (playing !== f) return; Boot.mounted(f); setTimeout(go, reduce ? 0 : 1100 * PACE); };   // let the mount lines land
+    if (hasGL) { S.setLog(logLines(f, 'MOUNTING')); S.plug(seated); } else setTimeout(seated, reduce ? 0 : 1200 * PACE);
   }
   function jumpToFocus() {
     if (!focusMedia) return;

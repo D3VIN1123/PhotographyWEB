@@ -614,7 +614,7 @@ void main(){
     if (card.mode === 'plugging') {
       // Dec 13 2026 — the ceremony, on one clock (card.c, seconds): lift out of the rack (0–1.3) · one slow full turn that
       // shows the back and its QR sticker (0.55–2.25) · glide over the dock, hold, drop in (1.95–4.15) · seated
-      card.c += dt * spd;
+      card.c += dt * spd / 0.75;   // Dec 13: the whole ceremony 25 % shorter (owner); times below are the unscaled clock
       if (card.t < 1) card.t = Math.max(card.t, Math.min(1, card.c / 1.3));
       var tu = clamp((card.c - 0.55) / 1.7, 0, 1);
       card.yaw = card.fromDetail ? damp(card.yaw, 0, 10, dt) : Math.PI * 2 * tu * tu * tu * (tu * (tu * 6 - 15) + 10);

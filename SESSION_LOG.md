@@ -7,7 +7,7 @@ Keep entries short (a few lines). Durable rules go in AGENTS.md, not here.
 ## 2026-12-13 · Mac · 3d: quit to hall, preview deck, slower mount ceremony
 - Leaving an album now lands directly in the hall (no eject sequence).
 - File panel in the hall got a preview deck: 3 more pieces of the album; a tile opens the album at that piece.
-- Hand-off is slower and staged (~10 s, skippable): lift, full turn, seat, typed boot log + sector map, slower trails.
+- Hand-off is slower and staged (skippable); owner then asked 25 % shorter → ~7.4 s (`PACE` 0.75): lift, full turn, seat, typed boot log + sector map, slower trails.
   Album page is built behind the solid wall to avoid lag. Owner asked for my opinion on the landing page (given in chat).
 - Open: on main, not pushed yet (needs the owner's go-ahead in GitHub Desktop).
 
