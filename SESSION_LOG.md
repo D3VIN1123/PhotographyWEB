@@ -4,6 +4,11 @@ Shared memory between Claude sessions on different computers (Mac + Windows). Ne
 Each entry: date · computer · what changed on the site · what the owner decided or rejected · what is still open.
 Keep entries short (a few lines). Durable rules go in AGENTS.md, not here.
 
+## 2026-12-21 · Mac · photo: 胶片集 — light leak + memory projection
+- Owner chose the five-strip depth-of-field demo, dark only. Removed the light table and its preference from Film and loader.
+- Hover or first tap projects the selected image behind the strips. Leaving restores the leak. Room stays the default.
+- Checked with Chrome and touch emulation. Physical phone still untested.
+
 ## 2026-12-21 · Mac · photo: 胶片集 — darkroom pass (for review)
 - Owner gave a free hand: "按你认为最优解，完事我验收，做好被打回的准备".
 - No aurora, no colour cycling: FS_ROOM = warm ink #16130f + one fixed soft amber lamp (upper left) + grain/vignette;

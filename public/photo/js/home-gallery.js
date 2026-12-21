@@ -15,9 +15,7 @@ window.HomeLanding = (() => {
     { k: 'mist', zh: '雾', c: '#c9cbcc', light: true },
     { k: 'paper', zh: '宣', c: '#ebe8e1', light: true },
   ];
-  // 胶片集 has its own two rooms: warm ink, a shade lighter than the film so the strips keep their outline, and a
-  // warm-white light table.
-  const HALLS = { dark: { k: 'hall', c: '#16130f', light: false }, light: { k: 'table', c: '#f2f0eb', light: true } };
+  const HALL = { k: 'hall', c: '#16130f', light: false };
   const DEPTH = 10000, NEAR = 120, PERSP = 900;
   let lens = 1100;   // camera perspective in px (CSS perspective of .sg-stage, the dust uses the same); phones see deeper
   let api, el, stick, world, info, items = [], raf = 0, lastT = 0, travel = 0, v = 0, scrollP = 0;
@@ -26,10 +24,6 @@ window.HomeLanding = (() => {
   const stored = () => { try { return localStorage.getItem('sg-bg'); } catch (e) { return null; } };
   // landing switch (Dec 2026): 时空画廊 room (default) or 胶片集, the film hall (home-film.js)
   const MODES = [{ k: 'room', zh: '时空集', en: 'Room' }, { k: 'film', zh: '胶片集', en: 'Film' }];
-  // film hall: the darkroom or the light table
-  const LIGHTS = [{ k: 'dark', zh: '暗房', en: 'Darkroom' }, { k: 'light', zh: '灯箱', en: 'Lightbox' }];
-  const storedLight = () => { try { return localStorage.getItem('sg-film-bg') === 'light' ? 'light' : 'dark'; } catch (e) { return 'dark'; } };
-  const filmBG = () => HALLS[storedLight()];
   const storedMode = () => { try { return localStorage.getItem('sg-mode'); } catch (e) { return null; } };
   let mode = 'room', filmOn = false, filmOK = false, filmHov = null, lastSY = 0;
 
@@ -81,8 +75,7 @@ window.HomeLanding = (() => {
         <div class="sg-foot">
           <span class="sg-hint">${md === 'film' ? (fine() ? 'Scroll to run the film · hover a frame' : 'Scroll to run the film') : 'Hover a photograph · scroll to go deeper'}</span>
           <div class="sg-ctl">
-          ${filmOK ? `<div class="sg-mode" role="group" aria-label="Landing">${MODES.map(m => `<button type="button" data-mode="${m.k}" aria-label="${m.zh} ${m.en}"${m.k === md ? ' class="on"' : ''}><span>${m.zh}</span></button>`).join('')}</div>
-          <div class="sg-mode sg-light" role="group" aria-label="Light">${LIGHTS.map(l => `<button type="button" data-light="${l.k}" aria-label="${l.zh} ${l.en}"${l.k === storedLight() ? ' class="on"' : ''}><span>${l.zh}</span></button>`).join('')}</div>` : ''}
+          ${filmOK ? `<div class="sg-mode" role="group" aria-label="Landing">${MODES.map(m => `<button type="button" data-mode="${m.k}" aria-label="${m.zh} ${m.en}"${m.k === md ? ' class="on"' : ''}><span>${m.zh}</span></button>`).join('')}</div>` : ''}
           <div class="sg-bgs" role="group" aria-label="Room colour">${BGS.map(b => `<button type="button" data-bg="${b.k}" style="--c:${b.c}" aria-label="${b.k}"${b === bg ? ' class="on"' : ''}><i></i><span>${b.zh}</span></button>`).join('')}</div>
           </div>
         </div>
@@ -206,7 +199,6 @@ window.HomeLanding = (() => {
 
   function setup(view, a) {
     api = a; cancelAnimationFrame(raf); raf = 0; hov = null;
-    document.body.classList.remove('nav-film');
     el = view.querySelector('#sg'); if (!el) return;
     stick = el.querySelector('.sg-stick'); world = el.querySelector('.sg-world'); info = el.querySelector('.sg-info');
     items = [...el.querySelectorAll('.sg-it')].map(e => ({ el: e, data: null, o: -1 }));
@@ -232,19 +224,18 @@ window.HomeLanding = (() => {
     room(BGS.find(b => b.k === el.dataset.bg) || BGS[0]);
     filmOn = false; filmHov = null; ptr.on = false; prints.clear(); lastSY = scrollY;
     setMode(el.classList.contains('film') ? 'film' : 'room');
-    el.querySelectorAll('.sg-light button').forEach(b => b.addEventListener('click', e => {
-      e.stopPropagation(); const k = b.dataset.light;
-      el.querySelectorAll('.sg-light button').forEach(x => x.classList.toggle('on', x === b));
-      try { localStorage.setItem('sg-film-bg', k); } catch (err) { /* private mode */ }
-      if (filmOn) FilmHall.light(k === 'light');
-      if (mode === 'film') { const bg = filmBG(); el.dataset.bg = bg.k; room(bg); Dust.colour(); }
-    }));
     el.querySelectorAll('.sg-mode button[data-mode]').forEach(b => b.addEventListener('click', e => {
       e.stopPropagation(); setMode(b.dataset.mode);
       try { localStorage.setItem('sg-mode', b.dataset.mode); } catch (err) { /* private mode */ }
     }));
     const fc = el.querySelector('.sg-film');
     if (fc) {
+      fc.addEventListener('webglcontextlost', () => {
+        if (!fc.isConnected) return;
+        filmOK = filmOn = false;
+        setMode('room');
+        el.querySelectorAll('.sg-mode').forEach(x => x.remove());
+      });
       fc.addEventListener('pointermove', e => { if (e.pointerType === 'mouse') { ptr.x = e.clientX; ptr.y = e.clientY; ptr.on = true; } }, { passive: true });
       fc.addEventListener('pointerleave', () => { ptr.on = false; });
       fc.addEventListener('click', e => {
@@ -295,10 +286,7 @@ window.HomeLanding = (() => {
       if (!filmOn) { filmOK = false; m = 'room'; el.querySelectorAll('.sg-mode').forEach(x => x.remove()); }
     }
     mode = m; el.classList.toggle('film', m === 'film'); setHov(null); showPrint(null);
-    if (m !== 'film') document.body.classList.remove('nav-film');
-    // the film hall has its own 暗房 | 灯箱 switch (sg-film-bg); the room's chosen colour comes back with 时空
-    const bg = m === 'film' ? filmBG() : (BGS.find(b => b.k === stored()) || BGS[0]);
-    if (filmOn) FilmHall.light(m === 'film' && bg.light);
+    const bg = m === 'film' ? HALL : (BGS.find(b => b.k === stored()) || BGS[0]);
     el.dataset.bg = bg.k; room(bg); Dust.colour();
     el.querySelectorAll('.sg-mode button[data-mode]').forEach(b => b.classList.toggle('on', b.dataset.mode === m));
     const hint = el.querySelector('.sg-hint');
@@ -363,11 +351,9 @@ window.HomeLanding = (() => {
     if (visible) {
       FilmHall.part(q);
       fastest = FilmHall.draw(dt, t, api.reduceMotion ? 0 : d * 5, cx, cy, api.reduceMotion);
-      chooseFrame(t, dt, fastest);
+      if (q > 0 && filmHov) showPrint(null);
+      else if (!q) chooseFrame(t, dt, fastest);
     }
-    // on the light table the nav lies over white paper and black film at once: it takes the opposite of what is under it
-    const nf = r.bottom > 60 && q < 0.95 && el.hasAttribute('data-onlight') && !document.body.classList.contains('menu-open');
-    if (nf !== document.body.classList.contains('nav-film')) document.body.classList.toggle('nav-film', nf);
     // the dust drifts at the film's pace and streaks when it runs fast
     v = 64 + Math.max(0, fastest - 30) * 0.9; travel += v * dt;
     rest(vh);

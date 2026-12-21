@@ -252,7 +252,7 @@ server has no image library.
   before it: a gyroscope look-around room with a gaze ring (`.backups/gyro-room/`) and a one-photo deck (`.backups/deck-demo/`).
   **胶片集** (owner's name for this landing page; use it from now on. Dec 20–21 2026, from the owner's sketch; `js/home-film.js` = `window.FilmHall`, **WebGL2**, canvas
   `.sg-film`): a switch in the bar under the gallery (`.sg-mode`: 时空集 | 胶片集, localStorage `sg-mode`, **default
-  时空**; shown only where WebGL2 works) swaps the room for a dark hall of film strips. Film mode uses its own 暗房 | 灯箱
+  时空**; shown only where WebGL2 works) swaps the room for a dark hall of film strips. Film mode is dark only
   (colour dots hidden) and its section is longer (`.sg.film` 420vh, phones 330vh: "a longer run before the albums").
   **Single strips only**, **rigid** straight bands (owner: no floppy strips, no rails into the distance, no light on
   the film) at different distances — `STRIPS` (fractions of an upright screen, mirrored on the diagonal for wide
@@ -260,24 +260,20 @@ server has no image library.
   and the camera only moves, never turns, so it always faces the screen square-on**). Each strip's loop (12 frames) is
   a canvas (`tape`: holes cut through, orange edge print, photos cropped into frames, upright ones sideways) uploaded
   as a repeating texture; its length is a whole number of sprocket holes with the spare length shared between frames,
-  so it has no seam. **Only the `NEAR` nearest strips can be chosen** (Dec 21: 2 of 3; the far line is backdrop); the others are backdrop and take their
+  so it has no seam. **Only the `NEAR` nearest strips can be chosen** (Dec 21: 2 of 5); the others are backdrop and take their
   frames from **one pre-rendered image** (content.json `film`, see schema; made by the backstage, `filmBuild` in
   admin.js, whenever the selection of photographs changes — the old file is deleted). Without it they load thumbnails
   one by one. Near strips load through a 6-at-a-time queue; the loading screen waits for them and the backdrop image
   (`HomeLanding.progress`). A frame whose photo is not there yet is **unexposed amber film** with its print and develops
   in over 0.9 s (`uDev`; time only). Scroll pushes the film (`boost`, dies away quickly: `SETTLE` 4/s, push = scroll
   delta × 5): motion blur (9 taps over a 1/30 s shutter), a small lean into the hall (`dolly`); mouse = parallax.
-  **Backdrop, Dec 21 2026 (owner gave a free hand; for review — replaced the aurora and the 8-strip starburst).** No aurora,
-  no colour cycling. `FS_ROOM` paints the room: dark = warm ink #16130f (a shade lighter than the film, so the strips
-  keep their outline) with one fixed, very soft amber lamp in the upper left and a gentle vignette; light = warm-white
-  light table #f2f0eb (faint vignette); a fixed grain/dither keeps the field from banding. `HALLS` and loader.js use
-  the same two colours; `FilmHall.light()` selects them. Only **three strips**: the owner's long diagonal (d 1.15,
-  square-on), a right upright (d 1.05, tilt .16), and one very thin far line through the middle (d .42). `NEAR` = 2:
-  only the two near strips can be chosen, the far one is backdrop. Each strip has `lit` (1 / .92 / .42), sent to
-  `FS_STRIP` as `uDim` (whole-strip opacity, not an edge fade): the far strip stands back and carries only its top
-  print row. Edge print: top row `n ▸ nA` + name; the bottom row is dimmer (alpha .60), `DWT 400` only every fourth
-  frame (`f.k % 4 === 0`), coords beside it; far strip: top only. The switch beside 时空集 | 胶片集 (`.sg-light`,
-  localStorage `sg-film-bg`, default dark) now reads **暗房 Darkroom | 灯箱 Lightbox**; the buttons sit in a
+  **Leak + memory projection (owner selected the Dec 21 demo).** Film has one dark background. Ignore any old
+  sg-film-bg preference. Room keeps all its colours. FS_ROOM renders moving amber edge leaks until hover or first tap.
+  project() uses the same cached thumbnail as the selected print, enlarged and blurred. It snapshots the current
+  blend for the next transition. TINT affects the projection only. Reduced motion freezes the leak and skips blending.
+  Five rigid strips, two selectable. Brightness 100 / 85 / 65 / 40 / 40 percent, focus radii 0 / 1.55 / 4.1 / 9 / 9
+  at a 760px short edge. FS_STRIP samples a disc across both image and rebate. Edge print keeps the top name,
+  lower coordinates and DWT 400 every fourth frame on near strips. The landing buttons sit in a
   hairline-bordered `.sg-ctl` box, active underlined in the print orange (#ff8e30). Hover / first tap: strip stops,
   shows **the print** (`.fc`, `printFor` / `showPrint` / `movePrint`): white photographic paper with the whole upright
   photograph, place, caption, n/N, "Open album ↗"; anchored beside the *frame* (not the pointer), eased with one
@@ -286,9 +282,9 @@ server has no image library.
   none while the film runs fast. **Way out:** from 72 % of the section the strips part like a curtain
   (`FilmHall.part`, near ones first), the room light fades, and the index rises into the empty room (`.rm-intro`
   negative margin). Edge print prints only what fits, never "…". Hint and switches stand on solid pieces of the room
-  colour; on the light table the nav inverts what is under it (`body.nav-film`, mix-blend-mode difference). The film
+  colour. The film
   is not drawn while off screen. A room colour change fires `roomchange` so site.js rechecks the nav ink. Backups:
-  `.backups/before-film-darkroom-20261221/` (this pass); before that `.backups/before-jiaopianji/`; earlier versions in
+  `.backups/before-leak-memory-1221/`, `.backups/before-film-darkroom-20261221/`; before that `.backups/before-jiaopianji/`; earlier versions in
   `.backups/film-2d/` (flat 2D, floppy 3D, 3D with a lantern + rays), `.backups/before-film/`.
   **Desktop room, Dec 14:** the far ends of the two walls lean 12 % towards the vanishing point, but each wall keeps ≥ 4.5 %
   of the screen width clear of the middle (`fz` / `gap` in `tick`), so the corridor stays open. Below the index each album is one large framed cover (no small floating photos any more);

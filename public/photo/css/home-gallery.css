@@ -10,9 +10,7 @@ body.home[data-room="indigo"] { --sg-bg: #121827; --sg-glow: rgba(200, 214, 255,
 body.home[data-room="moss"] { --sg-bg: #121713; --sg-glow: rgba(226, 240, 214, .45); }
 body.home[data-room="mist"] { --sg-bg: #c9cbcc; --sg-ink: #1d1e1f; --sg-ink-2: rgba(29, 30, 31, .55); --sg-glow: rgba(255, 255, 255, .85); --sg-veil: rgba(60, 64, 68, .32); }
 body.home[data-room="paper"] { --sg-bg: #ebe8e1; --sg-ink: #1f1e1b; --sg-ink-2: rgba(31, 30, 27, .55); --sg-glow: rgba(255, 252, 240, .95); --sg-veil: rgba(70, 62, 50, .26); }
-/* 胶片集: the dark room (a shade lighter than the film) and the light table */
 body.home[data-room="hall"] { --sg-bg: #16130f; }
-body.home[data-room="table"] { --sg-bg: #f2f0eb; --sg-ink: #1f1e1b; --sg-ink-2: rgba(31, 30, 27, .6); --sg-glow: rgba(255, 252, 240, .95); --sg-veil: rgba(70, 62, 50, .26); }
 .sg { position: relative; height: 230vh; color: var(--sg-ink); transition: color 1.2s ease; }
 .sg-stick { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; }
 .sg-veil { position: absolute; inset: 0; background: var(--sg-veil); opacity: 0; transition: opacity .8s ease; pointer-events: none; }
@@ -49,7 +47,7 @@ body.home[data-room="table"] { --sg-bg: #f2f0eb; --sg-ink: #1f1e1b; --sg-ink-2: 
 .sg-foot { position: absolute; left: var(--pad); right: var(--pad); bottom: var(--pad); display: flex; align-items: center; justify-content: space-between; gap: 20px;
   font-family: var(--mono); font-size: 10px; letter-spacing: .24em; text-transform: uppercase; color: var(--sg-ink-2); }
 .sg-bgs { display: flex; gap: 6px; }
-/* landing switch: 时空集 room | 胶片集 film, and the film's 暗房 | 灯箱 */
+/* landing switch: 时空集 room | 胶片集 film */
 .sg-ctl { display: flex; align-items: center; gap: 18px; margin-left: auto; }
 .sg-mode { display: flex; gap: 2px; }
 .sg-mode button { position: relative; height: 32px; padding: 0 9px; border: 0; background: none; color: inherit; cursor: pointer; font-family: var(--song); font-size: 13px; letter-spacing: .08em; transition: color .4s; }
@@ -155,7 +153,7 @@ body.home[data-room="table"] { --sg-bg: #f2f0eb; --sg-ink: #1f1e1b; --sg-ink-2: 
 .rm-top i { flex: 1; height: 1px; background: currentColor; opacity: .4; }
 .rm-big { position: static; margin: 10px 0 0; font-size: clamp(56px, 6vw, 108px); line-height: .95; }
 .rm-big:not(.cjk) { font-family: var(--serif); font-style: italic; font-weight: 400; }
-body.home[data-room="mist"] .rm-big.cjk, body.home[data-room="paper"] .rm-big.cjk, body.home[data-room="table"] .rm-big.cjk { background: none; color: var(--sg-ink); }
+body.home[data-room="mist"] .rm-big.cjk, body.home[data-room="paper"] .rm-big.cjk { background: none; color: var(--sg-ink); }
 .rm-en { font-family: var(--serif); font-style: italic; font-size: clamp(22px, 1.8vw, 30px); color: var(--sg-ink-2); }
 .rm-cap { font-size: 17px; line-height: 1.5; }
 .rm-cap .cr { display: flex; flex-direction: column; gap: 4px; }
@@ -183,7 +181,7 @@ body.home[data-room="mist"] .rm-big.cjk, body.home[data-room="paper"] .rm-big.cj
 .rm-aura { position: fixed; inset: -10vh -10vw; z-index: -1; pointer-events: none; opacity: 0; transition: opacity 1.6s ease;
   filter: blur(min(11vw, 150px)) saturate(1.15); --c0: #3a4f8f; --c1: #5b3f8c; --c2: #2f6f8a; }
 .rm-aura.on { opacity: .5; }
-body.home[data-room="mist"] .rm-aura.on, body.home[data-room="paper"] .rm-aura.on, body.home[data-room="table"] .rm-aura.on { opacity: .42; }
+body.home[data-room="mist"] .rm-aura.on, body.home[data-room="paper"] .rm-aura.on { opacity: .42; }
 .rm-aura i { position: absolute; display: block; border-radius: 42% 58% 63% 37% / 45% 40% 60% 55%; will-change: transform;
   transition: background-color 2.4s ease; }
 .rm-aura .b0 { width: 46vw; height: 40vh; left: 30vw; top: 62vh; background-color: var(--c0); animation: rm-flow0 26s ease-in-out infinite alternate; }
@@ -237,11 +235,11 @@ body.home[data-room="mist"] .rm-aura.on, body.home[data-room="paper"] .rm-aura.o
   .rm-foot-row { flex-direction: column; align-items: flex-start; }
 }
 
-/* ---------- 胶片集 (Dec 2026; home-film.js): strips of film in warm ink, or on the light table ---------- */
+/* ---------- 胶片集 (Dec 2026; home-film.js): light leak and memory projection ---------- */
 .sg-film { position: absolute; inset: 0; width: 100%; height: 100%; display: none; opacity: 0; transition: opacity 2.4s ease; }
 .sg.film .sg-film { display: block; }
 .sg.film.ready .sg-film { opacity: 1; }
-.sg.film .sg-stage, .sg.film .sg-bgs, .sg.film .sg-info, .sg.film .sg-top, .sg:not(.film) .sg-light, .sg:not(.film) .fc { display: none; }
+.sg.film .sg-stage, .sg.film .sg-bgs, .sg.film .sg-info, .sg.film .sg-top, .sg:not(.film) .fc { display: none; }
 .sg.film.film-hov .sg-film { cursor: pointer; }
 .sg.film, .sg.pan.film { height: 420vh; }   /* a longer run of film before the albums come up (owner) */
 .sg.film + .rm-intro { margin-top: -62vh; }   /* the albums' opening rises into the hall the strips have just left */
@@ -254,11 +252,7 @@ body.home[data-room="mist"] .rm-aura.on, body.home[data-room="paper"] .rm-aura.o
 .sg.film .sg-ctl .sg-mode button { height: 36px; padding: 0 12px; font-size: 13.5px; letter-spacing: .1em; color: color-mix(in srgb, var(--sg-ink) 66%, transparent); }
 .sg.film .sg-ctl .sg-mode button.on { color: var(--sg-ink); }
 .sg.film .sg-ctl .sg-mode button::after { left: 12px; right: 12px; bottom: 4px; background: #ff8e30; }
-.sg.film .sg-ctl .sg-light { margin-left: 3px; padding-left: 3px; border-left: 1px solid color-mix(in srgb, var(--sg-ink) 20%, transparent); }
-.sg.film .sg-ctl .sg-light button { padding: 0 10px; }
 .sg.film.ran .sg-hint { opacity: 0; }
-/* on the light table the nav lies over white and black at once: it inverts what is under it */
-body.nav-film .nav { mix-blend-mode: difference; color: #f2f0eb; text-shadow: none; }
 
 /* the print beside a chosen frame (printFor / movePrint): white photographic paper, the whole photograph, its caption */
 .fc { position: absolute; left: 0; top: 0; z-index: 3; width: 0; height: 0; pointer-events: none; will-change: transform; }

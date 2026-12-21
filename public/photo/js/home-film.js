@@ -2,11 +2,11 @@
    Home landing — 胶片集 "Film" (the owner's name for it) (Dec 2026, from the owner's sketch) · WebGL2
    Single strips of black film hang in a dark room at different distances, each carrying the photographs as frames
    with orange edge print (frame number ▸ letter, album name, coordinates). The strips are rigid straight bands in 3D
-   (owner: no floppy strips); the nearest one always faces the screen square-on. The room is warm ink with one fixed
-   amber lamp; the light room is a warm-white light table. No aurora and no colour cycling: the photographs and the
-   orange print are the colour. Two near strips are in the light (and can be chosen), the one far strip stands back, dim.
+   (owner: no floppy strips); the nearest one always faces the screen square-on.
+   A warm edge leak gives way to a defocused projection of the hovered photograph.
+   Five strips share four focus planes. The two nearest respond to hover and touch.
    Scrolling pushes the film (motion blur, the camera leaning in a little); it settles back quickly by itself.
-   Only the `NEAR` nearest strips can be chosen (hover / tap → print); the far strip is a backdrop. Their frames
+   Only the `NEAR` nearest strips can be chosen (hover / tap → print); the far strips are a backdrop. Their frames
    come from one pre-rendered image (content.json "film", made by the backstage whenever the albums change), so the
    backdrop costs one download instead of dozens. A frame whose photograph has not arrived yet is unexposed film and
    develops in when it lands. Photographs are never tinted or faded in space.
@@ -19,10 +19,13 @@ window.FilmHall = (() => {
   // The composition, after the owner's drawing, in fractions of an upright screen ([x, y]); a wide screen uses it
   // turned on its diagonal (x ↔ y). Single strips only (owner): depth comes from distance. d = nearness (1 ≈ the
   // focal plane; near ones grow extra wide, "bigger, bold"); tilt = how much one end leans away; dir = running direction.
+  // Blur radii are in CSS pixels at a 760px short edge.
   const STRIPS = [
-    { a: [0.86, 0.0], b: [-0.14, 0.68], d: 1.15, dir: 1, sp: 1.0, tilt: 0, lit: 1 },        // hero: the long diagonal, nearest: square to the screen (owner)
-    { a: [0.0, 0.88], b: [1.0, 0.79], d: 1.05, dir: 1, sp: 0.85, tilt: 0.16, lit: 0.92 },   // right upright: the second anchor
-    { a: [0.0, 0.33], b: [1.0, 0.4], d: 0.42, dir: -1, sp: 0.8, tilt: 0.05, lit: 0.42 },    // far: a thin line through the middle
+    { a: [0.86, 0], b: [-0.14, 0.68], d: 1.15, dir: 1, sp: 1, tilt: 0, lit: 1, blur: 0 },
+    { a: [0, 0.88], b: [1, 0.79], d: 1.05, dir: 1, sp: 0.7, tilt: 0.16, lit: 0.85, blur: 1.55 },
+    { a: [0, 0.115], b: [1, 0.277], d: 0.79, dir: -1, sp: 0.51, tilt: -0.13, lit: 0.65, blur: 4.1 },
+    { a: [0.16, 0], b: [1, 0.7], d: 0.52, dir: 1, sp: 0.29, tilt: 0.08, lit: 0.4, blur: 9 },
+    { a: [0.94, 0.21], b: [0.24, 1], d: 0.46, dir: -1, sp: 0.31, tilt: -0.06, lit: 0.4, blur: 9 },
   ];
   const NEAR = 2;                     // how many of the nearest strips are in the light and can be chosen; the rest is backdrop
   const BASE = 26;                    // drift, screen px per second at the focal plane
@@ -48,24 +51,37 @@ window.FilmHall = (() => {
   precision highp float;
   in vec2 aP;
   uniform mat4 uVP; uniform vec3 uA, uD, uN;
-  uniform float uL, uW, uOff, uLt;
+  uniform float uL, uW, uOff, uLt; uniform float uRadius;
   out float vU; out float vV;
   void main() {
     float l = aP.x * uL;
-    vec3 p = uA + uD * l + uN * (aP.y * uW * 0.5);
-    vU = l / uLt + uOff; vV = aP.y * 0.5 + 0.5;
+    vec3 p = uA + uD * l + uN * (aP.y * uW * 0.5 * (1.0 + uRadius * 2.5));
+    vU = l / uLt + uOff; vV = aP.y * 0.5 * (1.0 + uRadius * 2.5) + 0.5;
     gl_Position = uVP * vec4(p, 1.0);
   }`;
   const FS_STRIP = `#version 300 es
   precision highp float;
   in float vU; in float vV;
-  uniform sampler2D uTex; uniform float uBlur, uDim; uniform int uNF;
+  uniform float uRadius; uniform sampler2D uTex; uniform float uBlur, uDim; uniform int uNF;
   uniform vec2 uFr[16]; uniform float uDev[16];
   out vec4 o;
   void main() {
     vec2 gx = dFdx(vec2(vU, vV)), gy = dFdy(vec2(vU, vV));
+    // Sample a disc in texture space, including the transparent area past the film edge.
     vec4 c;
-    if (uBlur > 0.0004) { c = vec4(0.0); for (int i = 0; i < 9; i++) c += textureGrad(uTex, vec2(fract(vU + uBlur * (float(i) / 8.0 - 0.5)), vV), gx, gy); c /= 9.0; }
+    if(uRadius>.00001){
+      vec2 dim=vec2(textureSize(uTex,0));
+      float lod=max(0.,log2(uRadius*dim.y*.60));
+      vec2 ray=vec2(1.,0.);
+      c=vec4(0.);
+      for(int j=0;j<16;j++){
+        float q=(float(j)+.5)/16.;
+        vec2 uv=vec2(vU,vV)+sqrt(q)*ray*uRadius*vec2(dim.y/dim.x,1.)+vec2(uBlur*(q-.5),0.);
+        if(uv.y>=0.&&uv.y<=1.) c+=textureLod(uTex,uv,lod);
+        ray=mat2(-.73737,.67549,-.67549,-.73737)*ray;
+      }
+      c/=16.;
+    } else if (uBlur > 0.0004) { c = vec4(0.0); for (int i = 0; i < 9; i++) c += textureGrad(uTex, vec2(fract(vU + uBlur * (float(i) / 8.0 - 0.5)), vV), gx, gy); c /= 9.0; }
     else c = textureGrad(uTex, vec2(fract(vU), vV), gx, gy);
     if (c.a < 0.03) discard;
     float fu = fract(vU);
@@ -74,35 +90,55 @@ window.FilmHall = (() => {
       if (i >= uNF) break;
       if (fu >= uFr[i].x && fu <= uFr[i].y) { col = mix(vec3(0.105, 0.072, 0.042), col, uDev[i]); break; }   // unexposed → developed, in time only
     }
-    float a = c.a * uDim;
+    float a = c.a; col *= uDim;
     o = vec4(col * a, a);
   }`;
   const VS_QUAD = `#version 300 es
   in vec2 aP; void main() { gl_Position = vec4(aP, 0.0, 1.0); }`;
-  // the room behind the film: warm ink with one fixed, very soft amber lamp in the upper left, or the warm-white
-  // light table. No clouds and no changing colours. A fixed grain keeps the slow field from banding.
+  // Light leak and memory projection are drawn behind the film in one pass.
   const FS_ROOM = `#version 300 es
   precision highp float;
-  uniform vec2 uRes; uniform float uLight, uFade;
+  uniform vec2 uRes; uniform float uTime,uFade,uMix; uniform sampler2D uMemory;
   out vec4 o;
-  float hash(vec2 p) { return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453); }
-  void main() {
-    vec2 p = gl_FragCoord.xy / uRes; float asp = uRes.x / uRes.y;
-    vec2 v = (p - 0.5) * vec2(asp, 1.0);
-    vec3 col;
-    if (uLight > 0.5) {
-      col = vec3(0.949, 0.941, 0.922);                 // #f2f0eb, the light table
-      col *= 1.0 - 0.045 * smoothstep(0.10, 0.95, length(v));
-    } else {
-      col = vec3(0.086, 0.075, 0.059);                 // #16130f, warm ink
-      vec2 g = (p - vec2(0.24, 0.72)) * vec2(asp, 1.0);
-      float lamp = exp(-dot(g, g) * 3.2);              // one soft lamp, upper left (fixed)
-      col += vec3(0.235, 0.140, 0.060) * lamp * 0.42;
-      col *= 1.0 - 0.20 * smoothstep(0.30, 0.95, length(v));
+  float hash(vec2 p){
+    vec3 a=fract(p.xyx*vec3(.1031,.1030,.0973));
+    a+=dot(a,a.yzx+33.33);
+    return fract((a.x+a.y)*a.z);
+  }
+  float bulb(vec2 p){return exp(-dot(p,p));}
+  float pulse(float t,float span,float phase,float w){float d=(mod(t+phase,span)-span*.5)/w;return exp(-d*d);}
+  void main(){
+    vec2 p=gl_FragCoord.xy/uRes;
+    float t=uTime, f=floor(t*17.);
+    vec2 xy=gl_FragCoord.xy;
+    float grain=(hash(xy+mod(f,235.)*vec2(29.,41.))-.5)*.040
+       +(hash(floor(xy/1.75)+mod(f,187.)*13.)-.5)*.017+(hash(xy)-.5)*.019;
+    vec3 col=vec3(0.0);
+    if(uMix<1.0){
+      float b=.49+.12*sin(.39*t)+.12*cos(t*.22)+.25*pulse(t,12.7,1.2,.45);
+      float y=p.y-.38-.18*sin(t*.21);
+      float x=1.-p.x+.085*y+.038*sin(9.*y+.2*t)+.013*sin(18.*y-t*.17);
+      float r=exp(-max(x,0.)*(4.2+sin(t*.26))-y*y*4.);
+      float line=bulb(vec2((x-.082-.018*sin(t*.35))*21.,y*3.4));
+      float ember=bulb(vec2((x-.01)*8.,y*3.1));
+      vec3 warm=vec3(.065,.047,.043)+b*(r*vec3(.56,.070,.028)+ember*vec3(.51,.36,.088)+line*vec3(.24,.129,.032));
+      float a=p.y-.77+.1*cos(t*.15)+.08*sin(p.x*9.+.1*t);
+      warm+=vec3(.65,.125,.032)*bulb(vec2(p.x*5.5,a*3.3))*(.38+.16*cos(t*.32));
+      warm+=vec3(.8,.35,.065)*bulb(vec2((p.x-.014)*31.,a*6.))*.34;
+      col=warm+grain*.51;
     }
-    col += (hash(gl_FragCoord.xy) - 0.5) * (uLight > 0.5 ? 0.012 : 0.020);
-    o = vec4(col, 1.0) * uFade;
-  }`;
+    if(uMix>0.001){
+      vec2 uv=vec2(p.x,1.-p.y);
+      vec3 field=texture(uMemory,uv).rgb;
+      float falloff=1.-.82*smoothstep(.13,.74,length((p-vec2(.54,.51))*vec2(1.,.91)));
+      float l=dot(field,vec3(.2126,.7152,.0722));
+      field=mix(vec3(l),field,1.42)*.72*falloff+vec3(.016)+grain*.46;
+      col=mix(col,field,uMix);
+    }
+    o=vec4(col,1.)*uFade;
+  }
+
+`;
 
   function prog(vs, fs) {
     const p = gl.createProgram();
@@ -118,15 +154,69 @@ window.FilmHall = (() => {
     return { p, u };
   }
 
-  // ---------- the room backdrop: a fixed field, dark room or light table ----------
-  let onLight = false;
   const ease = x => x * x * (3 - 2 * x);
-  function light(on) { onLight = !!on; }
-  function backdrop() {
+  // Snapshot the current blend before changing targets, so fast pointer moves never flash.
+  const TINT = {
+    xinjiang: 'grayscale(88%) sepia(96%) saturate(240%) brightness(73%)',
+    beijing: 'grayscale(65%) sepia(91%) saturate(440%) hue-rotate(321deg) brightness(76%)',
+    fujisan: 'saturate(95%) brightness(110%)',
+  };
+  function plate(w = 112, h = 72) {
+    const c = document.createElement('canvas'); c.width = w; c.height = h;
+    return c.getContext('2d');
+  }
+  const memory = plate(), source = plate(), target = plate();
+  const coarse = 'filter' in target ? null : plate(9, 6);
+  let tex, photo = null, changed = 0, amount = 0, last = 0, blend = 1;
+
+  function project(u) {
+    const now = performance.now(), dt = Math.min(0.1, (now - last) / 1000);
+    last = now;
+    const item = hover && hover.it;
+    const entry = item && imgs.get(srcOf(hover.s, hover.f));
+    const active = entry && entry.ok;
+    gl.activeTexture(gl.TEXTURE1);
+    if (!tex) {
+      tex = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, tex);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, memory.canvas);
+    } else gl.bindTexture(gl.TEXTURE_2D, tex);
+
+    if (active && photo !== item) {
+      const im = entry.img, iw = im.naturalWidth, ih = im.naturalHeight;
+      const k = Math.max(W / iw, H / ih) * 1.55, w = 112 * iw * k / W, h = 72 * ih * k / H;
+      // Downsample twice on browsers without canvas blur. The film itself never receives the tint.
+      target.save();
+      if (coarse) {
+        coarse.drawImage(im, (112 - w) * 9 / 224, (72 - h) / 24, w * 9 / 112, h / 12);
+        target.drawImage(coarse.canvas, 0, 0, 112, 72);
+      } else {
+        target.filter = 'blur(6px) ' + (TINT[item.p.slug] || 'brightness(100%)');
+        target.drawImage(im, (112 - w) / 2, (72 - h) / 2, w, h);
+      }
+      target.restore();
+      source.drawImage(memory.canvas, 0, 0);
+      changed = now; photo = item; blend = 0;
+    }
+    if (blend < 1) {
+      blend = amount < 0.004 || api.reduceMotion ? 1 : Math.min(1, (now - changed) / 830);
+      memory.globalAlpha = 1; memory.drawImage(source.canvas, 0, 0);
+      memory.globalAlpha = ease(blend); memory.drawImage(target.canvas, 0, 0);
+      gl.texSubImage2D(gl.TEXTURE_2D, 0, 0, 0, gl.RGBA, gl.UNSIGNED_BYTE, memory.canvas);
+    }
+    amount += ((active ? 1 : 0) - amount) * (api.reduceMotion ? 1 : 1 - Math.exp(-dt * (active ? 4.2 : 2.65)));
+    gl.uniform1i(u.uMemory, 1); gl.uniform1f(u.uMix, ease(amount));
+    gl.activeTexture(gl.TEXTURE0);
+  }
+  function backdrop(t) {
     const u = P.room.u; gl.useProgram(P.room.p);
     gl.disable(gl.DEPTH_TEST); gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
     gl.uniform2f(u.uRes, cv.width, cv.height);
-    gl.uniform1f(u.uLight, onLight ? 1 : 0);
+    gl.uniform1f(u.uTime,api.reduceMotion ? 0 : t / 1000);
+    project(u);
     gl.uniform1f(u.uFade, 1 - ease(Math.min(1, Math.max(0, (open - 0.35) / 0.65))));
     gl.bindVertexArray(quad); gl.drawArrays(gl.TRIANGLES, 0, 3);
   }
@@ -148,6 +238,9 @@ window.FilmHall = (() => {
     return list.length >= 8 ? { src: F.src, cw: +F.cell[0], ch: +F.cell[1], list } : null;
   }
   function setup(canvas, a, pool) {
+    tex = photo = hover = VP = null;
+    amount = last = open = boost = dolly = speedK = 0;
+    blend = 1;
     cv = canvas; api = a; poolFn = pool;
     gl = cv.getContext('webgl2', { alpha: true, premultipliedAlpha: true, antialias: true, depth: true });
     if (!gl) return false;
@@ -159,7 +252,7 @@ window.FilmHall = (() => {
     gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
     gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
     gl.bindVertexArray(null);
-    cv.addEventListener('webglcontextlost', e => { e.preventDefault(); ok = false; });
+    cv.addEventListener('webglcontextlost', e => { if (cv === canvas) ok = false; });
     // near strips: their own photographs (thumbnails); far strips: cells of the pre-rendered image, if there is one
     pre = prerender();
     const list = (poolFn ? poolFn(pre ? 40 : 56) : []).filter(Boolean);
@@ -167,7 +260,7 @@ window.FilmHall = (() => {
     let fi = 0;
     strips = STRIPS.map((G, si) => {
       const near = rank.indexOf(si) < NEAR, cells = !near && !!pre, src = cells ? pre.list : list, own = [];
-      for (let k = 0; k < 12; k++) own.push(src[((cells ? fi : si) * 7 + k * 5) % Math.max(1, src.length)]);
+      for (let k = 0; k < 12; k++) own.push(src[((cells ? fi : si) * 12 + k + (!cells && si > 2 ? 7 : 0)) % Math.max(1, src.length)]);
       if (cells) fi++;
       return { G, si, near, cells, items: own, off: Math.random(), vel: 0, slow: 1, frames: [], tex: null, can: null, vao: null, n: 0 };
     });
@@ -196,6 +289,7 @@ window.FilmHall = (() => {
   // ---------- size: geometry in the world, and the tapes ----------
   function size() {
     if (!gl) return;
+    photo = null;
     dpr = Math.min(devicePixelRatio || 1, innerWidth <= 760 ? 1.75 : 2);
     W = innerWidth; H = innerHeight; wide = W > H; M = Math.min(W, H);
     cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
@@ -306,7 +400,7 @@ window.FilmHall = (() => {
       im.decoding = 'async'; if ('fetchPriority' in im) im.fetchPriority = e.first ? 'high' : 'low';
       const done = good => {
         active = Math.max(0, active - 1); e.img = im; e.ok = good; e.done = true;
-        if (good) e.waits.forEach(([s, f]) => { paint(s, f, im); f.t0 = tNow; });
+        if (good) e.waits.forEach(([s, old]) => { const f = s.frames[old.k]; paint(s, f, im); f.t0 = tNow; });
         firstGot += e.waits.filter(([s]) => s.near || s.cells).length;
         pump();
       };
@@ -364,7 +458,7 @@ window.FilmHall = (() => {
     // turns, so the nearest strip stays square to the screen.
     dolly += ((still ? 0 : speedK * 0.12 * F) - dolly) * Math.min(1, dt * 4);
     const ex = still ? 0 : Math.sin(t / 9000) * 0.025 * F + mx * 0.07 * F, ey = still ? 0 : Math.cos(t / 11000) * 0.018 * F - my * 0.05 * F;
-    cam = [ex, ey, -dolly];
+    if (!hover) cam = [ex, ey, -dolly];
     const proj = persp(FOV, W / H, F * 0.05, F * (ZL + 20));
     const view = [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, -cam[0], -cam[1], -cam[2], 1];
     VP = mul(proj, view);
@@ -376,7 +470,7 @@ window.FilmHall = (() => {
       const G = s.G, hov = hover && hover.s === s;
       s.slow += ((hov ? 0.06 : 1) - s.slow) * Math.min(1, dt * 3);
       const scr = G.dir * G.sp * G.d * ((still ? 0 : BASE) * s.slow + boost * (hov ? 0.25 : 1));   // screen px / s
-      s.vel = scr * s.z / F;                                                                         // world / s
+      s.vel = hov ? 0 : scr * s.z / F;                                                                         // world / s
       s.off -= s.vel * dt / s.uLt;
       s.off -= Math.floor(s.off);   // keep it small, so the loop stays exact however long the page is open
       fastest = Math.max(fastest, Math.abs(scr));
@@ -387,7 +481,7 @@ window.FilmHall = (() => {
 
     gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.viewport(0, 0, cv.width, cv.height);
     gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
-    backdrop();
+    backdrop(t);
     if (open < 1) stripsPass(order, still);
     return fastest;
   }
@@ -406,7 +500,8 @@ window.FilmHall = (() => {
       // motion blur: the film averaged over a 1/30 s shutter (in loop units)
       gl.uniform1f(u.uBlur, still ? 0 : Math.abs(s.vel) / 30 / s.uLt);
       gl.uniform1i(u.uNF, s.frames.length);
-      gl.uniform1f(u.uDim, s.G.lit == null ? 1 : s.G.lit);
+      gl.uniform1f(u.uDim, s.G.lit);
+      gl.uniform1f(u.uRadius, s.G.blur * Math.min(1.55, M / 760) / s.wpx);
       const fr = s.fr || (s.fr = new Float32Array(32)), dv = s.dv || (s.dv = new Float32Array(16));
       s.frames.forEach((f, i) => { fr[i * 2] = f.x0 / s.Lt; fr[i * 2 + 1] = f.x1 / s.Lt; dv[i] = f.dev; });
       gl.uniform2fv(u.uFr, fr); gl.uniform1fv(u.uDev, dv);
@@ -415,7 +510,7 @@ window.FilmHall = (() => {
     gl.bindVertexArray(null);
   }
 
-  // which frame of the three nearest strips is under a point of the screen: plain geometry (a ray from the camera
+  // which frame of the two nearest strips is under a point of the screen: plain geometry (a ray from the camera
   // against each strip's plane), cheap enough to run on every frame, so the choice follows the film when it moves
   // under a still pointer. Reading a pixel back from the GPU, as before, made it wait and stutter. Also returns the
   // frame's box on the screen, for the print that hangs beside it. The backdrop strips cannot be chosen (owner).
@@ -444,5 +539,5 @@ window.FilmHall = (() => {
   function setHover(h) { hover = h; }
   function kick(v) { boost = v; }
 
-  return { supported, setup, size, draw, hit, setHover, kick, progress, light, part };
+  return { supported, setup, size, draw, hit, setHover, kick, progress, part };
 })();
