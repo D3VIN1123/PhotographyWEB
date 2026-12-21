@@ -55,7 +55,8 @@
     if (stale) { setStatus('error', '请刷新页面 Reload this page'); return; }
     if (saving) { queued = true; return; }
     saving = true; fixSlugs();
-    try { await api('PUT', '/api/content', doc); setStatus('', '已保存 Saved'); }
+    let ok = false;
+    try { await api('PUT', '/api/content', doc); setStatus('', '已保存 Saved'); ok = true; filmLater(); }
     catch (e) {
       setStatus('error', '保存失败 ' + e.message);
       if (e.conflict) {
@@ -68,6 +69,64 @@
     }
     saving = false;
     if (queued) { queued = false; save(); }
+    return ok;
+  }
+  // ---------- 胶片 film hall backdrop (home page) ----------
+  // The far film strips on the home page take their frames from one pre-rendered image: photographs from every
+  // published album side by side in cells (cropped to fill, upright ones turned sideways, as on film), so visitors
+  // load one file instead of dozens. It is remade here whenever that selection changes (albums added, removed,
+  // published, photos changed) and the previous file is deleted. content.json "film" =
+  // { sig, src, cell: [w, h], items: ["<projectId>/<photoId>", …] } — read by public/photo/js/home-film.js.
+  const FILM_CELL = [216, 144], FILM_MAX = 60;
+  function filmPick() {
+    const ps = doc.projects.filter(p => p.published !== false && p.slug);
+    const per = Math.max(2, Math.ceil(FILM_MAX / Math.max(1, ps.length)));
+    const lists = ps.map(p => {
+      const vis = (p.photos || []).filter(x => kindOf(x) === 'image' && x.src), step = Math.max(1, vis.length / per), out = [];
+      for (let i = step / 2; out.length < per && Math.floor(i) < vis.length; i += step) out.push({ p, ph: vis[Math.floor(i)] });
+      return out;
+    });
+    const all = [];
+    for (let r = 0; all.length < FILM_MAX && lists.some(l => l[r]); r++) lists.forEach(l => { if (l[r] && all.length < FILM_MAX) all.push(l[r]); });
+    return all;
+  }
+  function filmSig(list) {
+    const str = FILM_CELL.join('x') + '|' + list.map(x => `${x.p.id}/${x.ph.id}/${x.ph.thumb || x.ph.src}/${(x.ph.focus || []).join(',')}`).join('|');
+    let h = 0x811c9dc5;
+    for (let i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 16777619) >>> 0; }
+    return h.toString(16).padStart(8, '0');
+  }
+  let filmBusy = false, filmTimer = 0;
+  function filmLater() { clearTimeout(filmTimer); filmTimer = setTimeout(filmBuild, 3000); }
+  async function filmBuild() {
+    if (!doc || filmBusy || stale) return;
+    const list = filmPick(); if (list.length < 8) return;
+    const sig = filmSig(list);
+    if (doc.film && doc.film.sig === sig) return;
+    filmBusy = true;
+    try {
+      const [cw, ch] = FILM_CELL, c = document.createElement('canvas'); c.width = cw * list.length; c.height = ch;
+      const t = c.getContext('2d'); t.fillStyle = '#1b120b'; t.fillRect(0, 0, c.width, ch); t.imageSmoothingQuality = 'high';
+      const load = src => new Promise(res => { const im = new Image(); im.onload = () => res(im); im.onerror = () => res(null); im.src = url(src); });
+      const ims = await Promise.all(list.map(x => load(x.ph.thumb || x.ph.src)));
+      ims.forEach((im, i) => {
+        if (!im) return;
+        const x0 = i * cw, fo = list[i].ph.focus || [50, 50], iw = im.naturalWidth, ih = im.naturalHeight;
+        t.save(); t.beginPath(); t.rect(x0, 0, cw, ch); t.clip(); t.translate(x0 + cw / 2, ch / 2);
+        let bw = cw, bh = ch; if (iw < ih) { t.rotate(-Math.PI / 2); bw = ch; bh = cw; }
+        const k = Math.max(bw / iw, bh / ih), sw = bw / k, sh = bh / k;
+        t.drawImage(im, (iw - sw) * fo[0] / 100, (ih - sh) * fo[1] / 100, sw, sh, -bw / 2, -bh / 2, bw, bh);
+        t.restore();
+      });
+      const blob = await new Promise(r => c.toBlob(r, 'image/jpeg', 0.82));
+      if (!blob || !doc || stale) return;
+      const r = await api('POST', `/api/upload?ext=jpg&thumb=1&id=film${sig}`, blob, true);
+      while (saving) await new Promise(res => setTimeout(res, 200));
+      const old = doc.film && doc.film.src;
+      doc.film = { sig, src: r.src, cell: FILM_CELL.slice(), items: list.map(x => x.p.id + '/' + x.ph.id) };
+      if (await save() && old && old !== r.src) api('POST', '/api/delete-file', { files: [old] }).catch(() => {});
+    } catch (e) { console.warn('film backdrop:', e); }
+    finally { filmBusy = false; }
   }
   function slugify(s) { return String(s || '').toLowerCase().normalize('NFKD').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, ''); }
   function fixSlugs() {
@@ -114,7 +173,7 @@
     doc = await api('GET', '/api/content');
     doc.site = doc.site || {}; doc.hero = doc.hero || { mode: 'project' }; doc.projects = doc.projects || [];
     doc.projects.forEach(p => { p.photos = p.photos || []; p.id = p.id || uid(); });
-    render();
+    render(); filmLater();
     // logged in from another section's tab (sections.js): go back to it
     if (window.BackstageAfterLogin && window.Backstage) { const k = window.BackstageAfterLogin; window.BackstageAfterLogin = ''; window.Backstage.show(k); }
   }

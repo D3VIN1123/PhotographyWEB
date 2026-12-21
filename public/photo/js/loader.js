@@ -10,8 +10,11 @@
   const L = document.getElementById('loader'); if (!L) return;
   const root = document.documentElement; root.classList.add('loading');
   // the same room colour the visitor chose in the gallery
-  const BG = { ink: ['#0e0e0d', 0], indigo: ['#121827', 0], moss: ['#121713', 0], mist: ['#c9cbcc', 1], paper: ['#ebe8e1', 1] };
-  let key = 'ink'; try { key = localStorage.getItem('sg-bg') || 'ink'; } catch (e) { /* private mode */ }
+  const BG = { ink: ['#0e0e0d', 0], indigo: ['#121827', 0], moss: ['#121713', 0], mist: ['#c9cbcc', 1], paper: ['#ebe8e1', 1], hall: ['#171716', 0], table: ['#f2f0eb', 1] };
+  let key = 'ink';
+  try {   // the film hall has its own black | white choice
+    key = localStorage.getItem('sg-mode') === 'film' ? (localStorage.getItem('sg-film-bg') === 'light' ? 'table' : 'hall') : (localStorage.getItem('sg-bg') || 'ink');
+  } catch (e) { /* private mode */ }
   const room = BG[key] || BG.ink; L.style.setProperty('--ld-bg', room[0]); L.classList.toggle('light', !!room[1]);
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const cv = L.querySelector('.ld-cv'), ctx = cv.getContext('2d'), bar = L.querySelector('.ld-bar i'), pct = L.querySelector('.ld-pct'), name = L.querySelector('.ld-name');
@@ -33,6 +36,8 @@
     const view = document.getElementById('view');
     if (!view || document.body.classList.contains('booting') || !view.children.length) return Math.min(0.24, (now - t0) / 2500 * 0.24);
     if (!name.textContent) { const b = document.getElementById('brand'); if (b && b.textContent) { name.textContent = b.textContent; name.classList.add('on'); } }
+    const hp = window.HomeLanding && HomeLanding.progress ? HomeLanding.progress() : null;
+    if (hp != null) return 0.25 + 0.75 * hp;   // the film hall: its near strips' photographs
     const scope = document.getElementById('sg') || view;
     const imgs = [...scope.querySelectorAll('img')].filter(i => i.loading !== 'lazy' || scope.id === 'sg').slice(0, 40);
     if (!imgs.length) return 1;

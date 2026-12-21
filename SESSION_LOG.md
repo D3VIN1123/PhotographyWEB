@@ -4,6 +4,40 @@ Shared memory between Claude sessions on different computers (Mac + Windows). Ne
 Each entry: date · computer · what changed on the site · what the owner decided or rejected · what is still open.
 Keep entries short (a few lines). Durable rules go in AGENTS.md, not here.
 
+## 2026-12-21 · Mac · photo: the film landing is now called 胶片集; design pass
+- Owner: name it **胶片集** from now on; optimise it as a designer, free hand; new hover card (old one stuttered, ugly).
+- New card = a small photographic print beside the frame (whole photo, place, caption), glides, no GPU read-back.
+- Rooms: dark a shade lighter than the film, light a little whiter; strips part like a curtain before the albums; edge
+  print never cut with "…"; hint/switches on solid ground, top line removed; nav readable on white. Section 420vh.
+- Checked in the browser on desktop and phone size (60 fps at rest, hovering, scrolling); not on a real phone.
+- Open: owner's verdict; backdrop image still to be made by opening the backstage; nothing committed yet.
+
+## 2026-12-20 · Mac · photo: 胶片 film hall as a second landing, switch 时空 | 胶片
+- From the owner's sketch: black film strips (orange edge print, the shots as frames) criss-cross a dark hall lit by a
+  point of light at the vanishing point; they run slowly, scrolling speeds them up with motion blur, they settle by
+  themselves. Dust from 时空画廊 kept. Switch in the bar under the landing; default stays 时空.
+- Dec 21, owner: only single strips (depth by distance instead), and a more zen light → 8 single strips at different
+  depths; the light is now a breathing lantern in mist with a slow ripple ring (projector flicker/flare removed).
+- Then "make the bigger ones bigger, bold": near strips now grow extra wide (the long diagonal ≈ 2.4× the base).
+- Then "something still feels strange" + slow images / loop breaks + "maxxed creativity": rebuilt in WebGL2 as a real
+  3D hall — ribbons that flex and turn, two rails into the light, camera parallax and a lean towards the light on scroll,
+  GPU motion blur, light rays through the gaps and holes. Unloaded frames are unexposed film that develops in; near
+  strips load first and the loader waits for them; the loop is seamless by construction. Film mode is always dark.
+  60 fps on the Mac. 2D version kept in .backups/film-2d/.
+- Owner: no floppy soft strips → rigid again (still 3D); the light source is now a larger soft glow.
+- Owner, round 3: shorter run-on after scrolling; longer landing scroll in film mode; no light on the strips; no rail
+  into the distance; lantern replaced by an aurora (album colours, random order, random drift); nearest strip always
+  square to the screen; only the three nearest strips can be chosen — the rest is backdrop from one image the backstage
+  pre-renders (content.json "film", remade when the albums change, old file deleted). The image does not exist yet:
+  it is made the first time the backstage is opened (logged in); until then the backdrop loads thumbnails as before.
+- Owner: aurora "不够通透，有点脏" → one album's colour family at a time (main + neighbours), then the whole sky changes
+  to another family; clouds now add light instead of covering each other.
+- Owner: switch (film mode only) is now 黑 | 白 — colour aurora on black, or colour aurora on white paper (a white
+  aurora was tried first and removed). Remembered per browser (sg-film-bg).
+- Owner: hovered frame gets a white halo ring (thin line + soft glow on the film around it) instead of the orange border; then "太廉价" → just a halo → "不如不做": no highlight at all now
+  (the frame still lifts and its strip slows).
+- Open: not committed; owner to judge on a real phone and after the push (thumbnails come over the network there).
+
 ## 2026-12-14 · Mac · photo: 时空画廊 on phones = drifting wall; desktop walls closer to the middle
 - Owner dropped the gyroscope room (pushed as 3c7fa5e) for a sideways pan: upright touch screens get photos in columns on
   two walls drifting left → right, scroll moves them along. Gyro version kept in .backups/gyro-room/.

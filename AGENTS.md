@@ -160,6 +160,9 @@ photo/                 photography working files (NOT deployed)
     "linkLabel", "linkUrl",       // linkUrl used in custom mode only
     "image", "imageThumb", "focus": [x%, y%]  // custom background
   },
+  "film": {                       // home page 胶片集 backdrop, written by the backstage (filmBuild) — never by hand
+    "sig", "src": "uploads/film<sig>_s.jpg", "cell": [216, 144],   // one long image, one cell per photograph
+    "items": ["<projectId>/<photoId>", …] },                      // what each cell shows (for the edge print)
   "projects": [{                  // array order = gallery order = "next project" queue (wraps around)
     "id", "slug", "title", "subtitle", "description",
     "place", "placeEn", "coords",  // title plate: big word (else title), English italic line (else subtitle), "39.92°N · 116.39°E"
@@ -247,6 +250,45 @@ server has no image library.
   is chosen); page scroll moves them on px for px; columns turn a little towards you as they pass. Tap = album card, second
   tap enters. Rotating swaps room ↔ wall live. Mouse screens (any shape) and landscape keep the room (owner). Rejected
   before it: a gyroscope look-around room with a gaze ring (`.backups/gyro-room/`) and a one-photo deck (`.backups/deck-demo/`).
+  **胶片集** (owner's name for this landing page; use it from now on. Dec 20–21 2026, from the owner's sketch; `js/home-film.js` = `window.FilmHall`, **WebGL2**, canvas
+  `.sg-film`): a switch in the bar under the gallery (`.sg-mode`: 时空集 | 胶片集, localStorage `sg-mode`, **default
+  时空**; shown only where WebGL2 works) swaps the room for a dark hall of film strips. Film mode uses its own black | white choice
+  (colour dots hidden) and its section is longer (`.sg.film` 420vh, phones 330vh: "a longer run before the albums").
+  **Single strips only**, **rigid** straight bands (owner: no floppy strips, no rails into the distance, no light on
+  the film) at different distances — `STRIPS` (fractions of an upright screen, mirrored on the diagonal for wide
+  screens; `d` = nearness, near ones extra wide, "bigger, bold"; `tilt` leans one end away; **the nearest has tilt 0
+  and the camera only moves, never turns, so it always faces the screen square-on**). Each strip's loop (12 frames) is
+  a canvas (`tape`: holes cut through, orange edge print, photos cropped into frames, upright ones sideways) uploaded
+  as a repeating texture; its length is a whole number of sprocket holes with the spare length shared between frames,
+  so it has no seam. **Only the three nearest strips (`NEAR`) can be chosen**; the others are backdrop and take their
+  frames from **one pre-rendered image** (content.json `film`, see schema; made by the backstage, `filmBuild` in
+  admin.js, whenever the selection of photographs changes — the old file is deleted). Without it they load thumbnails
+  one by one. Near strips load through a 6-at-a-time queue; the loading screen waits for them and the backdrop image
+  (`HomeLanding.progress`). A frame whose photo is not there yet is **unexposed amber film** with its print and develops
+  in over 0.9 s (`uDev`; time only). Scroll pushes the film (`boost`, dies away quickly: `SETTLE` 4/s, push = scroll
+  delta × 5): motion blur (9 taps over a 1/30 s shutter), a small lean into the hall (`dolly`); mouse = parallax.
+  **Aurora** behind the strips (owner: like the albums' 星云; **one colour family at a time**, then change): four
+  soft blobs drawn in a shader (`FS_AURA`), each wandering to a new random place / size / turn every 8–16 s. All four
+  show one album's 星云 family (main colour + its two neighbouring hues, `filmColours` in home-gallery.js →
+  `FilmHall.colours`); every 15–22 s the whole sky fades (≈ 6 s) to another album's family, in random order. The
+  clouds add light where they overlap (gaussian falloff + soft shoulder) — owner: clear, not muddy. A second switch
+  beside 时空集 | 胶片集, shown only in film mode (`.sg-light`: 黑 Dark | 白 Light, localStorage `sg-film-bg`, default
+  dark) puts the hall on black ink (aurora glows) or on white paper 宣 (`FilmHall.light`: the aurora becomes a clear
+  wash of the same colours; album card on paper; loader.js follows it). A white aurora was tried and removed (owner). Hover / first tap: strip stops, frame lifts towards you (no outline or
+  halo: orange border, white ring and soft halo were all tried and removed by the owner), album card on a solid ink panel; click / second tap enters. Hit test = the near strips drawn once into a
+  1×1 buffer coded by strip + place (`hit`). **Design pass (Dec 21, supersedes what it contradicts above):**
+  own rooms `HALLS` — dark #171716 (lighter than the film, so strips keep their outline) and light table #f2f0eb;
+  they apply to the whole home page and to loader.js (`hall` / `table`). Hover / first tap shows **the print** (`.fc`, `printFor` /
+  `showPrint` / `movePrint`): white photographic paper with the whole upright photograph, place, caption, n/N, "Open
+  album ↗"; anchored beside the *frame* (not the pointer), eased with one transform per frame, each print built and
+  measured once. No lift, outline or halo on the frame; the strip only slows. `FilmHall.hit` is CPU geometry (no
+  `readPixels`), run every frame by `chooseFrame`, 90 ms wait before showing, 180 ms before hiding; none while the
+  film runs fast. **Way out:** from 72 % of the section the strips part like a curtain (`FilmHall.part`, near ones first), the
+  aurora goes, and the index rises into the empty hall (`.rm-intro` negative margin). Edge print prints only what
+  fits, never "…". Hint and switches stand on solid pieces of the room colour; on the light table the nav inverts what
+  is under it (`body.nav-film`, mix-blend-mode difference). The film is not drawn while off screen. A room colour change fires
+  `roomchange` so site.js rechecks the nav ink. Before: `.backups/before-jiaopianji/`. Earlier versions in `.backups/film-2d/` (flat 2D, floppy 3D, 3D with a
+  lantern + rays), `.backups/before-film/`.
   **Desktop room, Dec 14:** the far ends of the two walls lean 12 % towards the vanishing point, but each wall keeps ≥ 4.5 %
   of the screen width clear of the middle (`fz` / `gap` in `tick`), so the corridor stays open. Below the index each album is one large framed cover (no small floating photos any more);
   `.rm-glare` = glass light from the screen's top-right corner that grows as the frame turns towards it (`--p × --dir`);

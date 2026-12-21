@@ -15,19 +15,30 @@ window.HomeLanding = (() => {
     { k: 'mist', zh: '雾', c: '#c9cbcc', light: true },
     { k: 'paper', zh: '宣', c: '#ebe8e1', light: true },
   ];
+  // 胶片集 has its own two rooms: a dark room a shade lighter than the film, so the strips keep their outline, and a
+  // light table a little whiter than 宣, so the aurora's wash stays clear
+  const HALLS = { dark: { k: 'hall', c: '#171716', light: false }, light: { k: 'table', c: '#f2f0eb', light: true } };
   const DEPTH = 10000, NEAR = 120, PERSP = 900;
   let lens = 1100;   // camera perspective in px (CSS perspective of .sg-stage, the dust uses the same); phones see deeper
   let api, el, stick, world, info, items = [], raf = 0, lastT = 0, travel = 0, v = 0, scrollP = 0;
   let mx = 0, my = 0, cx = 0, cy = 0, hov = null, hovT = 0, visible = true, io = null;
   const fine = () => matchMedia('(hover: hover) and (pointer: fine)').matches;
   const stored = () => { try { return localStorage.getItem('sg-bg'); } catch (e) { return null; } };
+  // landing switch (Dec 2026): 时空画廊 room (default) or 胶片集, the film hall (home-film.js)
+  const MODES = [{ k: 'room', zh: '时空集', en: 'Room' }, { k: 'film', zh: '胶片集', en: 'Film' }];
+  // film hall: the aurora on a black hall or on white paper (owner)
+  const LIGHTS = [{ k: 'dark', zh: '黑', en: 'Dark' }, { k: 'light', zh: '白', en: 'Light' }];
+  const storedLight = () => { try { return localStorage.getItem('sg-film-bg') === 'light' ? 'light' : 'dark'; } catch (e) { return 'dark'; } };
+  const filmBG = () => HALLS[storedLight()];
+  const storedMode = () => { try { return localStorage.getItem('sg-mode'); } catch (e) { return null; } };
+  let mode = 'room', filmOn = false, filmOK = false, filmHov = null, lastSY = 0;
 
   function seeded(n) { return () => { n = (n * 16807) % 2147483647; return (n - 1) / 2147483646; }; }
 
   // photographs from every album, interleaved so neighbours come from different places
-  function pick() {
+  function pick(n) {
     const { projects, coverOf, kindOf } = api;
-    const want = isPan() ? 30 : innerWidth <= 760 ? 24 : 40, per = Math.max(3, Math.ceil(want / Math.max(1, projects.length)));
+    const want = n || (isPan() ? 30 : innerWidth <= 760 ? 24 : 40), per = Math.max(3, Math.ceil(want / Math.max(1, projects.length)));
     const lists = projects.map((p, pi) => {
       const vis = (p.photos || []).filter(x => kindOf(x) === 'image' && x.src);
       const num = new Map(vis.map((x, i) => [x, i + 1]));
@@ -52,21 +63,28 @@ window.HomeLanding = (() => {
     api = a;
     const { esc, content } = api, site = content.site || {};
     const list = pick(); if (!list.length) return '';
-    const bg = BGS.find(b => b.k === stored()) || BGS[0];
+    filmOK = !!(window.FilmHall && FilmHall.supported());
+    const bg = BGS.find(b => b.k === stored()) || BGS[0], md = filmOK && storedMode() === 'film' ? 'film' : 'room';
     return `
-    <section class="sg" id="sg" data-bg="${bg.k}">
+    <section class="sg${md === 'film' ? ' film' : ''}" id="sg" data-bg="${bg.k}">
       <div class="sg-stick">
         <div class="sg-veil"></div>
         <canvas class="sg-dust back" aria-hidden="true"></canvas>
         <div class="sg-stage"><div class="sg-world">
           ${list.map((it, i) => `<figure class="sg-it" data-i="${i}"><div class="sg-ph"><img src="${esc(it.ph.thumb || it.ph.mid || it.ph.src)}" alt="${esc(it.ph.caption || '')}" draggable="false" decoding="async" style="object-position:${(it.ph.focus || [50, 50]).join('% ')}%"></div></figure>`).join('')}
         </div></div>
+        ${filmOK ? '<canvas class="sg-film" aria-hidden="true"></canvas>' : ''}
         <canvas class="sg-dust front" aria-hidden="true"></canvas>
         <div class="sg-top"><span>A photographic record</span><i></i><span>${esc(site.title || '')}</span></div>
         <div class="sg-info" aria-live="polite"></div>
+        ${filmOK ? '<div class="fc" aria-live="polite"></div>' : ''}
         <div class="sg-foot">
-          <span class="sg-hint">Hover a photograph · scroll to go deeper</span>
+          <span class="sg-hint">${md === 'film' ? 'Scroll to run the film' : 'Hover a photograph · scroll to go deeper'}</span>
+          <div class="sg-ctl">
+          ${filmOK ? `<div class="sg-mode" role="group" aria-label="Landing">${MODES.map(m => `<button type="button" data-mode="${m.k}" aria-label="${m.zh} ${m.en}"${m.k === md ? ' class="on"' : ''}><span>${m.zh}</span></button>`).join('')}</div>
+          <div class="sg-mode sg-light" role="group" aria-label="Light">${LIGHTS.map(l => `<button type="button" data-light="${l.k}" aria-label="${l.zh} ${l.en}"${l.k === storedLight() ? ' class="on"' : ''}><span>${l.zh}</span></button>`).join('')}</div>` : ''}
           <div class="sg-bgs" role="group" aria-label="Room colour">${BGS.map(b => `<button type="button" data-bg="${b.k}" style="--c:${b.c}" aria-label="${b.k}"${b === bg ? ' class="on"' : ''}><i></i><span>${b.zh}</span></button>`).join('')}</div>
+          </div>
         </div>
       </div>
     </section>`;
@@ -154,7 +172,8 @@ window.HomeLanding = (() => {
       const fast = Math.min(1, Math.max(0, (v - 220) / 1600)), dim = hov ? 0.45 : 1;
       for (const c of [bx, fx]) { c.setTransform(dpr, 0, 0, dpr, 0, 0); c.clearRect(0, 0, W, H); }
       bx.fillStyle = fx.fillStyle = `rgb(${ink})`; bx.lineCap = fx.lineCap = 'round';
-      for (const m of motes) {
+      for (let i = 0, n = mode === 'film' ? motes.length * 0.55 | 0 : motes.length; i < n; i++) {
+        const m = motes[i];
         let z = ((m.z0 + T * m.k) % DEPTH + DEPTH) % DEPTH - DEPTH + NEAR;
         const far = Math.min(1, (z + DEPTH * 0.55) / (DEPTH * 0.2)), near = Math.min(1, Math.max(0, (NEAR + 200 - z) / 300));
         const o = Math.min(far, near) * m.a * dim;
@@ -187,6 +206,7 @@ window.HomeLanding = (() => {
 
   function setup(view, a) {
     api = a; cancelAnimationFrame(raf); raf = 0; hov = null;
+    document.body.classList.remove('nav-film');
     el = view.querySelector('#sg'); if (!el) return;
     stick = el.querySelector('.sg-stick'); world = el.querySelector('.sg-world'); info = el.querySelector('.sg-info');
     items = [...el.querySelectorAll('.sg-it')].map(e => ({ el: e, data: null, o: -1 }));
@@ -210,6 +230,31 @@ window.HomeLanding = (() => {
       try { localStorage.setItem('sg-bg', bg.k); } catch (err) { /* private mode */ }
     }));
     room(BGS.find(b => b.k === el.dataset.bg) || BGS[0]);
+    filmOn = false; filmHov = null; ptr.on = false; prints.clear(); lastSY = scrollY;
+    setMode(el.classList.contains('film') ? 'film' : 'room');
+    el.querySelectorAll('.sg-light button').forEach(b => b.addEventListener('click', e => {
+      e.stopPropagation(); const k = b.dataset.light;
+      el.querySelectorAll('.sg-light button').forEach(x => x.classList.toggle('on', x === b));
+      try { localStorage.setItem('sg-film-bg', k); } catch (err) { /* private mode */ }
+      if (filmOn) FilmHall.light(k === 'light');
+      if (mode === 'film') { const bg = filmBG(); el.dataset.bg = bg.k; room(bg); Dust.colour(); }
+    }));
+    el.querySelectorAll('.sg-mode button[data-mode]').forEach(b => b.addEventListener('click', e => {
+      e.stopPropagation(); setMode(b.dataset.mode);
+      try { localStorage.setItem('sg-mode', b.dataset.mode); } catch (err) { /* private mode */ }
+    }));
+    const fc = el.querySelector('.sg-film');
+    if (fc) {
+      fc.addEventListener('pointermove', e => { if (e.pointerType === 'mouse') { ptr.x = e.clientX; ptr.y = e.clientY; ptr.on = true; } }, { passive: true });
+      fc.addEventListener('pointerleave', () => { ptr.on = false; });
+      fc.addEventListener('click', e => {
+        e.stopPropagation();
+        const h = FilmHall.hit(e.clientX, e.clientY);
+        if (!h) { showPrint(null); return; }
+        if (!fine() && (!filmHov || filmHov.key !== h.key)) { showPrint(h); return; }   // phones: first tap shows the print, second enters
+        api.go('/photo/' + h.it.p.slug);
+      });
+    }
     setupRest(view);
     if (io) io.disconnect();
     io = new IntersectionObserver(es => { visible = es[0].isIntersecting; }, { threshold: 0 });
@@ -227,16 +272,118 @@ window.HomeLanding = (() => {
     // the display copy, sharper than the thumbnail, once you look at it closely
     const im = it.el.querySelector('img'), ph = it.data.ph;
     if (ph.mid && !im.dataset.up) { im.dataset.up = 1; const pre = new Image(); pre.onload = () => { im.src = ph.mid; }; pre.src = ph.mid; }
-    const { esc, pad2, placeOf, capRich, isCJK, countOf, projects } = api, p = it.data.p, pl = placeOf(p);
     info.classList.remove('show'); void info.offsetWidth;
-    info.innerHTML = `
-      <div class="sg-i-top"><span>Album ${pad2(it.data.pi + 1)} / ${pad2(projects.length)}</span><i></i><span>${pad2(countOf(p))} frames</span></div>
-      <div class="sg-i-big${isCJK(pl.big) ? ' cjk' : ''}">${esc(pl.big)}</div>
-      ${pl.en ? `<div class="sg-i-en">${esc(pl.en)}</div>` : ''}
-      ${ph.caption ? `<div class="sg-i-cap"><b>${pad2(it.data.n)}</b>${capRich(ph.caption)}</div>` : ''}
-      <div class="sg-i-go">${pl.big !== p.title ? esc(p.title) + ' · ' : ''}Enter album ↗</div>`;
+    info.innerHTML = cardHTML(it.data);
     info.classList.add('show');
     hovT = performance.now();
+  }
+  function cardHTML(d) {
+    const { esc, pad2, placeOf, capRich, isCJK, countOf, projects } = api, p = d.p, ph = d.ph, pl = placeOf(p);
+    return `
+      <div class="sg-i-top"><span>Album ${pad2(d.pi + 1)} / ${pad2(projects.length)}</span><i></i><span>${pad2(countOf(p))} frames</span></div>
+      <div class="sg-i-big${isCJK(pl.big) ? ' cjk' : ''}">${esc(pl.big)}</div>
+      ${pl.en ? `<div class="sg-i-en">${esc(pl.en)}</div>` : ''}
+      ${ph.caption ? `<div class="sg-i-cap"><b>${pad2(d.n)}</b>${capRich(ph.caption)}</div>` : ''}
+      <div class="sg-i-go">${pl.big !== p.title ? esc(p.title) + ' · ' : ''}Enter album ↗</div>`;
+  }
+
+  // ---------- the film hall (home-film.js) ----------
+  function setMode(m) {
+    if (!filmOK) m = 'room';
+    if (m === 'film' && !filmOn) {
+      filmOn = FilmHall.setup(el.querySelector('.sg-film'), api, n => pick(n));
+      if (!filmOn) { filmOK = false; m = 'room'; el.querySelectorAll('.sg-mode').forEach(x => x.remove()); }
+      else filmColours();
+    }
+    mode = m; el.classList.toggle('film', m === 'film'); setHov(null); showPrint(null);
+    if (m !== 'film') document.body.classList.remove('nav-film');
+    // the film hall has its own black | white switch (sg-film-bg); the room's chosen colour comes back with 时空
+    const bg = m === 'film' ? filmBG() : (BGS.find(b => b.k === stored()) || BGS[0]);
+    if (filmOn) FilmHall.light(m === 'film' && bg.light);
+    el.dataset.bg = bg.k; room(bg); Dust.colour();
+    el.querySelectorAll('.sg-mode button[data-mode]').forEach(b => b.classList.toggle('on', b.dataset.mode === m));
+    const hint = el.querySelector('.sg-hint');
+    if (hint) hint.textContent = m === 'film' ? 'Scroll to run the film' : 'Hover a photograph · scroll to go deeper';
+    if (m === 'room') { chrome.forEach(c => { c.style.visibility = ''; }); items.forEach(it => { it.o = -1; }); el._keep = -1; }
+  }
+  // the aurora behind the film: every album's 星云 colours (main + two neighbours); the film hall shows one album's at a time
+  function filmColours() {
+    const got = [], ps = api.projects;
+    ps.forEach(p => {
+      const c = api.coverOf(p);
+      tintFor(c && (c.thumb || c.mid || c.src), p, t => { got.push(t); if (got.length === ps.length || got.length % 4 === 0) FilmHall.colours(got.slice()); });
+    });
+  }
+  // ---------- the print: what a chosen frame shows ----------
+  // A small photographic print hangs beside the frame: the whole photograph, upright, on white paper, with its place and
+  // caption under it. It is anchored to the frame, not to the pointer, and glides (one transform per frame, sizes
+  // measured once per print), so it stays calm while the mouse moves. Each print is built once and kept.
+  const ptr = { x: 0, y: 0, on: false }, prints = new Map(), pc = { x: 0, y: 0, side: 1, cur: null, cand: '', since: 0, seen: 0 };
+  function printFor(it) {
+    const key = it.p.id + '/' + it.ph.id; let c = prints.get(key); if (c) return c;
+    const { esc, pad2, placeOf, isCJK, countOf } = api, ph = it.ph, pl = placeOf(it.p), cap = String(ph.caption || '').split('\n').map(q => q.trim()).filter(Boolean);
+    const en = String(pl.en || '').split('·').map(q => q.trim()).filter(q => q && q.toLowerCase() !== String(pl.big).toLowerCase()).join(' · ');   // the place once, not twice
+    const ar = ph.w && ph.h ? ph.w / ph.h : 1.5, d = document.createElement('div');
+    d.className = 'fc-card' + (ar < 1 ? ' up' : '');
+    d.innerHTML = `<img src="${esc(ph.thumb || ph.mid || ph.src)}" alt="" decoding="async" draggable="false" style="aspect-ratio:${ar.toFixed(4)}">
+      <div class="fc-tx">
+        <div class="fc-name"><b${isCJK(pl.big) ? ' class="cjk"' : ''}>${esc(pl.big)}</b>${en ? `<em>${esc(en)}</em>` : ''}</div>
+        ${cap.map(q => `<p${isCJK(q) ? ' class="cjk"' : ''}>${esc(q)}</p>`).join('')}
+        <div class="fc-row"><span>${pad2(it.n)} / ${pad2(countOf(it.p))}</span><span>Open album ↗</span></div>
+      </div>`;
+    el.querySelector('.fc').appendChild(d);
+    c = { d, w: d.offsetWidth, h: d.offsetHeight }; prints.set(key, c); return c;
+  }
+  function showPrint(h) {
+    const box = el && el.querySelector('.fc'); if (!box) return;
+    filmHov = h; FilmHall.setHover(h); el.classList.toggle('film-hov', !!h);
+    if (!h) { if (pc.cur) pc.cur.d.classList.remove('on'); pc.cur = null; return; }
+    const c = printFor(h.it), first = !pc.cur;
+    if (pc.cur && pc.cur !== c) pc.cur.d.classList.remove('on');
+    c.d.classList.add('on'); pc.cur = c;
+    pc.side = (h.box[0] + h.box[2]) / 2 < innerWidth / 2 ? 1 : -1;   // the side of the frame with more room
+    movePrint(h, first ? 1 : 0, box);
+  }
+  function movePrint(h, k, box) {
+    const c = pc.cur, vw = innerWidth, vh = innerHeight; if (!c) return;
+    if (vw <= 760) { box.style.transform = ''; return; }   // phones: the print has its own place (css)
+    let x = pc.side > 0 ? h.box[2] + 20 : h.box[0] - 20 - c.w;
+    x = Math.max(20, Math.min(vw - c.w - 20, x));
+    const y = Math.max(72, Math.min(vh - c.h - 72, (h.box[1] + h.box[3]) / 2 - c.h / 2));
+    pc.x += (x - pc.x) * k; pc.y += (y - pc.y) * k;
+    box.style.transform = `translate3d(${pc.x.toFixed(2)}px,${pc.y.toFixed(2)}px,0)`;
+  }
+  // once per frame: what is under the pointer now (the film moves, too), with a short wait before a print comes or goes
+  function chooseFrame(t, dt, fastest) {
+    if (pc.cur && fastest > 900) { showPrint(null); return; }
+    if (!fine()) return;   // touch: taps only
+    const h = ptr.on && fastest < 500 ? FilmHall.hit(ptr.x, ptr.y) : null, key = h ? h.key : '';
+    if (key !== pc.cand) { pc.cand = key; pc.since = t; }
+    if (h && filmHov && key === filmHov.key) { filmHov = h; pc.seen = t; movePrint(h, 1 - Math.exp(-dt * 10), el.querySelector('.fc')); return; }
+    if (h) { if (t - pc.since > (pc.cur ? 60 : 90)) { showPrint(h); pc.seen = t; } }
+    else if (pc.cur && t - pc.seen > 180) showPrint(null);
+  }
+
+  function tickFilm(t, dt, vw, vh, r) {
+    const sy = scrollY, d = sy - lastSY; lastSY = sy;
+    // the last stretch of the section: the strips part and leave an empty hall for the albums
+    const q = Math.min(1, Math.max(0, (scrollP - 0.72) / 0.22));
+    let fastest = 0;
+    if (visible) {
+      FilmHall.part(q);
+      fastest = FilmHall.draw(dt, t, api.reduceMotion ? 0 : d * 5, cx, cy, api.reduceMotion);
+      chooseFrame(t, dt, fastest);
+    }
+    // on the light table the nav lies over white paper and black film at once: it takes the opposite of what is under it
+    const nf = r.bottom > 60 && q < 0.95 && el.hasAttribute('data-onlight') && !document.body.classList.contains('menu-open');
+    if (nf !== document.body.classList.contains('nav-film')) document.body.classList.toggle('nav-film', nf);
+    // the dust drifts at the film's pace and streaks when it runs fast
+    v = 64 + Math.max(0, fastest - 30) * 0.9; travel += v * dt;
+    rest(vh);
+    Dust.draw(travel, dt, t);
+    const keep = Math.round((1 - Math.min(1, q * 1.6)) * 100) / 100;
+    if (el._keep !== keep) { el._keep = keep; chrome.forEach(c => { if (!c.classList.contains('sg-dust')) { c.style.opacity = keep; c.style.visibility = keep ? '' : 'hidden'; } }); }
+    el.classList.toggle('ran', scrollP > 0.02);   // the hint has done its work
   }
 
   addEventListener('pointermove', e => { mx = e.clientX / innerWidth - 0.5; my = e.clientY / innerHeight - 0.5; }, { passive: true });
@@ -245,6 +392,7 @@ window.HomeLanding = (() => {
     const m = isPan();   // turning the phone swaps room <-> drifting wall on the spot
     if (m !== pan) { pan = m; el.classList.toggle('pan', m); setHov(null); items.forEach(it => { it.o = -1; }); world.style.transform = ''; }
     layout(); Dust.size();
+    if (filmOn) { showPrint(null); prints.forEach(c => c.d.remove()); prints.clear(); FilmHall.size(); }
   });
 
   function tick(t) {
@@ -258,6 +406,7 @@ window.HomeLanding = (() => {
     v += (target - v) * Math.min(1, dt * (hov ? 4 : 1.2));
     travel += v * dt;
     cx += (mx - cx) * Math.min(1, dt * 2.4); cy += (my - cy) * Math.min(1, dt * 2.4);
+    if (mode === 'film') { tickFilm(t, dt, vw, vh, r); return; }
     if (pan) { tickPan(t, dt, vw, vh, r); return; }
     const T = travel + scrollP * DEPTH * 0.55;
     rest(vh);
@@ -370,6 +519,7 @@ window.HomeLanding = (() => {
   function room(bg) {
     document.body.dataset.room = bg.k;
     [el, ...document.querySelectorAll('#view .rm')].forEach(x => x.toggleAttribute('data-onlight', bg.light));
+    dispatchEvent(new Event('roomchange'));   // site.js looks again at what the nav lies on
   }
   function feFor(p, n, side) {
     const { esc, pad2, placeOf } = api, pl = placeOf(p), name = (pl.en || p.title || '').toUpperCase();
@@ -551,7 +701,9 @@ window.HomeLanding = (() => {
   function paint(t) { t.forEach((c, i) => aura.style.setProperty('--c' + i, c)); }
 
   // called by the loading screen as the viewer flies in: start at speed, then the usual easing slows it to a drift
-  function warp() { if (el && el.isConnected && !api.reduceMotion) { v = 5600; lastT = 0; panV = innerWidth * 2.2; } }
+  function warp() { if (el && el.isConnected && !api.reduceMotion) { v = 5600; lastT = 0; panV = innerWidth * 2.2; if (mode === 'film') FilmHall.kick(2600); } }
 
-  return { html, after, setup, warp };
+  // the loading screen asks how far the landing's pictures are (the film hall paints its own, outside the DOM)
+  function progress() { return mode === 'film' && filmOn ? FilmHall.progress() : null; }
+  return { html, after, setup, warp, progress };
 })();

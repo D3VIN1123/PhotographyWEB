@@ -1727,7 +1727,7 @@
     }));
     panels.forEach(p => revealIO.observe(p.el));
     $$('.frame, .paper .reveal, .chapter, .pa-doodle', view).forEach(el => revealIO.observe(el));
-    papers = document.body.classList.contains('theme-dark') ? [] : $$('.paper, [data-onlight]', view).filter(el => !el.closest('.yn-dark') && !el.classList.contains('yn-photo-page'));   // dark sections and photographs keep the light nav
+    papers = document.body.classList.contains('theme-dark') ? [] : $$('.paper, .sg, .rm', view).filter(el => !el.closest('.yn-dark') && !el.classList.contains('yn-photo-page'));   // dark sections and photographs keep the light nav
     dawns = $$('.dawn', view).map(el => ({ el, sun: -1 }));
     rolls = $$('.roll', view).map(el => ({ el, track: $('.roll-track', el), items: $$('.roll-item', el), w: 0, p: -1, screen: el.classList.contains('screen') }));
     panos = $$('.pano', view).map(el => ({ el, dark: $('.pano-dark', el), dk: -1, im: $('.pano-img', el), bar: $('.pano-bar', el), win: $('.pb-map i', el), ar: +getComputedStyle(el).getPropertyValue('--ar') || 3, key: '' }));
@@ -1872,6 +1872,7 @@
 
   // ---------- scroll loop: parallax, HUD, charge decay ----------
   let lastY = -1, lastT = 0, hudKey = null, hudTimer = 0;
+  addEventListener('roomchange', () => { lastY = -1; });   // the home page changed colour: look again at what the nav lies on
   const charge = { v: 0, last: 0, arrived: 0, done: false, shown: -1 };
   const atBottom = () => window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
 
@@ -1931,7 +1932,8 @@
       }
       // is the nav sitting on paper? then it switches to dark ink
       let light = Threshold.scroll(vh);
-      for (const el of papers) { const r = rect(el); if (r.top <= 42 && r.bottom > 42) { light = !el._dark; break; } }
+      for (const el of papers) { if (!el.classList.contains('paper') && !el.hasAttribute('data-onlight')) continue;   // the home page's rooms change colour while you are there
+        const r = rect(el); if (r.top <= 42 && r.bottom > 42) { light = !el._dark; break; } }
       if (toneDark) light = false;
       document.body.classList.toggle('tone-dark', toneDark);
       if (light !== onLight) { onLight = light; document.body.classList.toggle('on-light', light); }
