@@ -1,11 +1,12 @@
 /* ============================================================
    Home landing — 胶片集 "Film" (the owner's name for it) (Dec 2026, from the owner's sketch) · WebGL2
-   Single strips of black film hang in a dark hall at different distances, each carrying the photographs as frames
+   Single strips of black film hang in a dark room at different distances, each carrying the photographs as frames
    with orange edge print (frame number ▸ letter, album name, coordinates). The strips are rigid straight bands in 3D
-   (owner: no floppy strips); the nearest one always faces the screen square-on. Behind them drifts an aurora like the
-   one behind the albums: soft coloured clouds in the albums' colours, in random order, wandering at random.
+   (owner: no floppy strips); the nearest one always faces the screen square-on. The room is warm ink with one fixed
+   amber lamp; the light room is a warm-white light table. No aurora and no colour cycling: the photographs and the
+   orange print are the colour. Two near strips are in the light (and can be chosen), the one far strip stands back, dim.
    Scrolling pushes the film (motion blur, the camera leaning in a little); it settles back quickly by itself.
-   Only the three nearest strips can be chosen (hover / tap → album card); the others are a backdrop. Their frames
+   Only the `NEAR` nearest strips can be chosen (hover / tap → print); the far strip is a backdrop. Their frames
    come from one pre-rendered image (content.json "film", made by the backstage whenever the albums change), so the
    backdrop costs one download instead of dozens. A frame whose photograph has not arrived yet is unexposed film and
    develops in when it lands. Photographs are never tinted or faded in space.
@@ -19,16 +20,11 @@ window.FilmHall = (() => {
   // turned on its diagonal (x ↔ y). Single strips only (owner): depth comes from distance. d = nearness (1 ≈ the
   // focal plane; near ones grow extra wide, "bigger, bold"); tilt = how much one end leans away; dir = running direction.
   const STRIPS = [
-    { a: [0.86, 0.0], b: [-0.14, 0.68], d: 1.15, dir: 1, sp: 1.0, tilt: 0 },       // the long diagonal, nearest: square to the screen (owner)
-    { a: [0.0, 0.09], b: [1.0, 0.25], d: 0.9, dir: 1, sp: 1.1, tilt: -0.18 },      // across the top
-    { a: [0.0, 0.5], b: [0.45, 0.98], d: 0.95, dir: -1, sp: 1.0, tilt: 0.28 },     // the steep one, bottom left
-    { a: [0.95, 0.62], b: [0.58, 0.97], d: 0.72, dir: 1, sp: 0.9, tilt: -0.12 },   // bottom right
-    { a: [1.0, 0.2], b: [0.15, 0.95], d: 0.5, dir: -1, sp: 1.0, tilt: 0.1 },       // far, behind the diagonal
-    { a: [0.0, 0.33], b: [1.0, 0.4], d: 0.4, dir: -1, sp: 1.0, tilt: 0 },          // far, a thin line across the middle
-    { a: [0.76, 0.0], b: [1.0, 0.46], d: 0.55, dir: 1, sp: 1.0, tilt: -0.1 },      // far, top right
-    { a: [0.0, 0.88], b: [1.0, 0.79], d: 1.05, dir: 1, sp: 0.85, tilt: 0.16 },     // near, low across the bottom
+    { a: [0.86, 0.0], b: [-0.14, 0.68], d: 1.15, dir: 1, sp: 1.0, tilt: 0, lit: 1 },        // hero: the long diagonal, nearest: square to the screen (owner)
+    { a: [0.0, 0.88], b: [1.0, 0.79], d: 1.05, dir: 1, sp: 0.85, tilt: 0.16, lit: 0.92 },   // right upright: the second anchor
+    { a: [0.0, 0.33], b: [1.0, 0.4], d: 0.42, dir: -1, sp: 0.8, tilt: 0.05, lit: 0.42 },    // far: a thin line through the middle
   ];
-  const NEAR = 3;                     // how many of the nearest strips can be chosen; the rest is backdrop
+  const NEAR = 2;                     // how many of the nearest strips are in the light and can be chosen; the rest is backdrop
   const BASE = 26;                    // drift, screen px per second at the focal plane
   const SETTLE = 4;                   // how fast a push dies away (1/s): higher = shorter run-on after scrolling
   const FOV = 50 * Math.PI / 180;     // vertical field of view
@@ -63,7 +59,7 @@ window.FilmHall = (() => {
   const FS_STRIP = `#version 300 es
   precision highp float;
   in float vU; in float vV;
-  uniform sampler2D uTex; uniform float uBlur; uniform int uNF;
+  uniform sampler2D uTex; uniform float uBlur, uDim; uniform int uNF;
   uniform vec2 uFr[16]; uniform float uDev[16];
   out vec4 o;
   void main() {
@@ -78,33 +74,34 @@ window.FilmHall = (() => {
       if (i >= uNF) break;
       if (fu >= uFr[i].x && fu <= uFr[i].y) { col = mix(vec3(0.105, 0.072, 0.042), col, uDev[i]); break; }   // unexposed → developed, in time only
     }
-    o = vec4(col * c.a, c.a);
+    float a = c.a * uDim;
+    o = vec4(col * a, a);
   }`;
   const VS_QUAD = `#version 300 es
   in vec2 aP; void main() { gl_Position = vec4(aP, 0.0, 1.0); }`;
-  // the aurora: soft clouds of colour, each a slowly breathing rounded shape, laid over one another like the
-  // blurred blobs behind the albums (.rm-aura)
-  const FS_AURA = `#version 300 es
+  // the room behind the film: warm ink with one fixed, very soft amber lamp in the upper left, or the warm-white
+  // light table. No clouds and no changing colours. A fixed grain keeps the slow field from banding.
+  const FS_ROOM = `#version 300 es
   precision highp float;
-  uniform vec4 uB[4]; uniform float uRot[4]; uniform vec3 uC[4]; uniform float uK, uT, uLight, uFade;
+  uniform vec2 uRes; uniform float uLight, uFade;
   out vec4 o;
+  float hash(vec2 p) { return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453); }
   void main() {
-    vec2 p = gl_FragCoord.xy; vec3 col = vec3(0.0); float ws = 0.0;
-    float gr = (fract(52.9829189 * fract(dot(p, vec2(0.06711056, 0.00583715)))) - 0.5) / 255.0;   // half a step of grain, so slow gradients never show bands
-    for (int i = 0; i < 4; i++) {
-      vec2 d = p - uB[i].xy; float cs = cos(uRot[i]), sn = sin(uRot[i]);
-      d = vec2(cs * d.x + sn * d.y, -sn * d.x + cs * d.y) / uB[i].zw;
-      float an = atan(d.y, d.x), fi = float(i);
-      float r = length(d) * (1.0 + 0.11 * sin(an * 2.0 + uT * 0.19 + fi * 1.7) + 0.06 * sin(an * 3.0 - uT * 0.13 + fi * 2.3));
-      float w = exp(-r * r * 2.4);
-      col += uC[i] * w; ws += w;          // on dark: light adds where clouds overlap, clear, never muddy
+    vec2 p = gl_FragCoord.xy / uRes; float asp = uRes.x / uRes.y;
+    vec2 v = (p - 0.5) * vec2(asp, 1.0);
+    vec3 col;
+    if (uLight > 0.5) {
+      col = vec3(0.949, 0.941, 0.922);                 // #f2f0eb, the light table
+      col *= 1.0 - 0.045 * smoothstep(0.10, 0.95, length(v));
+    } else {
+      col = vec3(0.086, 0.075, 0.059);                 // #16130f, warm ink
+      vec2 g = (p - vec2(0.24, 0.72)) * vec2(asp, 1.0);
+      float lamp = exp(-dot(g, g) * 3.2);              // one soft lamp, upper left (fixed)
+      col += vec3(0.235, 0.140, 0.060) * lamp * 0.42;
+      col *= 1.0 - 0.20 * smoothstep(0.30, 0.95, length(v));
     }
-    if (uLight > 0.5) {                   // on white paper: a clear wash of the family's colour, like ink in water
-      float a = 1.0 - exp(-ws * 0.6);
-      o = vec4(col / max(ws, 1e-4) * a, a) * uFade + gr; return;
-    }
-    col = 1.0 - exp(-col * uK);          // a soft shoulder, so overlaps glow instead of clipping
-    o = vec4(col, max(col.r, max(col.g, col.b))) * uFade + gr;   // premultiplied over the ink hall
+    col += (hash(gl_FragCoord.xy) - 0.5) * (uLight > 0.5 ? 0.012 : 0.020);
+    o = vec4(col, 1.0) * uFade;
   }`;
 
   function prog(vs, fs) {
@@ -121,65 +118,16 @@ window.FilmHall = (() => {
     return { p, u };
   }
 
-  // ---------- the aurora: one colour family at a time (an album's 星云: main colour + its two neighbouring hues),
-  // the whole sky changing to the next family together; families in random order; clouds wandering at random ----------
-  let blobs = [], deck = [], families = [['#3a5fa8', '#3a4f9c', '#4f86c0']], fam = null, famNext = 0, onLight = false;
-  const rnd = (a, b) => a + Math.random() * (b - a);
-  const ease = x => x * x * (3 - 2 * x), mixRGB = (a, b, k) => [a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k, a[2] + (b[2] - a[2]) * k];
-  function hexRGB(c) {
-    const t = document.createElement('canvas').getContext('2d'); t.fillStyle = '#000'; t.fillStyle = c;
-    const m = /^#([0-9a-f]{6})$/i.exec(t.fillStyle); if (!m) return [0.3, 0.3, 0.5];
-    const n = parseInt(m[1], 16); return [(n >> 16) / 255, ((n >> 8) & 255) / 255, (n & 255) / 255];
-  }
-  function nextFamily() {
-    if (!deck.length) {
-      deck = families.map((f, i) => i);
-      for (let i = deck.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [deck[i], deck[j]] = [deck[j], deck[i]]; }
-      if (deck.length > 1 && deck[deck.length - 1] === fam) deck.unshift(deck.pop());   // never the same family twice in a row
-    }
-    return deck.pop();
-  }
-  function setFamily(k, t, now) {
-    fam = k; const f = families[k].map(hexRGB), cols = [f[0], f[1], f[2], f[0]];
-    blobs.forEach((b, i) => { b.c0 = now ? cols[i] : mixRGB(b.c0, b.c1, ease(b.ct)); b.c1 = cols[i]; b.ct = now ? 1 : 0; });
-    famNext = t + rnd(15000, 22000);
-  }
-  function colours(list) {   // [[main, neighbour, neighbour], …] per album, from home-gallery.js (their 星云 colours)
-    const l = (list || []).filter(x => x && x.length >= 3); if (!l.length) return;
-    families = l; deck = [];
-    if (blobs.length) setFamily(nextFamily(), performance.now(), false);
-  }
-  function light(on) { onLight = !!on; }   // the hall on white paper (owner's switch): the aurora tints instead of glowing
-  function blobAim(b, t) {
-    b.tx = rnd(0.1, 0.9); b.ty = rnd(0.12, 0.88); b.trx = rnd(0.17, 0.32); b.try = rnd(0.2, 0.36); b.trot = b.rot + rnd(-1.2, 1.2);
-    b.next = t + rnd(8000, 16000);
-  }
-  function blobsInit(t) {
-    blobs = Array.from({ length: 4 }, () => {
-      const b = { x: rnd(0.15, 0.85), y: rnd(0.15, 0.85), rx: rnd(0.2, 0.3), ry: rnd(0.22, 0.34), rot: rnd(0, 6.28), c0: [0, 0, 0], c1: [0, 0, 0], ct: 1 };
-      blobAim(b, t); b.next = t + rnd(2000, 12000); return b;
-    });
-    deck = []; setFamily(nextFamily(), t, true);
-  }
-  function blobsStep(dt, t, still) {
-    const k = still ? 0 : 1 - Math.exp(-dt / 6);
-    if (!still && t > famNext && families.length > 1) setFamily(nextFamily(), t, false);
-    for (const b of blobs) {
-      if (!still && t > b.next) blobAim(b, t);
-      b.x += (b.tx - b.x) * k; b.y += (b.ty - b.y) * k; b.rx += (b.trx - b.rx) * k; b.ry += (b.try - b.ry) * k; b.rot += (b.trot - b.rot) * k;
-      b.ct = Math.min(1, b.ct + dt / 6);   // the change of family takes about six seconds
-    }
-  }
-  function aura(t) {
-    const u = P.aura.u; gl.useProgram(P.aura.p);
+  // ---------- the room backdrop: a fixed field, dark room or light table ----------
+  let onLight = false;
+  const ease = x => x * x * (3 - 2 * x);
+  function light(on) { onLight = !!on; }
+  function backdrop() {
+    const u = P.room.u; gl.useProgram(P.room.p);
     gl.disable(gl.DEPTH_TEST); gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
-    const B = new Float32Array(16), R = new Float32Array(4), C = new Float32Array(12), w = cv.width, h = cv.height;
-    blobs.forEach((b, i) => {
-      B.set([b.x * w, (1 - b.y) * h, b.rx * w, b.ry * h], i * 4); R[i] = b.rot;
-      C.set(mixRGB(b.c0, b.c1, ease(b.ct)), i * 3);
-    });
-    gl.uniform4fv(u.uB, B); gl.uniform1fv(u.uRot, R); gl.uniform3fv(u.uC, C);
-    gl.uniform1f(u.uK, 0.62); gl.uniform1f(u.uLight, onLight ? 1 : 0); gl.uniform1f(u.uT, t / 1000); gl.uniform1f(u.uFade, 1 - ease(Math.min(1, Math.max(0, (open - 0.35) / 0.65))));
+    gl.uniform2f(u.uRes, cv.width, cv.height);
+    gl.uniform1f(u.uLight, onLight ? 1 : 0);
+    gl.uniform1f(u.uFade, 1 - ease(Math.min(1, Math.max(0, (open - 0.35) / 0.65))));
     gl.bindVertexArray(quad); gl.drawArrays(gl.TRIANGLES, 0, 3);
   }
 
@@ -203,7 +151,7 @@ window.FilmHall = (() => {
     cv = canvas; api = a; poolFn = pool;
     gl = cv.getContext('webgl2', { alpha: true, premultipliedAlpha: true, antialias: true, depth: true });
     if (!gl) return false;
-    try { P.strip = prog(VS_STRIP, FS_STRIP); P.aura = prog(VS_QUAD, FS_AURA); }
+    try { P.strip = prog(VS_STRIP, FS_STRIP); P.room = prog(VS_QUAD, FS_ROOM); }
     catch (e) { console.warn('film hall:', e); return false; }
     maxTex = gl.getParameter(gl.MAX_TEXTURE_SIZE);
     quad = gl.createVertexArray(); gl.bindVertexArray(quad);
@@ -212,7 +160,6 @@ window.FilmHall = (() => {
     gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
     gl.bindVertexArray(null);
     cv.addEventListener('webglcontextlost', e => { e.preventDefault(); ok = false; });
-    blobsInit(performance.now());
     // near strips: their own photographs (thumbnails); far strips: cells of the pre-rendered image, if there is one
     pre = prerender();
     const list = (poolFn ? poolFn(pre ? 40 : 56) : []).filter(Boolean);
@@ -326,7 +273,7 @@ window.FilmHall = (() => {
     if (!f.it) return;
     if (!monoFont) monoFont = (getComputedStyle(document.documentElement).getPropertyValue('--mono') || '').trim() || 'ui-monospace, monospace';
     const { placeOf } = api, h = s.h, p = f.it.p, pl = placeOf(p), n = f.it.n, fs = Math.max(6, h * 0.05), Fw = f.x1 - f.x0;
-    t.fillStyle = `rgba(${INK},.92)`; t.font = `${fs}px ${monoFont}`; t.textBaseline = 'middle';
+    t.fillStyle = `rgba(${INK},.86)`; t.font = `${fs}px ${monoFont}`; t.textBaseline = 'middle';
     if ('letterSpacing' in t) t.letterSpacing = (fs * 0.16).toFixed(1) + 'px';
     // only what fits is printed, never cut short: the longest of the choices that has room, else nothing
     const put = (list, x, y, max, right) => {
@@ -336,8 +283,12 @@ window.FilmHall = (() => {
     const top = h * 0.055, bot = h * 0.945, name = (pl.en || p.title || '').toUpperCase(), co = String(pl.coords || '').split('·').map(q => q.trim());
     const lw = put([`${n} ▸ ${n}A`], f.x0, top, Fw);
     put([name, name.split('·')[0].trim(), String(p.title || '').toUpperCase()], f.x1, top, Fw - lw - fs * 1.6, true);
-    const bw = put(['DWT 400'], f.x0, bot, Fw);
-    put([co.join('  '), co[0]], f.x1, bot, Fw - bw - fs * 1.6, true);
+    if (!s.near) return;   // the far strips stand back: only the frame's name, the lower line would be chatter
+    // top line: the frame and the place. bottom line: quieter, the stock only once in every four frames, the
+    // coordinates beside it — half the repeated print of before, so the photographs come forward.
+    t.fillStyle = `rgba(${INK},.6)`;
+    const stock = f.k % 4 === 0, bw = stock ? put(['DWT 400'], f.x0, bot, Fw) : 0;
+    put([co.join('  '), co[0]], f.x1, bot, Fw - bw - (stock ? fs * 1.6 : 0), true);
   }
 
   // ---------- photographs: a small queue, the backdrop image and the near strips first ----------
@@ -392,7 +343,7 @@ window.FilmHall = (() => {
   function progress() { return firstWant ? Math.min(1, firstGot / firstWant) : 1; }
 
   // ---------- the way out: near the end of the section the strips part like a curtain, near ones first, and leave
-  // the aurora, then an empty hall, for the albums (0 = closed, 1 = gone; driven by scroll, so it runs both ways) ----------
+  // the strips then leave the empty room for the albums (0 = closed, 1 = gone; driven by scroll, so it runs both ways) ----------
   function part(q) { open = Math.min(1, Math.max(0, q)); }
   function partStrips() {
     const rank = [...strips].sort((x, y) => y.G.d - x.G.d), n = rank.length;
@@ -409,7 +360,6 @@ window.FilmHall = (() => {
     // the push from scrolling, dying away quickly by itself
     boost += push; boost = Math.max(-4000, Math.min(4000, boost)) * Math.exp(-dt * SETTLE);
     speedK += (Math.min(1, Math.abs(boost) / 1600) - speedK) * Math.min(1, dt * 6);
-    blobsStep(dt, t, still);
     // the camera: a slow drift, the mouse, a lean into the hall while the film runs fast. It only moves, it never
     // turns, so the nearest strip stays square to the screen.
     dolly += ((still ? 0 : speedK * 0.12 * F) - dolly) * Math.min(1, dt * 4);
@@ -437,7 +387,7 @@ window.FilmHall = (() => {
 
     gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.viewport(0, 0, cv.width, cv.height);
     gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
-    aura(t);
+    backdrop();
     if (open < 1) stripsPass(order, still);
     return fastest;
   }
@@ -456,6 +406,7 @@ window.FilmHall = (() => {
       // motion blur: the film averaged over a 1/30 s shutter (in loop units)
       gl.uniform1f(u.uBlur, still ? 0 : Math.abs(s.vel) / 30 / s.uLt);
       gl.uniform1i(u.uNF, s.frames.length);
+      gl.uniform1f(u.uDim, s.G.lit == null ? 1 : s.G.lit);
       const fr = s.fr || (s.fr = new Float32Array(32)), dv = s.dv || (s.dv = new Float32Array(16));
       s.frames.forEach((f, i) => { fr[i * 2] = f.x0 / s.Lt; fr[i * 2 + 1] = f.x1 / s.Lt; dv[i] = f.dev; });
       gl.uniform2fv(u.uFr, fr); gl.uniform1fv(u.uDev, dv);
@@ -493,5 +444,5 @@ window.FilmHall = (() => {
   function setHover(h) { hover = h; }
   function kick(v) { boost = v; }
 
-  return { supported, setup, size, draw, hit, setHover, kick, progress, colours, light, part };
+  return { supported, setup, size, draw, hit, setHover, kick, progress, light, part };
 })();

@@ -4,6 +4,16 @@ Shared memory between Claude sessions on different computers (Mac + Windows). Ne
 Each entry: date · computer · what changed on the site · what the owner decided or rejected · what is still open.
 Keep entries short (a few lines). Durable rules go in AGENTS.md, not here.
 
+## 2026-12-21 · Mac · photo: 胶片集 — darkroom pass (for review)
+- Owner gave a free hand: "按你认为最优解，完事我验收，做好被打回的准备".
+- No aurora, no colour cycling: FS_ROOM = warm ink #16130f + one fixed soft amber lamp (upper left) + grain/vignette;
+  light = warm-white light table #f2f0eb. HALLS + loader.js updated; the switch is now 暗房 | 灯箱.
+- 3 strips only: the hero diagonal, a right upright, one thin far line (dim via uDim, top print only); NEAR 2.
+  Edge print quieter: bottom line dimmer, DWT 400 every 4th frame. Controls in a hairline box, orange active
+  underline; hint adds "hover a frame".
+- Checked 1600×900 + 390×844, both rooms, hover print, scroll parting (headless Chrome); not on a real phone.
+- Backup .backups/before-film-darkroom-20261221/; screenshots .backups/film-test/shots/.
+
 ## 2026-12-21 · Mac · photo: the film landing is now called 胶片集; design pass
 - Owner: name it **胶片集** from now on; optimise it as a designer, free hand; new hover card (old one stuttered, ugly).
 - New card = a small photographic print beside the frame (whole photo, place, caption), glides, no GPU read-back.

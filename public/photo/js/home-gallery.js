@@ -15,9 +15,9 @@ window.HomeLanding = (() => {
     { k: 'mist', zh: '雾', c: '#c9cbcc', light: true },
     { k: 'paper', zh: '宣', c: '#ebe8e1', light: true },
   ];
-  // 胶片集 has its own two rooms: a dark room a shade lighter than the film, so the strips keep their outline, and a
-  // light table a little whiter than 宣, so the aurora's wash stays clear
-  const HALLS = { dark: { k: 'hall', c: '#171716', light: false }, light: { k: 'table', c: '#f2f0eb', light: true } };
+  // 胶片集 has its own two rooms: warm ink, a shade lighter than the film so the strips keep their outline, and a
+  // warm-white light table.
+  const HALLS = { dark: { k: 'hall', c: '#16130f', light: false }, light: { k: 'table', c: '#f2f0eb', light: true } };
   const DEPTH = 10000, NEAR = 120, PERSP = 900;
   let lens = 1100;   // camera perspective in px (CSS perspective of .sg-stage, the dust uses the same); phones see deeper
   let api, el, stick, world, info, items = [], raf = 0, lastT = 0, travel = 0, v = 0, scrollP = 0;
@@ -26,8 +26,8 @@ window.HomeLanding = (() => {
   const stored = () => { try { return localStorage.getItem('sg-bg'); } catch (e) { return null; } };
   // landing switch (Dec 2026): 时空画廊 room (default) or 胶片集, the film hall (home-film.js)
   const MODES = [{ k: 'room', zh: '时空集', en: 'Room' }, { k: 'film', zh: '胶片集', en: 'Film' }];
-  // film hall: the aurora on a black hall or on white paper (owner)
-  const LIGHTS = [{ k: 'dark', zh: '黑', en: 'Dark' }, { k: 'light', zh: '白', en: 'Light' }];
+  // film hall: the darkroom or the light table
+  const LIGHTS = [{ k: 'dark', zh: '暗房', en: 'Darkroom' }, { k: 'light', zh: '灯箱', en: 'Lightbox' }];
   const storedLight = () => { try { return localStorage.getItem('sg-film-bg') === 'light' ? 'light' : 'dark'; } catch (e) { return 'dark'; } };
   const filmBG = () => HALLS[storedLight()];
   const storedMode = () => { try { return localStorage.getItem('sg-mode'); } catch (e) { return null; } };
@@ -79,7 +79,7 @@ window.HomeLanding = (() => {
         <div class="sg-info" aria-live="polite"></div>
         ${filmOK ? '<div class="fc" aria-live="polite"></div>' : ''}
         <div class="sg-foot">
-          <span class="sg-hint">${md === 'film' ? 'Scroll to run the film' : 'Hover a photograph · scroll to go deeper'}</span>
+          <span class="sg-hint">${md === 'film' ? (fine() ? 'Scroll to run the film · hover a frame' : 'Scroll to run the film') : 'Hover a photograph · scroll to go deeper'}</span>
           <div class="sg-ctl">
           ${filmOK ? `<div class="sg-mode" role="group" aria-label="Landing">${MODES.map(m => `<button type="button" data-mode="${m.k}" aria-label="${m.zh} ${m.en}"${m.k === md ? ' class="on"' : ''}><span>${m.zh}</span></button>`).join('')}</div>
           <div class="sg-mode sg-light" role="group" aria-label="Light">${LIGHTS.map(l => `<button type="button" data-light="${l.k}" aria-label="${l.zh} ${l.en}"${l.k === storedLight() ? ' class="on"' : ''}><span>${l.zh}</span></button>`).join('')}</div>` : ''}
@@ -293,26 +293,17 @@ window.HomeLanding = (() => {
     if (m === 'film' && !filmOn) {
       filmOn = FilmHall.setup(el.querySelector('.sg-film'), api, n => pick(n));
       if (!filmOn) { filmOK = false; m = 'room'; el.querySelectorAll('.sg-mode').forEach(x => x.remove()); }
-      else filmColours();
     }
     mode = m; el.classList.toggle('film', m === 'film'); setHov(null); showPrint(null);
     if (m !== 'film') document.body.classList.remove('nav-film');
-    // the film hall has its own black | white switch (sg-film-bg); the room's chosen colour comes back with 时空
+    // the film hall has its own 暗房 | 灯箱 switch (sg-film-bg); the room's chosen colour comes back with 时空
     const bg = m === 'film' ? filmBG() : (BGS.find(b => b.k === stored()) || BGS[0]);
     if (filmOn) FilmHall.light(m === 'film' && bg.light);
     el.dataset.bg = bg.k; room(bg); Dust.colour();
     el.querySelectorAll('.sg-mode button[data-mode]').forEach(b => b.classList.toggle('on', b.dataset.mode === m));
     const hint = el.querySelector('.sg-hint');
-    if (hint) hint.textContent = m === 'film' ? 'Scroll to run the film' : 'Hover a photograph · scroll to go deeper';
+    if (hint) hint.textContent = m === 'film' ? (fine() ? 'Scroll to run the film · hover a frame' : 'Scroll to run the film') : 'Hover a photograph · scroll to go deeper';
     if (m === 'room') { chrome.forEach(c => { c.style.visibility = ''; }); items.forEach(it => { it.o = -1; }); el._keep = -1; }
-  }
-  // the aurora behind the film: every album's 星云 colours (main + two neighbours); the film hall shows one album's at a time
-  function filmColours() {
-    const got = [], ps = api.projects;
-    ps.forEach(p => {
-      const c = api.coverOf(p);
-      tintFor(c && (c.thumb || c.mid || c.src), p, t => { got.push(t); if (got.length === ps.length || got.length % 4 === 0) FilmHall.colours(got.slice()); });
-    });
   }
   // ---------- the print: what a chosen frame shows ----------
   // A small photographic print hangs beside the frame: the whole photograph, upright, on white paper, with its place and

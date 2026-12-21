@@ -11,7 +11,7 @@ body.home[data-room="moss"] { --sg-bg: #121713; --sg-glow: rgba(226, 240, 214, .
 body.home[data-room="mist"] { --sg-bg: #c9cbcc; --sg-ink: #1d1e1f; --sg-ink-2: rgba(29, 30, 31, .55); --sg-glow: rgba(255, 255, 255, .85); --sg-veil: rgba(60, 64, 68, .32); }
 body.home[data-room="paper"] { --sg-bg: #ebe8e1; --sg-ink: #1f1e1b; --sg-ink-2: rgba(31, 30, 27, .55); --sg-glow: rgba(255, 252, 240, .95); --sg-veil: rgba(70, 62, 50, .26); }
 /* 胶片集: the dark room (a shade lighter than the film) and the light table */
-body.home[data-room="hall"] { --sg-bg: #171716; }
+body.home[data-room="hall"] { --sg-bg: #16130f; }
 body.home[data-room="table"] { --sg-bg: #f2f0eb; --sg-ink: #1f1e1b; --sg-ink-2: rgba(31, 30, 27, .6); --sg-glow: rgba(255, 252, 240, .95); --sg-veil: rgba(70, 62, 50, .26); }
 .sg { position: relative; height: 230vh; color: var(--sg-ink); transition: color 1.2s ease; }
 .sg-stick { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; }
@@ -49,7 +49,7 @@ body.home[data-room="table"] { --sg-bg: #f2f0eb; --sg-ink: #1f1e1b; --sg-ink-2: 
 .sg-foot { position: absolute; left: var(--pad); right: var(--pad); bottom: var(--pad); display: flex; align-items: center; justify-content: space-between; gap: 20px;
   font-family: var(--mono); font-size: 10px; letter-spacing: .24em; text-transform: uppercase; color: var(--sg-ink-2); }
 .sg-bgs { display: flex; gap: 6px; }
-/* landing switch: 时空集 room | 胶片集 film, and the film hall's 黑 | 白 */
+/* landing switch: 时空集 room | 胶片集 film, and the film's 暗房 | 灯箱 */
 .sg-ctl { display: flex; align-items: center; gap: 18px; margin-left: auto; }
 .sg-mode { display: flex; gap: 2px; }
 .sg-mode button { position: relative; height: 32px; padding: 0 9px; border: 0; background: none; color: inherit; cursor: pointer; font-family: var(--song); font-size: 13px; letter-spacing: .08em; transition: color .4s; }
@@ -237,7 +237,7 @@ body.home[data-room="mist"] .rm-aura.on, body.home[data-room="paper"] .rm-aura.o
   .rm-foot-row { flex-direction: column; align-items: flex-start; }
 }
 
-/* ---------- 胶片集 (Dec 2026; home-film.js): strips of film across the hall, an aurora behind them ---------- */
+/* ---------- 胶片集 (Dec 2026; home-film.js): strips of film in warm ink, or on the light table ---------- */
 .sg-film { position: absolute; inset: 0; width: 100%; height: 100%; display: none; opacity: 0; transition: opacity 2.4s ease; }
 .sg.film .sg-film { display: block; }
 .sg.film.ready .sg-film { opacity: 1; }
@@ -245,12 +245,18 @@ body.home[data-room="mist"] .rm-aura.on, body.home[data-room="paper"] .rm-aura.o
 .sg.film.film-hov .sg-film { cursor: pointer; }
 .sg.film, .sg.pan.film { height: 420vh; }   /* a longer run of film before the albums come up (owner) */
 .sg.film + .rm-intro { margin-top: -62vh; }   /* the albums' opening rises into the hall the strips have just left */
-/* over busy film, type needs ground: the hint and the switches stand on a solid piece of the room */
+/* the switches: one quiet bordered control on a solid piece of the room; the active one is underlined in the film's
+   own orange (the edge print) and carries more ink than its neighbour */
 .sg.film .sg-hint, .sg.film .sg-ctl { background: var(--sg-bg); transition: background-color 1.2s ease, opacity .8s ease; }
 .sg.film .sg-hint { padding: 12px 14px; line-height: 10px; }
-.sg.film .sg-ctl { gap: 0; padding: 1px 5px; }
+.sg.film .sg-ctl { gap: 0; padding: 2px 4px; border: 1px solid color-mix(in srgb, var(--sg-ink) 24%, transparent); }
+.sg.film .sg-ctl .sg-mode { align-items: center; }
+.sg.film .sg-ctl .sg-mode button { height: 36px; padding: 0 12px; font-size: 13.5px; letter-spacing: .1em; color: color-mix(in srgb, var(--sg-ink) 66%, transparent); }
+.sg.film .sg-ctl .sg-mode button.on { color: var(--sg-ink); }
+.sg.film .sg-ctl .sg-mode button::after { left: 12px; right: 12px; bottom: 4px; background: #ff8e30; }
+.sg.film .sg-ctl .sg-light { margin-left: 3px; padding-left: 3px; border-left: 1px solid color-mix(in srgb, var(--sg-ink) 20%, transparent); }
+.sg.film .sg-ctl .sg-light button { padding: 0 10px; }
 .sg.film.ran .sg-hint { opacity: 0; }
-.sg-light { margin-left: 5px; padding-left: 5px; border-left: 1px solid color-mix(in srgb, var(--sg-ink) 18%, transparent); }
 /* on the light table the nav lies over white and black at once: it inverts what is under it */
 body.nav-film .nav { mix-blend-mode: difference; color: #f2f0eb; text-shadow: none; }
 
@@ -275,6 +281,7 @@ body.nav-film .nav { mix-blend-mode: difference; color: #f2f0eb; text-shadow: no
   .sg.film + .rm-intro { margin-top: -45vh; }
   .sg-ctl { gap: 8px; }
   .sg-mode button { height: 40px; }
+  .sg.film .sg-ctl .sg-mode button { height: 40px; padding: 0 10px; }
   /* phones: the print lies along the bottom, photograph left, words right */
   .fc { left: var(--pad); right: var(--pad); top: auto; bottom: calc(var(--pad) + 54px); width: auto; }
   .fc-card, .fc-card.up { top: auto; bottom: 0; right: 0; width: auto; display: grid; grid-template-columns: 42% 1fr; gap: 12px; padding: 9px; align-items: center; box-shadow: 0 2px 14px rgba(0, 0, 0, .16); }

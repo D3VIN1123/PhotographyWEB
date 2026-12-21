@@ -10,9 +10,9 @@
   const L = document.getElementById('loader'); if (!L) return;
   const root = document.documentElement; root.classList.add('loading');
   // the same room colour the visitor chose in the gallery
-  const BG = { ink: ['#0e0e0d', 0], indigo: ['#121827', 0], moss: ['#121713', 0], mist: ['#c9cbcc', 1], paper: ['#ebe8e1', 1], hall: ['#171716', 0], table: ['#f2f0eb', 1] };
+  const BG = { ink: ['#0e0e0d', 0], indigo: ['#121827', 0], moss: ['#121713', 0], mist: ['#c9cbcc', 1], paper: ['#ebe8e1', 1], hall: ['#16130f', 0], table: ['#f2f0eb', 1] };
   let key = 'ink';
-  try {   // the film hall has its own black | white choice
+  try {   // the film hall has its own darkroom | light table choice
     key = localStorage.getItem('sg-mode') === 'film' ? (localStorage.getItem('sg-film-bg') === 'light' ? 'table' : 'hall') : (localStorage.getItem('sg-bg') || 'ink');
   } catch (e) { /* private mode */ }
   const room = BG[key] || BG.ink; L.style.setProperty('--ld-bg', room[0]); L.classList.toggle('light', !!room[1]);
