@@ -212,9 +212,23 @@
     return { setup, scroll, tick };
   })();
 
+  // A small seal (印章) for a print: a square cut from the album's own textile strip (时空集 albums), carved in white on
+  // cinnabar; albums without a strip get their place name carved instead (two characters stacked, 白文).
+  function sealHTML(p, n) {
+    const S = SPATIAL[p.theme];
+    if (S) {
+      // a tall window on the strip (1 : 5), like a long 闲章, so whole motifs show
+      const svg = S.strip((n % 5) + 1), w = +((/viewBox="0 0 ([\d.]+)/.exec(svg) || [])[1] || 36), off = (n % 4) * 36;
+      return `<span class="seal pat ${p.theme}" aria-hidden="true">${svg.replace(/viewBox="0 0 [\d.]+ [\d.]+"/, `viewBox="0 ${off} ${w} ${w * 5}"`).replace('xj-strip', 'seal-pat')}</span>`;
+    }
+    const pl = placeOf(p), zh = [p.title, pl.big, pl.en, p.subtitle].map(x => String(x || '').replace(/[^\u4e00-\u9fff]/g, '')).find(x => x.length >= 1) || '';
+    const t = zh ? [...zh].slice(0, 2) : [String(pl.big || p.title || '·').trim()[0].toUpperCase()];
+    return `<span class="seal char${t.length > 1 ? ' two' : ''}${zh ? ' cjk' : ''}" aria-hidden="true">${t.map(c => `<i>${esc(c)}</i>`).join('')}</span>`;
+  }
+
   // what a landing page script gets to work with
   function landingAPI() {
-    return { content, projects, coverOf, placeOf, capRich, capLines, isCJK, esc, pad2, countOf, kindOf, visual, isPortrait, reduceMotion, words, text,
+    return { content, projects, coverOf, placeOf, capRich, capLines, isCJK, esc, pad2, countOf, kindOf, visual, isPortrait, reduceMotion, words, text, seal: sealHTML,
       go: url => navigate(url) };
   }
 

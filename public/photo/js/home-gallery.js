@@ -306,6 +306,7 @@ window.HomeLanding = (() => {
     d.className = 'fc-card' + (ar < 1 ? ' up' : '');
     d.innerHTML = `<img src="${esc(ph.thumb || ph.mid || ph.src)}" alt="" decoding="async" draggable="false" style="aspect-ratio:${ar.toFixed(4)}">
       <div class="fc-tx">
+        ${api.seal ? api.seal(it.p, it.n) : ''}
         <div class="fc-name"><b${isCJK(pl.big) ? ' class="cjk"' : ''}>${esc(pl.big)}</b>${en ? `<em>${esc(en)}</em>` : ''}</div>
         ${cap.map(q => `<p${isCJK(q) ? ' class="cjk"' : ''}>${esc(q)}</p>`).join('')}
         <div class="fc-row"><span>${pad2(it.n)} / ${pad2(countOf(it.p))}</span><span>Open album ↗</span></div>

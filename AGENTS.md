@@ -271,12 +271,17 @@ server has no image library.
   sg-film-bg preference. Room keeps all its colours. FS_ROOM renders moving amber edge leaks until hover or first tap.
   project() uses the same cached thumbnail as the selected print, enlarged and blurred. It snapshots the current
   blend for the next transition. TINT affects the projection only. Reduced motion freezes the leak and skips blending.
+  Smooth change (Dec 22): the two blurred plates are CPU canvases (`willReadFrequently`; a GPU canvas copied into
+  WebGL stalled the first hover frame ~130 ms), cross-faded in the shader (`uMemory` → `uNext`, `uBlend`, 0.7 s);
+  leak ↔ projection (`uMix`) follows a critically damped spring (in 6.5, out 4.2), so it answers at once and reverses smoothly.
   Five rigid strips, two selectable. Brightness 100 / 85 / 65 / 40 / 40 percent, focus radii 0 / 1.55 / 4.1 / 9 / 9
   at a 760px short edge. FS_STRIP samples a disc across both image and rebate. Edge print keeps the top name,
   lower coordinates and DWT 400 every fourth frame on near strips. The landing buttons sit in a
-  hairline-bordered `.sg-ctl` box, active underlined in the print orange (#ff8e30). Hover / first tap: strip stops,
+  hairline-bordered `.sg-ctl` box, active underlined in the print orange (#ff8e30). Hover / first tap: the strip winds down to 15 % in ≈0.5 s (never stops dead; scroll still pushes it fully; picks up
+  again in ≈1 s), the camera keeps drifting with the mouse at 30 % (`camK`, eased, no freeze or jump),
   shows **the print** (`.fc`, `printFor` / `showPrint` / `movePrint`): white photographic paper with the whole upright
-  photograph, place, caption, n/N, "Open album ↗"; anchored beside the *frame* (not the pointer), eased with one
+  photograph, place, caption, n/N, "Open album ↗", and a cinnabar **seal** (印章, `sealHTML` in site.js → landing API `seal`):
+  时空集 albums get a tall 1:5 window on their own textile strip carved in white, others their name in two stacked characters; anchored beside the *frame* (not the pointer), eased with one
   transform per frame, each print built and measured once. No lift, outline or halo on the frame. `FilmHall.hit` is
   CPU geometry (no `readPixels`), run every frame by `chooseFrame`, 90 ms wait before showing, 180 ms before hiding;
   none while the film runs fast. **Way out:** from 72 % of the section the strips part like a curtain

@@ -261,7 +261,20 @@ body.home[data-room="mist"] .rm-aura.on, body.home[data-room="paper"] .rm-aura.o
 .fc-card.up { width: 244px; }
 .fc-card.on { opacity: 1; visibility: visible; transform: none; transition: opacity .32s ease, transform .6s cubic-bezier(.2, .7, .2, 1); }
 .fc-card img { display: block; width: 100%; height: auto; }
-.fc-tx { padding: 14px 4px 0; }
+.fc-tx { position: relative; padding: 14px 4px 0; }
+/* the seal (印章, sealHTML in site.js): cinnabar, carved in white — a square of the album's textile strip, or its name */
+.fc-tx .seal { position: absolute; top: 15px; right: 4px; display: grid; place-items: center; background: #b8321f; color: #fbfaf7;
+  border-radius: 1.5px; box-shadow: inset 0 0 0 1.6px #b8321f, inset 0 0 0 2.4px rgba(251, 250, 247, .9); rotate: -2deg; opacity: .93; }
+.fc-tx .seal.pat { width: 22px; height: 82px; padding: 4px; }
+.fc-tx .seal.pat svg { display: block; width: 14px; height: 74px; }
+.seal-pat.zharan .a { fill: #b8321f; } .seal-pat.zharan .c { fill: #fbfaf7; }   /* tie-dye: white flowers on the seal red */
+.seal-pat .a, .seal-pat .b { fill: #fbfaf7; } .seal-pat .b { opacity: .7; } .seal-pat .c { fill: #b8321f; }
+.seal-pat .ring { fill: none; stroke: #fbfaf7; stroke-width: 1.2; } .seal-pat .sb { opacity: .7; }
+.fc-tx .seal.char { width: 26px; height: 26px; padding: 3px; font-family: var(--song); font-weight: 700; font-size: 14px; line-height: 1; }
+.fc-tx .seal.char.two { height: 40px; grid-auto-rows: 1fr; }
+.fc-tx .seal.char:not(.cjk) { font-family: var(--serif); font-style: italic; font-weight: 400; font-size: 17px; }
+.fc-tx .seal i { font-style: inherit; }
+.fc-tx .seal ~ .fc-name, .fc-tx .seal ~ p { padding-right: 34px; }
 .fc-name { display: flex; align-items: baseline; flex-wrap: wrap; gap: 2px 10px; }
 .fc-name b { font-family: var(--serif); font-style: italic; font-weight: 400; font-size: 28px; line-height: 1.05; }
 .fc-name b.cjk { font-family: var(--song); font-style: normal; font-weight: 700; font-size: 25px; letter-spacing: .06em; }

@@ -34,7 +34,7 @@ window.FilmHall = (() => {
   const ZL = 60;                      // depth of the hall, in focal lengths
   let cv, gl, api, poolFn, W = 0, H = 0, dpr = 1, wide = false, F = 1, M = 1, maxTex = 4096;
   let strips = [], boost = 0, hover = null, ok = false, P = {}, quad = null;
-  let cam = [0, 0, 0], dolly = 0, VP = null, speedK = 0, tNow = 0, built = '', pre = null, open = 0;
+  let cam = [0, 0, 0], camK = 1, dolly = 0, VP = null, speedK = 0, tNow = 0, built = '', pre = null, open = 0;
   const imgs = new Map();   // src → { img, ok, waits: [[strip, frame]] }
   let queue = [], active = 0, firstWant = 0, firstGot = 0;
 
@@ -98,7 +98,7 @@ window.FilmHall = (() => {
   // Light leak and memory projection are drawn behind the film in one pass.
   const FS_ROOM = `#version 300 es
   precision highp float;
-  uniform vec2 uRes; uniform float uTime,uFade,uMix; uniform sampler2D uMemory;
+  uniform vec2 uRes; uniform float uTime,uFade,uMix,uBlend; uniform sampler2D uMemory,uNext;
   out vec4 o;
   float hash(vec2 p){
     vec3 a=fract(p.xyx*vec3(.1031,.1030,.0973));
@@ -129,7 +129,7 @@ window.FilmHall = (() => {
     }
     if(uMix>0.001){
       vec2 uv=vec2(p.x,1.-p.y);
-      vec3 field=texture(uMemory,uv).rgb;
+      vec3 field=mix(texture(uMemory,uv).rgb,texture(uNext,uv).rgb,uBlend);
       float falloff=1.-.82*smoothstep(.13,.74,length((p-vec2(.54,.51))*vec2(1.,.91)));
       float l=dot(field,vec3(.2126,.7152,.0722));
       field=mix(vec3(l),field,1.42)*.72*falloff+vec3(.016)+grain*.46;
@@ -155,7 +155,9 @@ window.FilmHall = (() => {
   }
 
   const ease = x => x * x * (3 - 2 * x);
-  // Snapshot the current blend before changing targets, so fast pointer moves never flash.
+  // The projection is two small blurred plates on the GPU: what is shown now (uMemory) and the next photograph (uNext),
+  // cross-faded in the shader. The plates are painted on CPU canvases (willReadFrequently), so handing them to WebGL
+  // never waits on the GPU — the old GPU-canvas copy stalled the first hover frame by ~130 ms.
   const TINT = {
     xinjiang: 'grayscale(88%) sepia(96%) saturate(240%) brightness(73%)',
     beijing: 'grayscale(65%) sepia(91%) saturate(440%) hue-rotate(321deg) brightness(76%)',
@@ -163,11 +165,22 @@ window.FilmHall = (() => {
   };
   function plate(w = 112, h = 72) {
     const c = document.createElement('canvas'); c.width = w; c.height = h;
-    return c.getContext('2d');
+    return c.getContext('2d', { willReadFrequently: true });
   }
-  const memory = plate(), source = plate(), target = plate();
-  const coarse = 'filter' in target ? null : plate(9, 6);
-  let tex, photo = null, changed = 0, amount = 0, last = 0, blend = 1;
+  const shown = plate(), next = plate();
+  const coarse = 'filter' in next ? null : plate(9, 6);
+  let texA, texB, photo = null, changed = 0, amount = 0, vel = 0, last = 0, blend = 1;
+
+  function texOf(c) {
+    const t = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, t);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, c.canvas);
+    return t;
+  }
+  function upload(t, c) { gl.bindTexture(gl.TEXTURE_2D, t); gl.texSubImage2D(gl.TEXTURE_2D, 0, 0, 0, gl.RGBA, gl.UNSIGNED_BYTE, c.canvas); }
 
   function project(u) {
     const now = performance.now(), dt = Math.min(0.1, (now - last) / 1000);
@@ -175,40 +188,45 @@ window.FilmHall = (() => {
     const item = hover && hover.it;
     const entry = item && imgs.get(srcOf(hover.s, hover.f));
     const active = entry && entry.ok;
-    gl.activeTexture(gl.TEXTURE1);
-    if (!tex) {
-      tex = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, tex);
-      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
-      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
-      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
-      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
-      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, memory.canvas);
-    } else gl.bindTexture(gl.TEXTURE_2D, tex);
+    if (!texA) { gl.activeTexture(gl.TEXTURE1); texA = texOf(shown); gl.activeTexture(gl.TEXTURE2); texB = texOf(next); }
 
     if (active && photo !== item) {
+      // freeze what is on the wall now (mid-fade included) as the starting plate, so quick moves never flash
+      if (blend > 0 && amount > 0.004) { shown.globalAlpha = ease(blend); shown.drawImage(next.canvas, 0, 0); shown.globalAlpha = 1; }
       const im = entry.img, iw = im.naturalWidth, ih = im.naturalHeight;
       const k = Math.max(W / iw, H / ih) * 1.55, w = 112 * iw * k / W, h = 72 * ih * k / H;
       // Downsample twice on browsers without canvas blur. The film itself never receives the tint.
-      target.save();
+      next.save();
       if (coarse) {
         coarse.drawImage(im, (112 - w) * 9 / 224, (72 - h) / 24, w * 9 / 112, h / 12);
-        target.drawImage(coarse.canvas, 0, 0, 112, 72);
+        next.drawImage(coarse.canvas, 0, 0, 112, 72);
       } else {
-        target.filter = 'blur(6px) ' + (TINT[item.p.slug] || 'brightness(100%)');
-        target.drawImage(im, (112 - w) / 2, (72 - h) / 2, w, h);
+        next.filter = 'blur(6px) ' + (TINT[item.p.slug] || 'brightness(100%)');
+        next.drawImage(im, (112 - w) / 2, (72 - h) / 2, w, h);
       }
-      target.restore();
-      source.drawImage(memory.canvas, 0, 0);
-      changed = now; photo = item; blend = 0;
+      next.restore();
+      gl.activeTexture(gl.TEXTURE1); upload(texA, shown);
+      gl.activeTexture(gl.TEXTURE2); upload(texB, next);
+      changed = now; photo = item;
+      // from the leak straight to the photograph; from one photograph to the next, a cross-fade
+      blend = amount < 0.004 || api.reduceMotion ? 1 : 0;
     }
-    if (blend < 1) {
-      blend = amount < 0.004 || api.reduceMotion ? 1 : Math.min(1, (now - changed) / 830);
-      memory.globalAlpha = 1; memory.drawImage(source.canvas, 0, 0);
-      memory.globalAlpha = ease(blend); memory.drawImage(target.canvas, 0, 0);
-      gl.texSubImage2D(gl.TEXTURE_2D, 0, 0, 0, gl.RGBA, gl.UNSIGNED_BYTE, memory.canvas);
+    if (blend < 1) blend = Math.min(1, (now - changed) / 700);
+    // the leak ↔ projection change follows a critically damped spring: it answers at once, without a jolt, and a
+    // reversal half-way keeps its momentum instead of snapping
+    const goal = active ? 1 : 0;
+    if (api.reduceMotion) { amount = goal; vel = 0; }
+    else {
+      const w0 = active ? 6.5 : 4.2;
+      for (let n = Math.max(1, Math.ceil(dt / 0.008)), h = dt / n, i = 0; i < n; i++) {
+        vel += (w0 * w0 * (goal - amount) - 2 * w0 * vel) * h; amount += vel * h;
+      }
+      if (amount < 0) { amount = 0; vel = 0; } else if (amount > 1) { amount = 1; vel = 0; }
     }
-    amount += ((active ? 1 : 0) - amount) * (api.reduceMotion ? 1 : 1 - Math.exp(-dt * (active ? 4.2 : 2.65)));
-    gl.uniform1i(u.uMemory, 1); gl.uniform1f(u.uMix, ease(amount));
+    gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, texA);
+    gl.activeTexture(gl.TEXTURE2); gl.bindTexture(gl.TEXTURE_2D, texB);
+    gl.uniform1i(u.uMemory, 1); gl.uniform1i(u.uNext, 2);
+    gl.uniform1f(u.uBlend, ease(blend)); gl.uniform1f(u.uMix, amount);
     gl.activeTexture(gl.TEXTURE0);
   }
   function backdrop(t) {
@@ -238,8 +256,8 @@ window.FilmHall = (() => {
     return list.length >= 8 ? { src: F.src, cw: +F.cell[0], ch: +F.cell[1], list } : null;
   }
   function setup(canvas, a, pool) {
-    tex = photo = hover = VP = null;
-    amount = last = open = boost = dolly = speedK = 0;
+    texA = texB = photo = hover = VP = null;
+    amount = vel = last = open = boost = dolly = speedK = 0; camK = 1; cam = [0, 0, 0];
     blend = 1;
     cv = canvas; api = a; poolFn = pool;
     gl = cv.getContext('webgl2', { alpha: true, premultipliedAlpha: true, antialias: true, depth: true });
@@ -457,8 +475,12 @@ window.FilmHall = (() => {
     // the camera: a slow drift, the mouse, a lean into the hall while the film runs fast. It only moves, it never
     // turns, so the nearest strip stays square to the screen.
     dolly += ((still ? 0 : speedK * 0.12 * F) - dolly) * Math.min(1, dt * 4);
-    const ex = still ? 0 : Math.sin(t / 9000) * 0.025 * F + mx * 0.07 * F, ey = still ? 0 : Math.cos(t / 11000) * 0.018 * F - my * 0.05 * F;
-    if (!hover) cam = [ex, ey, -dolly];
+    // while a frame is chosen the mouse moves the camera less (camK eases, never jumps), and the camera always glides
+    // to where it should be, so it neither freezes on hover nor jumps when the pointer leaves
+    camK += ((hover ? 0.3 : 1) - camK) * Math.min(1, dt * 2.5);
+    const ex = still ? 0 : Math.sin(t / 9000) * 0.025 * F + mx * 0.07 * F * camK, ey = still ? 0 : Math.cos(t / 11000) * 0.018 * F - my * 0.05 * F * camK;
+    const ck = still ? 1 : Math.min(1, dt * 5);
+    cam = [cam[0] + (ex - cam[0]) * ck, cam[1] + (ey - cam[1]) * ck, -dolly];
     const proj = persp(FOV, W / H, F * 0.05, F * (ZL + 20));
     const view = [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, -cam[0], -cam[1], -cam[2], 1];
     VP = mul(proj, view);
@@ -468,9 +490,11 @@ window.FilmHall = (() => {
     partStrips();
     for (const s of strips) {
       const G = s.G, hov = hover && hover.s === s;
-      s.slow += ((hov ? 0.06 : 1) - s.slow) * Math.min(1, dt * 3);
-      const scr = G.dir * G.sp * G.d * ((still ? 0 : BASE) * s.slow + boost * (hov ? 0.25 : 1));   // screen px / s
-      s.vel = hov ? 0 : scr * s.z / F;                                                                         // world / s
+      // a chosen strip winds down like a projector (to 15 % in about half a second) and picks up again in about a
+      // second; it never stops dead, and scrolling still pushes it at full strength
+      s.slow += ((hov ? 0.15 : 1) - s.slow) * Math.min(1, dt * (hov ? 6 : 2.6));
+      const scr = G.dir * G.sp * G.d * ((still ? 0 : BASE) * s.slow + boost);   // screen px / s
+      s.vel = scr * s.z / F;                                                     // world / s
       s.off -= s.vel * dt / s.uLt;
       s.off -= Math.floor(s.off);   // keep it small, so the loop stays exact however long the page is open
       fastest = Math.max(fastest, Math.abs(scr));

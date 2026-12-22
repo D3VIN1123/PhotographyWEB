@@ -4,6 +4,16 @@ Shared memory between Claude sessions on different computers (Mac + Windows). Ne
 Each entry: date · computer · what changed on the site · what the owner decided or rejected · what is still open.
 Keep entries short (a few lines). Durable rules go in AGENTS.md, not here.
 
+## 2026-12-22 · Mac · photo: 胶片集 — smooth leak → projection on hover
+- Tested the page (hover, prints, scroll to the albums): works, no errors.
+- Owner: the change from the light leak to the blurred photo felt laggy. Cause: a ~130 ms GPU stall when the blurred
+  plate was handed to WebGL, plus a slow-starting fade. Now CPU plates + shader cross-fade + a spring for the fade;
+  worst frame 33 ms (was 117–140). Backup .backups/before-smooth-projection/. Not on a real phone; not committed.
+- Owner: the strip snapping still on hover felt dumb → it now winds down to 15 % over ≈0.5 s instead of stopping, scroll
+  keeps full push, camera keeps drifting (softer) instead of freezing and jumping. Owner chose this over "never slow down".
+- Owner: the card needs a 山水画 seal → cinnabar seal right of the caption: 时空集 albums show a tall piece of their own
+  textile strip (owner pointed at the 灵隐 strip: "这种"), Paris/北京/徽州 their name carved. Square crops tried first: too cut.
+
 ## 2026-12-21 · Mac · photo: 胶片集 — light leak + memory projection
 - Owner chose the five-strip depth-of-field demo, dark only. Removed the light table and its preference from Film and loader.
 - Hover or first tap projects the selected image behind the strips. Leaving restores the leak. Room stays the default.
