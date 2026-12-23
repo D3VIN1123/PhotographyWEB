@@ -14,7 +14,23 @@
 <link rel="stylesheet" href="css/archive.css">
 </head>
 <body class="mode-field">
+<!-- loading screen "PROJECTBASE" (js/loader3d.js) -->
+<div class="ld3" id="ld3" aria-hidden="true">
+  <canvas></canvas>
+  <div class="ld-top"><b>&lt;/&gt;</b><span>DEWEN TAO<i>/</i>3D PROJECTBASE</span><em>v2026.12</em></div>
+  <div class="ld-main">
+    <p class="ld-cmd"><span>$</span> archive --mount projectbase<u></u></p>
+    <ol class="ld-list"></ol>
+  </div>
+  <div class="ld-foot">
+    <p class="ld-stat">LOADING …</p>
+    <p class="ld-pct">000</p>
+    <div class="ld-bar"><i></i></div>
+  </div>
+</div>
+<script src="js/loader3d.js"></script>
 <canvas id="gl" aria-hidden="true"></canvas>
+<canvas id="glass" aria-hidden="true"></canvas>
 
 <div class="ui">
   <div class="hline" aria-hidden="true"></div>
@@ -69,6 +85,7 @@
         </div>
       </div>
     </div>
+    <p class="hint1" aria-hidden="true"><span><kbd>↑</kbd><kbd>↓</kbd> SCROLL TO BROWSE</span><i>·</i><span>CLICK A DRIVE TO OPEN</span><i>·</i><span>滚动浏览 · 点击硬盘打开</span></p>
     <p class="keys"><span><kbd>↑</kbd><kbd>↓</kbd> FILE</span><span><kbd>←</kbd><kbd>→</kbd> COLUMN</span><span><kbd>↵</kbd> OPEN</span><span><kbd>/</kbd> INDEX</span></p>
   </section>
 
@@ -106,6 +123,12 @@
     </article>
   </section>
 
+  <!-- the glass hero (js/glass.js draws it on #glass; Hero in archive.js runs it): the first thing after the loading screen -->
+  <section class="hero" id="hero" aria-hidden="true" aria-label="Other Worlds: three-dimensional works by Dewen Tao">
+    <p class="h-line"><span><b>DEWEN TAO</b>THREE-DIMENSIONAL WORKS</span><i></i><span>ARCHIVE <b>OS</b></span></p>
+    <button type="button" class="h-enter" id="heroEnter"><span>ENTER ARCHIVE</span><small>进入档案</small><kbd>↵</kbd></button>
+  </section>
+
   <footer class="foot">
     <p class="status"><span class="dotr"></span>ARCHIVE ONLINE <i>/</i> <span id="clock">00:00:00</span></p>
     <p class="right"><a href="/photo">PHOTOGRAPHY ↗</a></p>
@@ -130,6 +153,8 @@
 <!-- album page (/3d/<slug>): revealed behind the data trails -->
 <main class="album" id="album" aria-hidden="true"></main>
 <canvas id="trails" aria-hidden="true"></canvas>
+<canvas id="passage" aria-hidden="true"></canvas>
+<p class="pass-line" id="passLine" aria-hidden="true"></p>
 
 <!-- mount sequence: typed while the drive lifts, turns and plugs in (archive.js → Boot) -->
 <div class="boot" id="boot" aria-hidden="true">
@@ -149,6 +174,10 @@
 <script src="js/dotfont.js"></script>
 <script src="js/drive.js"></script>
 <script src="js/scene.js"></script>
+<script src="js/optics.js"></script>
+<script src="js/crystal.js"></script>
+<script src="js/glass.js"></script>
+<script src="js/passage.js"></script>
 <script src="js/archive.js"></script>
 </body>
 </html>

@@ -138,14 +138,15 @@ public/                THE WHOLE SITE dewentao.com (static, deployed as-is)
     js/site.js         router, templates, threshold, scroll loop, charge, zoom lens (+ home-gallery.js, loader.js)
     data/content.json  all content (written by the backstage)
     uploads/           images (<id>.jpg + <id>_s.jpg thumb + <id>_m.avif display copy); uploads/demo/ = placeholders
-  3d/                  3D section (/3d): index.html · js/drive.js (drive + dock parts, textures) · js/scene.js (WebGL) · js/archive.js (UI + album pages) · js/dotfont.js
-                       · css/archive.css · data/works.json · uploads/ (3D media, made by the backstage)
+  3d/                  3D section (/3d): index.html · js/drive.js (drive + dock parts, textures) · js/crystal.js (the hall in glass) · js/scene.js (the older hall, fallback) · js/archive.js (UI + album pages) · js/dotfont.js
+                       · js/optics.js (shared lamps, code texture, finish) · js/glass.js (glass title) · js/passage.js (glass way into an album) · data/glass-title.json (its outlines) · css/archive.css · data/works.json · uploads/ (3D media, made by the backstage)
 photo/                 photography working files (NOT deployed)
   admin/               backstage UI, served at /admin by server.py — index.html · admin.css · admin.js (photo)
                        · sections.js (tab bar: one tab per site section) · admin3d.js (3D tab)
   scripts/             build_pages · prune_unused (deploy), ledger, make_display, make_demo
   versions/            frozen copies of earlier looks      docs/  README screenshots (taken from v1)
 3d/                    3D working files (NOT deployed)
+  scripts/             glass_outline.swift (makes the glass title's outlines from a Mac font)
 .admin.json            password hash (gitignored)   .backups/  local backups (gitignored)
 ```
 
@@ -537,9 +538,11 @@ Second pass the same day, from the owner's own drawings (HDD front; HDD over a s
   stop (detail sheet + 360° view) is no longer on the path (its code stays: `open()`, `.detail`). **Any click / key /
   wheel during the hand-off skips to the album** (`skipPlay`, `Trails.stop`, `S.skipPlug`; hint `.skiphint`). Leaving the
   album lands **straight in the hall** (`S.home()`: drive back in its slot at once, no eject; owner, Dec 13) at `/3d`.
-  **Ceremony (Dec 13, owner: slower, ceremonial, geeky):** one clock `card.c` in scene.js — lift (0–1.3 s), one slow
-  full turn showing the back + QR (0.55–2.25 s), glide over the dock, hold, drop in (1.95–4.15 s); then the mount lines
-  land (~1.1 s) and the trails run (HEAD 2000 ms, wall held 950 ms, TAIL 1500 ms) — about 10 s, all skippable.
+  **Ceremony (Dec 13, owner: slower, ceremonial, geeky):** one clock `card.c` in scene.js — lift (0–1.3 s) while it
+  already glides over the dock, then drops in (0.35–4.15 s; a full turn showing the back was tried and removed by the
+  owner — too much motion; the original move, only calmer); then the mount lines
+  land (~1.1 s) and the trails run (HEAD 2000 ms, wall held 950 ms, TAIL 1500 ms). Owner then found ~10 s slow: every
+  timing × `PACE` 0.75 (archive.js; scene clock `card.c` runs at 1/0.75) → about 7.4 s, all skippable.
   `Boot` in archive.js (`#boot`): typed boot log bottom-left (ACQUIRE · EXTRACT · VERIFY · ALIGN · SEAT · MOUNT ·
   STREAM) + a 24×6 sector map bottom-right in the file's nebula colour; the trails rise over both. Smoothness: the
   album DOM is built only once the trails' wall is solid (`onWall`), the 3D scene pauses as the wall lifts
@@ -548,8 +551,65 @@ Second pass the same day, from the owner's own drawings (HDD front; HDD over a s
   (not the cover; image / video (plays on hover) / YouTube poster), empty slots say NO SIGNAL, "+n" on the third if
   there are more; filled after flipping settles (220 ms), revealed with a stepped scan; a tile opens the album and
   scrolls to that piece (`focusMedia`, figures carry `data-mid`). Before: `.backups/before-ceremony/`.
+  **Click a drive** (Dec 13): `S.pick(x, y)` (scene.js: hull of each box's 8 projected corners, nearest wins, boxes
+  behind the camera skipped, scenery boxes outside the real columns ignored) — clicking the picked-out drive opens it,
+  another drive gets picked out; the cursor turns to a hand over drives. **One-time hint** `.hint1` (first visit only,
+  localStorage `arch-hinted`, shown 3 s after load, gone after the first move / click / open).
+  **Idle columns** (Dec 13, owner: not enough works for 40): a column with `published: false` is left out of the page,
+  the numbering and `build_pages.py`, but kept in works.json (backstage: column switch 显示这一列). Now shown:
+  Environments + Game Design, 8 drives each; Characters, Animation, Experiments idle. Numbers X-001… restart from these.
+  **Loading screen "PROJECTBASE"** (`#ld3`, `js/loader3d.js`, CSS at the end of archive.css): `</>` header, typed
+  `$ archive --mount projectbase`, a build manifest whose lines turn `[ OK ]` on real steps (the four scripts by their
+  globals; works.json, WebGL, first cover via `Loader3D.step()` from archive.js), a turning wireframe icosahedron with
+  vertex numbers that draws in with progress, flickering code glyphs on a grid, hairline bar + big %; ≥ 1.6 s, gives up
+  at 10 s. Leaving (owner: the stepped wipe felt jerky) is one smooth move: the text drifts up and fades, the wireframe
+  flies past, the screen dissolves (1.1 s) while `ArchiveScene.intro()` glides the camera in from further back and higher
+  (2.6 s, eased) and the drives rise from the floor in a wave from the selected one; the hall's UI fades in last (`body.intro`). Before these: `.backups/before-rack-trim/`.
   **Wheel in the hall:** one drive per mouse-wheel notch; a trackpad needs `WHEEL_STEP` (150 px) per drive and at most
   one drive per `WHEEL_GAP` (230 ms), so momentum can't run through the rack. Before: `.backups/before-ux-direct/`.
+- **Glass title (Dec 23 2026, owner loved the glass shot in the "DO ANYTHING YOU WANT" film and asked for it here):** plain `/3d` now
+  opens on OTHER WORLDS in clear glass before a wall of ember code (the page's own scripts), then flies **through the O** into the hall.
+  Owner, same day: the name is not a title (it is already in the header) → OTHER WORLDS; the name stands small in the line under it. "Nice transition": keep it.
+  - *Order:* PROJECTBASE loader → its wireframe rushes the viewer, hard cut on the flash (`cutToGlass`, loader3d.js) → macro on the first O (1 s),
+    macro further right (1 s), pull back (2.3 s) → hold: slow drift, leans with the pointer, line of type + **ENTER ARCHIVE** → dive (2.05 s):
+    ember cools to the picked drive's nebula colour, the wall opens cell by cell from the spot seen through the O, the glass bends the real
+    hall, `S.intro(true)` carries the camera on → the hall's UI fades in. The name in the header flies back out the same way.
+  - *Ways in:* click, Enter, Space, Esc, arrows, wheel, swipe, also during the opening; the wheel's leftover momentum is swallowed.
+    A repeat visit in the same session skips the macros (`sessionStorage arch-hero`). `/3d/<slug>`, `/3d#X-0nn` and leaving an album skip the title.
+  - *Files:* `js/glass.js` (`window.GlassHero`: the picture; WebGL2 ray tracing on its own canvas `#glass`, see-through where the wall is open),
+    `Hero` in archive.js (`window.ArchiveHero`: page side, mode `hero`), `.hero` in archive.css. `S.onframe` (both halls) hands each frame of the hall to the glass.
+  - *Speed:* measured under the loader, then a pixel budget; drops further if frames run late; half rate after 20 s without input. **Fallback:** no WebGL2,
+    a missing file or > 7 s (time in a background tab does not count) → the old entrance, straight to the hall. Reduced motion: a still title and a short cross-fade.
+  - *Other words:* `swift 3d/scripts/glass_outline.swift 'OTHER\nWORLDS' "Avenir Next Heavy" > public/3d/data/glass-title.json` (Mac only; the file is the
+    same everywhere). The camera leaves through the widest round hole (`exit`; the word needs an O or a D). Tried and good: HELLO, WORLD. Single moments for checking: `GlassHero.peek(5.4)`, `GlassHero.peek(6, 1.2)`.
+  - Safari refuses port 4190, use another `PORT` for previews. Before: `.backups/before-glass-hero-20261223/` (Mac only; the owner may delete it).
+- **Crystal hall (Dec 23 2026, owner: "does the original disk hall match the new aesthetics? … you can do ANYTHING"):** the hall in the title's material,
+  `js/crystal.js` (`window.CrystalScene`, same calls as scene.js; archive.js picks one as `S`). The bullets about the drives, nebula and dock above and below
+  describe the older hall (`scene.js`), which is kept as the fallback and to compare: `/3d?hall=drives`.
+  - *Drive:* the owner's 3.5" drive at its real size, cast in clear crystal. Screens at the owner's exact positions (still: never move them). `boardCanvas()` takes
+    `DriveModel.lodCanvas()`, drops the black board and silver shell and leaves fine engraved lines, the purple capacitors and the orange flex as separate glowing traces (`trace`).
+    Every drive wears its own cover (`S.setShelf`, one texture layer per file); no cover yet = number + NO SIGNAL. The picked one gets the sharp cover or video and the dot screen.
+  - *Room:* the title's code wall laid flat as the floor; ember far away, the file's nebula colour round the picked drive. Next files wait behind it, passed ones have sunk
+    into the floor, other columns lie low until chosen, a ring of light runs out on every change. `calm` keeps the info's side quiet.
+  - *Picture:* hall (ray per pixel through the rack, `FS_HALL`) → average with the last frames (`FS_AVG`) → depth of field (`FS_LENS`) → picked drive + dock at full
+    resolution, 4 rays × 3 wavelengths (`FS_DRIVE`) → finish of optics.js. Same lamps as the title: change them in optics.js and both follow.
+  - *Hand-off:* same clock and moves as the older hall (no full turn: the owner took it out), dock now black glass (`DOCK`), trails unchanged. Phones: dock higher, above the log.
+  - *Speed:* `probe()` under the loader sets the ray budget (`CrystalScene.info`), it drops further when frames run late. Too slow, no float targets or a lost
+    graphics context → `olderHall()` in archive.js puts scene.js on a fresh canvas in the same place.
+  - Before: `.backups/glass-title-dewen-tao-20261223/` (DEWEN TAO title + older hall; Mac only, the owner may delete it).
+- **Glass passage (Dec 23 2026, owner: "see what you can do with the transition … with the new GlassCode style"):** the way from the plugged-in drive to the
+  album page, `js/passage.js` (`window.GlassPassage`, canvas `#passage`, line of type `#passLine`). The owner's move is kept (lines leave the dock, climb, close into
+  a wall, lift away); it replaces the flat trails described below, which stay as the fallback (`Trails`: older hall, reduced motion, lost graphics, no WebGL2).
+  - *Order (≈ 2.8 s, any click / key / wheel skips):* light runs out of the dock along nested lines → from each a square glass rod climbs with a quarter turn, the hall bent
+    inside it → the rods lock into one wall, this site's code behind it, the number (real preload) spelled in brighter code → one move up, middle first
+    (0.85 s): an ember edge burns the code into the album page and each rod's foot follows right behind it, the real page below. The skip hint fades as it starts (`plug-out`).
+    Owner (Dec 23): the first ending (line runs down, then the rods climb out, 1.9 s) was "a bit long and extra" → never reveal the page twice; keep the way out short.
+  - *How:* `FS_RODS` traces each rod (twisted square, 5 wavelengths); `ground()` = what stands behind: hall frame (`S.onframe`), code, page. `snap(el)` draws the album
+    page's first screen into a canvas (text, pictures, lines) for the glass to bend; the sharp page is always the real one, seen where there is no glass (alpha).
+    Behind the shut wall one heavy job per frame: `onWall` builds the page, then snap, upload, `onCovered` uncovers it.
+  - *Tuning:* `RISE` / `LIFT` / `LEAD` (seconds; `LEAD` = how far the ember edge runs ahead of the glass), rod width in `lay()` (66 px desktop, 39 px phone), order in `p.up` / `p.out`. Tried and dropped: many thin pointed
+    rods (icicles, too busy) and random heights. Rays follow what the hall measured (`setSpeed`). Checking moments: `GlassPassage.info()`, `.hold(true)`.
+  - Before: `.backups/crystal-hall-flat-trails-20261223/` (Mac only, the owner may delete it).
 - **Enter album** (button on the sheet, or Enter in detail; now straight from the hall, see Flow): the drive squares up, moves to the bottom centre and **plugs into
   a dock** (`DriveModel.dock()`: graphite housing, aluminium top plates round the slot, light strips in the album colour
   with data running along them, front plate "DATA DOCK" with status LEDs, vents, screws, side fins, feet, a cable away),

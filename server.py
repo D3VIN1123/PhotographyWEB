@@ -523,6 +523,7 @@ def main():
     UPLOADS.mkdir(parents=True, exist_ok=True)
     if not DATA_FILE.exists():
         write_content(json.loads(json.dumps(DEFAULT_CONTENT)))
+    ThreadingHTTPServer.request_queue_size = 64      # a page asks for many files at once; with the default of 5 some were refused
     httpd = ThreadingHTTPServer((HOST, PORT), Handler)
     httpd.daemon_threads = True
     shown = "localhost" if HOST in ("127.0.0.1", "0.0.0.0") else HOST

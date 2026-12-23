@@ -69,7 +69,8 @@
   const allFiles = () => doc.columns.flatMap(c => c.files.map(f => ({ c, f })));
   const findFile = id => allFiles().find(x => x.f.id === id);
   const findCol = id => doc.columns.find(c => c.id === id);
-  const number = id => { let n = 0; for (const c of doc.columns) for (const f of c.files) { if (f.published !== false) n++; if (f.id === id) return f.published === false ? '—' : 'X-' + String(n).padStart(3, '0'); } return ''; };
+  const live = (c, f) => c.published !== false && f.published !== false;   // a file shows only if its column is not idle
+  const number = id => { let n = 0; for (const c of doc.columns) for (const f of c.files) { if (live(c, f)) n++; if (f.id === id) return live(c, f) ? 'X-' + String(n).padStart(3, '0') : '—'; } return ''; };
   const visual = m => m && (m.type === 'image' || m.type === 'video');
   const coverOf = f => f.media.find(m => m.id === f.cover && visual(m)) || f.media.find(visual);
   function setPath(path, value) {
@@ -107,7 +108,7 @@
       <div class="logo">${esc(doc.site.title || 'DEWEN TAO')}<small>3D 档案 Archive · ${allFiles().length} 个硬盘</small></div>
       <button class="item ${sel === 'site' ? 'on' : ''}" data-act3="go" data-id="site"><span class="ico">⚙</span><span class="name">3D 页面设置 Settings</span></button>
       ${doc.columns.map((c, ci) => `
-        <div class="label col3"><button class="${sel === c.id ? 'on' : ''}" data-act3="go" data-id="${c.id}"><i style="background:${esc(c.nebula || '#888')}"></i>${pad(ci + 1)} ${esc(c.zh || c.en || '列')}</button>
+        <div class="label col3"><button class="${sel === c.id ? 'on' : ''}" data-act3="go" data-id="${c.id}"><i style="background:${esc(c.nebula || '#888')}"></i>${pad(ci + 1)} ${esc(c.zh || c.en || '列')}${c.published === false ? ' · 闲置 idle' : ''}</button>
           <span>${c.files.length}</span></div>
         ${c.files.map((f, fi) => {
           const cv = coverOf(f);
@@ -139,7 +140,9 @@
   function colHTML(c) {
     const i = doc.columns.indexOf(c);
     return `${top(`第 ${pad(i + 1)} 列 Column`, '一列 = 档案里的一排硬盘。名字显示在页面下方的列切换器和索引里。')}
-    <div class="cardbox"><div class="grid2">
+    <div class="cardbox">
+      <label class="switch"><input type="checkbox" data-bind3="col.published" ${c.published !== false ? 'checked' : ''}> 显示这一列 Show this column <em>（关 = 闲置：整列和它的硬盘都不出现在页面上，内容保留）</em></label>
+      <div class="grid2">
       ${field('中文名 Chinese name', 'col.zh', c.zh, { ph: '角色档案' })}
       ${field('英文名 English name', 'col.en', c.en, { ph: 'CHARACTERS' })}
       ${field('代号 Key <em>（英文小写，用于新相册网址）</em>', 'col.key', c.key, { ph: 'characters' })}

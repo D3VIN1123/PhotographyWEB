@@ -60,6 +60,15 @@
     }
     return o;
   }
+  function inHull(p, x, y) {          // point in the convex hull of a few points (monotone chain, then same-side test)
+    p = p.slice().sort(function (a, b) { return a[0] - b[0] || a[1] - b[1]; });
+    var cr = function (o, a, b) { return (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0]); }, lo = [], hi = [], i;
+    for (i = 0; i < p.length; i++) { while (lo.length > 1 && cr(lo[lo.length - 2], lo[lo.length - 1], p[i]) <= 0) lo.pop(); lo.push(p[i]); }
+    for (i = p.length - 1; i >= 0; i--) { while (hi.length > 1 && cr(hi[hi.length - 2], hi[hi.length - 1], p[i]) <= 0) hi.pop(); hi.push(p[i]); }
+    var h = lo.slice(0, -1).concat(hi.slice(0, -1));
+    for (i = 0; i < h.length; i++) if (cr(h[i], h[(i + 1) % h.length], [x, y]) < 0) return false;
+    return h.length > 2;
+  }
   function xform(m, p) {
     var x = m[0] * p[0] + m[4] * p[1] + m[8] * p[2] + m[12], y = m[1] * p[0] + m[5] * p[1] + m[9] * p[2] + m[13];
     var w = m[3] * p[0] + m[7] * p[1] + m[11] * p[2] + m[15];
@@ -371,6 +380,7 @@ void main(){
   var parts = null, dockParts = null, glassParts = null, iCard = 0, iDock = 0, iGlass = 0, nInst = 0;
   var sel = { col: 0, file: 0 }, selSlab = -1;
   var cam = { pos: [0, 5, 8], tgt: [0, 0, 0] };
+  var intro = { on: 0, t: 0, from: null, mid: false };
   var frames = { field: { x: -0.42, y: 0.18 }, detail: { x: -0.44, y: -0.02, h: 0.7 }, plug: { y: -0.45, h: 0.42 } };
   var card = { t: 0, mode: 'field', yaw: 0, pitch: 0, yawTo: 0, pitchTo: 0, spin: 0, cb: null, back: 0, p: 0, c: 0 };
   var tex = {}, cover = { el: null, ar: 16 / 9, video: false }, screenOn = 0, dockOn = 0;
@@ -520,8 +530,8 @@ void main(){
     var r = norm(cross(f, [0, 1, 0])), u = cross(r, f);
     return { f: f, r: r, u: u };
   }
-  function fieldCamera(anchor, aspect) {
-    var b = camBasis(), t = Math.tan(FOV / 2), fr = frames.field, dist = DIST * 0.9 * (aspect < 1 ? 1.3 : 1);   // 0.9: the hall 10 % closer (owner, Dec 12)
+  function fieldCamera(anchor, aspect, frame) {
+    var b = camBasis(), t = Math.tan(FOV / 2), fr = frame || frames.field, dist = DIST * 0.9 * (aspect < 1 ? 1.3 : 1);   // 0.9: the hall 10 % closer (owner, Dec 12)
     var a = -fr.x * dist * t * aspect, bb = -fr.y * dist * t;
     var pos = add(sub(anchor, scl(b.f, dist)), add(scl(b.r, a), scl(b.u, bb)));
     return { pos: pos, tgt: add(pos, b.f) };
@@ -589,13 +599,20 @@ void main(){
     for (var k = 0; k < slabs.length; k++) {
       var s = slabs[k];
       if (s.delay > 0) { s.delay -= dt; continue; }
-      s.top = damp(s.top, s.to, reduce ? 30 : 7, dt);
+      s.top = damp(s.top, s.to, reduce ? 30 : intro.on ? 3.2 : 7, dt);
     }
 
     var anchor = add(slabPos(slabs[selSlab]), [0, HY, HZ]);
     var want = fieldCamera(anchor, aspect), b = camBasis(), dz = ease(card.t);
     want.pos = add(want.pos, add(scl(b.f, dz * 0.4), [0, dz * 0.4, 0]));
     var ck = reduce ? 40 : 4.2;
+    if (intro.on === 1) { intro.on = 2; intro.t = 0; intro.from = intro.mid ? add(fieldCamera(anchor, aspect, { x: 0, y: 0.06 }).pos, scl(b.f, -9)) : add(want.pos, add(scl(b.f, -7.5), [0, 3.2, 0])); }
+    if (intro.on === 2) {            // fly-in after the loading screen: one long eased glide down into the hall
+      intro.t += dt / 2.6;
+      var ip = clamp(intro.t, 0, 1), ie = 1 - Math.pow(1 - ip, 3) * (1 - ip * 0.35);   // soft start, long settle
+      cam.pos = mix3(intro.from, want.pos, ie);
+      if (ip >= 1) intro.on = 0;
+    } else
     cam.pos = [damp(cam.pos[0], want.pos[0], ck, dt), damp(cam.pos[1], want.pos[1], ck, dt), damp(cam.pos[2], want.pos[2], ck, dt)];
     cam.tgt = add(cam.pos, b.f);
 
@@ -612,15 +629,13 @@ void main(){
       }
     }
     if (card.mode === 'plugging') {
-      // Dec 13 2026 — the ceremony, on one clock (card.c, seconds): lift out of the rack (0–1.3) · one slow full turn that
-      // shows the back and its QR sticker (0.55–2.25) · glide over the dock, hold, drop in (1.95–4.15) · seated
-      card.c += dt * spd;
+      // Dec 13 2026 — one clock (card.c, seconds): lift out of the rack (0–1.3) while it already glides over the dock,
+      // then drops in (0.35–4.15) — the original move, only calmer. A full turn showing the back was tried the same day
+      // and taken out by the owner (too much motion). card.c runs 1/0.75 fast: the whole hand-off is 25 % shorter.
+      card.c += dt * spd / 0.75;
       if (card.t < 1) card.t = Math.max(card.t, Math.min(1, card.c / 1.3));
-      var tu = clamp((card.c - 0.55) / 1.7, 0, 1);
-      card.yaw = card.fromDetail ? damp(card.yaw, 0, 10, dt) : Math.PI * 2 * tu * tu * tu * (tu * (tu * 6 - 15) + 10);
-      if (tu >= 1) card.yaw = 0;
-      card.pitch = damp(card.pitch, 0, 10, dt); card.yawTo = 0; card.pitchTo = 0;
-      card.p = clamp((card.c - (card.fromDetail ? 0 : 1.95)) / 2.2, 0, 1);
+      card.yaw = damp(card.yaw, 0, 10, dt); card.pitch = damp(card.pitch, 0, 10, dt); card.yawTo = 0; card.pitchTo = 0;
+      card.p = clamp((card.c - (card.fromDetail ? 0 : 0.35)) / 3.8, 0, 1);
       if (card.p >= 1) { card.p = 1; card.mode = 'plugged'; card.seat = time; fire(); }
     }
     if (card.mode === 'unplugging') {
@@ -649,7 +664,7 @@ void main(){
     var up = qRot(seat.q, [0, 1, 0]);
     if (pl > 0) {
       var hover = { p: add(seat.p, scl(up, INS + 0.08)), q: seat.q };
-      var a1 = ease(clamp(pl / 0.52, 0, 1)), a2 = ease(clamp((pl - 0.66) / 0.34, 0, 1));   // glide · hold over the slot · drop
+      var a1 = ease(clamp(pl / 0.6, 0, 1)), a2 = easeOut(clamp((pl - 0.62) / 0.38, 0, 1));   // glide over the slot · drop in
       cp = mix3(mix3(cp, hover.p, a1), seat.p, a2);
       cq = qSlerp(cq, hover.q, a1);
       sockY = 1 - easeOut(clamp((pl - 0.12) / 0.5, 0, 1));
@@ -777,6 +792,7 @@ void main(){
       drawGlass();
     }
     gl.activeTexture(gl.TEXTURE0);
+    if (API.onframe) API.onframe(cvs);        // the glass title bends this picture while the camera flies through it
   }
   function drawGlass() {
     gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA); gl.depthMask(false);
@@ -931,7 +947,37 @@ void main(){
       var b1 = scr([D.hx, D.bottom, D.hz]), b2 = scr([D.hx, D.bottom, -D.hz]), t1 = scr([D.hx, D.top, D.hz]), t2 = scr([D.hx, D.top, -D.hz]);
       return { x0: Math.min(b1[0], b2[0]), x1: Math.max(b1[0], b2[0]), y: Math.max(b1[1], b2[1]), top: Math.min(t1[1], t2[1]) };
     },
+    // which drive in the rack is under a screen point (CSS px)? Each box's outline on screen = the hull of its 8 projected
+    // corners; of the boxes hit, the one nearest the camera wins. Returns { col, file } or null.
+    pick: function (px, py) {
+      if (!lastVP || card.t > 0.02 || card.p > 0) return null;
+      var cw = cvs.clientWidth, ch = cvs.clientHeight, best = null, bd = 1e9;
+      for (var k = 0; k < slabs.length; k++) {
+        var s = slabs[k], c = slabPos(s), pts = [], m = lastVP, behind = false;
+        for (var n = 0; n < 8; n++) {
+          var v = [c[0] + (n & 1 ? HX : -HX), c[1] + (n & 2 ? HY : -HY), c[2] + (n & 4 ? HZ : -HZ)];
+          if (m[3] * v[0] + m[7] * v[1] + m[11] * v[2] + m[15] < 0.05) { behind = true; break; }   // behind the camera: skip
+          var q = xform(m, v);
+          pts.push([(q[0] * 0.5 + 0.5) * cw, (0.5 - q[1] * 0.5) * ch]);
+        }
+        if (behind || !inHull(pts, px, py)) continue;
+        var dv = sub(c, cam.pos), d = Math.hypot(dv[0], dv[1], dv[2]);
+        if (d < bd) { bd = d; best = s; }
+      }
+      if (!best || best.r < 0 || best.r >= counts.length || best.i < 0 || best.i >= counts[best.r]) return null;   // the rest of the field is scenery
+      return { col: best.r, file: best.i };
+    },
+    // Dec 13 2026: the hall's entrance after the loading screen — the camera glides in from further back and higher up,
+    // and the drives rise out of the floor in a wave from the selected one
+    // mid (Dec 23 2026, through the glass O): it starts dead ahead of the selected drive, which then slides to its place
+    intro: function (mid) {
+      if (reduce || !slabs.length) return;
+      intro.on = 1; intro.mid = !!mid;
+      var o = slabs[selSlab] || slabs[0];
+      slabs.forEach(function (s) { s.top = s.to - 1.3; s.delay = 0.25 + Math.hypot(s.i - o.i, (s.r - o.r) * 1.6) * 0.03; });
+    },
     pause: function (on) { paused = !!on; if (!on) last = 0; },
+    onframe: null,      // called with the canvas right after a frame is drawn (js/glass.js bends the hall in the glass)
     state: function () { return card.mode; }
   };
   window.ArchiveScene = API;
