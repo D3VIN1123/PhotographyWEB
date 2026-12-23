@@ -498,6 +498,12 @@ button.dk:hover .dk-l { color: var(--ink); }
          transition: opacity .6s var(--e), transform .6s var(--e); pointer-events: none; }
 .hint1.on { opacity: 1; transform: none; animation: hint-breathe 2.6s ease-in-out infinite .6s; }
 .hint1 i { font-style: normal; margin: 0 1.1em; color: var(--faint); }
+@media (min-width: 761px) and (max-width: 1024px) { .access { max-width: 100%; box-sizing: border-box; } }
+@media (min-width: 761px) and (max-width: 1024px) and (min-height: 900px) { .hint1 { width: auto; text-align: left; white-space: nowrap; } }   /* a tablet held upright: one line */
+@media (min-width: 761px) and (max-width: 819px) {   /* …and on the narrowest ones nothing leaves the margin or touches its neighbour */
+  .fileinfo h2 { font-size: 26px; }
+  .status i, #clock { display: none; } .cols b { min-width: 104px; margin: 0 8px; }
+}
 .hint1 span:last-child { font-family: var(--zh); letter-spacing: .12em; color: var(--ink2); }
 .hint1 kbd { margin: 0 4px 0 0; }
 @keyframes hint-breathe { 50% { opacity: .55; } }

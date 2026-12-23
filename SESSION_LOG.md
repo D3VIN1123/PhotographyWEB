@@ -4,6 +4,13 @@ Shared memory between Claude sessions on different computers (Mac + Windows). Ne
 Each entry: date · computer · what changed on the site · what the owner decided or rejected · what is still open.
 Keep entries short (a few lines). Durable rules go in AGENTS.md, not here.
 
+## 2026-12-23 · Mac · 3d: hall on tablets held upright (for review)
+- The owner committed the shorter ending and merged claude/3d-glass-hero into main (PR 1): glass title, crystal hall and passage are live on dewentao.com/3d.
+- Seen on the live site: on a tablet held upright the glass drive covered the first letters of the info. Owner: "Fix the overlap".
+- The drive is now also limited by the width of its own columns (`stageFit`); 1024 × 768, 1440 × 900 and wider are unchanged. On 761–819 px wide screens the
+  OPEN FILE button, file number, hint, clock and arrows also stay inside the margin and apart.
+- Checked at 20 sizes in headless Chrome, incl. live resizing, skipping, and the passage at 820 × 1180. Not on a real iPad. Still open: the works' texts are placeholders.
+
 ## 2026-12-23 · Mac · 3d: shorter glass ending (for review)
 - Owner on the passage: great, but the glass outro is "a bit long and extra", make it shorter and compact.
 - The two steps (line runs down, then rods climb out) are now one move up: the code burns into the page with the glass lifting off right behind. 1.9 s → 0.85 s,

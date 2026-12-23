@@ -910,12 +910,19 @@
     var m = innerWidth <= 1180 ? 36 : 48, cw = (innerWidth - 2 * m + 24) / 12;
     return (m + 3.5 * cw) / innerWidth * 2 - 1 - 0.1;   // − 0.1: the camera aims at the drive's top corner; its face sits right of it
   }
+  // the crystal drive's height (share of the screen) and the nudge to the left that go with it. A drive is about 0.755 × its
+  // height wide on screen; on a tall, narrow screen (a tablet held upright) that is more than columns 1–7, so there it
+  // shrinks to stand between the page margin and 32 px short of the info. Anywhere wider nothing changes
+  function stageFit() {
+    var m = innerWidth <= 1180 ? 36 : 48, room = 7 * (innerWidth - 2 * m + 24) / 12 - 32, k = 0.755 * innerHeight, over = 0.58 * k - room;
+    return { h: Math.min(0.58, room / k), dx: Math.max(0, Math.min(11, over)) / innerWidth * 2 };
+  }
   function frames() {
     if (!hasGL) return;
-    var phone = innerWidth <= 760;
+    var phone = innerWidth <= 760, fit = stageFit();
     if (S.setCalm) {                    // the crystal hall: where the picked drive stands, how tall, and the quiet side behind the info
       S.setFrames(phone ? { field: { x: 0, y: 0.40, h: 0.355 }, detail: { x: 0, y: 0.5, h: 0.24 }, plug: { y: 0.0, h: 0.27 } }
-        : { field: { x: stageX() + 0.1, y: 0.03, h: 0.58 }, detail: { x: -0.44, y: -0.03, h: 0.66 }, plug: { y: -0.36, h: 0.4 } });
+        : { field: { x: stageX() + 0.1 - fit.dx, y: 0.03, h: fit.h }, detail: { x: -0.44, y: -0.03, h: 0.66 }, plug: { y: -0.36, h: 0.4 } });
       if (phone) S.setCalm(2, 1, 0); else S.setCalm(0.48, 0.22, 0.72);
       return;
     }

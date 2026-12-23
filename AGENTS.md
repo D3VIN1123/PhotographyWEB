@@ -597,6 +597,9 @@ Second pass the same day, from the owner's own drawings (HDD front; HDD over a s
   - *Speed:* `probe()` under the loader sets the ray budget (`CrystalScene.info`), it drops further when frames run late. Too slow, no float targets or a lost
     graphics context → `olderHall()` in archive.js puts scene.js on a fresh canvas in the same place.
   - Before: `.backups/glass-title-dewen-tao-20261223/` (DEWEN TAO title + older hall; Mac only, the owner may delete it).
+  **Tablets held upright** (Dec 23 2026): the drive's height is a share of the screen's height, so on tall, narrow screens it used to grow over the info.
+  `stageFit()` in archive.js caps it by the width of columns 1–7 (left edge on the page margin, ≥ 32 px before the info); wide screens keep 0.58. The rules
+  for 761–1024 px (button, hint, clock, arrows) sit after `.hint1` in archive.css. Check 768 × 1024, 820 × 1180 and 1024 × 1366 when the hall's layout changes.
 - **Glass passage (Dec 23 2026, owner: "see what you can do with the transition … with the new GlassCode style"):** the way from the plugged-in drive to the
   album page, `js/passage.js` (`window.GlassPassage`, canvas `#passage`, line of type `#passLine`). The owner's move is kept (lines leave the dock, climb, close into
   a wall, lift away); it replaces the flat trails described below, which stay as the fallback (`Trails`: older hall, reduced motion, lost graphics, no WebGL2).
