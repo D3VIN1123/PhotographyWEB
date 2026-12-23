@@ -1,10 +1,10 @@
 /* dewentao.com/3d — loading screen "PROJECTBASE" (Dec 13 2026). Plain script right after its markup (#ld3), before the
-   other scripts. Progress is real: one line of the build manifest per step — the four scripts arriving (seen as their
-   globals), works.json, the WebGL scene (shaders + texture atlas), the first cover on the drive. archive.js reports the
+   other scripts. Progress is real: one line of the build manifest per step — the scripts arriving (seen as their
+   globals), the glass (js/glass.js), works.json, the WebGL scene (shaders + texture atlas), the first cover on the drive. archive.js reports the
    last three through window.Loader3D.step(name). Never faster than ~1.6 s, gives up waiting after 10 s.
    Look: a turning wireframe icosahedron with vertex numbers, faint code glyphs that flicker on a grid, a typed
    manifest, one hairline bar. Leaves smoothly (Dec 13, owner: the stepped wipe felt jerky): the text drifts away, the
-   wireframe flies past the viewer, the screen dissolves while the hall's camera glides in (ArchiveScene.intro). */
+   wireframe flies past the viewer, the screen dissolves while the hall's camera glides in (intro of the hall in use). */
 (function () {
   'use strict';
   var L = document.getElementById('ld3'); if (!L) return;
@@ -14,8 +14,9 @@
   var STEPS = [
     ['dotfont', 'lib/dotfont.js', 'DOT MATRIX 5×7', function () { return !!window.DotFont; }],
     ['drive', 'mesh/drive.js', 'HDD 3.5" · 80 PARTS', function () { return !!window.DriveModel; }],
-    ['scene', 'gl/scene.js', 'WEBGL2 RENDERER', function () { return !!window.ArchiveScene; }],
+    ['scene', 'gl/crystal.js', 'WEBGL2 RAY TRACER', function () { return !!(window.CrystalScene || window.ArchiveScene); }],
     ['ui', 'ui/archive.js', 'ARCHIVE OS', function () { return done.ui; }],
+    ['glass', 'gl/glass.js', 'CRYSTAL · REFRACTION', function () { return done.ui && (!window.GlassHero || window.GlassHero.state() !== 'loading'); }],
     ['works', 'data/works.json', 'PROJECTBASE INDEX', function () { return done.works; }],
     ['gl', 'shaders + atlas 2048²', 'COMPILE · BAKE', function () { return done.gl; }],
     ['cover', 'media/cover', 'FIRST FRAME', function () { return done.cover; }]
@@ -29,7 +30,8 @@
   window.Loader3D = { step: function (k) { done[k] = true; } };
 
   // ---------- background: a glyph grid that flickers + a wireframe icosahedron ----------
-  var W, H, dpr, cells = [], G = 26, zoom = 1;
+  var W, H, dpr, cells = [], G = 26, zoom = 1, mid = 0;      // mid: how far the wireframe has moved to the centre
+ 
   var RUNES = '</>{}[]();=>#*+-:/\\|01xyzvf∆◇▲⌘∑λ'.split('');
   function size() {
     dpr = Math.min(devicePixelRatio || 1, 2); W = innerWidth; H = innerHeight;
@@ -56,7 +58,7 @@
       else if ((i * 7) % 11 === 0) { x.fillStyle = 'rgba(236,235,231,.05)'; x.fillRect(q.x - 0.5, q.y - 0.5, 1, 1); }
     }
     // the wireframe: right half of the screen, turning slowly, vertex indices beside the points
-    var R = Math.min(W, H) * (W < 760 ? 0.2 : 0.17) * zoom, cx = W < 760 ? W / 2 : W * 0.7, cy = W < 760 ? H * 0.3 : H * 0.46;
+    var R = Math.min(W, H) * (W < 760 ? 0.2 : 0.17) * zoom, cx = W < 760 ? W / 2 : W * (0.7 - 0.2 * mid), cy = (W < 760 ? H * 0.3 : H * 0.46); cy += (H / 2 - cy) * mid;
     var ay = s * 0.45, ax = 0.42 + Math.sin(s * 0.3) * 0.15, P = [];
     for (var k = 0; k < 12; k++) {
       var v = V[k], x1 = v[0] * Math.cos(ay) + v[2] * Math.sin(ay), z1 = -v[0] * Math.sin(ay) + v[2] * Math.cos(ay);
@@ -104,8 +106,20 @@
     requestAnimationFrame(frame);
   }
   var flyFrom = 0;
+  // Dec 23 2026: with the glass hero ready, the wireframe rushes at the viewer and the first glass shot cuts in on its
+  // flash; without it (album address, old browser) the screen dissolves into the hall as before.
+  function cutToGlass() {
+    L.classList.add('cut'); flyFrom = performance.now();
+    requestAnimationFrame(function rush(now) {
+      var p = Math.min(1, (now - flyFrom) / 620);
+      zoom = 1 + 9 * p * p * p; mid = p * p * (3 - 2 * p); draw(now);
+      if (p < 1) return requestAnimationFrame(rush);
+      window.ArchiveHero.start(); L.remove(); window.Loader3D = { step: function () {} };
+    });
+  }
   function leave() {
-    if (window.ArchiveScene && window.ArchiveScene.intro) window.ArchiveScene.intro();
+    if (window.ArchiveHero) { if (window.ArchiveHero.ready()) { if (!reduce) return cutToGlass(); window.ArchiveHero.start(); L.remove(); return; } window.ArchiveHero.none(); }
+    if (window.ArchiveHall) window.ArchiveHall().intro();
     document.body.classList.add('intro');
     L.classList.add('out');
     flyFrom = performance.now();

@@ -380,7 +380,7 @@ void main(){
   var parts = null, dockParts = null, glassParts = null, iCard = 0, iDock = 0, iGlass = 0, nInst = 0;
   var sel = { col: 0, file: 0 }, selSlab = -1;
   var cam = { pos: [0, 5, 8], tgt: [0, 0, 0] };
-  var intro = { on: 0, t: 0, from: null };
+  var intro = { on: 0, t: 0, from: null, mid: false };
   var frames = { field: { x: -0.42, y: 0.18 }, detail: { x: -0.44, y: -0.02, h: 0.7 }, plug: { y: -0.45, h: 0.42 } };
   var card = { t: 0, mode: 'field', yaw: 0, pitch: 0, yawTo: 0, pitchTo: 0, spin: 0, cb: null, back: 0, p: 0, c: 0 };
   var tex = {}, cover = { el: null, ar: 16 / 9, video: false }, screenOn = 0, dockOn = 0;
@@ -530,8 +530,8 @@ void main(){
     var r = norm(cross(f, [0, 1, 0])), u = cross(r, f);
     return { f: f, r: r, u: u };
   }
-  function fieldCamera(anchor, aspect) {
-    var b = camBasis(), t = Math.tan(FOV / 2), fr = frames.field, dist = DIST * 0.9 * (aspect < 1 ? 1.3 : 1);   // 0.9: the hall 10 % closer (owner, Dec 12)
+  function fieldCamera(anchor, aspect, frame) {
+    var b = camBasis(), t = Math.tan(FOV / 2), fr = frame || frames.field, dist = DIST * 0.9 * (aspect < 1 ? 1.3 : 1);   // 0.9: the hall 10 % closer (owner, Dec 12)
     var a = -fr.x * dist * t * aspect, bb = -fr.y * dist * t;
     var pos = add(sub(anchor, scl(b.f, dist)), add(scl(b.r, a), scl(b.u, bb)));
     return { pos: pos, tgt: add(pos, b.f) };
@@ -606,7 +606,7 @@ void main(){
     var want = fieldCamera(anchor, aspect), b = camBasis(), dz = ease(card.t);
     want.pos = add(want.pos, add(scl(b.f, dz * 0.4), [0, dz * 0.4, 0]));
     var ck = reduce ? 40 : 4.2;
-    if (intro.on === 1) { intro.on = 2; intro.t = 0; intro.from = add(want.pos, add(scl(b.f, -7.5), [0, 3.2, 0])); }
+    if (intro.on === 1) { intro.on = 2; intro.t = 0; intro.from = intro.mid ? add(fieldCamera(anchor, aspect, { x: 0, y: 0.06 }).pos, scl(b.f, -9)) : add(want.pos, add(scl(b.f, -7.5), [0, 3.2, 0])); }
     if (intro.on === 2) {            // fly-in after the loading screen: one long eased glide down into the hall
       intro.t += dt / 2.6;
       var ip = clamp(intro.t, 0, 1), ie = 1 - Math.pow(1 - ip, 3) * (1 - ip * 0.35);   // soft start, long settle
@@ -792,6 +792,7 @@ void main(){
       drawGlass();
     }
     gl.activeTexture(gl.TEXTURE0);
+    if (API.onframe) API.onframe(cvs);        // the glass title bends this picture while the camera flies through it
   }
   function drawGlass() {
     gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA); gl.depthMask(false);
@@ -968,13 +969,15 @@ void main(){
     },
     // Dec 13 2026: the hall's entrance after the loading screen — the camera glides in from further back and higher up,
     // and the drives rise out of the floor in a wave from the selected one
-    intro: function () {
+    // mid (Dec 23 2026, through the glass O): it starts dead ahead of the selected drive, which then slides to its place
+    intro: function (mid) {
       if (reduce || !slabs.length) return;
-      intro.on = 1;
+      intro.on = 1; intro.mid = !!mid;
       var o = slabs[selSlab] || slabs[0];
       slabs.forEach(function (s) { s.top = s.to - 1.3; s.delay = 0.25 + Math.hypot(s.i - o.i, (s.r - o.r) * 1.6) * 0.03; });
     },
     pause: function (on) { paused = !!on; if (!on) last = 0; },
+    onframe: null,      // called with the canvas right after a frame is drawn (js/glass.js bends the hall in the glass)
     state: function () { return card.mode; }
   };
   window.ArchiveScene = API;

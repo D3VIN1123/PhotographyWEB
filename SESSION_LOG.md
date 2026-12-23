@@ -4,6 +4,37 @@ Shared memory between Claude sessions on different computers (Mac + Windows). Ne
 Each entry: date · computer · what changed on the site · what the owner decided or rejected · what is still open.
 Keep entries short (a few lines). Durable rules go in AGENTS.md, not here.
 
+## 2026-12-23 · Mac · 3d: glass passage from the dock to the album (for review)
+- Owner on the crystal hall and the new title: "NICE HIT". Then: do the drive → album transition in the same glass and code style.
+- New js/passage.js: rods of glass climb out of the dock, lock into a wall of code with the loading number, the code turns into the album page, the rods lift
+  away. Same move and length as the flat trails, which stay as the fallback. Details in AGENTS.md.
+- Checked: skipping at four moments, back button, resize mid-way, lost graphics, reduced motion, missing pictures, other columns, preview tiles; no late frames in
+  Chrome on the Mac; Safari's engine draws the same. Not on a real phone, not on Windows. Committed and pushed on branch claude/3d-glass-hero; not live until it is merged into main.
+- The film's working files (film/) had landed in this repo's folder: moved to ~/Movies/DO ANYTHING YOU WANT (Mac), never committed.
+- Backup (Mac): .backups/crystal-hall-flat-trails-20261223/, besides the two below. Remind the owner they may delete them.
+
+## 2026-12-23 · Mac · 3d: OTHER WORLDS + the hall in crystal (for review)
+- Owner: "nice transition", but their name as the big title is questionable; does the old disk hall match? Free hand ("ANYTHING").
+- Title now OTHER WORLDS (compared with HELLO, WORLD · WORLDS · NEW WORLDS · DEEP WORK), name small under it; clearer glass faces.
+- Hall rebuilt in the title's glass: js/crystal.js + js/optics.js (shared with glass.js). The owner's drive cast in crystal, screens unmoved, code floor,
+  glass dock. The older hall stays as the fallback and at /3d?hall=drives. Details in AGENTS.md.
+- Also: sideways-phone layout no longer overlaps; title no longer gives up in a background tab; server.py accepts more connections at once.
+- Checked in headless Chrome (entries, exits, fallbacks, phone sizes, graphics crash, video cover, 60 fps on the Mac) and in Safari's engine
+  (title + a still of the hall). Not on a real phone, not on Windows.
+- Backups (Mac): .backups/glass-title-dewen-tao-20261223/ and .backups/before-glass-hero-20261223/. Remind the owner they may delete them.
+- Open: owner's verdict on the word and the hall; real works instead of placeholders.
+
+## 2026-12-23 · Mac · 3d: glass title in front of the hall (for review)
+- Owner: loved the glass title shot of the film, wanted that effect on /3d, joined smoothly, free hand with the old parts.
+- /3d opens on DEWEN TAO in real-time glass, then flies through the O into the hall; the header name flies back out. New js/glass.js,
+  data/glass-title.json, 3d/scripts/glass_outline.swift; loader exit, camera glide and page modes changed to fit. Details in AGENTS.md.
+- Built on branch claude/3d-glass-hero, on top of the Dec 13 hall (two columns, loader), which was never published: publishing this
+  publishes that too.
+- Checked in headless Chrome: desktop, phone size, small and wide windows, reduced motion, no-WebGL, album and drive addresses; 60 fps on
+  the Mac. Stills only in Safari's engine. Not on a real phone, not on Windows.
+- Backup of both earlier versions: .backups/before-glass-hero-20261223/ (Mac). Owner may delete it once happy; remind them.
+- Open: owner's verdict; all works are still placeholders.
+
 ## 2026-12-22 · Mac · photo: 胶片集 — smooth leak → projection on hover
 - Tested the page (hover, prints, scroll to the albums): works, no errors.
 - Owner: the change from the light leak to the blurred photo felt laggy. Cause: a ~130 ms GPU stall when the blurred
