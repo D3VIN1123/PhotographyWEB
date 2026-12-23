@@ -479,3 +479,65 @@ button.dk:hover .dk-l { color: var(--ink); }
   .b-log .k { width: 54px; }
 }
 @media (prefers-reduced-motion: reduce) { .boot { display: none; } }
+
+/* one-time hint (first visit): over the stage, just above the rail; gone after the first move */
+.hint1 { position: absolute; left: var(--m); width: calc(7 * var(--cw) - var(--g)); bottom: calc(var(--rb) + 92px); margin: 0; text-align: center;
+         font: 500 9.5px/1 var(--mono); letter-spacing: .18em; color: var(--ink); opacity: 0; transform: translateY(6px);
+         transition: opacity .6s var(--e), transform .6s var(--e); pointer-events: none; }
+.hint1.on { opacity: 1; transform: none; animation: hint-breathe 2.6s ease-in-out infinite .6s; }
+.hint1 i { font-style: normal; margin: 0 1.1em; color: var(--faint); }
+.hint1 span:last-child { font-family: var(--zh); letter-spacing: .12em; color: var(--ink2); }
+.hint1 kbd { margin: 0 4px 0 0; }
+@keyframes hint-breathe { 50% { opacity: .55; } }
+body:not(.mode-field) .hint1 { opacity: 0; animation: none; }
+@media (max-width: 760px) {
+  .hint1 { left: 18px; right: 18px; width: auto; top: 108px; bottom: auto; font-size: 8.5px; line-height: 1.9; }
+  .hint1 kbd, .hint1 span:first-child, .hint1 i:first-of-type { display: none; }
+}
+
+/* ===================== loading screen "PROJECTBASE" (Dec 13 2026, js/loader3d.js) ===================== */
+.ld3 { position: fixed; inset: 0; z-index: 100; background: var(--bg); color: var(--ink); font: 500 10px/1 var(--mono); letter-spacing: .14em;
+       clip-path: inset(0 0 0 0); }
+.ld3 canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+/* leaving (Dec 13: smooth, no stepped wipe): text drifts up and fades, the screen dissolves over the hall flying in */
+.ld3.out { opacity: 0; pointer-events: none; transition: opacity 1.1s cubic-bezier(.4, 0, .2, 1) .1s; }
+.ld3 .ld-top, .ld3 .ld-main, .ld3 .ld-foot { transition: opacity .55s var(--e), translate .9s var(--e); }
+.ld3.out .ld-top, .ld3.out .ld-main, .ld3.out .ld-foot { opacity: 0; translate: 0 -18px; }
+/* the hall's interface comes in once the camera has nearly settled */
+body.intro .ui { opacity: 0; }
+.ui { transition: opacity 1s var(--e) .9s; }
+.ld-top { position: absolute; left: var(--m); right: var(--m); top: 44px; display: flex; align-items: baseline; gap: 18px;
+          padding-bottom: 18px; border-bottom: 1px solid var(--hair); }
+.ld-top b { font: 700 26px/1 var(--mono); letter-spacing: 0; }
+.ld-top span { color: var(--ink2); letter-spacing: .2em; }
+.ld-top i { font-style: normal; margin: 0 .8em; color: var(--faint); }
+.ld-top em { margin-left: auto; font-style: normal; color: var(--mut); }
+.ld-main { position: absolute; left: var(--m); top: 50%; transform: translateY(-50%); width: min(520px, 46vw); }
+.ld-cmd { margin: 0 0 22px; font-size: 12px; letter-spacing: .06em; color: var(--ink); }
+.ld-cmd span { color: var(--mut); margin-right: .6em; }
+.ld-cmd u { display: inline-block; width: 7px; height: 12px; margin-left: 4px; vertical-align: -2px; background: var(--ink); text-decoration: none;
+            animation: b-blink .9s steps(2, end) infinite; }
+.ld-list { list-style: none; margin: 0; padding: 0; }
+.ld-list li { display: flex; gap: 14px; height: 24px; align-items: center; color: var(--faint); white-space: nowrap; transition: color .2s; }
+.ld-list li b { font-weight: 600; letter-spacing: .04em; }
+.ld-list li span { letter-spacing: .06em; }
+.ld-list li em { margin-left: auto; font-style: normal; letter-spacing: .16em; font-size: 9px; }
+.ld-list li.now { color: var(--ink2); }
+.ld-list li.now b { animation: b-blink .5s steps(2, end) infinite; }
+.ld-list li.ok { color: var(--ink2); }
+.ld-list li.ok b { color: var(--ink); }
+.ld-list li.ok em { color: var(--mut); }
+.ld-foot { position: absolute; left: var(--m); right: var(--m); bottom: 52px; display: grid; grid-template-columns: 1fr auto; align-items: end; row-gap: 14px; }
+.ld-stat { margin: 0; color: var(--mut); letter-spacing: .2em; }
+.ld-pct { margin: 0; font: 700 44px/1 var(--mono); letter-spacing: 0; }
+.ld-pct::after { content: "%"; font-size: 14px; margin-left: 4px; color: var(--mut); }
+.ld-bar { grid-column: 1 / -1; position: relative; height: 1px; background: var(--hair); }
+.ld-bar::before, .ld-bar::after { content: ""; position: absolute; top: -4px; width: 1px; height: 9px; background: var(--line); }
+.ld-bar::before { left: 0; } .ld-bar::after { right: 0; }
+.ld-bar i { position: absolute; inset: 0; background: var(--ink); transform: scaleX(0); transform-origin: left; }
+@media (max-width: 760px) {
+  .ld-top { top: 24px; gap: 12px; } .ld-top b { font-size: 20px; } .ld-top em { display: none; }
+  .ld-main { top: auto; bottom: 150px; transform: none; width: auto; right: var(--m); }
+  .ld-list li em { display: none; }
+  .ld-foot { bottom: 32px; } .ld-pct { font-size: 34px; }
+}

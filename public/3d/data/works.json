@@ -7,215 +7,6 @@
   },
   "columns": [
     {
-      "id": "a5e73967f0",
-      "key": "characters",
-      "zh": "角色档案",
-      "en": "CHARACTERS",
-      "nebula": "#e2553b",
-      "files": [
-        {
-          "id": "5270ef504a",
-          "slug": "characters-01",
-          "published": true,
-          "title": "Megastructure Scene ",
-          "zh": "场景搭建",
-          "tag": "Scene",
-          "series": "Scene Building",
-          "tools": "Blender",
-          "year": "2026",
-          "status": "待上传 · 占位",
-          "abstract": "（占位）这件作品的简介：缘起、想表达的东西、怎么做的。在 public/3d/data/works.json 里替换成真实内容。",
-          "notes": [
-            "（占位）建模与材质的思路。",
-            "（占位）灯光、渲染与后期。",
-            "（占位）做完之后的想法。"
-          ],
-          "log": [
-            "2026.12 · 建档",
-            "（占位）版本记录"
-          ],
-          "nebula": "",
-          "cover": "",
-          "media": []
-        },
-        {
-          "id": "190329ba66",
-          "slug": "characters-02",
-          "published": true,
-          "title": "CHARACTERS STUDY 02",
-          "zh": "角色习作 02",
-          "tag": "角色作品",
-          "series": "待补充",
-          "tools": "Blender",
-          "year": "2026",
-          "status": "待上传 · 占位",
-          "abstract": "（占位）这件作品的简介：缘起、想表达的东西、怎么做的。在 public/3d/data/works.json 里替换成真实内容。",
-          "notes": [
-            "（占位）建模与材质的思路。",
-            "（占位）灯光、渲染与后期。",
-            "（占位）做完之后的想法。"
-          ],
-          "log": [
-            "2026.12 · 建档",
-            "（占位）版本记录"
-          ],
-          "nebula": "",
-          "cover": "",
-          "media": []
-        },
-        {
-          "id": "d868bf4fca",
-          "slug": "characters-03",
-          "published": true,
-          "title": "CHARACTERS STUDY 03",
-          "zh": "角色习作 03",
-          "tag": "角色作品",
-          "series": "待补充",
-          "tools": "Blender",
-          "year": "2026",
-          "status": "待上传 · 占位",
-          "abstract": "（占位）这件作品的简介：缘起、想表达的东西、怎么做的。在 public/3d/data/works.json 里替换成真实内容。",
-          "notes": [
-            "（占位）建模与材质的思路。",
-            "（占位）灯光、渲染与后期。",
-            "（占位）做完之后的想法。"
-          ],
-          "log": [
-            "2026.12 · 建档",
-            "（占位）版本记录"
-          ],
-          "nebula": "",
-          "cover": "",
-          "media": []
-        },
-        {
-          "id": "35fe3de25d",
-          "slug": "characters-04",
-          "published": true,
-          "title": "CHARACTERS STUDY 04",
-          "zh": "角色习作 04",
-          "tag": "角色作品",
-          "series": "待补充",
-          "tools": "Blender",
-          "year": "2026",
-          "status": "待上传 · 占位",
-          "abstract": "（占位）这件作品的简介：缘起、想表达的东西、怎么做的。在 public/3d/data/works.json 里替换成真实内容。",
-          "notes": [
-            "（占位）建模与材质的思路。",
-            "（占位）灯光、渲染与后期。",
-            "（占位）做完之后的想法。"
-          ],
-          "log": [
-            "2026.12 · 建档",
-            "（占位）版本记录"
-          ],
-          "nebula": "",
-          "cover": "",
-          "media": []
-        },
-        {
-          "id": "577451f3ec",
-          "slug": "characters-05",
-          "published": true,
-          "title": "CHARACTERS STUDY 05",
-          "zh": "角色习作 05",
-          "tag": "角色作品",
-          "series": "待补充",
-          "tools": "Blender",
-          "year": "2026",
-          "status": "待上传 · 占位",
-          "abstract": "（占位）这件作品的简介：缘起、想表达的东西、怎么做的。在 public/3d/data/works.json 里替换成真实内容。",
-          "notes": [
-            "（占位）建模与材质的思路。",
-            "（占位）灯光、渲染与后期。",
-            "（占位）做完之后的想法。"
-          ],
-          "log": [
-            "2026.12 · 建档",
-            "（占位）版本记录"
-          ],
-          "nebula": "",
-          "cover": "",
-          "media": []
-        },
-        {
-          "id": "57789fb282",
-          "slug": "characters-06",
-          "published": true,
-          "title": "CHARACTERS STUDY 06",
-          "zh": "角色习作 06",
-          "tag": "角色作品",
-          "series": "待补充",
-          "tools": "Blender",
-          "year": "2026",
-          "status": "待上传 · 占位",
-          "abstract": "（占位）这件作品的简介：缘起、想表达的东西、怎么做的。在 public/3d/data/works.json 里替换成真实内容。",
-          "notes": [
-            "（占位）建模与材质的思路。",
-            "（占位）灯光、渲染与后期。",
-            "（占位）做完之后的想法。"
-          ],
-          "log": [
-            "2026.12 · 建档",
-            "（占位）版本记录"
-          ],
-          "nebula": "",
-          "cover": "",
-          "media": []
-        },
-        {
-          "id": "37ec8dd3e9",
-          "slug": "characters-07",
-          "published": true,
-          "title": "CHARACTERS STUDY 07",
-          "zh": "角色习作 07",
-          "tag": "角色作品",
-          "series": "待补充",
-          "tools": "Blender",
-          "year": "2026",
-          "status": "待上传 · 占位",
-          "abstract": "（占位）这件作品的简介：缘起、想表达的东西、怎么做的。在 public/3d/data/works.json 里替换成真实内容。",
-          "notes": [
-            "（占位）建模与材质的思路。",
-            "（占位）灯光、渲染与后期。",
-            "（占位）做完之后的想法。"
-          ],
-          "log": [
-            "2026.12 · 建档",
-            "（占位）版本记录"
-          ],
-          "nebula": "",
-          "cover": "",
-          "media": []
-        },
-        {
-          "id": "945194fa49",
-          "slug": "characters-08",
-          "published": true,
-          "title": "CHARACTERS STUDY 08",
-          "zh": "角色习作 08",
-          "tag": "角色作品",
-          "series": "待补充",
-          "tools": "Blender",
-          "year": "2026",
-          "status": "待上传 · 占位",
-          "abstract": "（占位）这件作品的简介：缘起、想表达的东西、怎么做的。在 public/3d/data/works.json 里替换成真实内容。",
-          "notes": [
-            "（占位）建模与材质的思路。",
-            "（占位）灯光、渲染与后期。",
-            "（占位）做完之后的想法。"
-          ],
-          "log": [
-            "2026.12 · 建档",
-            "（占位）版本记录"
-          ],
-          "nebula": "",
-          "cover": "",
-          "media": []
-        }
-      ]
-    },
-    {
       "id": "c1005b4a01",
       "key": "environments",
       "zh": "场景档案",
@@ -445,216 +236,8 @@
           "cover": "",
           "media": []
         }
-      ]
-    },
-    {
-      "id": "1d6068e970",
-      "key": "animation",
-      "zh": "动画档案",
-      "en": "ANIMATION",
-      "nebula": "#8c55e6",
-      "files": [
-        {
-          "id": "29ed168c23",
-          "slug": "animation-01",
-          "published": true,
-          "title": "ANIMATION STUDY 01",
-          "zh": "动画习作 01",
-          "tag": "动画作品",
-          "series": "待补充",
-          "tools": "Blender",
-          "year": "2026",
-          "status": "待上传 · 占位",
-          "abstract": "（占位）这件作品的简介：缘起、想表达的东西、怎么做的。在 public/3d/data/works.json 里替换成真实内容。",
-          "notes": [
-            "（占位）建模与材质的思路。",
-            "（占位）灯光、渲染与后期。",
-            "（占位）做完之后的想法。"
-          ],
-          "log": [
-            "2026.12 · 建档",
-            "（占位）版本记录"
-          ],
-          "nebula": "",
-          "cover": "",
-          "media": []
-        },
-        {
-          "id": "e950375ac0",
-          "slug": "animation-02",
-          "published": true,
-          "title": "ANIMATION STUDY 02",
-          "zh": "动画习作 02",
-          "tag": "动画作品",
-          "series": "待补充",
-          "tools": "Blender",
-          "year": "2026",
-          "status": "待上传 · 占位",
-          "abstract": "（占位）这件作品的简介：缘起、想表达的东西、怎么做的。在 public/3d/data/works.json 里替换成真实内容。",
-          "notes": [
-            "（占位）建模与材质的思路。",
-            "（占位）灯光、渲染与后期。",
-            "（占位）做完之后的想法。"
-          ],
-          "log": [
-            "2026.12 · 建档",
-            "（占位）版本记录"
-          ],
-          "nebula": "",
-          "cover": "",
-          "media": []
-        },
-        {
-          "id": "5e385b01ea",
-          "slug": "animation-03",
-          "published": true,
-          "title": "ANIMATION STUDY 03",
-          "zh": "动画习作 03",
-          "tag": "动画作品",
-          "series": "待补充",
-          "tools": "Blender",
-          "year": "2026",
-          "status": "待上传 · 占位",
-          "abstract": "（占位）这件作品的简介：缘起、想表达的东西、怎么做的。在 public/3d/data/works.json 里替换成真实内容。",
-          "notes": [
-            "（占位）建模与材质的思路。",
-            "（占位）灯光、渲染与后期。",
-            "（占位）做完之后的想法。"
-          ],
-          "log": [
-            "2026.12 · 建档",
-            "（占位）版本记录"
-          ],
-          "nebula": "",
-          "cover": "",
-          "media": []
-        },
-        {
-          "id": "851c5f0f06",
-          "slug": "animation-04",
-          "published": true,
-          "title": "ANIMATION STUDY 04",
-          "zh": "动画习作 04",
-          "tag": "动画作品",
-          "series": "待补充",
-          "tools": "Blender",
-          "year": "2026",
-          "status": "待上传 · 占位",
-          "abstract": "（占位）这件作品的简介：缘起、想表达的东西、怎么做的。在 public/3d/data/works.json 里替换成真实内容。",
-          "notes": [
-            "（占位）建模与材质的思路。",
-            "（占位）灯光、渲染与后期。",
-            "（占位）做完之后的想法。"
-          ],
-          "log": [
-            "2026.12 · 建档",
-            "（占位）版本记录"
-          ],
-          "nebula": "",
-          "cover": "",
-          "media": []
-        },
-        {
-          "id": "34849a4456",
-          "slug": "animation-05",
-          "published": true,
-          "title": "ANIMATION STUDY 05",
-          "zh": "动画习作 05",
-          "tag": "动画作品",
-          "series": "待补充",
-          "tools": "Blender",
-          "year": "2026",
-          "status": "待上传 · 占位",
-          "abstract": "（占位）这件作品的简介：缘起、想表达的东西、怎么做的。在 public/3d/data/works.json 里替换成真实内容。",
-          "notes": [
-            "（占位）建模与材质的思路。",
-            "（占位）灯光、渲染与后期。",
-            "（占位）做完之后的想法。"
-          ],
-          "log": [
-            "2026.12 · 建档",
-            "（占位）版本记录"
-          ],
-          "nebula": "",
-          "cover": "",
-          "media": []
-        },
-        {
-          "id": "f7233bd63b",
-          "slug": "animation-06",
-          "published": true,
-          "title": "ANIMATION STUDY 06",
-          "zh": "动画习作 06",
-          "tag": "动画作品",
-          "series": "待补充",
-          "tools": "Blender",
-          "year": "2026",
-          "status": "待上传 · 占位",
-          "abstract": "（占位）这件作品的简介：缘起、想表达的东西、怎么做的。在 public/3d/data/works.json 里替换成真实内容。",
-          "notes": [
-            "（占位）建模与材质的思路。",
-            "（占位）灯光、渲染与后期。",
-            "（占位）做完之后的想法。"
-          ],
-          "log": [
-            "2026.12 · 建档",
-            "（占位）版本记录"
-          ],
-          "nebula": "",
-          "cover": "",
-          "media": []
-        },
-        {
-          "id": "481cd47faa",
-          "slug": "animation-07",
-          "published": true,
-          "title": "ANIMATION STUDY 07",
-          "zh": "动画习作 07",
-          "tag": "动画作品",
-          "series": "待补充",
-          "tools": "Blender",
-          "year": "2026",
-          "status": "待上传 · 占位",
-          "abstract": "（占位）这件作品的简介：缘起、想表达的东西、怎么做的。在 public/3d/data/works.json 里替换成真实内容。",
-          "notes": [
-            "（占位）建模与材质的思路。",
-            "（占位）灯光、渲染与后期。",
-            "（占位）做完之后的想法。"
-          ],
-          "log": [
-            "2026.12 · 建档",
-            "（占位）版本记录"
-          ],
-          "nebula": "",
-          "cover": "",
-          "media": []
-        },
-        {
-          "id": "9f7f10ea33",
-          "slug": "animation-08",
-          "published": true,
-          "title": "ANIMATION STUDY 08",
-          "zh": "动画习作 08",
-          "tag": "动画作品",
-          "series": "待补充",
-          "tools": "Blender",
-          "year": "2026",
-          "status": "待上传 · 占位",
-          "abstract": "（占位）这件作品的简介：缘起、想表达的东西、怎么做的。在 public/3d/data/works.json 里替换成真实内容。",
-          "notes": [
-            "（占位）建模与材质的思路。",
-            "（占位）灯光、渲染与后期。",
-            "（占位）做完之后的想法。"
-          ],
-          "log": [
-            "2026.12 · 建档",
-            "（占位）版本记录"
-          ],
-          "nebula": "",
-          "cover": "",
-          "media": []
-        }
-      ]
+      ],
+      "published": true
     },
     {
       "id": "313b9783e5",
@@ -863,7 +446,428 @@
           "cover": "",
           "media": []
         }
-      ]
+      ],
+      "published": true
+    },
+    {
+      "id": "a5e73967f0",
+      "key": "characters",
+      "zh": "角色档案",
+      "en": "CHARACTERS",
+      "nebula": "#e2553b",
+      "files": [
+        {
+          "id": "5270ef504a",
+          "slug": "characters-01",
+          "published": true,
+          "title": "Megastructure Scene ",
+          "zh": "场景搭建",
+          "tag": "Scene",
+          "series": "Scene Building",
+          "tools": "Blender",
+          "year": "2026",
+          "status": "待上传 · 占位",
+          "abstract": "（占位）这件作品的简介：缘起、想表达的东西、怎么做的。在 public/3d/data/works.json 里替换成真实内容。",
+          "notes": [
+            "（占位）建模与材质的思路。",
+            "（占位）灯光、渲染与后期。",
+            "（占位）做完之后的想法。"
+          ],
+          "log": [
+            "2026.12 · 建档",
+            "（占位）版本记录"
+          ],
+          "nebula": "",
+          "cover": "",
+          "media": []
+        },
+        {
+          "id": "190329ba66",
+          "slug": "characters-02",
+          "published": true,
+          "title": "CHARACTERS STUDY 02",
+          "zh": "角色习作 02",
+          "tag": "角色作品",
+          "series": "待补充",
+          "tools": "Blender",
+          "year": "2026",
+          "status": "待上传 · 占位",
+          "abstract": "（占位）这件作品的简介：缘起、想表达的东西、怎么做的。在 public/3d/data/works.json 里替换成真实内容。",
+          "notes": [
+            "（占位）建模与材质的思路。",
+            "（占位）灯光、渲染与后期。",
+            "（占位）做完之后的想法。"
+          ],
+          "log": [
+            "2026.12 · 建档",
+            "（占位）版本记录"
+          ],
+          "nebula": "",
+          "cover": "",
+          "media": []
+        },
+        {
+          "id": "d868bf4fca",
+          "slug": "characters-03",
+          "published": true,
+          "title": "CHARACTERS STUDY 03",
+          "zh": "角色习作 03",
+          "tag": "角色作品",
+          "series": "待补充",
+          "tools": "Blender",
+          "year": "2026",
+          "status": "待上传 · 占位",
+          "abstract": "（占位）这件作品的简介：缘起、想表达的东西、怎么做的。在 public/3d/data/works.json 里替换成真实内容。",
+          "notes": [
+            "（占位）建模与材质的思路。",
+            "（占位）灯光、渲染与后期。",
+            "（占位）做完之后的想法。"
+          ],
+          "log": [
+            "2026.12 · 建档",
+            "（占位）版本记录"
+          ],
+          "nebula": "",
+          "cover": "",
+          "media": []
+        },
+        {
+          "id": "35fe3de25d",
+          "slug": "characters-04",
+          "published": true,
+          "title": "CHARACTERS STUDY 04",
+          "zh": "角色习作 04",
+          "tag": "角色作品",
+          "series": "待补充",
+          "tools": "Blender",
+          "year": "2026",
+          "status": "待上传 · 占位",
+          "abstract": "（占位）这件作品的简介：缘起、想表达的东西、怎么做的。在 public/3d/data/works.json 里替换成真实内容。",
+          "notes": [
+            "（占位）建模与材质的思路。",
+            "（占位）灯光、渲染与后期。",
+            "（占位）做完之后的想法。"
+          ],
+          "log": [
+            "2026.12 · 建档",
+            "（占位）版本记录"
+          ],
+          "nebula": "",
+          "cover": "",
+          "media": []
+        },
+        {
+          "id": "577451f3ec",
+          "slug": "characters-05",
+          "published": true,
+          "title": "CHARACTERS STUDY 05",
+          "zh": "角色习作 05",
+          "tag": "角色作品",
+          "series": "待补充",
+          "tools": "Blender",
+          "year": "2026",
+          "status": "待上传 · 占位",
+          "abstract": "（占位）这件作品的简介：缘起、想表达的东西、怎么做的。在 public/3d/data/works.json 里替换成真实内容。",
+          "notes": [
+            "（占位）建模与材质的思路。",
+            "（占位）灯光、渲染与后期。",
+            "（占位）做完之后的想法。"
+          ],
+          "log": [
+            "2026.12 · 建档",
+            "（占位）版本记录"
+          ],
+          "nebula": "",
+          "cover": "",
+          "media": []
+        },
+        {
+          "id": "57789fb282",
+          "slug": "characters-06",
+          "published": true,
+          "title": "CHARACTERS STUDY 06",
+          "zh": "角色习作 06",
+          "tag": "角色作品",
+          "series": "待补充",
+          "tools": "Blender",
+          "year": "2026",
+          "status": "待上传 · 占位",
+          "abstract": "（占位）这件作品的简介：缘起、想表达的东西、怎么做的。在 public/3d/data/works.json 里替换成真实内容。",
+          "notes": [
+            "（占位）建模与材质的思路。",
+            "（占位）灯光、渲染与后期。",
+            "（占位）做完之后的想法。"
+          ],
+          "log": [
+            "2026.12 · 建档",
+            "（占位）版本记录"
+          ],
+          "nebula": "",
+          "cover": "",
+          "media": []
+        },
+        {
+          "id": "37ec8dd3e9",
+          "slug": "characters-07",
+          "published": true,
+          "title": "CHARACTERS STUDY 07",
+          "zh": "角色习作 07",
+          "tag": "角色作品",
+          "series": "待补充",
+          "tools": "Blender",
+          "year": "2026",
+          "status": "待上传 · 占位",
+          "abstract": "（占位）这件作品的简介：缘起、想表达的东西、怎么做的。在 public/3d/data/works.json 里替换成真实内容。",
+          "notes": [
+            "（占位）建模与材质的思路。",
+            "（占位）灯光、渲染与后期。",
+            "（占位）做完之后的想法。"
+          ],
+          "log": [
+            "2026.12 · 建档",
+            "（占位）版本记录"
+          ],
+          "nebula": "",
+          "cover": "",
+          "media": []
+        },
+        {
+          "id": "945194fa49",
+          "slug": "characters-08",
+          "published": true,
+          "title": "CHARACTERS STUDY 08",
+          "zh": "角色习作 08",
+          "tag": "角色作品",
+          "series": "待补充",
+          "tools": "Blender",
+          "year": "2026",
+          "status": "待上传 · 占位",
+          "abstract": "（占位）这件作品的简介：缘起、想表达的东西、怎么做的。在 public/3d/data/works.json 里替换成真实内容。",
+          "notes": [
+            "（占位）建模与材质的思路。",
+            "（占位）灯光、渲染与后期。",
+            "（占位）做完之后的想法。"
+          ],
+          "log": [
+            "2026.12 · 建档",
+            "（占位）版本记录"
+          ],
+          "nebula": "",
+          "cover": "",
+          "media": []
+        }
+      ],
+      "published": false
+    },
+    {
+      "id": "1d6068e970",
+      "key": "animation",
+      "zh": "动画档案",
+      "en": "ANIMATION",
+      "nebula": "#8c55e6",
+      "files": [
+        {
+          "id": "29ed168c23",
+          "slug": "animation-01",
+          "published": true,
+          "title": "ANIMATION STUDY 01",
+          "zh": "动画习作 01",
+          "tag": "动画作品",
+          "series": "待补充",
+          "tools": "Blender",
+          "year": "2026",
+          "status": "待上传 · 占位",
+          "abstract": "（占位）这件作品的简介：缘起、想表达的东西、怎么做的。在 public/3d/data/works.json 里替换成真实内容。",
+          "notes": [
+            "（占位）建模与材质的思路。",
+            "（占位）灯光、渲染与后期。",
+            "（占位）做完之后的想法。"
+          ],
+          "log": [
+            "2026.12 · 建档",
+            "（占位）版本记录"
+          ],
+          "nebula": "",
+          "cover": "",
+          "media": []
+        },
+        {
+          "id": "e950375ac0",
+          "slug": "animation-02",
+          "published": true,
+          "title": "ANIMATION STUDY 02",
+          "zh": "动画习作 02",
+          "tag": "动画作品",
+          "series": "待补充",
+          "tools": "Blender",
+          "year": "2026",
+          "status": "待上传 · 占位",
+          "abstract": "（占位）这件作品的简介：缘起、想表达的东西、怎么做的。在 public/3d/data/works.json 里替换成真实内容。",
+          "notes": [
+            "（占位）建模与材质的思路。",
+            "（占位）灯光、渲染与后期。",
+            "（占位）做完之后的想法。"
+          ],
+          "log": [
+            "2026.12 · 建档",
+            "（占位）版本记录"
+          ],
+          "nebula": "",
+          "cover": "",
+          "media": []
+        },
+        {
+          "id": "5e385b01ea",
+          "slug": "animation-03",
+          "published": true,
+          "title": "ANIMATION STUDY 03",
+          "zh": "动画习作 03",
+          "tag": "动画作品",
+          "series": "待补充",
+          "tools": "Blender",
+          "year": "2026",
+          "status": "待上传 · 占位",
+          "abstract": "（占位）这件作品的简介：缘起、想表达的东西、怎么做的。在 public/3d/data/works.json 里替换成真实内容。",
+          "notes": [
+            "（占位）建模与材质的思路。",
+            "（占位）灯光、渲染与后期。",
+            "（占位）做完之后的想法。"
+          ],
+          "log": [
+            "2026.12 · 建档",
+            "（占位）版本记录"
+          ],
+          "nebula": "",
+          "cover": "",
+          "media": []
+        },
+        {
+          "id": "851c5f0f06",
+          "slug": "animation-04",
+          "published": true,
+          "title": "ANIMATION STUDY 04",
+          "zh": "动画习作 04",
+          "tag": "动画作品",
+          "series": "待补充",
+          "tools": "Blender",
+          "year": "2026",
+          "status": "待上传 · 占位",
+          "abstract": "（占位）这件作品的简介：缘起、想表达的东西、怎么做的。在 public/3d/data/works.json 里替换成真实内容。",
+          "notes": [
+            "（占位）建模与材质的思路。",
+            "（占位）灯光、渲染与后期。",
+            "（占位）做完之后的想法。"
+          ],
+          "log": [
+            "2026.12 · 建档",
+            "（占位）版本记录"
+          ],
+          "nebula": "",
+          "cover": "",
+          "media": []
+        },
+        {
+          "id": "34849a4456",
+          "slug": "animation-05",
+          "published": true,
+          "title": "ANIMATION STUDY 05",
+          "zh": "动画习作 05",
+          "tag": "动画作品",
+          "series": "待补充",
+          "tools": "Blender",
+          "year": "2026",
+          "status": "待上传 · 占位",
+          "abstract": "（占位）这件作品的简介：缘起、想表达的东西、怎么做的。在 public/3d/data/works.json 里替换成真实内容。",
+          "notes": [
+            "（占位）建模与材质的思路。",
+            "（占位）灯光、渲染与后期。",
+            "（占位）做完之后的想法。"
+          ],
+          "log": [
+            "2026.12 · 建档",
+            "（占位）版本记录"
+          ],
+          "nebula": "",
+          "cover": "",
+          "media": []
+        },
+        {
+          "id": "f7233bd63b",
+          "slug": "animation-06",
+          "published": true,
+          "title": "ANIMATION STUDY 06",
+          "zh": "动画习作 06",
+          "tag": "动画作品",
+          "series": "待补充",
+          "tools": "Blender",
+          "year": "2026",
+          "status": "待上传 · 占位",
+          "abstract": "（占位）这件作品的简介：缘起、想表达的东西、怎么做的。在 public/3d/data/works.json 里替换成真实内容。",
+          "notes": [
+            "（占位）建模与材质的思路。",
+            "（占位）灯光、渲染与后期。",
+            "（占位）做完之后的想法。"
+          ],
+          "log": [
+            "2026.12 · 建档",
+            "（占位）版本记录"
+          ],
+          "nebula": "",
+          "cover": "",
+          "media": []
+        },
+        {
+          "id": "481cd47faa",
+          "slug": "animation-07",
+          "published": true,
+          "title": "ANIMATION STUDY 07",
+          "zh": "动画习作 07",
+          "tag": "动画作品",
+          "series": "待补充",
+          "tools": "Blender",
+          "year": "2026",
+          "status": "待上传 · 占位",
+          "abstract": "（占位）这件作品的简介：缘起、想表达的东西、怎么做的。在 public/3d/data/works.json 里替换成真实内容。",
+          "notes": [
+            "（占位）建模与材质的思路。",
+            "（占位）灯光、渲染与后期。",
+            "（占位）做完之后的想法。"
+          ],
+          "log": [
+            "2026.12 · 建档",
+            "（占位）版本记录"
+          ],
+          "nebula": "",
+          "cover": "",
+          "media": []
+        },
+        {
+          "id": "9f7f10ea33",
+          "slug": "animation-08",
+          "published": true,
+          "title": "ANIMATION STUDY 08",
+          "zh": "动画习作 08",
+          "tag": "动画作品",
+          "series": "待补充",
+          "tools": "Blender",
+          "year": "2026",
+          "status": "待上传 · 占位",
+          "abstract": "（占位）这件作品的简介：缘起、想表达的东西、怎么做的。在 public/3d/data/works.json 里替换成真实内容。",
+          "notes": [
+            "（占位）建模与材质的思路。",
+            "（占位）灯光、渲染与后期。",
+            "（占位）做完之后的想法。"
+          ],
+          "log": [
+            "2026.12 · 建档",
+            "（占位）版本记录"
+          ],
+          "nebula": "",
+          "cover": "",
+          "media": []
+        }
+      ],
+      "published": false
     },
     {
       "id": "14886cfffc",
@@ -1072,7 +1076,8 @@
           "cover": "",
           "media": []
         }
-      ]
+      ],
+      "published": false
     }
   ]
 }

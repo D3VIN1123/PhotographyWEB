@@ -89,6 +89,8 @@ if shell3d_path.exists() and works_path.exists():
     works = json.loads(works_path.read_text("utf-8"))
     urls.append("/3d")
     for col in works.get("columns") or []:
+        if col.get("published") is False:      # idle column: not on the page
+            continue
         for f in col.get("files") or []:
             if f.get("published") is False or not f.get("slug"):
                 continue
