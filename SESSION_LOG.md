@@ -4,10 +4,16 @@ Shared memory between Claude sessions on different computers (Mac + Windows). Ne
 Each entry: date · computer · what changed on the site · what the owner decided or rejected · what is still open.
 Keep entries short (a few lines). Durable rules go in AGENTS.md, not here.
 
+## 2026-12-23 · Mac · 3d: shorter glass ending (for review)
+- Owner on the passage: great, but the glass outro is "a bit long and extra", make it shorter and compact.
+- The two steps (line runs down, then rods climb out) are now one move up: the code burns into the page with the glass lifting off right behind. 1.9 s → 0.85 s,
+  whole passage 3.9 s → 2.8 s; everything before it is unchanged. The "click or press any key to skip" line fades when the ending starts.
+- Checked again: skipping, back button, resize, lost graphics, reduced motion, missing pictures, phone / sideways / ultrawide, no late frames in Chrome, Safari's engine.
+
 ## 2026-12-23 · Mac · 3d: glass passage from the dock to the album (for review)
 - Owner on the crystal hall and the new title: "NICE HIT". Then: do the drive → album transition in the same glass and code style.
 - New js/passage.js: rods of glass climb out of the dock, lock into a wall of code with the loading number, the code turns into the album page, the rods lift
-  away. Same move and length as the flat trails, which stay as the fallback. Details in AGENTS.md.
+  away. Same move as the flat trails, which stay as the fallback. Details in AGENTS.md.
 - Checked: skipping at four moments, back button, resize mid-way, lost graphics, reduced motion, missing pictures, other columns, preview tiles; no late frames in
   Chrome on the Mac; Safari's engine draws the same. Not on a real phone, not on Windows. Committed and pushed on branch claude/3d-glass-hero; not live until it is merged into main.
 - The film's working files (film/) had landed in this repo's folder: moved to ~/Movies/DO ANYTHING YOU WANT (Mac), never committed.

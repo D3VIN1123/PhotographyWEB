@@ -600,13 +600,14 @@ Second pass the same day, from the owner's own drawings (HDD front; HDD over a s
 - **Glass passage (Dec 23 2026, owner: "see what you can do with the transition … with the new GlassCode style"):** the way from the plugged-in drive to the
   album page, `js/passage.js` (`window.GlassPassage`, canvas `#passage`, line of type `#passLine`). The owner's move is kept (lines leave the dock, climb, close into
   a wall, lift away); it replaces the flat trails described below, which stay as the fallback (`Trails`: older hall, reduced motion, lost graphics, no WebGL2).
-  - *Order (≈ 4 s, any click / key / wheel skips):* light runs out of the dock along nested lines → from each a square glass rod climbs with a quarter turn, the hall bent
-    inside it → the rods lock into one wall, this site's code behind it, the number (real preload) spelled in brighter code → an ember line runs down and the code becomes
-    the album page character by character → the rods let go, middle first, and climb out over the real page.
+  - *Order (≈ 2.8 s, any click / key / wheel skips):* light runs out of the dock along nested lines → from each a square glass rod climbs with a quarter turn, the hall bent
+    inside it → the rods lock into one wall, this site's code behind it, the number (real preload) spelled in brighter code → one move up, middle first
+    (0.85 s): an ember edge burns the code into the album page and each rod's foot follows right behind it, the real page below. The skip hint fades as it starts (`plug-out`).
+    Owner (Dec 23): the first ending (line runs down, then the rods climb out, 1.9 s) was "a bit long and extra" → never reveal the page twice; keep the way out short.
   - *How:* `FS_RODS` traces each rod (twisted square, 5 wavelengths); `ground()` = what stands behind: hall frame (`S.onframe`), code, page. `snap(el)` draws the album
     page's first screen into a canvas (text, pictures, lines) for the glass to bend; the sharp page is always the real one, seen where there is no glass (alpha).
     Behind the shut wall one heavy job per frame: `onWall` builds the page, then snap, upload, `onCovered` uncovers it.
-  - *Tuning:* `RISE` / `SCAN` / `LIFT` (seconds), rod width in `lay()` (66 px desktop, 39 px phone), order in `p.up` / `p.out`. Tried and dropped: many thin pointed
+  - *Tuning:* `RISE` / `LIFT` / `LEAD` (seconds; `LEAD` = how far the ember edge runs ahead of the glass), rod width in `lay()` (66 px desktop, 39 px phone), order in `p.up` / `p.out`. Tried and dropped: many thin pointed
     rods (icicles, too busy) and random heights. Rays follow what the hall measured (`setSpeed`). Checking moments: `GlassPassage.info()`, `.hold(true)`.
   - Before: `.backups/crystal-hall-flat-trails-20261223/` (Mac only, the owner may delete it).
 - **Enter album** (button on the sheet, or Enter in detail; now straight from the hall, see Flow): the drive squares up, moves to the bottom centre and **plugs into

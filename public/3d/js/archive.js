@@ -222,7 +222,7 @@
   }
   function setMode(m) {
     st.mode = m;
-    body.classList.remove('mode-hero', 'mode-field', 'mode-detail', 'mode-plug', 'mode-album');
+    body.classList.remove('mode-hero', 'mode-field', 'mode-detail', 'mode-plug', 'plug-out', 'mode-album');
     body.classList.add('mode-' + (m === 'plug' ? 'detail' : m));
     if (m === 'plug') body.classList.add('mode-plug');
     document.querySelector('.detail').setAttribute('aria-hidden', m === 'detail' ? 'false' : 'true');
@@ -781,7 +781,7 @@
         page: function () { return al; }, onClimb: function () { Boot.stop(); }, onCovered: function () { al.style.clipPath = ''; }, onLost: function () { S.onframe = null; skipPlay(); },
         color: glowOf(f), rect: function () { return hasGL && S.socketRect(); }, ready: ready, label: f.code,
         onWall: function () { Boot.stop(); showAlbumLayer(f); },
-        onRelease: function () { if (hasGL) { S.onframe = null; S.pause(true); } },
+        onRelease: function () { document.body.classList.add('plug-out'); if (hasGL) { S.onframe = null; S.pause(true); } },
         onReveal: function (ys, w, h) { al.style.clipPath = clipPoly(ys, w, h); },
         onDone: function () { playing = null; al.style.clipPath = ''; setMode('album'); if (hasGL) S.pause(true); jumpToFocus(); }
       });

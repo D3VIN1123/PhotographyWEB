@@ -3,15 +3,15 @@
    1  light runs out of the dock and along the bottom edge (trace)
    2  a square glass rod climbs from every line, turning like a screw, the hall bent inside it (FS_RODS)
    3  the rods lock into one wall. This site's own code glows behind it and spells how much of the album has arrived
-   4  an ember line runs down: the code becomes the album page, one character at a time (snap: a drawing of the real page)
-   5  the rods let go and climb out. Below them stands the real page: the canvas is see-through wherever there is no glass
+   4  one move up, middle first: an ember edge burns the code into the album page (snap: a drawing of the real one) and each
+      rod's foot follows right behind it. Below stands the real page: the canvas is see-through wherever there is no glass
    Plain WebGL2 on its own canvas (#passage); lamps, code and finish come from optics.js. archive.js decides when, and falls
    back to the flat lines (Trails) if this isn't ready. */
 (function () {
   'use strict';
   var O = window.Optics; if (!O) return;
   var MAX = 72, DIST = 3.1, BACK = 0.30, TURN = Math.PI / 2;              // screen heights are 2 units; the front of the glass lies in the plane of the screen
-  var RISE = 1.12, SCAN = 0.66, LIFT = 1.08;                      // seconds
+  var RISE = 1.12, LIFT = 0.64, LEAD = 0.10;                      // seconds: a rod going up, going out, and how far the ember edge runs ahead of its foot
 
   /* ---------- shaders ---------- */
   var FS_RODS = O.HEAD + [
@@ -19,9 +19,9 @@
     'uniform sampler2D uAtlas, uHall, uPage; uniform usampler2D uText;',
     'uniform vec4 uRes;',            // w, h, aspect, frame
     'uniform vec4 uCam;',            // x, y, distance, depth of what stands behind the glass
-    'uniform vec4 uRod[MAXN];',      // head, tail, turn, shade
+    'uniform vec4 uRod[MAXN];',      // head, tail, turn, where the code has burnt into the page
     'uniform vec4 uN;',              // rods, width of one, number cut sharp (1, phones) or character by character (0)
-    'uniform vec4 uS;',              // locked, scan, page drawn, letting go
+    'uniform vec4 uS;',              // locked, -, page drawn, letting go
     'uniform vec4 uC;',              // code: cell w, h, scroll, count
     'uniform vec4 uNum, uBox;',      // three digits + strength · middle x, foot y, advance, height
     'uniform vec4 uInk; uniform int uRays; out vec4 outc;',
@@ -40,7 +40,7 @@
     ' vec4 r = uRod[clamp(int((s.x + uRes.z) / uN.y), 0, int(uN.x) - 1)]; float d = r.x - s.y, lit = step(0., d) * (.55 + 3.2 * exp(-d * 3.4));',
     ' float l = .22 + 1.7 * pow(vn(vec2(c.y * .37 + 9., c.y)), 3.); vec3 ink = mix(uInk.rgb, uInk.rgb * .45 + .10, h11(c.y + 512.) * .7);',
     ' vec3 code = ink * a * l * lit * .62 * mix(1., .30, uNum.w) + ((uInk.rgb * 1.1 + .62) * a * 2.3 + uInk.rgb * .40 + .04) * m * step(0., d);',
-    ' float o = (1. - mid.y) * .5 + (h21(c + 3.) - .5) * .11, k = uS.y - o, flip = smoothstep(0., .05, k), hot = step(0., k) * exp(-k * 24.);',
+    ' float k = (uRod[clamp(int((mid.x + uRes.z) / uN.y), 0, int(uN.x) - 1)].w - mid.y) * .5 + (h21(c + 3.) - .5) * .11, flip = smoothstep(0., .05, k), hot = step(0., k) * exp(-k * 24.);',
     ' col += code; if (uS.z > .5) { col = mix(col, lin(textureLod(uPage, uv, 0.).rgb), flip) + EMBER * hot * (a * 4.5 + .10); }',
     ' return col * far; }',
     'vec3 spectrum(float x){ vec3 c = clamp(vec3(1. - abs(x - .18) * 3.2, 1. - abs(x - .48) * 3.4, 1. - abs(x - .80) * 3.4), 0., 1.); c = c * c * (3. - 2. * c); c.r += .22 * sat(1. - abs(x - .98) * 6.); return c; }',
@@ -82,7 +82,7 @@
   /* ---------- state ---------- */
   var cv, gl, kit, prog, tex = {}, state = 'idle', glyphs = 1, tg = null, RW = 0, RH = 0, CW = 0, CH = 0, budget = 1.8e6, rays = 5, frameNo = 0;
   var raf = 0, last = 0, on = false, o = null, T = 0, rods = [], uni = new Float32Array(MAX * 4), ink = [0.2, 0.5, 1], lineN = 0, hallCv = null, hallNew = false, slow = 0, slowN = 0;
-  var lock = 0, lockAt = 0, scan = -0.2, rel = 0, prog01 = 0, full = 0, ready = false, pageOn = false, stage = 0, shot = null, scroll = 0, hud = null, hudWas = '', hudY = 2;
+  var lock = 0, lockAt = 0, rel = 0, prog01 = 0, full = 0, ready = false, pageOn = false, stage = 0, shot = null, scroll = 0, hud = null, hudWas = '', hudY = 2;
   function sat(x) { return x < 0 ? 0 : x > 1 ? 1 : x; }
   function sm(a, b, v) { var t = sat((v - a) / (b - a)); return t * t * (3 - 2 * t); }
   function lin(hex) { var n = parseInt(String(hex).replace('#', ''), 16) || 0x5577ee, c = [n >> 16 & 255, n >> 8 & 255, n & 255].map(function (v) { return Math.pow(v / 255, 2.2); }), m = Math.max(c[0], c[1], c[2], 0.01); return c.map(function (v) { return v / m; }); }
@@ -101,7 +101,7 @@
     r = r || { x0: W * 0.42, x1: W * 0.58, y: H * 0.9, top: H * 0.78 }; var xm = (r.x0 + r.x1) / 2;
     rods = [];
     for (i = 0; i < N; i++) {
-      var p = { x: (i + 0.5) * cw, turn: TURN * ((i + 0.5) * cw < xm ? 1 : -1), shade: Math.random(), jit: Math.random() };
+      var p = { x: (i + 0.5) * cw, turn: TURN * ((i + 0.5) * cw < xm ? 1 : -1), burn: -9, jit: Math.random() };
       p.off = Math.abs(p.x - xm) / Math.max(xm, W - xm);
       rods.push(p); if (p.x < r.x0) L.push(p); else if (p.x > r.x1) R.push(p); else p.pts = [[p.x, Math.min(r.y - 6, H - 8)], [p.x, H + 6]], p.d = Math.random() * 0.06;
     }
@@ -118,7 +118,7 @@
       var s = 0, q = p.pts.map(function (a) { return [(a[0] / W * 2 - 1) * asp, 1 - a[1] / H * 2]; });
       for (var j = 1; j < q.length; j++) { var l = Math.hypot(q[j][0] - q[j - 1][0], q[j][1] - q[j - 1][1]); seg.push(q[j - 1][0], q[j - 1][1], q[j][0], q[j][1], s, s + l, p.d, 0.7 + 0.6 * p.jit); s += l; }
       p.at = p.d + s / speed; end = Math.max(end, p.at);
-      p.up = p.off * p.off * 0.16 + p.off * 0.06 + p.jit * 0.035; p.out = p.off * 0.30 + p.jit * 0.045;
+      p.up = p.off * p.off * 0.16 + p.off * 0.06 + p.jit * 0.035; p.out = p.off * 0.15 + p.jit * 0.025;
     });
     rods.forEach(function (p) { p.at = p.at * Math.min(1, 0.52 / end) + p.up; });
     var h = Math.ceil(seg.length / 4 / 512), buf = new Float32Array(512 * h * 4); buf.set(seg); lineN = seg.length / 8;
@@ -164,13 +164,13 @@
   function draw() {
     size(); var asp = RW / RH, W = innerWidth, H = innerHeight, phone = W < 760 || H < 520, P = prog.rods, N = rods.length, i;
     if (hallNew) { picture('hall', hallCv, 1); hallNew = false; }
-    for (i = 0; i < N; i++) { var p = rods[i]; uni[i * 4] = p.head; uni[i * 4 + 1] = p.tail; uni[i * 4 + 2] = p.turn; uni[i * 4 + 3] = p.shade; }
+    for (i = 0; i < N; i++) { var p = rods[i]; uni[i * 4] = p.head; uni[i * 4 + 1] = p.tail; uni[i * 4 + 2] = p.turn; uni[i * 4 + 3] = p.burn; }
     kit.pass(P, tg.f, RW, RH);
     kit.bind(0, tex.atlas, P.uAtlas); kit.bind(1, tex.hall || tex.none, P.uHall); kit.bind(2, tex.page || tex.none, P.uPage); kit.bind(3, tex.text, P.uText);
-    var loose = Math.max(1 - lock, sm(0, 0.7, rel ? T - rel : 0)), row = (phone ? 13 : 19) / H * 2, adv = Math.min(0.50, asp * 2 * 0.88 / 3), n = Math.min(100, Math.floor(prog01 * 100 + 1e-6));
+    var going = rel ? T - rel : 0, loose = Math.max(1 - lock, sm(0, 0.55, going)), row = (phone ? 13 : 19) / H * 2, adv = Math.min(0.50, asp * 2 * 0.88 / 3), n = Math.min(100, Math.floor(prog01 * 100 + 1e-6));
     gl.uniform4f(P.uRes, RW, RH, asp, frameNo % 4096); gl.uniform4f(P.uCam, 0.42 * Math.sin(T * 0.8 - 1.1) * Math.min(1, asp), 0.12, DIST + 7 * (1 - loose), BACK);      // shut, the wall is seen almost straight on, so it doesn't break the page up
     gl.uniform4fv(P.uRod, uni); gl.uniform4f(P.uN, N, 2 * asp / N, phone ? 1 : 0, 0);
-    gl.uniform4f(P.uS, lock, scan, pageOn ? 1 : 0, rel ? sm(0, 0.18, T - rel) : 0); gl.uniform4f(P.uC, row * 0.507, row, scroll, glyphs);
+    gl.uniform4f(P.uS, lock, 0, pageOn ? 1 : 0, sm(0, 0.18, going)); gl.uniform4f(P.uC, row * 0.507, row, scroll, glyphs);
     gl.uniform4f(P.uNum, Math.floor(n / 100), Math.floor(n / 10) % 10, n % 10, sm(0.45, 0.95, T)); gl.uniform4f(P.uBox, 0, 0.06 - adv * 0.6, adv, adv * 1.2);
     gl.uniform4f(P.uInk, ink[0], ink[1], ink[2], 0); gl.uniform1i(P.uRays, rays); gl.uniform4fv(P.uL, O.lamps(T * 1.5 + 2.2, ink)); kit.quad();
     var fade = 1 - sm(0.2, 0.9, lock);
@@ -179,7 +179,7 @@
       gl.uniform4f(P.uV, asp, (phone ? 9 : 11) / H * 2, T, lay.speed); gl.uniform4f(P.uInk, ink[0], ink[1], ink[2], 0); gl.uniform1f(P.uFade, fade);
       gl.bindVertexArray(tex.vao); gl.drawArrays(gl.TRIANGLES, 0, lineN * 6); gl.disable(gl.BLEND);
     }
-    frameNo++; kit.post(tg, RW, RH, CW, CH, { frame: frameNo, flash: lockAt ? 0.22 * Math.exp(-(T - lockAt) / 0.14) : 0, shadeY: hudY, shade: 0.8 * sm(0.55, 1.0, T) * (1 - sm(-0.05, 0.55, scan)) });
+    frameNo++; kit.post(tg, RW, RH, CW, CH, { frame: frameNo, flash: lockAt ? 0.22 * Math.exp(-(T - lockAt) / 0.14) : 0, shadeY: hudY, shade: 0.8 * sm(0.55, 1.0, T) * (1 - sm(0, 0.26, going)) });
   }
 
   /* ---------- the clock ---------- */
@@ -189,10 +189,10 @@
     var raw = last ? (now - last) / 1000 : 0.016, dt = Math.min(0.045, raw), up = 0, all = true, gone = true, i, p; last = now; T += dt;
     if (raw < 0.2) { slow += raw; if (++slowN === 14) { if (slow / 14 > 0.0215) { if (rays > 3) rays = 3; else budget = Math.max(2.2e5, budget * Math.max(0.5, 0.0165 / (slow / 14))); } slow = slowN = 0; } }
     for (i = 0; i < rods.length; i++) {
-      p = rods[i]; p.head = -1.1 + 2.85 * rise((T - p.at) / RISE); p.tail = rel ? -1.1 + 2.3 * rise((T - rel - p.out) / LIFT) : -2.2;
+      p = rods[i]; p.head = -1.1 + 2.85 * rise((T - p.at) / RISE); p.tail = rel ? -1.1 + 2.3 * rise((T - rel - p.out - LEAD) / LIFT) : -2.2; p.burn = rel ? -1.16 + 2.5 * rise((T - rel - p.out) / LIFT) : -9;
       up += sat((p.head + 1) / 2); if (p.head < 1.04) all = false; if (p.tail < 1.03) gone = false;
     }
-    up /= rods.length; scroll += dt * (0.32 + 0.9 * (1 - lock)) * (1 - 0.85 * sm(-0.2, 0.3, scan));
+    up /= rods.length; scroll += dt * (0.32 + 0.9 * (1 - lock)) * (1 - 0.85 * (rel ? sm(0, 0.2, T - rel) : 0));
     if (T > 0.4 && o.onClimb) { var c = o.onClimb; o.onClimb = null; c(); }
     if (all && !lockAt) lockAt = T;
     if (lockAt) lock = sm(0, 0.30, T - lockAt);
@@ -202,21 +202,20 @@
       if (stage === 0) { stage = 1; if (o.onWall) o.onWall(); }
       else if (stage === 1) { stage = 2; try { shot = snap(o.page()); } catch (e) { shot = null; } }
       else if (stage === 2) { stage = 3; if (shot) { picture('page', shot, 2); pageOn = true; } shot = null; if (o.onCovered) o.onCovered(); }
-      else if (stage === 3 && full && T - full > 0.16) { stage = 4; }
+      else if (stage === 3 && full && T - full > 0.16) { stage = 4; rel = T; if (o.onRelease) o.onRelease(); }
     }
-    if (stage === 4 && !rel) { scan += dt * 1.45 / SCAN; if (!pageOn || scan > 1.12) { rel = T; if (o.onRelease) o.onRelease(); } } else if (rel) scan += dt * 1.45 / SCAN;
     say(); draw();
     if (rel && gone) { var f = o.onDone; stop(); f(); }
   }
   function say() {                                              // the line of type under the number
-    if (!hud) return; var v = sm(0.55, 1.0, T) * (1 - sm(-0.05, 0.55, scan)), n = Math.round(prog01 * 4096) + ' / 4096 BLOCKS', k = v.toFixed(2) + n;
+    if (!hud) return; var v = sm(0.55, 1.0, T) * (1 - (rel ? sm(0, 0.26, T - rel) : 0)), n = Math.round(prog01 * 4096) + ' / 4096 BLOCKS', k = v.toFixed(2) + n;
     if (k === hudWas) return; hudWas = k; hud.style.opacity = v.toFixed(3); hud.lastElementChild.textContent = n; hud.children[1].firstElementChild.style.transform = 'scaleX(' + prog01.toFixed(4) + ')';
   }
   function stop() {
     if (!on) return; on = false; cancelAnimationFrame(raf); cv.classList.remove('on'); if (hud) hud.classList.remove('on');
     kit.drop(tg); tg = null; kit.freePost(); ['page', 'hall', 'path'].forEach(function (k) { if (tex[k]) { gl.deleteTexture(tex[k]); tex[k] = null; } }); hallCv = null;
   }
-  function reset() { T = lock = lockAt = rel = prog01 = full = stage = scroll = slow = slowN = last = 0; scan = -0.2; ready = pageOn = false; shot = null; hudWas = ''; }
+  function reset() { T = lock = lockAt = rel = prog01 = full = stage = scroll = slow = slowN = last = 0; ready = pageOn = false; shot = null; hudWas = ''; }
 
   var API = {
     ready: function () { return state === 'ready'; }, state: function () { return state; }, running: function () { return on; },
@@ -249,7 +248,7 @@
       if (!on || lock >= 1) return; if (!hallCv) hallCv = document.createElement('canvas'); var w = Math.min(1280, c.width), h = Math.max(2, Math.round(w * c.height / c.width));
       if (hallCv.width !== w || hallCv.height !== h) { hallCv.width = w; hallCv.height = h; } hallCv.getContext('2d').drawImage(c, 0, 0, w, h); hallNew = true;
     },
-    info: function () { return { T: +T.toFixed(3), stage: stage, lock: lock, scan: scan, rel: rel, budget: budget, rays: rays, size: [RW, RH, CW, CH], rods: rods.length }; },
+    info: function () { return { T: +T.toFixed(3), stage: stage, lock: lock, rel: rel, budget: budget, rays: rays, size: [RW, RH, CW, CH], rods: rods.length }; },
     hold: function (h) { if (h) cancelAnimationFrame(raf); else if (on) { last = 0; raf = requestAnimationFrame(tick); } }       // for checking single moments
   };
   window.GlassPassage = API;
