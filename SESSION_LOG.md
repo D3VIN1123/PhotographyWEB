@@ -11,6 +11,7 @@ Keep entries short (a few lines). Durable rules go in AGENTS.md, not here.
 - The glass title is out of the site (js/glass.js, its outlines and the Mac script). Backup (Mac): .backups/glass-title-start-20261225/.
 - Checked: 8 screen sizes, keys / mouse / wheel, album addresses, older hall, no graphics, reduced motion, Safari's engine, deploy build. Not on a real phone.
 - Owner: "push everything and publish the site": all of the Dec 25 work (3d and photo) goes to main together.
+- Owner: one branch from now on. claude/3d-glass-hero is fully in main; only main gets pushed.
 
 ## 2026-12-25 · Mac · photo: 胶片集 passage into the albums
 - Owner: the nearest strip should grow to the full screen as it turns, then slide off left to right, as a transition into

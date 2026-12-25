@@ -93,6 +93,8 @@ row was written: photos added / removed / reordered, captions, title, cover…) 
 - **Never fade photo or video edges** ("绝对不要用这种渐变边框"): no masks, gradients or overlaps on photographs; merge
   sections with layout, colour and type around them, or with temporal blur/opacity, never by fading the photo.
 - Keep backups of what you change in `.backups/` (local only; it is gitignored). Never enter passwords for the owner.
+- **One branch: `main`** (owner, Dec 25 2026: combine the branches, stop pushing two separately). Work, commit and push on `main` in the main folder;
+  no feature branches or worktrees unless the owner asks. A push to `main` publishes dewentao.com.
 - Working on two computers: `git pull` before starting, commit + push when done; photos uploaded in the backstage
   must be committed too. `.admin.json` (backstage password) is per computer: set it at first run of `/admin`.
 
