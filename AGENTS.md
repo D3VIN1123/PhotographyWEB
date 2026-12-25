@@ -13,6 +13,12 @@
 must not reach into another's folder; anything genuinely shared (e.g. a common nav later) goes in `public/shared/`.
 Most of this file is about the photography section, which came first. Each new section adds its own part below.
 
+**Section switch** (owner, Dec 25 2026; `public/shared/switch.css` + `switch.js`): `[ Photography | 3D ]` beside the name on
+`/photo` (all pages) and `/3d`. One link: a click anywhere slides the block across, then opens the other section. It stands in
+until the root page exists. Colours per page via `--sw-fg` / `--sw-bg`. On /3d it stands in the hall and on the index
+(start page, hall and index share one header); on /3d phones under INDEX. The photo brand shows
+`site.title` without the word "Photography" (full title in `data-title`, used by the loading screen).
+
 ## Photography section (`/photo`)
 
 Photography portfolio with a quiet "zen" UI and a small admin ("backstage").
@@ -138,15 +144,15 @@ public/                THE WHOLE SITE dewentao.com (static, deployed as-is)
     js/site.js         router, templates, threshold, scroll loop, charge, zoom lens (+ home-gallery.js, loader.js)
     data/content.json  all content (written by the backstage)
     uploads/           images (<id>.jpg + <id>_s.jpg thumb + <id>_m.avif display copy); uploads/demo/ = placeholders
+  shared/              used by several sections: switch.css · switch.js (Photography | 3D)
   3d/                  3D section (/3d): index.html · js/drive.js (drive + dock parts, textures) · js/crystal.js (the hall in glass) · js/scene.js (the older hall, fallback) · js/archive.js (UI + album pages) · js/dotfont.js
-                       · js/optics.js (shared lamps, code texture, finish) · js/glass.js (glass title) · js/passage.js (glass way into an album) · data/glass-title.json (its outlines) · css/archive.css · data/works.json · uploads/ (3D media, made by the backstage)
+                       · js/optics.js (shared lamps, code texture, finish) · js/passage.js (glass way into an album) · css/archive.css · data/works.json · uploads/ (3D media, made by the backstage)
 photo/                 photography working files (NOT deployed)
   admin/               backstage UI, served at /admin by server.py — index.html · admin.css · admin.js (photo)
                        · sections.js (tab bar: one tab per site section) · admin3d.js (3D tab)
   scripts/             build_pages · prune_unused (deploy), ledger, make_display, make_demo
   versions/            frozen copies of earlier looks      docs/  README screenshots (taken from v1)
 3d/                    3D working files (NOT deployed)
-  scripts/             glass_outline.swift (makes the glass title's outlines from a Mac font)
 .admin.json            password hash (gitignored)   .backups/  local backups (gitignored)
 ```
 
@@ -253,8 +259,8 @@ server has no image library.
   before it: a gyroscope look-around room with a gaze ring (`.backups/gyro-room/`) and a one-photo deck (`.backups/deck-demo/`).
   **胶片集** (owner's name for this landing page; use it from now on. Dec 20–21 2026, from the owner's sketch; `js/home-film.js` = `window.FilmHall`, **WebGL2**, canvas
   `.sg-film`): a switch in the bar under the gallery (`.sg-mode`: 时空集 | 胶片集, localStorage `sg-mode`, **default
-  时空**; shown only where WebGL2 works) swaps the room for a dark hall of film strips. Film mode is dark only
-  (colour dots hidden) and its section is longer (`.sg.film` 420vh, phones 330vh: "a longer run before the albums").
+  胶片集** since Dec 25, 2026; shown only where WebGL2 works) swaps the room for a dark hall of film strips. Film mode is dark only
+  (colour dots hidden) and its section is longer (`.sg.film` 510vh, phones 420vh: "a longer run before the albums").
   **Single strips only**, **rigid** straight bands (owner: no floppy strips, no rails into the distance, no light on
   the film) at different distances — `STRIPS` (fractions of an upright screen, mirrored on the diagonal for wide
   screens; `d` = nearness, near ones extra wide, "bigger, bold"; `tilt` leans one end away; **the nearest has tilt 0
@@ -285,9 +291,18 @@ server has no image library.
   时空集 albums get a tall 1:5 window on their own textile strip carved in white, others their name in two stacked characters; anchored beside the *frame* (not the pointer), eased with one
   transform per frame, each print built and measured once. No lift, outline or halo on the frame. `FilmHall.hit` is
   CPU geometry (no `readPixels`), run every frame by `chooseFrame`, 90 ms wait before showing, 180 ms before hiding;
-  none while the film runs fast. **Way out:** from 72 % of the section the strips part like a curtain
-  (`FilmHall.part`, near ones first), the room light fades, and the index rises into the empty room (`.rm-intro`
-  negative margin). Edge print prints only what fits, never "…". Hint and switches stand on solid pieces of the room
+  none while the film runs fast. **Way out (owner, Dec 25; "不够丝滑" → one movement
+  without a stop):** the other strips part like a curtain while the nearest one turns **clockwise until level**, growing until its
+  photographs fill the screen (first half, `COVER`), then the film runs out: its tail crosses the screen **left to right** and
+  uncovers the album list behind it (hard edge, no fade; `.sg-stick.over` = in front of the list). `FilmHall.part(p)` maps the one
+  value p (0 → 1). What keeps it smooth, keep it so: the growing never stops at `COVER`, only slows (`ON`); the tail starts with
+  speed; the film's own run dies down as the tail comes in (`run`), so photographs and tail leave as one piece; p follows the page
+  through a critically damped spring (`pass`), never the raw scroll. `Glide` plays it: as soon as the wheel reaches the passage
+  (fingers: once the page rests) the page runs to the list on one minimum-jerk curve (`TIME` 3000 ms) and lands on the first
+  album; scrolling up, a touch or a key takes over. It runs backwards with the scroll; reduced motion: no glide. `.rm-intro` has a
+  negative margin (130vh, phones 100vh), so the list comes up behind the film; the first two covers are decoded early.
+  The nearest strip always reads left to right (`size()` swaps its ends on upright screens), so it ends the right way up.
+  Before: `.backups/before-passage-smooth/`, `.backups/before-exit-zoom-wipe/`, `.backups/before-exit-turn-switch/`. Edge print prints only what fits, never "…". Hint and switches stand on solid pieces of the room
   colour. The film
   is not drawn while off screen. A room colour change fires `roomchange` so site.js rechecks the nav ink. Backups:
   `.backups/before-leak-memory-1221/`, `.backups/before-film-darkroom-20261221/`; before that `.backups/before-jiaopianji/`; earlier versions in
@@ -561,22 +576,17 @@ Second pass the same day, from the owner's own drawings (HDD front; HDD over a s
   **Loading screen** (`#ld3`, `js/loader3d.js`): see "One interface" below. (Until Dec 25 2026: "PROJECTBASE", a turning wireframe on grey.)
   **Wheel in the hall:** one drive per mouse-wheel notch; a trackpad needs `WHEEL_STEP` (150 px) per drive and at most
   one drive per `WHEEL_GAP` (230 ms), so momentum can't run through the rack. Before: `.backups/before-ux-direct/`.
-- **Glass title (Dec 23 2026, owner loved the glass shot in the "DO ANYTHING YOU WANT" film and asked for it here):** plain `/3d` now
-  opens on OTHER WORLDS in clear glass before a wall of ember code (the page's own scripts), then flies **through the O** into the hall.
-  Owner, same day: the name is not a title (it is already in the header) → OTHER WORLDS; the name stands small in the line under it. "Nice transition": keep it.
-  - *Order:* loader → its wall of code rushes the viewer, hard cut on the flash (`cutToGlass`, loader3d.js) → macro on the first O (1 s),
-    macro further right (1 s), pull back (2.3 s) → hold: slow drift, leans with the pointer, line of type + **ENTER ARCHIVE** → dive (2.05 s):
-    ember cools to the picked drive's nebula colour, the wall opens cell by cell from the spot seen through the O, the glass bends the real
-    hall, `S.intro(true)` carries the camera on → the hall's UI fades in. The name in the header flies back out the same way.
-  - *Ways in:* click, Enter, Space, Esc, arrows, wheel, swipe, also during the opening; the wheel's leftover momentum is swallowed.
-    A repeat visit in the same session skips the macros (`sessionStorage arch-hero`). `/3d/<slug>`, `/3d#X-0nn` and leaving an album skip the title.
-  - *Files:* `js/glass.js` (`window.GlassHero`: the picture; WebGL2 ray tracing on its own canvas `#glass`, see-through where the wall is open),
-    `Hero` in archive.js (`window.ArchiveHero`: page side, mode `hero`), `.hero` in archive.css. `S.onframe` (both halls) hands each frame of the hall to the glass.
-  - *Speed:* measured under the loader, then a pixel budget; drops further if frames run late; half rate after 20 s without input. **Fallback:** no WebGL2,
-    a missing file or > 7 s (time in a background tab does not count) → the old entrance, straight to the hall. Reduced motion: a still title and a short cross-fade.
-  - *Other words:* `swift 3d/scripts/glass_outline.swift 'OTHER\nWORLDS' "Avenir Next Heavy" > public/3d/data/glass-title.json` (Mac only; the file is the
-    same everywhere). The camera leaves through the widest round hole (`exit`; the word needs an O or a D). Tried and good: HELLO, WORLD. Single moments for checking: `GlassHero.peek(5.4)`, `GlassHero.peek(6, 1.2)`.
-  - Safari refuses port 4190, use another `PORT` for previews. Before: `.backups/before-glass-hero-20261223/` (Mac only; the owner may delete it).
+- **Start page (Dec 25 2026; owner on the glass title before it: "a bit extra and weird on the website … make something that matches with the
+  website overall style more"):** plain `/3d` opens on the hall itself, seen whole from further off, with OTHER WORLDS in the hall's own flat type.
+  No separate title sequence, no second visual style: header, hairline, rail and footer stand exactly where they stand in the hall.
+  - *Order:* loader → its glass lifts off the start page → **ENTER ARCHIVE** = one move of the same camera (1.9 s) down to the picked drive, the info comes in
+    as it arrives. The name in the header leads back out the same way.
+  - *Ways in:* the button, a click anywhere, Enter, Space, Esc, arrows, wheel, swipe. A click on a column's name or on a drive goes to that one; INDEX and `/` work too.
+    `/3d/<slug>`, `/3d#X-0nn` and leaving an album skip the start page.
+  - *Files:* `Home` in archive.js (mode `home`), `.home` / `.h-title` / `.h-rail` in archive.css, `S.view(on, now)` and `frames.start` (x, y, height, yaw, pitch) in crystal.js;
+    the start frame is set in `frames()` in archive.js (beside the title on wide screens, above it on tall ones). The older hall has no second view: it only shifts its drive aside.
+  - The glass title (js/glass.js, OTHER WORLDS in ray-traced glass, camera through the O) is out of the site: `.backups/glass-title-start-20261225/` (Mac only; the
+    owner may delete it) and git before this change. The older one: `.backups/before-glass-hero-20261223/`. Safari refuses port 4190, use another `PORT` for previews.
 - **Crystal hall (Dec 23 2026, owner: "does the original disk hall match the new aesthetics? … you can do ANYTHING"):** the hall in the title's material,
   `js/crystal.js` (`window.CrystalScene`, same calls as scene.js; archive.js picks one as `S`). The bullets about the drives, nebula and dock above and below
   describe the older hall (`scene.js`), which is kept as the fallback and to compare: `/3d?hall=drives`.
@@ -618,8 +628,11 @@ Second pass the same day, from the owner's own drawings (HDD front; HDD over a s
   - *Type:* `--lab` for every label, number and key hint (one size) · heavy Avenir for names (the dot-matrix titles are only on the drives' own screens now) · PingFang for Chinese.
   - *Frame:* 12 columns, `--m`, one hairline with end ticks; header and `.line` (the line of type under the title, the number and the loader) stay in place between screens.
     Buttons are hairline boxes that fill with ink. `.hline`, `.brand` and `.top` exist in the hall, the loader and the index: scope mode rules to `.ui`.
-  - *Loading:* the ember wall lights up from the number outwards with the real progress; the number is written in lit code; list of real files left. ≥ 1.2 s (0.55 s on an album's address).
-    `window.CodeWall.sheet()` paints a flat code wall for anyone (loader, head of the album pages).
+  - *Loading (new Dec 25, owner: "a new loading page with the new glass and code textures"):* the glass passage in small. Wall of ember code behind, one bar of glass per
+    66 px (39 on phones), one width from head to foot, climbing with the real progress, code read through them lit; the number in lit characters; list of real files left.
+    At 100 the bars lock into one wall and lift off the page that already stands behind them. Own small shader in loader3d.js (`FS`; nothing else is loaded yet), same film curve
+    as optics.js; its context is given back afterwards. Without WebGL2: the plain wall and number, fading out. ≥ 1.2 s (0.55 s on an album's address); a script that
+    failed is not waited for. `window.CodeWall.sheet()` paints a flat code wall for anyone (head of the album pages).
   - *Index* (`/`): a page of its own frame, also over an album (it used to open behind it). Up to 1180 px the names stack and the column is left out.
   - *Album page:* picture in columns 1–7, facts in 8–12, code wall in the file's colour behind the title, NEXT FILE as a full-width box.
   - *Loading order:* an album's address shows the album first and starts the hall 3 s later (or on ← ARCHIVE); the passage's shaders load once the hall is at rest (`warm`).

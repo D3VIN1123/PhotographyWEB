@@ -4,6 +4,39 @@ Shared memory between Claude sessions on different computers (Mac + Windows). Ne
 Each entry: date · computer · what changed on the site · what the owner decided or rejected · what is still open.
 Keep entries short (a few lines). Durable rules go in AGENTS.md, not here.
 
+## 2026-12-25 · Mac · 3d: new start page, new loading page
+- Owner: the glass title "feels a bit extra and weird on the website"; wants a start page in the site's own style and a loading page in the new glass and code.
+- Start page = the hall itself from further off, OTHER WORLDS in flat type on the hall's grid, columns + ENTER ARCHIVE on the rail; entering is one camera move.
+  Loading page = glass bars climbing over the code wall with the real progress, then lifting off the start page.
+- The glass title is out of the site (js/glass.js, its outlines and the Mac script). Backup (Mac): .backups/glass-title-start-20261225/.
+- Checked: 8 screen sizes, keys / mouse / wheel, album addresses, older hall, no graphics, reduced motion, Safari's engine, deploy build. Not on a real phone.
+- Owner: "push everything and publish the site": all of the Dec 25 work (3d and photo) goes to main together.
+
+## 2026-12-25 · Mac · photo: 胶片集 passage into the albums
+- Owner: the nearest strip should grow to the full screen as it turns, then slide off left to right, as a transition into
+  the album list. Built that way; it plays itself (≈3 s) and lands on the first album.
+- Owner: first version "不够丝滑". No frames were dropped; the movement itself stopped and jumped (speed jump at the hand-over,
+  half a second of standstill at full screen). Now one continuous curve from the first scroll step to the list.
+- Phones: the nearest strip's photographs are now the right way up. Checked at desktop and phone size in the app's browser;
+  not yet on a real phone.
+
+## 2026-12-25 · Mac · 3d: glass interface merged into the main folder
+- Owner: the main folder still had the old /3d; merge the glass UI into it so the other chat can work there, with screenshots of the old /3d kept first.
+- Local `main` now holds everything from claude/3d-glass-hero. Work on /3d from the main folder, not from the branch's worktree. Not pushed: the interface of Dec 25 is not on dewentao.com yet.
+- The section switch below was moved onto the new header (hall + index).
+- Backup of the old /3d (Mac): .backups/old-3d-site-20261225/ (screenshots, code, and the main folder's uncommitted changes from before the merge).
+
+## 2026-12-25 · Mac · photo + 3d: film exit, 胶片集 default, section switch
+- Owner: at the end of 胶片集 the nearest strip turns clockwise until level and keeps speeding up into the albums; 胶片集 is
+  now the default landing (a visitor who picked 时空集 keeps it).
+- Owner: `[ Photography | 3D ]` switch by the name on /photo and /3d, until a root page is made (public/shared/).
+- Checked at desktop and phone size (emulated), both directions, light pages, deploy build. Not on a real phone; frame
+  rate not watched live (window hidden), drawing measured at ≈1 ms a frame.
+
+## 2026-12-25 · Mac · photo: 胶片集 — seal stays cinnabar
+- Owner compared the card's seal in cinnabar and film orange (#e8731a) and chose **cinnabar** (#b8321f, `--seal` on `.fc`).
+  Trial switch removed. Card checked at phone size too (emulated); not on a real phone.
+
 ## 2026-12-25 · Mac · 3d: one interface, faster, bars of one width (for review)
 - Owner: optimise performance, unify the whole /3d look; the passage's bars should have heads as wide as their bodies, and the ASCII code wall should come back, blended with the bars.
 - Passage: bars are one width from head to foot; ember code outside the glass, the file's colour and the album cover inside it. Also fixed: one pure white frame just before the glass lets go.

@@ -12,6 +12,7 @@
 <meta name="tdm-reservation" content="1">
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="css/archive.css">
+<link rel="stylesheet" href="/shared/switch.css">
 </head>
 <body class="mode-field">
 <!-- loading screen (js/loader3d.js): the hall's own header over the wall of code -->
@@ -24,7 +25,6 @@
 </div>
 <script src="js/loader3d.js"></script>
 <canvas id="gl" aria-hidden="true"></canvas>
-<canvas id="glass" aria-hidden="true"></canvas>
 
 <div class="ui">
   <div class="hline" aria-hidden="true"></div>
@@ -34,6 +34,7 @@
       <span>THREE-DIMENSIONAL WORKS</span>
       <em>ARCHIVE <b>OS</b></em>
     </a>
+    <a class="sect-switch" href="/photo" data-at="3d" aria-label="3D. Switch to Photography"><i aria-hidden="true"></i><span>Photography</span><span>3D</span></a>
   </header>
 
   <nav class="top">
@@ -117,10 +118,17 @@
     </article>
   </section>
 
-  <!-- the glass hero (js/glass.js draws it on #glass; Hero in archive.js runs it): the first thing after the loading screen -->
-  <section class="hero" id="hero" aria-hidden="true" aria-label="Other Worlds: three-dimensional works by Dewen Tao">
-    <p class="line h-line"><span><b>DEWEN TAO</b>THREE-DIMENSIONAL WORKS</span><i><i></i></i><span>ARCHIVE <b>OS</b></span></p>
-    <button type="button" class="h-enter" id="heroEnter"><span>ENTER ARCHIVE</span><small>进入档案</small><kbd>↵</kbd></button>
+  <!-- start page (Home in archive.js): the whole archive from further off. Entering is one move of the hall's own camera -->
+  <section class="home" id="home" aria-hidden="true">
+    <div class="h-title">
+      <p class="crumb">INTERNAL DATABASE <i>/</i> <span>三维作品档案</span></p>
+      <h1>OTHER<br>WORLDS</h1>
+    </div>
+    <div class="h-rail">
+      <div class="h-cols" id="homeCols"></div>
+      <button type="button" class="access" id="homeEnter"><span>ENTER ARCHIVE</span><small>进入档案</small><kbd>↵</kbd></button>
+    </div>
+    <p class="keys"><span><kbd>↵</kbd> ENTER</span><span><kbd>/</kbd> INDEX</span></p>
   </section>
 
   <footer class="foot">
@@ -132,7 +140,7 @@
 <!-- archive index ("/"): a page of the same frame: header, hairline and margins stay where the hall has them -->
 <div class="index" id="index" role="dialog" aria-label="Archive index" aria-hidden="true">
   <div class="hline" aria-hidden="true"></div>
-  <div class="brand" aria-hidden="true"><b>DEWEN TAO</b><span>THREE-DIMENSIONAL WORKS</span><em>ARCHIVE <b>OS</b></em></div>
+  <div class="brand"><div aria-hidden="true"><b>DEWEN TAO</b><span>THREE-DIMENSIONAL WORKS</span><em>ARCHIVE <b>OS</b></em></div><a class="sect-switch" href="/photo" data-at="3d" aria-label="3D. Switch to Photography"><i aria-hidden="true"></i><span>Photography</span><span>3D</span></a></div>
   <div class="top"><button type="button" class="tbtn" id="closeIndex">CLOSE<kbd>ESC</kbd></button></div>
   <div class="ix-side">
     <p class="crumb">INTERNAL DATABASE <i>/</i> <span>档案索引</span></p>
@@ -170,11 +178,11 @@
 <div class="toast" id="toast"></div>
 <p class="skiphint" aria-hidden="true">CLICK OR PRESS ANY KEY TO SKIP</p>
 
+<script src="/shared/switch.js"></script>
 <script src="js/dotfont.js"></script>
 <script src="js/drive.js"></script>
 <script src="js/optics.js"></script>
 <script src="js/crystal.js"></script>
-<script src="js/glass.js"></script>
 <script src="js/passage.js"></script>
 <script src="js/archive.js"></script>
 </body>

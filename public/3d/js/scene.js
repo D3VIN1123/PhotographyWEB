@@ -792,7 +792,7 @@ void main(){
       drawGlass();
     }
     gl.activeTexture(gl.TEXTURE0);
-    if (API.onframe) API.onframe(cvs);        // the glass title bends this picture while the camera flies through it
+    if (API.onframe) API.onframe(cvs);        // the glass bars (passage.js) bend this picture
   }
   function drawGlass() {
     gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA); gl.depthMask(false);
@@ -977,7 +977,7 @@ void main(){
       slabs.forEach(function (s) { s.top = s.to - 1.3; s.delay = 0.25 + Math.hypot(s.i - o.i, (s.r - o.r) * 1.6) * 0.03; });
     },
     pause: function (on) { paused = !!on; if (!on) last = 0; },
-    onframe: null,      // called with the canvas right after a frame is drawn (js/glass.js bends the hall in the glass)
+    onframe: null,      // called with the canvas right after a frame is drawn (js/passage.js bends the hall in its glass bars)
     state: function () { return card.mode; }
   };
   window.ArchiveScene = API;

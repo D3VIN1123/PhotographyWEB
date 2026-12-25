@@ -1,4 +1,4 @@
-/* dewentao.com/3d — shared optics (Dec 23 2026): everything the glass title (glass.js) and the crystal hall (crystal.js)
+/* dewentao.com/3d — shared optics (Dec 23 2026): everything the crystal hall (crystal.js) and the glass passage (passage.js)
    have in common, so the two are lit, coloured and finished by the same lines of code: the seven studio lamps, the wall /
    floor of the page's own source, the soft glyph atlas, bloom, the thin blue streak, film curve and grain. No drawing here. */
 (function () {

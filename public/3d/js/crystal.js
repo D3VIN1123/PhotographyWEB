@@ -1,7 +1,7 @@
-/* dewentao.com/3d — the crystal hall (Dec 23 2026): the archive in the style of the glass title. Every work is the owner's
+/* dewentao.com/3d — the crystal hall (Dec 23 2026): the archive in glass and code. Every work is the owner's
    3.5" drive cast in clear crystal: same size, same screens in the same places, the same orange flex and silver parts
-   (drive.js draws them) — but floating inside a block of glass. The blocks stand on a black floor of glowing code, the wall
-   of the title laid flat. Plain WebGL2, no libraries; lamps, code, bloom and film curve come from optics.js.
+   (drive.js draws them) — but floating inside a block of glass. The blocks stand on a black floor of glowing code.
+   Two views of the same room: the start page (frames.start) and the hall (frames.field); API.view moves between them. Plain WebGL2, no libraries; lamps, code, bloom and film curve come from optics.js.
    How a frame is made:
    1. hall   one ray per pixel walks the rack cell by cell; in a block it bends, may bounce, and picks up what floats inside
    2. lens   depth of field, so the picked drive is the sharp thing
@@ -153,8 +153,8 @@
   var gl, cvs, kit, P, tex = {}, ready = false, running = false, paused = false, reduce = false, time = 0, last = 0, busyAt = 0, restT = 0, frameNo = 0, onfail = null;
   var W = 0, H = 0, RW = 0, RH = 0, tg = null, was = null, budget = 1.6e6, spp = 4, slow = 0, slowN = 0, glyphs = 1;
   var counts = [8], rack = [], rackData = new Float32Array(GW * GR * 4), sel = { col: 0, file: 0 }, loose = [];
-  var frames = { field: { x: -0.4, y: 0.02, h: 0.56 }, detail: { x: -0.44, y: -0.02, h: 0.7 }, plug: { y: -0.36, h: 0.4 } }, calm = null;
-  var cam = { pos: null, b: null }, intro = { on: 0, t: 0, from: null, mid: false }, ptr = { x: 0, y: 0, tx: 0, ty: 0 };
+  var frames = { field: { x: -0.4, y: 0.02, h: 0.56 }, detail: { x: -0.44, y: -0.02, h: 0.7 }, plug: { y: -0.36, h: 0.4 }, start: { x: 0.4, y: 0, h: 0.4, yaw: 1.2, pitch: 0.2 } }, calm = null;
+  var cam = { pos: null, b: null }, intro = { on: 0, t: 0, from: null }, view = { k: 0, t: 1, from: 0, to: 0, cb: null }, ptr = { x: 0, y: 0, tx: 0, ty: 0 };
   var card = { t: 0, mode: 'field', yaw: 0, pitch: 0, yawTo: 0, pitchTo: 0, spin: 0, cb: null, back: 0, p: 0, c: 0 };
   var glow = { c: [0.2, 0.4, 1], to: [0.2, 0.4, 1], k: 0 }, ring = { r: 9, a: 0 }, slotAt = null, sharp = 0, dockOn = 0, dockPose = null;
   var cover = { el: null, video: false }, logState = { lines: ['', ''], t0: 0, last: -1 }, shelf = [], layerOf = {}, coverCv, dotCv;
@@ -194,6 +194,8 @@
   function retarget() {
     rack.forEach(function (s) {
       var n = counts[s.r], mine = s.r === sel.col, d = s.i - (mine ? sel.file : 0), to, lit;
+      if (view.to && s.real) { to = FULL - 0.02 - 0.05 * hash(s.i, 7 + s.r); lit = mine ? Math.max(0.4, 1 - s.i * 0.07) : 0.42; }      // the start page: the whole archive stands
+      else
       if (s.i < 0) { to = 0.05 + 0.05 * hash(s.i, s.r); lit = 0.4; }
       else if (s.i >= n) { var q = (s.i - n + 1) / (SPARE + 1); to = 0.75 * (1 - q) * (0.55 + 0.45 * hash(s.i, s.r)); lit = 0.7 * (1 - q); }
       else if (mine) { to = d < 0 ? 0.09 + 0.03 * hash(s.i, 3) : FULL - 0.02 - 0.05 * hash(s.i, 7) * Math.min(d, 1); lit = d < 0 ? 0.5 : d === 0 ? 1 : Math.max(0.35, 0.95 - d * 0.09); }
@@ -317,14 +319,14 @@
     });
     if (me.delay <= 0) me.up = damp(me.up, me.top > FULL * 0.72 ? 1 : 0, reduce ? 40 : 3.6, dt);
 
-    // camera
-    var at = add(slotPos(me), [0, HY + 0.10, 0]), sway = reduce ? 0 : 1, ck = reduce ? 40 : 4.2;
-    cam.b = basis(YAW + (ptr.x * 0.035 + 0.010 * Math.sin(time * 0.23)) * sway, PITCH + (ptr.y * 0.022 + 0.006 * Math.sin(time * 0.31)) * sway);
-    var want = eyeFor(at, cam.b, asp, frames.field); want = add(want, scl(cam.b.f, -0.35 * ease(card.t)));
+    // camera: the start page's view (frames.start) and the hall's (frames.field) are two ends of one move
+    if (view.t < 1) { view.t = reduce ? 1 : Math.min(1, view.t + dt / 1.9); view.k = mix(view.from, view.to, ease(view.t)); if (view.t >= 1 && view.cb) { var vc = view.cb; view.cb = null; vc(); } }
+    var at = add(mix3(slotPos(me), [0, 0, 0], view.k), [0, HY + 0.10, 0]), sway = reduce ? 0 : 1, ck = reduce ? 40 : view.t < 1 ? 12 : 4.2, A = frames.field, B = frames.start, vk = view.k;
+    cam.b = basis(mix(YAW, B.yaw, vk) + (ptr.x * 0.035 + 0.010 * Math.sin(time * 0.23)) * sway, mix(PITCH, B.pitch, vk) + (ptr.y * 0.022 + 0.006 * Math.sin(time * 0.31)) * sway);
+    var want = eyeFor(at, cam.b, asp, vk ? { x: mix(A.x, B.x, vk), y: mix(A.y, B.y, vk), h: Math.exp(mix(Math.log(A.h), Math.log(B.h), vk)) } : A); want = add(want, scl(cam.b.f, -0.35 * ease(card.t)));
     if (!cam.pos) cam.pos = want.slice();
-    if (intro.on === 1) { intro.on = 2; intro.t = 0; intro.from = intro.mid ? add(eyeFor(at, cam.b, asp, { x: 0, y: 0, h: frames.field.h }), scl(cam.b.f, -7)) : add(want, add(scl(cam.b.f, -6), [0, 1.6, 0])); }
-    if (intro.on === 2) { intro.t += dt / 2.6; var ip = clamp(intro.t, 0, 1), ie = 1 - Math.pow(1 - ip, 3) * (1 - ip * 0.35), is = clamp((ip - 0.42) / 0.58, 0, 1), dead = intro.mid ? eyeFor(at, cam.b, asp, { x: 0, y: 0, h: frames.field.h }) : want;
-      cam.pos = mix3(mix3(intro.from, dead, ie), want, is * is * (3 - 2 * is) * ie); if (ip >= 1) intro.on = 0; }     // straight ahead until the camera is through the O, then aside to make room for the text
+    if (intro.on === 1) { intro.on = 2; intro.t = 0; intro.from = add(want, add(scl(cam.b.f, view.to ? -2.4 : -6), [0, view.to ? 0.5 : 1.6, 0])); }
+    if (intro.on === 2) { intro.t += dt / (view.to ? 2.0 : 2.6); var ip = clamp(intro.t, 0, 1), ie = 1 - Math.pow(1 - ip, 3) * (1 - ip * 0.35); cam.pos = mix3(intro.from, want, ie); if (ip >= 1) intro.on = 0; }
     else cam.pos = [damp(cam.pos[0], want[0], ck, dt), damp(cam.pos[1], want[1], ck, dt), damp(cam.pos[2], want[2], ck, dt)];
 
     // the drive in the hand: out of the rack → (detail) → onto the dock. Same clock as in the older hall
@@ -402,14 +404,14 @@
     if (x1 > x0 && y1 > y0) {
       p = P.drive; kit.pass(p, tg.mid.f, W, H); gl.enable(gl.SCISSOR_TEST); gl.scissor(x0, y0, x1 - x0, y1 - y0); gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
       common(p); kit.bind(4, tg.hall.t, p.uHall); kit.bind(5, tex.cover, p.uCover); kit.bind(6, tex.dot, p.uDot); kit.bind(7, tex.label, p.uLabel);
-      // behind the glass title, moving fast: half the rays are plenty
+      // behind the glass bars, moving fast: half the rays are plenty
       var N = API.onframe ? Math.min(spp, 2) : spp, Q = [], C = [], I = []; for (k = 0; k < 2; k++) { var s = loose[k] || me, l = layerOf[s.r + ':' + s.i] || 0; Q = Q.concat(mat(s.q)); C = C.concat(s.p); I.push(l, s === me ? 2 + sharp : 0, Math.max(s.lit, s === me ? 1 : 0), s === me ? 0.35 + 0.4 * glow.k + 1.7 * dockOn : 0.25 * s.up); }
       gl.uniformMatrix3fv(p.uQ, false, Q); gl.uniform3fv(p.uP, C); gl.uniform4fv(p.uI, I);
       if (withDock) { gl.uniformMatrix3fv(p.uDQ, false, mat(dockPose.q)); gl.uniform3fv(p.uDP, dc); }
       gl.uniform4f(p.uD, withDock ? 1 : 0, dockOn, loose.length, 1 + 2.5 * e); gl.uniform4f(p.uRes, W, H, N, dim); kit.quad(); gl.disable(gl.SCISSOR_TEST); gl.disable(gl.BLEND);
     }
-    kit.post(tg.mid, W, H, W, H, { frame: frameNo, shade: 0.8 * (1 - e), calm: calm ? [calm[0], calm[1], calm[2] * (1 - e)] : null });
-    if (API.onframe) API.onframe(cvs);          // the glass title bends this picture while the camera flies through it
+    kit.post(tg.mid, W, H, W, H, { frame: frameNo, shade: 0.8 * (1 - e), calm: calm ? [calm[0], calm[1], calm[2] * (1 - e) * (1 - view.k)] : null });
+    if (API.onframe) API.onframe(cvs);          // the glass bars (passage.js) bend this picture
   }
   function frame(now) {
     if (!running) return; requestAnimationFrame(frame);
@@ -510,10 +512,14 @@
       return best && best.real ? { col: best.r, file: best.i } : null;
     },
     // the way in: the camera glides in, the blocks rise out of the code in a wave from the picked one
-    // mid (through the glass O): it starts dead ahead of the picked drive, which then slides to its place
-    intro: function (mid) {
-      if (reduce || !rack.length) return; intro.on = 1; intro.mid = !!mid; ring.r = 0; ring.a = 1.6;
-      rack.forEach(function (s) { var d = Math.hypot(s.i - sel.file, (s.r - sel.col) * 2.4); s.top = Math.min(s.to, 0.02); s.up = 0; s.delay = (mid ? 0.10 : 0.25) + d * 0.055; });
+    intro: function () {
+      if (reduce || !rack.length) return; intro.on = 1; ring.r = 0; ring.a = 1.6;
+      rack.forEach(function (s) { var d = Math.hypot(s.i - sel.file, (s.r - sel.col) * 2.4); s.top = Math.min(s.to, 0.02); s.up = 0; s.delay = view.to ? 0.08 + d * 0.045 : 0.25 + d * 0.055; });
+    },
+    // the start page (true: the whole archive from further off) ↔ the hall (false). now: without the move
+    view: function (on, now, cb) {
+      view.from = view.k; view.to = on ? 1 : 0; view.t = now ? 1 : 0; view.cb = now ? null : cb || null; if (now) { view.k = view.to; cam.pos = null; }
+      retarget(); if (now) rack.forEach(function (s) { s.top = s.to; s.lit = s.litTo; s.delay = 0; }); if (now && cb) cb();
     },
     pause: function (on) { paused = !!on; clearTimeout(restT); if (!on) { last = 0; busyAt = performance.now(); } },
     // out of sight for longer (an album is open): stand still and give the big pictures' memory back

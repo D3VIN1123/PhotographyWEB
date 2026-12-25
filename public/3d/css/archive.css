@@ -36,7 +36,7 @@ body.dragging #gl { cursor: grabbing; }
 
 .ui { position: fixed; inset: 0; pointer-events: none; }
 .ui button, .ui a { pointer-events: auto; }
-.ui::before { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 260px; pointer-events: none;   /* keeps the bottom bar readable over the rack */
+.ui::before { content: ""; position: absolute; z-index: -2; left: 0; right: 0; bottom: 0; height: 260px; pointer-events: none;   /* keeps the bottom bar readable over the rack */
               background: linear-gradient(rgba(3, 3, 4, 0), rgba(3, 3, 4, .55) 55%, rgba(3, 3, 4, .8)); transition: opacity .5s var(--e); }
 body.mode-detail .ui::before, body.mode-album .ui::before { opacity: 0; }
 
@@ -50,11 +50,15 @@ body.mode-detail .ui::before, body.mode-album .ui::before { opacity: 0; }
 :root { --m: 48px; --g: 24px; --cw: calc((100vw - 2 * var(--m) + var(--g)) / 12); --hy: 120px; --rb: 66px; }
 
 .brand { position: absolute; left: var(--m); top: 40px; line-height: 1; pointer-events: auto; }
-.brand a { display: block; }
+.brand > a:first-child { display: block; }
 .brand b { display: block; font-size: 26px; font-weight: 800; letter-spacing: -.005em; }
-.brand span { display: block; font-size: 11.5px; font-weight: 500; letter-spacing: .02em; margin-top: 3px; }
+.brand span:not(.sect-switch *) { display: block; font-size: 11.5px; font-weight: 500; letter-spacing: .02em; margin-top: 3px; }
 .brand em { display: block; font-style: normal; font-size: 22px; font-weight: 400; letter-spacing: .005em; margin-top: 3px; }
 .brand em b { display: inline; font-size: inherit; margin-left: .22em; }
+/* [ Photography | 3D ] beside the name (public/shared/switch.css), in the hall and on the index */
+.ui .brand, .index .brand { display: flex; align-items: flex-start; gap: 18px; }
+.brand .sect-switch { --sw-fg: var(--ink); --sw-bg: #0b0b0c; }
+body.mode-plug .ui .sect-switch, body.mode-album .ui .sect-switch { pointer-events: none; }   /* a click there skips the ceremony */
 .top { position: absolute; right: var(--m); top: 55px; }
 
 /* hairlines that close the header and open the rail, with end ticks: the page's measuring frame */
@@ -160,6 +164,7 @@ body.mode-detail .detail > * { opacity: 1; transform: none; pointer-events: auto
 body.mode-detail .detail .sheet { transition-delay: .7s; }
 .back { left: calc(var(--m) + 210px); top: 55px; height: 32px; padding: 0 10px 0 12px; font: 600 10px/1 var(--mono); letter-spacing: .14em; transform: translateX(-10px);
         display: flex; align-items: center; box-shadow: inset 0 0 0 1px var(--line); transition: background .2s, color .2s; }
+body:not(.mode-detail) .back { pointer-events: none !important; }      /* unseen in the hall: it must not catch clicks meant for the section switch */
 .back span { margin-left: 12px; }
 .back kbd { margin-left: 16px; color: inherit; border-color: currentColor; opacity: .55; }
 .back:hover { background: var(--ink); color: #0b0b0c; }
@@ -277,7 +282,10 @@ body.no-gl #gl { background: radial-gradient(60% 50% at 30% 70%, #1a1d2c, #03030
 /* ---------- phones ---------- */
 @media (max-width: 760px) {
   .brand { left: 18px; top: 22px; }
-  .brand b { font-size: 24px; } .brand span { font-size: 10.5px; } .brand em { font-size: 20px; }
+  .brand b { font-size: 24px; } .brand span:not(.sect-switch *) { font-size: 10.5px; }
+  .ui .brand, .index .brand { right: 18px; justify-content: space-between; align-items: flex-end; }   /* no room beside the name: under INDEX, clear of the glass */
+  .brand .sect-switch { margin-bottom: -7px; background: rgba(3, 3, 4, .6); } body.mode-detail .sect-switch { pointer-events: none; }
+  .brand em { font-size: 20px; }
   .top { right: 18px; top: 24px; }
   .tbtn kbd { display: none; }
   .ui::before { height: 470px; background: linear-gradient(rgba(3, 3, 4, 0), rgba(3, 3, 4, .7) 30%, rgba(3, 3, 4, .88)); }
@@ -345,7 +353,7 @@ body.mode-plug #gl, body.mode-album #gl { cursor: default; }
 /* the glass passage (js/passage.js): the rods, and the line of type under the number */
 #passage { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 8; pointer-events: none; display: none; }
 #passage.on { display: block; }
-/* the line of type that says where you are: under the glass title, under the number, at the foot of the loading screen */
+/* the line of type that says where you are: under the passage's number, at the foot of the loading screen */
 .line { display: flex; align-items: center; gap: 18px; margin: 0; font: 400 13px/18px var(--sans); letter-spacing: .02em; color: var(--ink); white-space: nowrap; pointer-events: none; }
 .line b { font-weight: 800; }
 .line span:first-child b { margin-right: 12px; }
@@ -534,11 +542,11 @@ body:not(.mode-field) .hint1 { opacity: 0; animation: none; }
   .hint1 kbd, .hint1 span:not(:last-child), .hint1 i { display: none; }
 }
 
-/* ===================== loading screen (js/loader3d.js): the hall's header over the wall of ember code ===================== */
+/* ===================== loading screen (js/loader3d.js): the hall's header, glass bars over the wall of ember code ===================== */
 .ld3 { position: fixed; inset: 0; z-index: 100; background: var(--bg); color: var(--ink); overflow: hidden; }
 .ld3 canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
 .ld3::before { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;      /* quiet ground under the type */
-               background: linear-gradient(90deg, rgba(3, 3, 4, .9), rgba(3, 3, 4, .72) 34%, rgba(3, 3, 4, 0) 58%), linear-gradient(rgba(3, 3, 4, .8), rgba(3, 3, 4, 0) 170px), linear-gradient(0deg, rgba(3, 3, 4, .85), rgba(3, 3, 4, 0) 150px); }
+               background: linear-gradient(90deg, rgba(3, 3, 4, .82), rgba(3, 3, 4, .72) 32%, rgba(3, 3, 4, 0) 50%), linear-gradient(rgba(3, 3, 4, .8), rgba(3, 3, 4, 0) 170px), linear-gradient(0deg, rgba(3, 3, 4, .85), rgba(3, 3, 4, 0) 150px); }
 .ld3 > *:not(canvas) { z-index: 2; }
 .ld3 .brand { transition: none; }
 .ld-list { position: absolute; left: var(--m); top: calc(50vh - 6px); width: calc(4 * var(--cw) - var(--g)); min-width: 250px; margin: 0; padding: 0; list-style: none; transform: translateY(-50%); }
@@ -550,14 +558,14 @@ body:not(.mode-field) .hint1 { opacity: 0; animation: none; }
 .ld-line { position: absolute; left: var(--m); right: var(--m); bottom: var(--rb); }
 .ld-num { font-style: normal; font-variant-numeric: tabular-nums; }
 .ld3 > *:not(canvas), .ld3::before { transition: opacity .5s var(--e), translate .7s var(--e); }
-/* leaving: the type clears out, the wall flies past (to the glass title) or dissolves over the hall */
-.ld3.out { opacity: 0; pointer-events: none; transition: opacity 1.1s cubic-bezier(.4, 0, .2, 1) .1s; }
-.ld3.out > *:not(canvas) { opacity: 0; translate: 0 -18px; }
-.ld3.cut > *:not(canvas) { opacity: 0; translate: 0 -18px; transition-duration: .3s, .45s; } .ld3.cut::before { opacity: 0; }
-body.mode-album .ld3.out { transition: opacity .4s linear; }
-/* the hall's interface comes in once the camera has nearly settled */
-body.intro .ui { opacity: 0; }
-.ui { transition: opacity 1s var(--e) .9s; }
+/* leaving: the type clears out, the glass lifts off (drawn in the canvas); header and hairline stay, the same ones stand behind them */
+.ld3.out { background: none; pointer-events: none; }
+.ld3.out .ld-list, .ld3.out .ld-line { opacity: 0; translate: 0 -18px; transition-duration: .25s, .45s; } .ld3.out::before { opacity: 0; }
+.ld3.out.plain { opacity: 0; transition: opacity .4s linear; }
+body.mode-album .ld3.out .brand, body.mode-album .ld3.out .hline { opacity: 0; transition: opacity .25s linear; }
+/* what stands between header and footer comes in as the glass lifts */
+body.intro .field, body.intro .foot { opacity: 0; }
+.foot { transition: opacity .9s var(--e); }
 @media (max-width: 760px) {
   .ld-list { top: auto; bottom: 86px; right: var(--m); width: auto; transform: none; } .ld-list li { height: 28px; }
   .ld3 .hline { display: none; }
@@ -566,34 +574,39 @@ body.intro .ui { opacity: 0; }
 }
 @media (max-height: 519px) { .ld-list li { height: 22px; } .ld3 .ld-line { bottom: 18px; } }
 
-/* ===================== glass hero (Dec 23 2026, js/glass.js + Hero in archive.js) ===================== */
-#glass { position: fixed; inset: 0; width: 100%; height: 100%; display: none; pointer-events: none; }
-#glass.on { display: block; }
-#glass.fade { opacity: 0; transition: opacity .4s linear; }
-/* the hall's interface waits while the glass is up; the footer (clock, PHOTOGRAPHY) stays through both */
+/* ===================== start page (Dec 25 2026, Home in archive.js) =====================
+   The hall's own frame: header, hairline, rail and footer stand where they stand in the hall; only what is between them changes */
 .brand, .top, .field, .hline { transition: opacity .9s var(--e), visibility 0s; }
 body.mode-field .hline { transition-delay: .05s; } body.mode-field .top { transition-delay: .12s; } body.mode-field .field { transition-delay: .2s; }
-body.mode-hero .ui .brand, body.mode-hero .top, body.mode-hero .field, body.mode-hero .ui .hline { opacity: 0; visibility: hidden; transition: opacity .35s var(--e), visibility 0s .35s; }
-body.cut .brand, body.cut .top, body.cut .field, body.cut .hline, body.cut .ui::before { transition: none !important; }
-body.mode-hero .field * { pointer-events: none; }
-.hero { position: absolute; inset: 0; visibility: hidden; pointer-events: none; touch-action: none; }
-body.mode-hero .hero { visibility: visible; pointer-events: auto; cursor: pointer; }
-.hero > * { opacity: 0; transition: opacity .35s var(--e), transform .5s var(--e); }
-.h-line { position: absolute; left: var(--gl); right: var(--gr); top: calc(var(--gb) + 30px); transform: translateY(8px); }
-.h-line > i > i { transition: transform 1.1s var(--e) .15s; }
-.h-enter { position: absolute; left: 50%; bottom: calc(var(--rb) + 14px); height: 48px; padding: 0 14px 0 18px; display: inline-flex; align-items: center; transform: translate(-50%, 8px);
-           font: 700 11px/1 var(--mono); letter-spacing: .2em; background: rgba(3, 3, 4, .62); box-shadow: inset 0 0 0 1px var(--line); white-space: nowrap; }
-.h-enter small { font: 600 10px/1 var(--zh); letter-spacing: .12em; margin: 0 18px 0 12px; opacity: .6; }
-.h-enter kbd { margin: 0; color: inherit; border-color: currentColor; opacity: .55; }
-.hero.on .h-line, .hero.on .h-enter { opacity: 1; transition: opacity .9s var(--e), transform .9s var(--e), background .2s, color .2s, box-shadow .2s; }
-.hero.on .h-line, .hero.on .h-line > i > i { transform: none; }
-.hero.on .h-enter { transform: translate(-50%, 0); transition-delay: .35s, .35s, 0s, 0s, 0s; }
-.hero:hover .h-enter:hover, .h-enter:focus-visible { background: var(--ink); color: #0b0b0c; box-shadow: inset 0 0 0 1px var(--ink); outline: none; }
-.hero.out > * { transform: translateY(-14px); } .hero.out .h-enter { transform: translate(-50%, -14px); }
-body.mode-hero .ui::before { opacity: 0; }
+body.mode-field.arrive .field { transition-delay: 1.05s; }         /* the type waits until the camera is nearly there */
+body.mode-home .field { opacity: 0; visibility: hidden; transition: opacity .3s var(--e), visibility 0s .3s; }
+body.mode-home .field * { pointer-events: none; }
+.home { position: absolute; inset: 0; z-index: -1; visibility: hidden; pointer-events: none; touch-action: none; transition: visibility 0s .4s; }
+body.mode-home .home { visibility: visible; pointer-events: auto; cursor: pointer; transition: none; }
+.home > * { position: absolute; opacity: 0; transform: translateY(-14px); transition: opacity .32s var(--e), transform .5s var(--e); }
+body.mode-home:not(.intro) .home > * { opacity: 1; transform: none; transition: opacity .9s var(--e) .15s, transform .9s var(--e) .15s; }
+body.mode-home:not(.intro) .home > .h-rail { transition-delay: .3s; } body.mode-home:not(.intro) .home > .keys { transition-delay: .45s; }
+body.mode-home.arrive .home > .h-title { transition-delay: 1s; }
+body.intro .home > * { transform: translateY(14px); }
+.h-title { left: var(--m); bottom: calc(var(--rb) + 126px); }
+.h-title .crumb { margin: 0 0 22px 2px; }
+.h-title h1 { margin: 0 0 0 -.02em; font: 800 min(9.4vw, 19vh)/.86 var(--sans); letter-spacing: -.035em; }
+.h-rail { left: var(--m); right: var(--m); bottom: var(--rb); padding-top: 18px; border-top: 1px solid var(--hair); display: flex; align-items: flex-end; justify-content: space-between; gap: var(--g); }
+.h-rail::before, .h-rail::after { content: ""; position: absolute; top: -3px; width: 1px; height: 7px; background: var(--ink2); } .h-rail::before { left: 0; } .h-rail::after { right: 0; }
+.h-rail .access { margin: 0; flex: none; }
+.h-cols { display: flex; }
+.h-cols button { position: relative; min-width: calc(3 * var(--cw) - var(--g)); margin-right: var(--g); padding: 0; height: 48px; text-align: left; white-space: nowrap; }
+.h-cols .lbl { display: block; margin: 0 0 14px; } .h-cols .lbl b { font-weight: 500; }
+.h-cols button > b { font-size: 15px; font-weight: 700; letter-spacing: .02em; } .h-cols .zh { margin-left: 12px; font: 500 12px/1 var(--zh); letter-spacing: .08em; color: var(--ink2); }
+.h-cols button::after { content: ""; position: absolute; left: 0; right: 0; top: -19px; height: 1px; background: var(--ink); transform: scaleX(0); transform-origin: left; transition: transform .5s var(--e); }
+.h-cols button:hover::after, .h-cols button:focus-visible::after { transform: none; } .h-cols button:focus-visible { outline: none; }
+@media (max-width: 1180px) and (min-width: 761px) { .h-cols .zh { display: none; } .h-cols button { min-width: calc(2.5 * var(--cw)); } .h-rail .access { width: 260px; } }
+@media (max-aspect-ratio: 1/1) and (min-width: 761px) { .h-title h1 { font-size: 15.5vw; } }
 @media (max-width: 760px) {
-  .h-line { top: calc(var(--gb) + 18px); gap: 10px; font-size: 10px; line-height: 16px; } .h-line span:first-child b { margin-right: 8px; }
-  .h-enter { bottom: 64px; height: 46px; } .h-enter kbd { display: none; } .h-enter small { margin-right: 6px; }
+  .h-title { left: 18px; bottom: 206px; } .h-title .crumb { margin-bottom: 14px; } .h-title h1 { font-size: min(18.6vw, 15vh); }
+  .h-rail { left: 18px; right: 18px; bottom: 48px; display: block; padding-top: 14px; } .h-rail::before, .h-rail::after { display: none; }
+  .h-cols { justify-content: space-between; } .h-cols button { min-width: 0; margin: 0; } .h-cols .zh { display: none; } .h-cols button > b { font-size: 13px; } .h-cols .lbl { margin-bottom: 10px; } .h-cols button::after { top: -15px; }
+  .h-rail .access { width: 100%; margin-top: 14px; }
 }
 @media (max-width: 1180px) and (min-width: 761px) {        /* the index with less room: both names in one cell, no column */
   .ix-main { left: calc(var(--m) + 4 * var(--cw) + 12px); }
@@ -607,7 +620,7 @@ body.mode-hero .ui::before { opacity: 0; }
   .fileinfo .crumb, .fileinfo .fi-abs, .fileinfo .deck-h, .fileinfo .deck, .hint1, .rail .lbl { display: none; }
   .fileinfo h2 { font-size: 20px; } .fileinfo .rule, .fileinfo .fi-body { margin-top: 12px; } .fileinfo .fi-meta { margin-top: 6px; } .fileinfo .access { margin-top: 12px; }
 }
-@media (max-height: 519px) {        /* a phone on its side: the button joins the footer's line */
-  .h-line { top: calc(var(--gb) + 10px); } .h-enter { bottom: 10px; height: 30px; }
+@media (max-height: 519px) {        /* a phone on its side */
+  .h-title { bottom: calc(var(--rb) + 84px); } .h-title .crumb { display: none; } .h-title h1 { font-size: min(9.4vw, 20vh); }
 }
-@media (prefers-reduced-motion: reduce) { .hero > *, .h-line > i > i { transition: none !important; } }
+@media (prefers-reduced-motion: reduce) { .home > * { transition-duration: .2s !important; transition-delay: 0s !important; transform: none !important; } }
