@@ -2,7 +2,7 @@
    dive through the O into the hall. Plain WebGL2, no libraries. A port of the owner's "glass-hero" film shot: distance
    field letters, real refraction (up to 5 bounces inside the glass), one wavelength per ray (= the rainbow edges).
    - The letters: data/glass-title.json (outlines; made by 3d/scripts/glass_outline.swift), drawn into a distance field.
-   - The wall: this page's own source (scene.js, drive.js, archive.js, comments removed), fetched from the browser's cache.
+   - The wall: this page's own source (crystal.js, drive.js, archive.js, comments removed), fetched from the browser's cache.
    - The way in: the wall opens on the hall. Rays that miss the glass leave the canvas transparent there, so the real hall
      (#gl underneath) shows; rays through the glass look the hall up in a small copy, so the letters bend the hall too.
    This file only draws. archive.js (Hero) decides when: load() → play() → enter() ⇄ back(). If the browser can't do it
@@ -202,7 +202,7 @@
 
   function tick(t) {
     if (phase === 'off') return;
-    raf = requestAnimationFrame(tick);
+    raf = requestAnimationFrame(tick); if (last && t - last < 11) return;                              // 120 Hz screens: an even 60
     var raw = last ? (t - last) / 1000 : 0.016, dt = Math.min(0.05, raw);
     idle += dt; if (phase === 'hold' && idle > 20 && frameNo % 2 && last) { frameNo++; return; }         // nobody is moving: half the frames, half the power
     last = t;

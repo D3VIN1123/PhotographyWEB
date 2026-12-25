@@ -1,6 +1,6 @@
 /* dewentao.com/3d — the archive interface: choosing a drive, opening it, plugging it in (data trails) and the album page.
-   Content: data/works.json (columns → files; edited in the backstage, /admin → 3D). The 3D field is js/scene.js
-   (window.ArchiveScene); the dot-matrix type is js/dotfont.js. Addresses: /3d (archive), /3d#X-0nn (a drive open),
+   Content: data/works.json (columns → files; edited in the backstage, /admin → 3D). The 3D field is js/crystal.js
+   (window.CrystalScene); the flat wall of code is js/loader3d.js (window.CodeWall). Addresses: /3d (archive), /3d#X-0nn (a drive open),
    /3d/<slug> (its album). */
 (function () {
   'use strict';
@@ -8,7 +8,7 @@
   var $ = function (id) { return document.getElementById(id); };
   function ld(k) { if (window.Loader3D) window.Loader3D.step(k); }   // tells the loading screen (js/loader3d.js) a step is done
   ld('ui');
-  var body = document.body, S = window.CrystalScene, hasGL = false;      // S: the hall. js/crystal.js; js/scene.js (the older one) where that can't run, or with /3d?hall=drives
+  var body = document.body, S = window.CrystalScene, hasGL = false;      // S: the hall. js/crystal.js; js/scene.js (the older one, fetched only then) where that can't run, or with /3d?hall=drives
   var site = {}, cols = [], all = [];
   var st = { col: 0, file: 0, mode: 'field', tab: 0 };
   var saved = loadSaved();
@@ -21,6 +21,14 @@
   function loadSaved() { try { return JSON.parse(localStorage.getItem('arch-saved') || '[]'); } catch (e) { return []; } }
   function storeSaved() { try { localStorage.setItem('arch-saved', JSON.stringify(saved)); } catch (e) { /* private mode */ } }
   function glowOf(f) { return f.nebula || cols[f.col].nebula || '#5577ee'; }
+  // the colour of the file in hand, for the whole interface: --nb, and --nbl, light enough for type
+  function tone(f) {
+    var hex = glowOf(f), n = parseInt(hex.replace('#', ''), 16) || 0x3b7fe0, c = [n >> 16 & 255, n >> 8 & 255, n & 255], d = document.documentElement.style;
+    d.setProperty('--nb', hex); d.setProperty('--nbl', 'rgb(' + c.map(function (v) { return Math.round(v + (255 - v) * 0.55); }) + ')');
+    return c;
+  }
+  function count(f) { return (f.media || []).filter(function (m) { return m.type !== 'text'; }).length; }
+  function items(n) { return n ? pad(n) + (n === 1 ? ' ITEM' : ' ITEMS') : 'EMPTY'; }
   function coverOf(f) {
     var m = (f.media || []).filter(function (x) { return x.type === 'image' || x.type === 'video'; });
     return m.filter(function (x) { return x.id === f.cover; })[0] || m[0] || null;
@@ -76,7 +84,7 @@
 
   /* ---------- field ---------- */
   function renderField(dir) {
-    var c = cols[st.col], f = cur();
+    var c = cols[st.col], f = cur(); tone(f);
     $('crumbCol').textContent = c.zh;
     scramble($('fileNo'), f.code);
     $('fileTitle').textContent = f.title || '';
@@ -108,8 +116,8 @@
   }
   function renderDeck(f) {
     var d = $('deck'); if (!d) return;
-    var list = deckList(f), show = list.slice(0, 3), n = (f.media || []).filter(function (m) { return m.type !== 'text'; }).length;
-    $('deckN').textContent = n ? pad(n) + (n === 1 ? ' ITEM' : ' ITEMS') : 'EMPTY';
+    var list = deckList(f), show = list.slice(0, 3);
+    $('deckN').textContent = items(count(f));
     var html = '';
     for (var i = 0; i < 3; i++) {
       var m = show[i], k = pad(i + 1);
@@ -265,20 +273,8 @@
   }
 
   /* ===================== album page ===================== */
-  function dotTitle(text, maxW) {
-    var p = maxW < 600 ? 4 : maxW < 900 ? 6 : 8;
-    var words = String(text || '').toUpperCase().split(/\s+/).filter(Boolean), lines = [], line = '';
-    words.forEach(function (w) {
-      var t = line ? line + ' ' + w : w;
-      if (line && DotFont.width(t, p) > maxW) { lines.push(line); line = w; } else line = t;
-    });
-    if (line) lines.push(line);
-    var box = document.createElement('div');
-    lines.forEach(function (l) { box.appendChild(DotFont.el(l, { pitch: p, on: '#ecebe7' })); });
-    return box;
-  }
   function mediaHTML(m, n) {
-    return mediaHTML0(m, n).replace(/^<(figure|div) class="/, '<$1 data-mid="' + esc(m.id || '') + '" class="');
+    return mediaHTML0(m, n).replace(/^<(figure|div) class="/, '<$1 data-mid="' + esc(m.id || '') + '"' + (m.w && m.h ? ' style="--ar:' + (m.w / m.h).toFixed(3) + '"' : '') + ' class="');
   }
   function mediaHTML0(m, n) {
     var cap = m.caption ? '<figcaption><span>' + pad(n) + '</span>' + esc(m.caption).replace(/\n/g, '<br>') + '</figcaption>'
@@ -320,41 +316,48 @@
     var k = all.indexOf(f);
     return all[(k + 1) % all.length];
   }
+  // the code the visitor has just come through, standing still behind the title: painted once, in the file's colour
+  function wall(cv, rgb, seed) {
+    if (!window.CodeWall) return; var phone = innerWidth <= 760, w = $('album').clientWidth || innerWidth, head = cv.parentNode.querySelector('.al-head'), h = Math.round(Math.min(innerHeight, (head ? head.offsetTop : 500) + 24)), dpr = Math.min(devicePixelRatio || 1, 2);
+    var k = Math.max(rgb[0], rgb[1], rgb[2]) / 255 || 1, s = CodeWall.sheet(w, h, dpr, { row: Math.max(phone ? 13 : 17, innerHeight * 0.0205), rgb: rgb.map(function (v) { return Math.round(v / k * 0.9 + 25); }), gain: 0.62, seed: seed }), x = s.cv.getContext('2d'), g;
+    x.setTransform(1, 0, 0, 1, 0, 0); x.globalCompositeOperation = 'destination-in';
+    g = x.createLinearGradient(0, 0, 0, s.cv.height); g.addColorStop(0, '#000'); g.addColorStop(0.45, 'rgba(0,0,0,.85)'); g.addColorStop(1, 'rgba(0,0,0,0)'); x.fillStyle = g; x.fillRect(0, 0, s.cv.width, s.cv.height);
+    g = x.createLinearGradient(0, 0, s.cv.width, 0); g.addColorStop(0, 'rgba(0,0,0,.30)'); g.addColorStop(0.45, 'rgba(0,0,0,.42)'); g.addColorStop(1, '#000'); x.fillStyle = g; x.fillRect(0, 0, s.cv.width, s.cv.height);
+    cv.width = s.cv.width; cv.height = s.cv.height; cv.style.width = w + 'px'; cv.style.height = h + 'px'; cv.getContext('2d').drawImage(s.cv, 0, 0);
+  }
   function buildAlbum(f) {
     var c = cols[f.col], el = $('album'), cv = coverOf(f);
     var media = (f.media || []).filter(function (m) { return m !== cv; });   // the cover already stands at the top
     var nx = nextOf(f);
-    var coverHTML = !cv ? '<div class="none" id="alNone"></div>'
-      : cv.type === 'video' ? '<video src="' + esc(cv.src) + '" muted loop playsinline autoplay' + (cv.thumb ? ' poster="' + esc(cv.thumb) + '"' : '') + '></video>'
-      : '<img src="' + esc(imgSrc(cv)) + '" data-full="' + esc(cv.src) + '" alt="" decoding="async" onerror="if(this.src.indexOf(this.dataset.full)<0)this.src=this.dataset.full">';
-    var specs = [['SERIES / 系列', f.series], ['TOOLS / 工具', f.tools], ['YEAR / 年份', f.year], ['STATUS / 状态', f.status]]
+    var size = cv && cv.w && cv.h ? ' width="' + cv.w + '" height="' + cv.h + '"' : '';
+    var coverHTML = !cv ? '<div class="none"><b>NO SIGNAL</b><span>此档案尚未存入作品</span></div>'
+      : cv.type === 'video' ? '<video src="' + esc(cv.src) + '"' + size + ' muted loop playsinline autoplay' + (cv.thumb ? ' poster="' + esc(cv.thumb) + '"' : '') + '></video>'
+      : '<img src="' + esc(imgSrc(cv)) + '" data-full="' + esc(cv.src) + '"' + size + ' alt="" decoding="async" onerror="if(this.src.indexOf(this.dataset.full)<0)this.src=this.dataset.full">';
+    var specs = [['SERIES / 系列', f.series], ['TOOLS / 工具', f.tools], ['YEAR / 年份', f.year], ['STATUS / 状态', f.status], ['MEDIA / 作品', items(count(f))]]
       .filter(function (x) { return x[1]; })
       .map(function (x) { return '<div><dt>' + x[0] + '</dt><dd>' + esc(x[1]) + '</dd></div>'; }).join('');
     var logs = function (title, list) {
       return list && list.length ? '<div><h4>' + title + '</h4><ol>' + list.map(function (x, i) { return '<li><span>' + pad(i + 1) + '</span>' + esc(x) + '</li>'; }).join('') + '</ol></div>' : '';
     };
+    var no = (nx && nx !== f ? '<a href="/3d/' + esc(nx.slug) + '" data-slug="' + esc(nx.slug) + '"><span>' + nx.code + '</span><b>' + esc(nx.title) + '</b><span>→</span></a>' : '');
     el.innerHTML =
-      '<div class="al-bar"><button type="button" class="al-back" id="alBack">← <span>ARCHIVE</span></button>' +
+      '<div class="al-bar"><button type="button" class="tbtn" id="alBack">← ARCHIVE<kbd>ESC</kbd></button>' +
         '<span class="hide-s">' + esc(site.title || 'DEWEN TAO') + ' / ' + esc((c.en || '').toUpperCase()) + '</span><span class="grow"></span>' +
-        '<span class="hide-s">' + f.code + '</span><span class="live">MOUNTED</span></div>' +
-      '<div class="al-wrap">' +
-        '<div class="al-meta"><span>FILE <b>' + f.code + '</b></span><span>NO.<b>' + f.no + '</b></span><span>' + esc(c.zh) + ' · ' + esc((c.en || '').toUpperCase()) +
-          '</span>' + (f.tag ? '<span>' + esc(f.tag) + '</span>' : '') + '</div>' +
-        '<h1 class="al-title"><span class="sr">' + esc(f.title) + '</span></h1>' +
+        '<span class="live">' + f.code + '</span><button type="button" class="tbtn" id="alIndex">INDEX<kbd>/</kbd></button></div>' +
+      '<div class="al-wrap"><canvas class="al-wall" aria-hidden="true"></canvas>' +
+        '<div class="al-meta"><span>FILE <b>' + f.no + '</b> / ' + pad(all.length, 3) + '</span><i>/</i><span>' + esc(c.zh) + ' · ' + esc((c.en || '').toUpperCase()) +
+          '</span>' + (f.tag ? '<i>/</i><span>' + esc(f.tag) + '</span>' : '') + '</div>' +
+        '<h1 class="al-title">' + esc(f.title) + '</h1>' +
         '<p class="al-zh">' + esc(f.zh) + '</p>' +
-        '<div class="al-head"><div class="al-cover" data-k="COVER · ' + f.code + '">' + coverHTML + '</div>' +
+        '<div class="al-head"><div class="al-cover">' + coverHTML + '</div>' +
           '<dl class="al-specs">' + specs + (f.abstract ? '<div class="abs">' + esc(f.abstract) + '</div>' : '') + '</dl></div>' +
-        (media.length ? '<section class="al-media">' + mediaListHTML(media) + '</section>'
-                      : '<div class="al-empty" id="alEmpty"><p>此档案尚未存入作品<br>NO MEDIA ON THIS DRIVE YET</p></div>') +
+        (media.length ? '<section class="al-media">' + mediaListHTML(media) + '</section>' : '') +
         ((f.notes && f.notes.length) || (f.log && f.log.length) ? '<div class="al-logs">' + logs('PROCESS NOTES / 制作记录', f.notes) + logs('VERSION LOG / 版本日志', f.log) + '</div>' : '') +
-        '<div class="al-next"><span>END OF FILE · ' + f.code + '</span>' +
-          (nx && nx !== f ? '<a href="/3d/' + esc(nx.slug) + '" data-slug="' + esc(nx.slug) + '"><span>NEXT ' + nx.code + '</span><b>' + esc(nx.title) + '</b><span>→</span></a>' : '') + '</div>' +
+        '<div class="al-next"><span>' + (no ? 'NEXT FILE / 下一份档案' : 'END OF FILE · ' + f.code) + '</span>' + no + '</div>' +
       '</div>';
     el.scrollTop = 0;
-    var t = el.querySelector('.al-title');
-    t.insertBefore(dotTitle(f.title, Math.min(1180, innerWidth - 84)), t.firstChild);
-    var nn = $('alNone'); if (nn) nn.appendChild(DotFont.el('NO SIGNAL', { pitch: 5, on: '#4f4d49' }));
-    var em = $('alEmpty'); if (em) em.insertBefore(DotFont.el('NO MEDIA', { pitch: 5, on: '#4f4d49' }), em.firstChild);
+    wall(el.querySelector('.al-wall'), tone(f), +f.no);
+    $('alIndex').onclick = function () { openIndex(); };
     $('alBack').onclick = function () { leaveAlbum(true); };
     var nl = el.querySelector('.al-next a');
     if (nl) nl.onclick = function (e) { e.preventDefault(); switchAlbum(nl.dataset.slug); };
@@ -714,12 +717,12 @@
       el.style.setProperty('--gl', Math.max(18, b.l).toFixed(1) + 'px'); el.style.setProperty('--gr', Math.max(18, innerWidth - b.r).toFixed(1) + 'px'); el.style.setProperty('--gb', b.b.toFixed(1) + 'px');
       G.shade((b.b + (innerWidth <= 760 ? 26 : 40)) / innerHeight);
     }
-    function shown() { busy = false; if (hasGL) S.pause(true); el.classList.remove('out'); el.classList.add('on'); el.setAttribute('aria-hidden', 'false'); }
+    function shown() { busy = false; if (hasGL) S.pause(true); setTimeout(warm, 500); el.classList.remove('out'); el.classList.add('on'); el.setAttribute('aria-hidden', 'false'); }
     function landed() {
       busy = false; clearTimeout(coming); S.onframe = null; S.pause(false); G.off();
       el.classList.remove('on', 'out'); el.setAttribute('aria-hidden', 'true');
       if (st.mode === 'hero') setMode('field');
-      Hint.show();
+      Hint.show(); setTimeout(warm, 1500);
     }
     function start() {
       body.classList.add('cut'); setMode('hero'); void body.offsetWidth; body.classList.remove('cut');      // a hard cut: nothing of the hall may fade out over the first shot
@@ -745,17 +748,26 @@
       load: function () { if (G && !albumSlug() && !location.hash) { want = true; G.load($('glass')); } },
       ready: function () { return want && hasGL && st.mode === 'field' && G.state() === 'ready'; },
       wanted: function () { return want && hasGL; },
-      none: function () { if (want && st.mode === 'field') Hint.show(); want = false; },
+      none: function () { if (want && st.mode === 'field') Hint.show(); want = false; setTimeout(warm, 2500); },
       start: start, enter: enter, back: back, place: place, point: function (x, y) { G.point(x, y); }
     };
   })();
   // the way into an album: rods of glass (js/passage.js) in front of the crystal hall; the flat lines (Trails) with the older one
   var Pass = window.GlassPassage || null;
   function glassy() { return !!(Pass && Pass.ready() && hasGL && !reduce && S === window.CrystalScene); }
-  window.ArchiveHall = function () { return S; };
+  // the rods' shaders are only needed once somebody opens a file: fetched ready when the hall has come to rest (or at the latest on the click)
+  function warm() { if (Pass && Pass.state() === 'idle' && hasGL && !reduce && S === window.CrystalScene) Pass.load($('passage'), $('passLine')); }
+  function rest() { if (!hasGL) return; if (S.rest) S.rest(); else S.pause(true); }
+  window.ArchiveHall = function () { return hasGL ? S : null; };
   window.ArchiveHero = Hero;            // js/loader3d.js starts it
   Hero.load();
 
+  // the cover, small: the glass passage lets it shine through the wall of code (one character = one point of the picture)
+  function smallCover(f, got) {
+    var m = coverOf(f), src = m && (m.thumb || (m.type === 'image' && imgSrc(m))); if (!src) return;
+    var im = new Image(); im.decoding = 'async'; im.src = src;
+    im.onload = function () { var c = document.createElement('canvas'); c.width = 320; c.height = Math.max(2, Math.round(320 * im.naturalHeight / im.naturalWidth)); c.getContext('2d').drawImage(im, 0, 0, c.width, c.height); got(c); };
+  }
   var playing = null, built = null;
   function showAlbumLayer(f) {
     var al = $('album');
@@ -769,21 +781,21 @@
     setMode('plug'); Hint.done();
     playing = f; built = null;
     al.style.clipPath = 'polygon(0 0,0 0,0 0)';
-    var ready = preload(f), glass = glassy();
-    if (glass) { Pass.setSpeed(S.info); Pass.prepare(); }
+    var ready = preload(f), glass = false, pic = null;
+    warm(); smallCover(f, function (c) { pic = c; });
     history.pushState({ album: f.slug }, '', '/3d/' + encodeURIComponent(f.slug));
     document.title = f.title + ' — ' + (site.title || 'Dewen Tao') + ' 3D';
     var go = function () {
       if (playing !== f) return;
       if (hasGL) S.setLog(logLines(f, 'MOUNTED · STREAMING'));
-      if (glass) S.onframe = Pass.hall;
+      if ((glass = glassy())) { Pass.setSpeed(S.info); S.onframe = Pass.hall; S.half = true; }
       (glass ? Pass : Trails).run({
-        page: function () { return al; }, onClimb: function () { Boot.stop(); }, onCovered: function () { al.style.clipPath = ''; }, onLost: function () { S.onframe = null; skipPlay(); },
-        color: glowOf(f), rect: function () { return hasGL && S.socketRect(); }, ready: ready, label: f.code,
-        onWall: function () { Boot.stop(); showAlbumLayer(f); },
-        onRelease: function () { document.body.classList.add('plug-out'); if (hasGL) { S.onframe = null; S.pause(true); } },
+        page: function () { return al; }, onClimb: function () { Boot.stop(); }, onCovered: function () { al.style.clipPath = ''; }, onLost: function () { S.onframe = null; S.half = false; skipPlay(); },
+        color: glowOf(f), rect: function () { return hasGL && S.socketRect(); }, ready: ready, label: f.code, picture: pic,
+        onWall: function () { Boot.stop(); if (glass) { S.onframe = null; rest(); } showAlbumLayer(f); },      // the glass wall is shut: nobody sees the hall any more
+        onRelease: function () { document.body.classList.add('plug-out'); rest(); },
         onReveal: function (ys, w, h) { al.style.clipPath = clipPoly(ys, w, h); },
-        onDone: function () { playing = null; al.style.clipPath = ''; setMode('album'); if (hasGL) S.pause(true); jumpToFocus(); }
+        onDone: function () { playing = null; al.style.clipPath = ''; setMode('album'); rest(); jumpToFocus(); }
       });
     };
     Boot.start(f);
@@ -800,18 +812,17 @@
     if (!playing || st.mode !== 'plug') return;
     var f = playing;
     playing = null;
-    Trails.stop(); Boot.stop(); if (Pass) { Pass.stop(); if (S) S.onframe = null; }
+    Trails.stop(); Boot.stop(); if (Pass) { Pass.stop(); if (S) { S.onframe = null; S.half = false; } }
     if (hasGL) { S.skipPlug(); S.setLog(logLines(f, 'MOUNTED')); }
     showAlbumLayer(f);
-    var al = $('album'); al.style.clipPath = ''; setMode('album'); if (hasGL) S.pause(true); jumpToFocus();
+    var al = $('album'); al.style.clipPath = ''; setMode('album'); rest(); jumpToFocus();
   }
   function showAlbumNow(f) {           // opened by address: no transition
     var al = $('album');
     buildAlbum(f);
     al.style.clipPath = ''; al.classList.remove('leaving');
     al.classList.add('on'); al.setAttribute('aria-hidden', 'false');
-    setMode('album');
-    if (hasGL) S.pause(true);
+    setMode('album'); rest();
   }
   function switchAlbum(slug) {
     var at = find(function (f) { return f.slug === slug; });
@@ -836,7 +847,7 @@
     al.classList.add('leaving');
     if (vidObs) vidObs.disconnect();
     [].forEach.call(al.querySelectorAll('video'), function (v) { v.pause(); });
-    built = null;
+    built = null; startHall();
     // Dec 13 2026: quitting an album lands straight in the hall — the drive is back in its slot, no eject sequence
     if (hasGL) { S.home(); S.pause(false); }
     setMode('field'); renderField(0);
@@ -848,8 +859,9 @@
   /* ---------- index ---------- */
   var ixFilter = 'all';
   function buildChips() {
-    var list = [['all', '全部档案']].concat(cols.map(function (c, i) { return [String(i), c.zh]; })).concat([['saved', '已收藏']]);
-    $('chips').innerHTML = list.map(function (x) { return '<button type="button" data-f="' + x[0] + '">' + esc(x[1]) + '</button>'; }).join('');
+    var list = [['all', '全部档案', all.length, '']].concat(cols.map(function (c, i) { return [String(i), c.zh, c.files.length, c.nebula || '']; }));
+    if (saved.length) list.push(['saved', '已收藏', saved.length, '']);
+    $('chips').innerHTML = list.map(function (x) { return '<button type="button" data-f="' + x[0] + '"' + (x[3] ? ' style="--c:' + esc(x[3]) + '"' : '') + '>' + esc(x[1]) + '<i>' + pad(x[2]) + '</i></button>'; }).join('');
     [].forEach.call($('chips').children, function (b) {
       b.addEventListener('click', function () { ixFilter = b.dataset.f; renderIndex(); });
     });
@@ -865,21 +877,23 @@
       return (f.code + ' ' + f.no + ' ' + f.title + ' ' + f.zh + ' ' + cols[f.col].zh + ' ' + cols[f.col].en).toLowerCase().indexOf(q) >= 0;
     });
     $('rows').innerHTML = rows.length ? rows.map(function (f) {
-      return '<li data-id="' + f.code + '" class="' + (saved.indexOf(f.code) >= 0 ? 'saved' : '') + '"><span><span class="id">' + f.code + '</span>' +
-        '<span class="nm"><b>' + esc(f.zh) + '</b><small>' + esc(f.title) + '</small></span></span>' +
-        '<span class="cat">' + esc(cols[f.col].zh) + '</span><span class="acc">AUTHORIZED</span><span class="go">↗</span></li>';
+      var n = count(f);
+      return '<li data-id="' + f.code + '" class="' + (saved.indexOf(f.code) >= 0 ? 'saved' : '') + '"><span class="id">' + f.code + '</span>' +
+        '<span class="nm"><b>' + esc(f.title) + '</b><small>' + esc(f.zh) + '</small></span>' +
+        '<span class="cat">' + esc(cols[f.col].zh) + '</span><span class="acc' + (n ? ' has' : '') + '">' + items(n) + '</span></li>';
     }).join('') : '<li class="empty">没有找到档案 · NO RECORDS</li>';
-    $('found').textContent = rows.length + ' RECORDS FOUND';
+    $('found').textContent = pad(rows.length) + (rows.length === 1 ? ' RECORD' : ' RECORDS');
   }
   function openIndex(filter) {
     ixFilter = filter || 'all';
-    renderIndex();
-    $('index').classList.add('open'); $('index').setAttribute('aria-hidden', 'false');
-    setTimeout(function () { $('q').focus(); }, 60);
+    buildChips(); renderIndex();
+    body.classList.add('ix'); $('index').classList.add('open'); $('index').setAttribute('aria-hidden', 'false');
+    if (matchMedia('(hover: hover)').matches) setTimeout(function () { $('q').focus(); }, 60);        // on a phone the keyboard would cover the list
+    if (hasGL && st.mode === 'field') S.pause(true);      // the hall stands still behind it
   }
   function closeIndex() {
-    $('index').classList.remove('open'); $('index').setAttribute('aria-hidden', 'true');
-    $('q').blur();
+    body.classList.remove('ix'); $('index').classList.remove('open'); $('index').setAttribute('aria-hidden', 'true');
+    $('q').blur(); if (hasGL && st.mode === 'field') S.pause(false);
   }
   function indexOpen() { return $('index').classList.contains('open'); }
   function goFromIndex(code) {
@@ -897,12 +911,25 @@
     S.setColumns(cols.map(function (c) { return c.files.length; }));
     if (S.setShelf) S.setShelf(all.map(function (f) { var m = coverOf(f); return { col: f.col, file: f.idx, code: f.code, hex: glowOf(f), src: m && (m.thumb || (m.type === 'image' && m.src)) || '' }; }));
   }
-  function older() {                    // the hall of Dec 13 (js/scene.js), on a fresh canvas
-    var a = $('gl'), b = a.cloneNode(false); a.parentNode.replaceChild(b, a); S = window.ArchiveScene; return !!(S && S.init(b));
+  var hallUp = false;
+  function startHall() {                // an album's own address shows the album first; the hall is made ready behind it, or the moment it is asked for
+    if (hallUp) return; hallUp = true;
+    if (!S || /[?&]hall=drives/.test(location.search)) return olderHall();
+    hasGL = !!S.init($('gl'), function (ok) { if (ok) ld('gl'); else olderHall(); });
+    if (!hasGL) return olderHall();
+    S.onlost = olderHall; furnish(); frames();
+    if (st.mode === 'album') { S.select(st.col, st.file, true); showOnDrive(cur()); rest(); }
   }
-  function olderHall() {                // the crystal hall gave up (too slow, or the graphics were lost): same place, older look
-    hasGL = older(); ld('gl'); if (!hasGL) { body.classList.add('no-gl'); return; }
-    furnish(); frames(); S.select(st.col, st.file, true); showOnDrive(cur()); if (st.mode === 'album' || st.mode === 'hero') S.pause(true);
+  function script(src) { return new Promise(function (ok, no) { var e = document.createElement('script'); e.src = src; e.onload = ok; e.onerror = no; document.head.appendChild(e); }); }
+  // the hall of Dec 13 (js/scene.js), on a fresh canvas: where the crystal one can't run, is too slow, or lost the graphics. Fetched only then
+  function olderHall() {
+    hasGL = false;
+    (window.ArchiveScene ? Promise.resolve() : script('js/scene.js')).then(function () {
+      var a = $('gl'), b = a.cloneNode(false); a.parentNode.replaceChild(b, a); S = window.ArchiveScene; hasGL = !!(S && S.init(b)); touch(b);
+    }).catch(function () { hasGL = false; }).then(function () {
+      ld('gl'); if (!hasGL) { body.classList.add('no-gl'); ld('cover'); return; }
+      furnish(); frames(); S.select(st.col, st.file, true); showOnDrive(cur()); if (st.mode === 'album' || st.mode === 'hero' || indexOpen()) S.pause(true);
+    });
   }
 
   /* ---------- layout → where the scene puts things ---------- */
@@ -943,7 +970,6 @@
     $('spin').onclick = function () { if (hasGL) S.spin(); };
     $('openIndex').onclick = function () { openIndex(); };
     $('closeIndex').onclick = closeIndex;
-    $('index').addEventListener('click', function (e) { if (e.target === this) closeIndex(); });
     $('q').addEventListener('input', renderIndex);
     $('qClear').onclick = function () { $('q').value = ''; renderIndex(); $('q').focus(); };
     $('rows').addEventListener('click', function (e) {
@@ -1037,8 +1063,13 @@
     }, { passive: false });
     addEventListener('pointerdown', function () { if (st.mode === 'plug') skipPlay(); });
 
-    // pointer: drag the open drive to look at it; swipe the field on touch screens
-    var cvs = $('gl'), down = null;
+    touch($('gl'));
+    addEventListener('resize', function () { frames(); if (st.mode === 'hero') Hero.place(); if (st.mode === 'album') { clearTimeout(wallT); wallT = setTimeout(function () { var w = document.querySelector('.al-wall'); if (w) wall(w, tone(cur()), +cur().no); }, 200); } });
+  }
+  var wallT = 0;
+  // pointer: drag the open drive to look at it; swipe the field on touch screens
+  function touch(cvs) {
+    var down = null;
     cvs.addEventListener('pointerdown', function (e) {
       down = { x: e.clientX, y: e.clientY, sx: e.clientX, sy: e.clientY, t: performance.now() };
       if (st.mode === 'detail') { body.classList.add('dragging'); cvs.setPointerCapture(e.pointerId); }
@@ -1075,7 +1106,6 @@
     }
     cvs.addEventListener('pointerup', up);
     cvs.addEventListener('pointercancel', up);
-    addEventListener('resize', function () { frames(); if (st.mode === 'hero') Hero.place(); });
   }
 
   function tick() {
@@ -1089,8 +1119,10 @@
     ld('works');
     site = data.site || {};
     var br = document.querySelector('.brand a');
-    if (site.title) br.querySelector('b').textContent = site.title;
-    if (site.subtitle) br.querySelector('span').textContent = site.subtitle;
+    [br].concat([].slice.call(document.querySelectorAll('.ld3 .brand, .index .brand'))).forEach(function (e) {
+      if (site.title) e.querySelector('b').textContent = site.title;
+      if (site.subtitle) e.querySelector('span').textContent = site.subtitle;
+    });
     // a column with published: false is idle (Dec 13 2026: only Environments + Game Design are shown for now)
     cols = (data.columns || []).filter(function (c) { return c.published !== false; }).map(function (c) {
       return Object.assign({}, c, { files: (c.files || []).filter(function (f) { return f.published !== false; }) });
@@ -1103,22 +1135,17 @@
       });
     });
     if (!cols.length) return;
-    if (!S || /[?&]hall=drives/.test(location.search)) S = window.ArchiveScene;
-    hasGL = !!(S && S.init($('gl'), function (ok) { if (ok) ld('gl'); else olderHall(); }));
-    if (!hasGL && S !== window.ArchiveScene) hasGL = older();
-    if (!hasGL) body.classList.add('no-gl');
-    if (!hasGL || S === window.ArchiveScene) ld('gl');
-    if (S.onlost !== undefined) S.onlost = olderHall;
-    if (Pass && hasGL && !reduce && S === window.CrystalScene) Pass.load($('passage'), $('passLine'));
-    if (hasGL) furnish();
-    frames();
     buildChips(); wire();
     var slug = albumSlug(), at = slug && find(function (f) { return f.slug === slug; });
-    if (at) { st.col = at[0]; st.file = at[1]; }
+    if (at) { st.col = at[0]; st.file = at[1]; } else startHall();
     renderField(0); renderSave();
     tick(); setInterval(tick, 1000);
     if (!slug && !Hero.wanted()) Hint.show();      // with the glass hero: once it has let the visitor in
-    if (at) { ld('cover'); showAlbumNow(cur()); return; }
+    if (at) {
+      showAlbumNow(cur());
+      var first = document.querySelector('.al-cover img'), seen = function () { ld('cover'); }; setTimeout(seen, first ? 1500 : 0); if (first) { if (first.complete) seen(); else first.onload = first.onerror = seen; }
+      setTimeout(startHall, 3000); return;
+    }
     if (slug) history.replaceState(null, '', '/3d');
     // a reload (or a /3d#X-0nn link) always lands in the hall: the named drive is only picked out in the rack, not opened
     var h = decodeURIComponent(location.hash.slice(1)), hat = h && find(function (f) { return f.code === h || f.slug === h; });

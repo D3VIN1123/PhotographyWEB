@@ -558,19 +558,13 @@ Second pass the same day, from the owner's own drawings (HDD front; HDD over a s
   **Idle columns** (Dec 13, owner: not enough works for 40): a column with `published: false` is left out of the page,
   the numbering and `build_pages.py`, but kept in works.json (backstage: column switch 显示这一列). Now shown:
   Environments + Game Design, 8 drives each; Characters, Animation, Experiments idle. Numbers X-001… restart from these.
-  **Loading screen "PROJECTBASE"** (`#ld3`, `js/loader3d.js`, CSS at the end of archive.css): `</>` header, typed
-  `$ archive --mount projectbase`, a build manifest whose lines turn `[ OK ]` on real steps (the four scripts by their
-  globals; works.json, WebGL, first cover via `Loader3D.step()` from archive.js), a turning wireframe icosahedron with
-  vertex numbers that draws in with progress, flickering code glyphs on a grid, hairline bar + big %; ≥ 1.6 s, gives up
-  at 10 s. Leaving (owner: the stepped wipe felt jerky) is one smooth move: the text drifts up and fades, the wireframe
-  flies past, the screen dissolves (1.1 s) while `ArchiveScene.intro()` glides the camera in from further back and higher
-  (2.6 s, eased) and the drives rise from the floor in a wave from the selected one; the hall's UI fades in last (`body.intro`). Before these: `.backups/before-rack-trim/`.
+  **Loading screen** (`#ld3`, `js/loader3d.js`): see "One interface" below. (Until Dec 25 2026: "PROJECTBASE", a turning wireframe on grey.)
   **Wheel in the hall:** one drive per mouse-wheel notch; a trackpad needs `WHEEL_STEP` (150 px) per drive and at most
   one drive per `WHEEL_GAP` (230 ms), so momentum can't run through the rack. Before: `.backups/before-ux-direct/`.
 - **Glass title (Dec 23 2026, owner loved the glass shot in the "DO ANYTHING YOU WANT" film and asked for it here):** plain `/3d` now
   opens on OTHER WORLDS in clear glass before a wall of ember code (the page's own scripts), then flies **through the O** into the hall.
   Owner, same day: the name is not a title (it is already in the header) → OTHER WORLDS; the name stands small in the line under it. "Nice transition": keep it.
-  - *Order:* PROJECTBASE loader → its wireframe rushes the viewer, hard cut on the flash (`cutToGlass`, loader3d.js) → macro on the first O (1 s),
+  - *Order:* loader → its wall of code rushes the viewer, hard cut on the flash (`cutToGlass`, loader3d.js) → macro on the first O (1 s),
     macro further right (1 s), pull back (2.3 s) → hold: slow drift, leans with the pointer, line of type + **ENTER ARCHIVE** → dive (2.05 s):
     ember cools to the picked drive's nebula colour, the wall opens cell by cell from the spot seen through the O, the glass bends the real
     hall, `S.intro(true)` carries the camera on → the hall's UI fades in. The name in the header flies back out the same way.
@@ -594,8 +588,9 @@ Second pass the same day, from the owner's own drawings (HDD front; HDD over a s
   - *Picture:* hall (ray per pixel through the rack, `FS_HALL`) → average with the last frames (`FS_AVG`) → depth of field (`FS_LENS`) → picked drive + dock at full
     resolution, 4 rays × 3 wavelengths (`FS_DRIVE`) → finish of optics.js. Same lamps as the title: change them in optics.js and both follow.
   - *Hand-off:* same clock and moves as the older hall (no full turn: the owner took it out), dock now black glass (`DOCK`), trails unchanged. Phones: dock higher, above the log.
-  - *Speed:* `probe()` under the loader sets the ray budget (`CrystalScene.info`), it drops further when frames run late. Too slow, no float targets or a lost
-    graphics context → `olderHall()` in archive.js puts scene.js on a fresh canvas in the same place.
+  - *Speed:* `probe()` under the loader sets the ray budget (`CrystalScene.info`), it drops further when frames run late. At most 60 frames a second; 30 while the
+    glass rods climb (`S.half`) and after 12 s without input; none while the index is open or an album covers it (`S.rest()` also gives the big textures back). Too slow, no float targets or a lost
+    graphics context → `olderHall()` in archive.js fetches scene.js (only then) and puts it on a fresh canvas in the same place; `touch(canvas)` hands it the pointer.
   - Before: `.backups/glass-title-dewen-tao-20261223/` (DEWEN TAO title + older hall; Mac only, the owner may delete it).
   **Tablets held upright** (Dec 23 2026): the drive's height is a share of the screen's height, so on tall, narrow screens it used to grow over the info.
   `stageFit()` in archive.js caps it by the width of columns 1–7 (left edge on the page margin, ≥ 32 px before the info); wide screens keep 0.58. The rules
@@ -610,9 +605,26 @@ Second pass the same day, from the owner's own drawings (HDD front; HDD over a s
   - *How:* `FS_RODS` traces each rod (twisted square, 5 wavelengths); `ground()` = what stands behind: hall frame (`S.onframe`), code, page. `snap(el)` draws the album
     page's first screen into a canvas (text, pictures, lines) for the glass to bend; the sharp page is always the real one, seen where there is no glass (alpha).
     Behind the shut wall one heavy job per frame: `onWall` builds the page, then snap, upload, `onCovered` uncovers it.
+  - *Bars and code (Dec 25 2026, owner: this screen is great, but the bars' heads are "not the same width as the body"; bring the ASCII code wall back into it):* every rod faces
+    the viewer and is measured across what is seen, so head and body are one width. The wall of code stands in ember outside the glass, lights up from the dock with the
+    light, and is read in the file's colour inside the rods, with the album's cover (`picture`) shining through it (`ground`, `column`, `unread`).
+    `hot` in the ground shader needs its `max(k, 0.)`: without it one frame before the glass lets go is pure white.
   - *Tuning:* `RISE` / `LIFT` / `LEAD` (seconds; `LEAD` = how far the ember edge runs ahead of the glass), rod width in `lay()` (66 px desktop, 39 px phone), order in `p.up` / `p.out`. Tried and dropped: many thin pointed
     rods (icicles, too busy) and random heights. Rays follow what the hall measured (`setSpeed`). Checking moments: `GlassPassage.info()`, `.hold(true)`.
   - Before: `.backups/crystal-hall-flat-trails-20261223/` (Mac only, the owner may delete it).
+- **One interface (Dec 25 2026, owner: "统一 /3d 的整个 UI 视觉风格", "优化网页性能"):** loading, title, hall, index and album pages are one system. The rules are at the top of
+  archive.css; keep to them for anything new:
+  - *Ground* `--bg` #030304, the black the canvases end in. *Two accents only:* `--ember` (live, waiting, unread) and `--nb` / `--nbl` (the file in hand; set by `tone(f)`).
+  - *Type:* `--lab` for every label, number and key hint (one size) · heavy Avenir for names (the dot-matrix titles are only on the drives' own screens now) · PingFang for Chinese.
+  - *Frame:* 12 columns, `--m`, one hairline with end ticks; header and `.line` (the line of type under the title, the number and the loader) stay in place between screens.
+    Buttons are hairline boxes that fill with ink. `.hline`, `.brand` and `.top` exist in the hall, the loader and the index: scope mode rules to `.ui`.
+  - *Loading:* the ember wall lights up from the number outwards with the real progress; the number is written in lit code; list of real files left. ≥ 1.2 s (0.55 s on an album's address).
+    `window.CodeWall.sheet()` paints a flat code wall for anyone (loader, head of the album pages).
+  - *Index* (`/`): a page of its own frame, also over an album (it used to open behind it). Up to 1180 px the names stack and the column is left out.
+  - *Album page:* picture in columns 1–7, facts in 8–12, code wall in the file's colour behind the title, NEXT FILE as a full-width box.
+  - *Loading order:* an album's address shows the album first and starts the hall 3 s later (or on ← ARCHIVE); the passage's shaders load once the hall is at rest (`warm`).
+    Measured on the owner's Mac (M1 Max, headless Chrome, 2560 × 1310 @2x): title 2.7 → 2.2 s, album address 2.4 → 1.1 s and 939 → 705 KB, hall ≈ 9.5 → 6.2 ms a frame.
+  - Before: `.backups/before-3d-unify-20261225/` (Mac only, the owner may delete it).
 - **Enter album** (button on the sheet, or Enter in detail; now straight from the hall, see Flow): the drive squares up, moves to the bottom centre and **plugs into
   a dock** (`DriveModel.dock()`: graphite housing, aluminium top plates round the slot, light strips in the album colour
   with data running along them, front plate "DATA DOCK" with status LEDs, vents, screws, side fins, feet, a cable away),

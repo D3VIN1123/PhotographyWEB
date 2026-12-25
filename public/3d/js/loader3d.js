@@ -1,137 +1,122 @@
-/* dewentao.com/3d — loading screen "PROJECTBASE" (Dec 13 2026). Plain script right after its markup (#ld3), before the
-   other scripts. Progress is real: one line of the build manifest per step — the scripts arriving (seen as their
-   globals), the glass (js/glass.js), works.json, the WebGL scene (shaders + texture atlas), the first cover on the drive. archive.js reports the
-   last three through window.Loader3D.step(name). Never faster than ~1.6 s, gives up waiting after 10 s.
-   Look: a turning wireframe icosahedron with vertex numbers, faint code glyphs that flicker on a grid, a typed
-   manifest, one hairline bar. Leaves smoothly (Dec 13, owner: the stepped wipe felt jerky): the text drifts away, the
-   wireframe flies past the viewer, the screen dissolves while the hall's camera glides in (intro of the hall in use). */
-(function () {
+/* dewentao.com/3d — the loading screen, and the flat wall of code it shares with the album pages (Dec 25 2026).
+   Plain script right after its markup (#ld3), before the other scripts.
+   Look: the first picture of the glass world, before there is any glass. The same header, margins and type as the hall; behind
+   it the wall of ember code lights up from the number outwards as the page loads, and the number itself is written in lit
+   characters, as in the glass passage (js/passage.js). Then the wall rushes at the viewer and the glass title cuts in.
+   Progress is real: one line of the manifest per step (scripts seen as their globals, works.json, shaders, first cover);
+   archive.js reports through window.Loader3D.step(name). Never faster than ~1.2 s, gives up waiting after 10 s. An album's
+   own address waits only for that album (~0.6 s), not for the hall behind it. */
+(function codeWall() {
   'use strict';
+  // the text on the wall is real: this very file, comments and line breaks taken out
+  var SRC = codeWall.toString().replace(/(^|\s)\/\/[^\n]*/g, '$1').replace(/[^\x21-\x7e]+/g, ' ');
+  var MONO = getComputedStyle(document.documentElement).getPropertyValue('--mono') || 'monospace';
+  function h1(n) { var s = Math.sin(n * 127.1) * 43758.5453; return s - Math.floor(s); }
+  function rows(y) { var p = y * 0.37 + 9, i = Math.floor(p), f = p - i; f = f * f * (3 - 2 * f); var n = h1(i) * (1 - f) + h1(i + 1) * f; return 0.24 + 0.76 * n * n * n; }     // most lines dim, a few bright
+  function line(r, n, seed) { var a = (r * 173 + seed * 611) % SRC.length, t = SRC.slice(a, a + n); while (t.length < n) t += SRC.slice(0, n - t.length); return t; }
+  // a sheet of code, w × h css px. rgb: its ink · gain: how bright the brightest line is. → { cv, cw, ch, cols, rows }
+  function sheet(w, h, dpr, o) {
+    var c = document.createElement('canvas'), x, ch = o.row, cw, n, m, r;
+    c.width = Math.round(w * dpr); c.height = Math.round(h * dpr); x = c.getContext('2d'); x.scale(dpr, dpr);
+    x.font = '500 ' + (ch / 1.2).toFixed(2) + 'px ' + MONO; x.textBaseline = 'middle'; cw = x.measureText('0000000000').width / 10; n = Math.ceil(w / cw) + 1; m = Math.ceil(h / ch);
+    for (r = 0; r < m; r++) { x.fillStyle = 'rgba(' + o.rgb + ',' + (rows(r + (o.seed || 0)) * o.gain).toFixed(3) + ')'; x.fillText(line(r, n, o.seed || 0), 0, (r + 0.5) * ch); }
+    return { cv: c, cw: cw, ch: ch, cols: n, rows: m, font: x.font };
+  }
+  window.CodeWall = { sheet: sheet, line: line };
+
   var L = document.getElementById('ld3'); if (!L) return;
-  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var cv = L.querySelector('canvas'), x = cv.getContext('2d'), list = L.querySelector('.ld-list'), bar = L.querySelector('.ld-bar i'),
-      pct = L.querySelector('.ld-pct'), stat = L.querySelector('.ld-stat');
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches, page = /^\/3d\/[^\/]+/.test(location.pathname);
+  var cv = L.querySelector('canvas'), x = cv.getContext('2d'), list = L.querySelector('.ld-list'), bar = L.querySelector('.ld-bar i'), num = L.querySelector('.ld-num'), stat = L.querySelector('.ld-stat');
+  var done = {}, li = [], t0 = performance.now(), shown = 0, out = false, MIN = page ? 550 : 1200;
   var STEPS = [
-    ['dotfont', 'lib/dotfont.js', 'DOT MATRIX 5×7', function () { return !!window.DotFont; }],
-    ['drive', 'mesh/drive.js', 'HDD 3.5" · 80 PARTS', function () { return !!window.DriveModel; }],
-    ['scene', 'gl/crystal.js', 'WEBGL2 RAY TRACER', function () { return !!(window.CrystalScene || window.ArchiveScene); }],
-    ['ui', 'ui/archive.js', 'ARCHIVE OS', function () { return done.ui; }],
-    ['glass', 'gl/glass.js', 'CRYSTAL · REFRACTION', function () { return done.ui && (!window.GlassHero || window.GlassHero.state() !== 'loading'); }],
-    ['works', 'data/works.json', 'PROJECTBASE INDEX', function () { return done.works; }],
-    ['gl', 'shaders + atlas 2048²', 'COMPILE · BAKE', function () { return done.gl; }],
-    ['cover', 'media/cover', 'FIRST FRAME', function () { return done.cover; }]
-  ];
-  var done = {}, rows = [], t0 = performance.now(), shown = 0, out = false;
-  STEPS.forEach(function (s, i) {
-    var li = document.createElement('li');
-    li.innerHTML = '<b>[    ]</b><span>' + s[1] + '</span><em>' + s[2] + '</em>';
-    list.appendChild(li); rows.push(li);
-  });
+    ['js/optics.js', 'LIGHT · LENS', function () { return !!window.Optics; }],
+    ['js/crystal.js', 'RAY TRACER', function () { return !!(window.CrystalScene || window.ArchiveScene || done.ui); }],
+    ['js/archive.js', 'ARCHIVE OS', function () { return done.ui; }],
+    ['data/works.json', 'DATABASE', function () { return done.works; }]
+  ].concat(page ? [['media/cover', 'FIRST PICTURE', function () { return done.cover; }]] : [
+    ['js/glass.js', 'REFRACTION', function () { return done.ui && (!window.GlassHero || window.GlassHero.state() !== 'loading'); }],
+    ['shaders', 'COMPILE', function () { return done.gl; }],
+    ['media/cover', 'FIRST PICTURE', function () { return done.cover; }]
+  ]);
+  STEPS.forEach(function (s) { var e = document.createElement('li'); e.innerHTML = '<b></b><span>' + s[0] + '</span><em>' + s[1] + '</em>'; list.appendChild(e); li.push(e); });
   window.Loader3D = { step: function (k) { done[k] = true; } };
 
-  // ---------- background: a glyph grid that flickers + a wireframe icosahedron ----------
-  var W, H, dpr, cells = [], G = 26, zoom = 1, mid = 0;      // mid: how far the wireframe has moved to the centre
- 
-  var RUNES = '</>{}[]();=>#*+-:/\\|01xyzvf∆◇▲⌘∑λ'.split('');
+  /* ---------- the wall ---------- */
+  var W, H, dpr, S, base, bx, order, at = 0, hot = [], box, maskWas = '', digits = document.createElement('canvas'), mask = [];
   function size() {
-    dpr = Math.min(devicePixelRatio || 1, 2); W = innerWidth; H = innerHeight;
+    dpr = Math.min(devicePixelRatio || 1, 2); W = innerWidth; H = innerHeight; var phone = W <= 760;
     cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
-    cells = [];
-    for (var gy = G; gy < H; gy += G) for (var gx = G; gx < W; gx += G) cells.push({ x: gx, y: gy, a: 0, ch: '' });
+    S = sheet(W, H, dpr, { row: Math.max(phone ? 13 : 15, H * 0.0185), rgb: '255,122,56', gain: phone ? 0.34 : 0.46 });
+    base = document.createElement('canvas'); base.width = cv.width; base.height = cv.height; bx = base.getContext('2d');
+    // the number: three digits in columns 8–12 of the hall's grid, where the file's name will stand
+    var m = phone ? 16 : W <= 1180 ? 36 : 48, cw = (W - 2 * m + 24) / 12, w = phone ? W - 2 * m : 5 * cw - 24, fs = Math.min(w / 1.84, H * (phone ? 0.2 : 0.42));
+    box = { x: phone ? (W - fs * 1.84) / 2 : W - m - fs * 1.84, y: phone ? H * 0.31 : H * 0.49, fs: fs };
+    var ox = (box.x + fs * 0.92) / W, oy = box.y / H, asp = W / H, c, r, a, far = 0;
+    order = [];
+    for (r = 0; r < S.rows; r++) for (c = 0; c < S.cols; c++) { a = Math.hypot(((c + 0.5) * S.cw / W - ox) * asp, (r + 0.5) * S.ch / H - oy) + h1(c * 3.7 + r * 91.3) * 0.22; far = Math.max(far, a); order.push([a, c, r]); }
+    order.forEach(function (o) { o[0] /= far; }); order.sort(function (p, q) { return p[0] - q[0]; });
+    at = 0; hot = []; maskWas = ''; light(shown, 0, true);
+  }
+  function cell(c, r) { var u = S.cw * dpr, v = S.ch * dpr, a = Math.floor(c * u), b = Math.floor(r * v), w = Math.ceil(u), h = Math.ceil(v); bx.drawImage(S.cv, a, b, w, h, a, b, w, h); }
+  function light(p, now, quiet) {            // everything nearer than the front is on; one in eight flares as it comes on
+    for (; at < order.length && order[at][0] <= p; at++) { cell(order[at][1], order[at][2]); if (!quiet && at % 8 === 0) hot.push([order[at][1], order[at][2], now]); }
+  }
+  function number(p) {                       // which characters belong to the number: it is drawn small, one pixel per character
+    var s = String(Math.min(100, Math.floor(p * 100 + 1e-6))), t = ('00' + s).slice(-3); if (t === maskWas) return; maskWas = t;
+    digits.width = S.cols; digits.height = S.rows; var q = digits.getContext('2d', { willReadFrequently: true }), d, r, c, run;
+    q.setTransform(1 / S.cw, 0, 0, 1 / S.ch, 0, 0); q.font = '700 ' + box.fs + 'px ' + MONO; q.textBaseline = 'middle'; q.fillStyle = '#fff'; q.fillText(t, box.x, box.y);
+    d = q.getImageData(0, 0, S.cols, S.rows).data; mask = [];
+    for (r = 0; r < S.rows; r++) for (c = 0, run = null; c <= S.cols; c++) {
+      if (c < S.cols && d[(r * S.cols + c) * 4 + 3] > 120) { if (!run) run = [r, c, 0]; run[2]++; } else if (run) { mask.push(run); run = null; }
+    }
+    num.textContent = t;
+  }
+  function draw(now, zoom, fade) {
+    var i, k, m;
+    x.setTransform(1, 0, 0, 1, 0, 0); x.clearRect(0, 0, cv.width, cv.height);
+    var z = zoom || 1, ox = (box.x + box.fs * 0.92) * dpr, oy = box.y * dpr;
+    x.setTransform(z, 0, 0, z, ox - ox * z, oy - oy * z); x.globalAlpha = 1; x.drawImage(base, 0, 0);
+    x.scale(dpr, dpr); x.font = S.font; x.textBaseline = 'middle';
+    for (i = hot.length - 1; i >= 0; i--) {
+      k = 1 - (now - hot[i][2]) / 420; if (k <= 0) { hot.splice(i, 1); continue; }
+      x.fillStyle = 'rgba(255,' + (150 + 90 * k | 0) + ',' + (80 + 130 * k | 0) + ',' + k.toFixed(2) + ')'; x.fillText(line(hot[i][1], hot[i][0] + 1, 0)[hot[i][0]], hot[i][0] * S.cw, (hot[i][1] + 0.5) * S.ch);
+    }
+    x.globalAlpha = fade === undefined ? 1 : fade;
+    x.fillStyle = 'rgba(226,92,32,.72)'; for (i = 0; i < mask.length; i++) { m = mask[i]; x.fillRect(m[1] * S.cw, m[0] * S.ch, m[2] * S.cw + 0.4, S.ch + 0.4); }
+    x.fillStyle = '#fff6ee'; for (i = 0; i < mask.length; i++) { m = mask[i]; x.fillText(line(m[0], m[1] + m[2], 0).slice(m[1]), m[1] * S.cw, (m[0] + 0.5) * S.ch); }
+    x.globalAlpha = 1;
   }
   size(); addEventListener('resize', size);
-  var t = (1 + Math.sqrt(5)) / 2, V = [[-1, t, 0], [1, t, 0], [-1, -t, 0], [1, -t, 0], [0, -1, t], [0, 1, t], [0, -1, -t], [0, 1, -t], [t, 0, -1], [t, 0, 1], [-t, 0, -1], [-t, 0, 1]];
-  var E = [];
-  for (var a = 0; a < 12; a++) for (var b = a + 1; b < 12; b++) {
-    var d = Math.hypot(V[a][0] - V[b][0], V[a][1] - V[b][1], V[a][2] - V[b][2]); if (d < 2.1) E.push([a, b]);
-  }
-  var mono = getComputedStyle(document.documentElement).getPropertyValue('--mono') || 'monospace';
-  function draw(now) {
-    var s = (now - t0) / 1000;
-    x.setTransform(dpr, 0, 0, dpr, 0, 0); x.clearRect(0, 0, W, H);
-    // glyphs: a few cells light up each frame and fade
-    x.font = '500 10px ' + mono; x.textAlign = 'center'; x.textBaseline = 'middle';
-    for (var n = 0; n < 6; n++) { var c = cells[Math.floor(Math.random() * cells.length)]; if (c) { c.a = 0.55 + Math.random() * 0.45; c.ch = RUNES[Math.floor(Math.random() * RUNES.length)]; } }
-    for (var i = 0; i < cells.length; i++) {
-      var q = cells[i];
-      if (q.a > 0.01) { x.fillStyle = 'rgba(236,235,231,' + (q.a * 0.22).toFixed(3) + ')'; x.fillText(q.ch, q.x, q.y); q.a *= 0.94; }
-      else if ((i * 7) % 11 === 0) { x.fillStyle = 'rgba(236,235,231,.05)'; x.fillRect(q.x - 0.5, q.y - 0.5, 1, 1); }
-    }
-    // the wireframe: right half of the screen, turning slowly, vertex indices beside the points
-    var R = Math.min(W, H) * (W < 760 ? 0.2 : 0.17) * zoom, cx = W < 760 ? W / 2 : W * (0.7 - 0.2 * mid), cy = (W < 760 ? H * 0.3 : H * 0.46); cy += (H / 2 - cy) * mid;
-    var ay = s * 0.45, ax = 0.42 + Math.sin(s * 0.3) * 0.15, P = [];
-    for (var k = 0; k < 12; k++) {
-      var v = V[k], x1 = v[0] * Math.cos(ay) + v[2] * Math.sin(ay), z1 = -v[0] * Math.sin(ay) + v[2] * Math.cos(ay);
-      var y2 = v[1] * Math.cos(ax) - z1 * Math.sin(ax), z2 = v[1] * Math.sin(ax) + z1 * Math.cos(ax), pz = 4.2 / (4.2 + z2);
-      P.push([cx + x1 * R * 0.55 * pz, cy - y2 * R * 0.55 * pz, z2]);
-    }
-    var build = Math.min(1, shown * 1.15 + 0.08);                  // the edges draw in as the build goes on
-    x.lineWidth = 1;
-    E.forEach(function (e, j) {
-      var f = Math.max(0, Math.min(1, build * E.length - j)); if (!f) return;
-      var p = P[e[0]], r = P[e[1]], back = (p[2] + r[2]) / 2 > 0;
-      x.strokeStyle = back ? 'rgba(236,235,231,.16)' : 'rgba(236,235,231,.62)';
-      x.beginPath(); x.moveTo(p[0], p[1]); x.lineTo(p[0] + (r[0] - p[0]) * f, p[1] + (r[1] - p[1]) * f); x.stroke();
-    });
-    x.font = '500 8.5px ' + mono; x.textAlign = 'left';
-    P.forEach(function (p, k) {
-      var front = p[2] < 0;
-      x.fillStyle = front ? '#ecebe7' : 'rgba(236,235,231,.3)'; x.fillRect(p[0] - 1.5, p[1] - 1.5, 3, 3);
-      if (front && W >= 760) { x.fillStyle = 'rgba(236,235,231,.45)'; x.fillText('v' + k, p[0] + 6, p[1] - 6); }
-    });
-    if (W >= 760 && zoom === 1) {                                    // a caption under the mesh, like a viewport overlay
-      x.fillStyle = 'rgba(236,235,231,.35)'; x.textAlign = 'center';
-      x.fillText('ICOSPHERE · 12 v · 30 e · 20 f · ROT ' + ((ay * 57.3) % 360).toFixed(1) + '°', cx, cy + R + 34);
-    }
-  }
 
   function frame(now) {
     if (out) return;
-    var n = 0;
-    STEPS.forEach(function (s, i) {
-      var ok = s[3]() || now - t0 > 10000;
-      if (ok) n++;
-      var li = rows[i];
-      if (ok && !li.classList.contains('ok')) { li.classList.add('ok'); li.firstChild.textContent = '[ OK ]'; }
-    });
-    var target = n / STEPS.length;
-    shown = Math.min(target, shown + 0.03, (now - t0) / 1600);
-    bar.style.transform = 'scaleX(' + shown.toFixed(4) + ')';
-    pct.textContent = String(Math.floor(shown * 100)).padStart(3, '0');
-    var cur = rows.filter(function (r) { return !r.classList.contains('ok'); })[0];
-    rows.forEach(function (r) { r.classList.toggle('now', r === cur); });
-    stat.textContent = shown >= 1 ? 'BUILD OK · 0 ERRORS · 0 WARNINGS' : cur ? 'LOADING ' + cur.children[1].textContent.toUpperCase() + ' …' : 'LINKING …';
-    if (!reduce) draw(now);
-    if (shown >= 1) { out = true; setTimeout(leave, reduce ? 0 : 420); return; }
+    var n = 0, cur = -1;
+    STEPS.forEach(function (s, i) { var ok = s[2]() || now - t0 > 10000; if (ok) n++; else if (cur < 0) cur = i; li[i].className = ok ? 'ok' : i === cur ? 'now' : ''; });
+    shown = Math.min(n / STEPS.length, shown + 0.035, (now - t0) / MIN);
+    bar.style.transform = 'scaleX(' + shown.toFixed(4) + ')'; stat.textContent = n + ' / ' + STEPS.length + ' FILES';
+    number(shown); light(reduce ? 1 : shown, now, reduce); draw(now);
+    if (shown >= 1) { out = true; setTimeout(leave, reduce || page ? 0 : 260); return; }
     requestAnimationFrame(frame);
   }
-  var flyFrom = 0;
-  // Dec 23 2026: with the glass hero ready, the wireframe rushes at the viewer and the first glass shot cuts in on its
-  // flash; without it (album address, old browser) the screen dissolves into the hall as before.
+
+  /* ---------- the way out ---------- */
+  function gone() { removeEventListener('resize', size); L.remove(); window.Loader3D = { step: function () {} }; }
+  // with the glass title ready, the wall rushes at the viewer and the first glass shot cuts in on its flash
   function cutToGlass() {
-    L.classList.add('cut'); flyFrom = performance.now();
+    L.classList.add('cut'); var from = performance.now();
     requestAnimationFrame(function rush(now) {
-      var p = Math.min(1, (now - flyFrom) / 620);
-      zoom = 1 + 9 * p * p * p; mid = p * p * (3 - 2 * p); draw(now);
+      var p = Math.min(1, (now - from) / 520); draw(now, 1 + 7 * p * p * p, 1 - p * p);
       if (p < 1) return requestAnimationFrame(rush);
-      window.ArchiveHero.start(); L.remove(); window.Loader3D = { step: function () {} };
+      window.ArchiveHero.start(); gone();
     });
   }
   function leave() {
-    if (window.ArchiveHero) { if (window.ArchiveHero.ready()) { if (!reduce) return cutToGlass(); window.ArchiveHero.start(); L.remove(); return; } window.ArchiveHero.none(); }
-    if (window.ArchiveHall) window.ArchiveHall().intro();
-    document.body.classList.add('intro');
-    L.classList.add('out');
-    flyFrom = performance.now();
-    if (!reduce) requestAnimationFrame(fly);
+    if (window.ArchiveHero && !page) { if (window.ArchiveHero.ready()) { if (!reduce) return cutToGlass(); window.ArchiveHero.start(); gone(); return; } window.ArchiveHero.none(); }
+    var hall = !page && window.ArchiveHall && window.ArchiveHall(); if (hall) { hall.intro(); document.body.classList.add('intro'); }
+    L.classList.add('out'); var from = performance.now(), T = page ? 420 : 1100;
+    if (!reduce && !page) requestAnimationFrame(function fly(now) { var p = Math.min(1, (now - from) / T); draw(now, 1 + 1.6 * p * p, 1 - p); if (p < 1) requestAnimationFrame(fly); });
     setTimeout(function () { document.body.classList.remove('intro'); }, reduce ? 0 : 1300);
-    setTimeout(function () { L.remove(); window.Loader3D = { step: function () {} }; }, reduce ? 0 : 1250);
-  }
-  function fly(now) {               // the wireframe keeps turning and rushes towards the viewer as the screen clears
-    var p = Math.min(1, (now - flyFrom) / 1100);
-    zoom = 1 + 2.6 * p * p;
-    draw(now);
-    if (p < 1) requestAnimationFrame(fly);
+    setTimeout(gone, reduce ? 0 : T + 150);
   }
   requestAnimationFrame(frame);
 })();

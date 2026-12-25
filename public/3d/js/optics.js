@@ -25,12 +25,12 @@
   var FS_STREAK = HEAD + ['uniform sampler2D uS; uniform vec2 uPx, uA; out vec4 o; void main(){ vec2 uv = gl_FragCoord.xy * uPx; vec3 c = vec3(0); float w = 0.;',
     ' for (int i = -6; i <= 6; i++) { float k = exp(-float(i * i) * .11), x = uv.x + float(i) * uA.x * uPx.x; vec3 v = x < 0. || x > 1. ? vec3(0) : textureLod(uS, vec2(x, uv.y), 0.).rgb;',
     '  if (uA.y > .5) { float l = max(v.r, max(v.g, v.b)); v = min(v * clamp((l - 2.2) / 4., 0., 1.), 40.); } c += v * k; w += k; } o = vec4(c / w, 1); }'].join('\n');
-  var FS_END = HEAD + ['uniform sampler2D uS, uB, uK; uniform vec4 uR, uA, uC; out vec4 o;',     // uR: size, aspect, frame · uA: flash, matte ratio, shade height, shade · uC: a calmer side for text (from x, over, how much)
+  var FS_END = HEAD + ['uniform sampler2D uS, uB, uK; uniform vec4 uR, uA, uC; out vec4 o;',     // uR: size, aspect, frame · uA: flash, matte ratio, shade height, shade · uC: a calmer side for text (from x, over, how much) · colour fringe at the corners
     'uint pcg(uint v){ uint s = v * 747796405u + 2891336453u, w = ((s >> ((s >> 28u) + 4u)) ^ s) * 277803737u; return (w >> 22u) ^ w; }',
     'float rnd(uint v){ return float(pcg(v)) / 4294967296.; }',
     'vec3 aces(vec3 c){ c = vec3(dot(c, vec3(.59719, .35458, .04823)), dot(c, vec3(.07600, .90834, .01566)), dot(c, vec3(.02840, .13383, .83777))); c = (c * (c + .0245786) - .000090537) / (c * (.983729 * c + .4329510) + .238081);',
     ' return clamp(vec3(dot(c, vec3(1.60475, -.53108, -.07367)), dot(c, vec3(-.10208, 1.10813, -.00605)), dot(c, vec3(-.00327, -.07276, 1.07602))), 0., 1.); }',
-    'void main(){ vec2 uv = gl_FragCoord.xy / uR.xy, c = uv - .5; c.x *= uR.z; float r2 = dot(c, c); vec2 d = (uv - .5) * r2 * .010;',
+    'void main(){ vec2 uv = gl_FragCoord.xy / uR.xy, c = uv - .5; c.x *= uR.z; float r2 = dot(c, c); vec2 d = (uv - .5) * r2 * .010 * uC.w;',
     ' vec4 m = textureLod(uS, uv, 0.); vec3 x = vec3(textureLod(uS, uv + d, 0.).r, m.g, textureLod(uS, uv - d, 0.).b), b = textureLod(uB, uv, 0.).rgb, s = textureLod(uK, uv, 0.).rgb;',
     ' x = mix(x, b, .14) + b * vec3(.035, .010, .004) * .56 + s * vec3(.75, .92, 1.25) * .5; x *= mix(1., pow(1. / (1. + r2 * .55), 2.2), .7);',
     ' float q1 = (1. - uv.y - uA.z) / .040, q2 = uv.y / .125; x *= (1. - .86 * uA.w * exp(-q1 * q1 * q1 * q1)) * (1. - .80 * uA.w * exp(-q2 * q2 * q2 * q2));',        // calm ground under the type
@@ -162,7 +162,7 @@
       [1, 3, 8, 21, 52].forEach(function (g, j) { pass(P, z.f, z.w, z.h); bind(0, k.t, P.uS); gl.uniform2f(P.uPx, 1 / z.w, 1 / z.h); gl.uniform2f(P.uA, g * w / 3840, j ? 0 : 1); quad(); k = z; z = T.st[(j + 1) % 2]; });
       P = prog.end; pass(P, null, cw, ch); bind(0, src.t, P.uS); bind(1, s.t, P.uB); bind(2, k.t, P.uK);
       gl.uniform4f(P.uR, cw, ch, w / h, (o.frame || 0) % 4096); gl.uniform4f(P.uA, o.flash || 0, o.matte || 0, o.shadeY === undefined ? 2 : o.shadeY, o.shade || 0);
-      gl.uniform4f(P.uC, o.calm ? o.calm[0] : 2, o.calm ? o.calm[1] : 1, o.calm ? o.calm[2] : 0, 0); quad();
+      gl.uniform4f(P.uC, o.calm ? o.calm[0] : 2, o.calm ? o.calm[1] : 1, o.calm ? o.calm[2] : 0, o.fringe === undefined ? 1 : o.fringe); quad();
     }
     function freePost() { if (T) { T.down.concat(T.up, T.st).forEach(drop); T = null; } }
     return { prog: prog, texture: texture, target: target, drop: drop, build: build, bind: bind, quad: quad, pass: pass, post: post, freePost: freePost,

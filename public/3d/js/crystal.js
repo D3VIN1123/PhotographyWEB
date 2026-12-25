@@ -150,7 +150,7 @@
     ' outc = sum / float(N); }'].join('\n');
 
   /* ---------- state ---------- */
-  var gl, cvs, kit, P, tex = {}, ready = false, running = false, paused = false, reduce = false, time = 0, last = 0, frameNo = 0, onfail = null;
+  var gl, cvs, kit, P, tex = {}, ready = false, running = false, paused = false, reduce = false, time = 0, last = 0, busyAt = 0, restT = 0, frameNo = 0, onfail = null;
   var W = 0, H = 0, RW = 0, RH = 0, tg = null, was = null, budget = 1.6e6, spp = 4, slow = 0, slowN = 0, glyphs = 1;
   var counts = [8], rack = [], rackData = new Float32Array(GW * GR * 4), sel = { col: 0, file: 0 }, loose = [];
   var frames = { field: { x: -0.4, y: 0.02, h: 0.56 }, detail: { x: -0.44, y: -0.02, h: 0.7 }, plug: { y: -0.36, h: 0.4 } }, calm = null;
@@ -275,14 +275,23 @@
       var im = new Image(); im.decoding = 'async'; im.onload = function () { if (shelf[k] !== s) return; var c = document.createElement('canvas'); c.width = LW; c.height = LH; fit(c, im, LW, LH); toLayer(k, c); }; im.src = s.src;
   }
   function uploadCover() { gl.bindTexture(gl.TEXTURE_2D, tex.cover); gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false); gl.texSubImage2D(gl.TEXTURE_2D, 0, 0, 0, gl.RGBA, gl.UNSIGNED_BYTE, coverCv); gl.generateMipmap(gl.TEXTURE_2D); }
+  var dots = {};                                // the ticker's pieces, painted once: the unlit matrix, the two lines, the cursor
+  function strip(key, text, color) {
+    var d = dots[key]; if (d && d.text === text) return d.cv;
+    var c = d ? d.cv : document.createElement('canvas'), p = 6; c.width = Math.max(2, Math.ceil(window.DotFont.width(text, p)) + p); c.height = p * 8;
+    window.DotFont.draw(c.getContext('2d'), text, 0, 0, { pitch: p, r: 2.4, on: color }); dots[key] = { text: text, cv: c }; return c;
+  }
   function drawDots(now) {                      // the dot-matrix screen: what is mounted, as a ticker
     var x = dotCv.getContext('2d'), w = dotCv.width, h = dotCv.height, p = 6, cols = Math.floor(w / p), rows = Math.floor(h / p), D = window.DotFont;
-    x.fillStyle = '#030303'; x.fillRect(0, 0, w, h); x.fillStyle = 'rgba(255,255,255,.05)';
-    for (var b = 0; b < rows; b++) for (var a = 0; a < cols; a++) x.fillRect(a * p + 2, b * p + 2, 2, 2);
-    var l1 = logState.lines[0] || '', l2 = logState.lines[1] || '', span = D.width(l1, p), room = cols * p, on = '#f4f4ef';
-    if (span > room - p * 2) { var cyc = span + room * 0.4, off = -(((now - logState.t0) / 1000 * 40) % cyc) + p; D.draw(x, l1, off, p * 1.5, { pitch: p, r: 2.4, on: on }); D.draw(x, l1, off + cyc, p * 1.5, { pitch: p, r: 2.4, on: on }); }
-    else D.draw(x, l1, p, p * 1.5, { pitch: p, r: 2.4, on: on });
-    D.draw(x, l2 + (Math.floor(now / 500) % 2 ? '_' : ' '), p, p * 10.5, { pitch: p, r: 2.4, on: '#ff5a2a' });
+    if (!dots.bg) {
+      dots.bg = document.createElement('canvas'); dots.bg.width = w; dots.bg.height = h; var q = dots.bg.getContext('2d');
+      q.fillStyle = '#030303'; q.fillRect(0, 0, w, h); q.fillStyle = 'rgba(255,255,255,.05)'; for (var b = 0; b < rows; b++) for (var a = 0; a < cols; a++) q.fillRect(a * p + 2, b * p + 2, 2, 2);
+    }
+    x.drawImage(dots.bg, 0, 0);
+    var l1 = logState.lines[0] || '', l2 = logState.lines[1] || '', span = D.width(l1, p), room = cols * p, one = strip('one', l1, '#f4f4ef'), blink = Math.floor(now / 500) % 2;
+    if (span > room - p * 2) { var cyc = span + room * 0.4, off = -(((now - logState.t0) / 1000 * 40) % cyc) + p; x.drawImage(one, off, p * 1.5); x.drawImage(one, off + cyc, p * 1.5); }
+    else x.drawImage(one, p, p * 1.5);
+    x.drawImage(blink ? strip('two_', l2 + '_', '#ff7a38') : strip('two', l2 + ' ', '#ff7a38'), p, p * 10.5);
     gl.bindTexture(gl.TEXTURE_2D, tex.dot); gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false); gl.texSubImage2D(gl.TEXTURE_2D, 0, 0, 0, gl.RGBA, gl.UNSIGNED_BYTE, dotCv); gl.generateMipmap(gl.TEXTURE_2D);
   }
 
@@ -405,8 +414,11 @@
   function frame(now) {
     if (!running) return; requestAnimationFrame(frame);
     if (paused || !ready) { last = now; return; }
+    if (last && now - last < 11) return;                                        // a 120 Hz screen: an even 60 looks calmer than 120 with gaps, at half the work
+    // half the frames while the glass rods climb in front of it, and once nobody has moved for a while
+    var half = API.half || (card.mode === 'field' && !intro.on && now - busyAt > 12000); if (half && last && now - last < 26) return;
     var raw = (now - (last || now)) / 1000, dt = Math.min(0.05, raw); last = now;
-    if (raw > 0 && raw < 0.2 && !intro.on) { slow += raw; if (++slowN === 30) { var a = slow / 30; if (a > 0.0225) { if (budget > 2.4e5) budget *= Math.max(0.5, 0.0165 / a); else if (spp > 2) spp = 2; } slow = slowN = 0; } }     // too slow for this computer? fewer rays, same picture
+    if (raw > 0 && raw < 0.2 && !intro.on && !half) { slow += raw; if (++slowN === 30) { var a = slow / 30; if (a > 0.0225) { if (budget > 2.4e5) budget *= Math.max(0.5, 0.0165 / a); else if (spp > 2) spp = 2; } slow = slowN = 0; } }     // too slow for this computer? fewer rays, same picture
     size(); step(dt, now); draw();
   }
   // how fast is this computer? a few frames under the loading screen decide how many rays it gets
@@ -447,6 +459,7 @@
         ready = running = true; requestAnimationFrame(frame); if (done) { var d = done; done = null; d(true); }
       }).catch(fail);
       document.addEventListener('visibilitychange', function () { if (API.dead) return; if (document.hidden) running = false; else if (!running && ready) { running = true; last = 0; requestAnimationFrame(frame); } });
+      ['pointermove', 'pointerdown', 'keydown', 'wheel'].forEach(function (n) { addEventListener(n, function () { busyAt = performance.now(); }, { passive: true }); });
       addEventListener('pointermove', function (e) { if (e.pointerType === 'mouse') { ptr.tx = e.clientX / innerWidth * 2 - 1; ptr.ty = e.clientY / innerHeight * 2 - 1; } }, { passive: true });
       return true;
     },
@@ -502,8 +515,10 @@
       if (reduce || !rack.length) return; intro.on = 1; intro.mid = !!mid; ring.r = 0; ring.a = 1.6;
       rack.forEach(function (s) { var d = Math.hypot(s.i - sel.file, (s.r - sel.col) * 2.4); s.top = Math.min(s.to, 0.02); s.up = 0; s.delay = (mid ? 0.10 : 0.25) + d * 0.055; });
     },
-    pause: function (on) { paused = !!on; if (!on) last = 0; },
-    onframe: null, onlost: null,
+    pause: function (on) { paused = !!on; clearTimeout(restT); if (!on) { last = 0; busyAt = performance.now(); } },
+    // out of sight for longer (an album is open): stand still and give the big pictures' memory back
+    rest: function () { API.pause(true); API.half = false; restT = setTimeout(function () { if (paused && tg) { [tg.raw, tg.a, tg.b, tg.mid].forEach(kit.drop); tg = null; kit.freePost(); } }, 1200); },
+    onframe: null, onlost: null, half: false,
     state: function () { return card.mode; },
     peek: function () { return { cam: cam, card: card, loose: loose, size: [W, H, RW, RH], budget: budget, spp: spp }; }
   };

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<!-- dewentao.com/3d — 3D works, animation, game design, laid out as an archive: a rack of hard drives (js/scene.js),
+<!-- dewentao.com/3d — 3D works, animation, game design, laid out as an archive: a rack of crystal drives (js/crystal.js),
      the interface over it + album pages /3d/<slug> (js/archive.js), the works in data/works.json (edited in /admin → 3D). -->
 <base href="/3d/">
 <title>3D Archive — Dewen Tao</title>
@@ -14,19 +14,13 @@
 <link rel="stylesheet" href="css/archive.css">
 </head>
 <body class="mode-field">
-<!-- loading screen "PROJECTBASE" (js/loader3d.js) -->
+<!-- loading screen (js/loader3d.js): the hall's own header over the wall of code -->
 <div class="ld3" id="ld3" aria-hidden="true">
   <canvas></canvas>
-  <div class="ld-top"><b>&lt;/&gt;</b><span>DEWEN TAO<i>/</i>3D PROJECTBASE</span><em>v2026.12</em></div>
-  <div class="ld-main">
-    <p class="ld-cmd"><span>$</span> archive --mount projectbase<u></u></p>
-    <ol class="ld-list"></ol>
-  </div>
-  <div class="ld-foot">
-    <p class="ld-stat">LOADING …</p>
-    <p class="ld-pct">000</p>
-    <div class="ld-bar"><i></i></div>
-  </div>
+  <div class="hline"></div>
+  <div class="brand"><b>DEWEN TAO</b><span>THREE-DIMENSIONAL WORKS</span><em>ARCHIVE <b>OS</b></em></div>
+  <ol class="ld-list"></ol>
+  <p class="line ld-line"><span><b>LOADING</b><i class="ld-num">000</i></span><i class="ld-bar"><i></i></i><span class="ld-stat"></span></p>
 </div>
 <script src="js/loader3d.js"></script>
 <canvas id="gl" aria-hidden="true"></canvas>
@@ -125,7 +119,7 @@
 
   <!-- the glass hero (js/glass.js draws it on #glass; Hero in archive.js runs it): the first thing after the loading screen -->
   <section class="hero" id="hero" aria-hidden="true" aria-label="Other Worlds: three-dimensional works by Dewen Tao">
-    <p class="h-line"><span><b>DEWEN TAO</b>THREE-DIMENSIONAL WORKS</span><i></i><span>ARCHIVE <b>OS</b></span></p>
+    <p class="line h-line"><span><b>DEWEN TAO</b>THREE-DIMENSIONAL WORKS</span><i><i></i></i><span>ARCHIVE <b>OS</b></span></p>
     <button type="button" class="h-enter" id="heroEnter"><span>ENTER ARCHIVE</span><small>进入档案</small><kbd>↵</kbd></button>
   </section>
 
@@ -135,18 +129,23 @@
   </footer>
 </div>
 
-<!-- archive index ("/") -->
-<div class="index" id="index" aria-hidden="true">
-  <div class="panel" role="dialog" aria-label="Archive index">
-    <div class="ix-top"><span>DEWEN TAO / ARCHIVE DIRECTORY</span><button type="button" id="closeIndex">CLOSE <b>✕</b></button></div>
-    <h2>ARCHIVE INDEX <small>内部档案检索</small></h2>
+<!-- archive index ("/"): a page of the same frame: header, hairline and margins stay where the hall has them -->
+<div class="index" id="index" role="dialog" aria-label="Archive index" aria-hidden="true">
+  <div class="hline" aria-hidden="true"></div>
+  <div class="brand" aria-hidden="true"><b>DEWEN TAO</b><span>THREE-DIMENSIONAL WORKS</span><em>ARCHIVE <b>OS</b></em></div>
+  <div class="top"><button type="button" class="tbtn" id="closeIndex">CLOSE<kbd>ESC</kbd></button></div>
+  <div class="ix-side">
+    <p class="crumb">INTERNAL DATABASE <i>/</i> <span>档案索引</span></p>
+    <h2>ARCHIVE INDEX</h2>
+    <div class="rule"><i></i></div>
     <label class="search"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="9.5" cy="6.5" r="4.2"/><path d="M6.4 9.6 2 14"/></svg>
-      <input id="q" type="text" placeholder="输入档案编号、名称或类别" autocomplete="off" spellcheck="false">
-      <button type="button" id="qClear" aria-label="Clear">✕</button><kbd>ESC</kbd></label>
+      <input id="q" type="text" placeholder="档案编号、名称或类别" aria-label="Search the archive" autocomplete="off" spellcheck="false">
+      <button type="button" id="qClear" aria-label="Clear">✕</button></label>
     <div class="chips" id="chips"></div>
-    <div class="ix-head"><span>FILE / 档案</span><span>CATEGORY / 类别</span><span>ACCESS</span></div>
+  </div>
+  <div class="ix-main">
+    <div class="ix-head"><span>FILE</span><span>NAME <i>/</i> 名称</span><span>COLUMN <i>/</i> 类别</span><span id="found">16 RECORDS</span></div>
     <ul class="rows" id="rows"></ul>
-    <div class="ix-foot"><span id="found">40 RECORDS FOUND</span><span>INTERNAL DATABASE <i></i> CONNECTED</span></div>
   </div>
 </div>
 
@@ -154,7 +153,7 @@
 <main class="album" id="album" aria-hidden="true"></main>
 <canvas id="trails" aria-hidden="true"></canvas>
 <canvas id="passage" aria-hidden="true"></canvas>
-<p class="pass-line" id="passLine" aria-hidden="true"></p>
+<p class="line pass-line" id="passLine" aria-hidden="true"></p>
 
 <!-- mount sequence: typed while the drive lifts, turns and plugs in (archive.js → Boot) -->
 <div class="boot" id="boot" aria-hidden="true">
@@ -173,7 +172,6 @@
 
 <script src="js/dotfont.js"></script>
 <script src="js/drive.js"></script>
-<script src="js/scene.js"></script>
 <script src="js/optics.js"></script>
 <script src="js/crystal.js"></script>
 <script src="js/glass.js"></script>

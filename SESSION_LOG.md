@@ -4,6 +4,15 @@ Shared memory between Claude sessions on different computers (Mac + Windows). Ne
 Each entry: date · computer · what changed on the site · what the owner decided or rejected · what is still open.
 Keep entries short (a few lines). Durable rules go in AGENTS.md, not here.
 
+## 2026-12-25 · Mac · 3d: one interface, faster, bars of one width (for review)
+- Owner: optimise performance, unify the whole /3d look; the passage's bars should have heads as wide as their bodies, and the ASCII code wall should come back, blended with the bars.
+- Passage: bars are one width from head to foot; ember code outside the glass, the file's colour and the album cover inside it. Also fixed: one pure white frame just before the glass lets go.
+- Look: loading, title, hall, index and album pages share one frame, one label style, two accents (ember + the file's colour). New loading screen (wall of code), index as a full page
+  (now also works on top of an album), album page rebuilt on the hall's grid. Rules: top of archive.css and "One interface" in AGENTS.md.
+- Speed: see AGENTS.md for numbers. The older hall's script is fetched only when needed; its pointer control after a graphics loss works again.
+- Checked in headless Chrome at 10+ sizes, skipping, back button, lost graphics, missing pictures, reduced motion, older hall. Not on a real phone or iPad, not on Windows.
+- Backup (Mac): .backups/before-3d-unify-20261225/. Open: the owner's look at it; works' texts are placeholders.
+
 ## 2026-12-23 · Mac · 3d: hall on tablets held upright (for review)
 - The owner committed the shorter ending and merged claude/3d-glass-hero into main (PR 1): glass title, crystal hall and passage are live on dewentao.com/3d.
 - Seen on the live site: on a tablet held upright the glass drive covered the first letters of the info. Owner: "Fix the overlap".
