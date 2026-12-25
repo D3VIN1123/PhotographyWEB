@@ -22,9 +22,10 @@ window.HomeLanding = (() => {
   let mx = 0, my = 0, cx = 0, cy = 0, hov = null, hovT = 0, visible = true, io = null;
   const fine = () => matchMedia('(hover: hover) and (pointer: fine)').matches;
   const stored = () => { try { return localStorage.getItem('sg-bg'); } catch (e) { return null; } };
-  // landing switch (Dec 2026): 时空画廊 room (default) or 胶片集, the film hall (home-film.js)
+  // landing switch (Dec 2026): 胶片集, the film hall (home-film.js; default since Dec 25) or the 时空集 room
   const MODES = [{ k: 'room', zh: '时空集', en: 'Room' }, { k: 'film', zh: '胶片集', en: 'Film' }];
   const storedMode = () => { try { return localStorage.getItem('sg-mode'); } catch (e) { return null; } };
+  let after0 = null;   // the first block under the gallery
   let mode = 'room', filmOn = false, filmOK = false, filmHov = null, lastSY = 0;
 
   function seeded(n) { return () => { n = (n * 16807) % 2147483647; return (n - 1) / 2147483646; }; }
@@ -58,7 +59,7 @@ window.HomeLanding = (() => {
     const { esc, content } = api, site = content.site || {};
     const list = pick(); if (!list.length) return '';
     filmOK = !!(window.FilmHall && FilmHall.supported());
-    const bg = BGS.find(b => b.k === stored()) || BGS[0], md = filmOK && storedMode() === 'film' ? 'film' : 'room';
+    const bg = BGS.find(b => b.k === stored()) || BGS[0], md = filmOK && storedMode() !== 'room' ? 'film' : 'room';
     return `
     <section class="sg${md === 'film' ? ' film' : ''}" id="sg" data-bg="${bg.k}">
       <div class="sg-stick">
@@ -222,7 +223,10 @@ window.HomeLanding = (() => {
       try { localStorage.setItem('sg-bg', bg.k); } catch (err) { /* private mode */ }
     }));
     room(BGS.find(b => b.k === el.dataset.bg) || BGS[0]);
-    filmOn = false; filmHov = null; ptr.on = false; prints.clear(); lastSY = scrollY;
+    filmOn = false; filmHov = null; ptr.on = false; prints.clear(); lastSY = scrollY; Glide.reset(); pass.x = pass.v = 0;
+    // the first covers are uncovered in the middle of the passage: have them decoded before
+    if (el.classList.contains('film')) [...view.querySelectorAll('.rm-img img')].slice(0, 2).forEach(im => { im.loading = 'eager'; if (im.decode) im.decode().catch(() => {}); });
+    after0 = view.querySelector('.rm-intro');
     setMode(el.classList.contains('film') ? 'film' : 'room');
     el.querySelectorAll('.sg-mode button[data-mode]').forEach(b => b.addEventListener('click', e => {
       e.stopPropagation(); setMode(b.dataset.mode);
@@ -344,14 +348,69 @@ window.HomeLanding = (() => {
     else if (pc.cur && t - pc.seen > 180) showPrint(null);
   }
 
+  // where the passage is: follows its goal without overshoot, continuous in speed
+  const pass = { x: 0, v: 0, to(g, dt) {
+    if (api.reduceMotion) { this.x = g; this.v = 0; return; }
+    const o = 16, e = Math.exp(-o * dt), a = this.x - g, b = this.v + o * a;
+    this.x = g + (a + b * dt) * e; this.v = (this.v - o * b * dt) * e;
+  } };
+  // The passage plays itself (owner, Dec 25: "a transition, then go to the album list"): as soon as the wheel reaches it
+  // the page glides through to the list in one go, a minimum-jerk curve that starts at the speed the page already has
+  // and comes to rest. Scrolling up, a touch or a key takes over at once.
+  const Glide = (() => {
+    const FROM = 0.04, TIME = 3000;
+    let run = null, by = '', at = 0, down = false, moved = 0, dir = 0, quiet = 0, y0 = 0, y1 = 0, v0 = 0, T = TIME, exact = 0;
+    const live = () => filmOn && el && el.isConnected && !api.reduceMotion;
+    function stop() { run = null; exact = 0; }
+    function step(t) {   // before anything is measured in this frame
+      if (!run) return;
+      if (!live() || document.body.classList.contains('menu-open')) return stop();
+      if (!run.t) run.t = t;
+      const k = Math.min(1, (t - run.t) / T), k3 = k * k * k, k4 = k3 * k, k5 = k4 * k;
+      const y = y0 + (k - 6 * k3 + 8 * k4 - 3 * k5) * v0 + (10 * k3 - 15 * k4 + 6 * k5) * (y1 - y0);
+      window.scrollTo({ top: y, behavior: 'instant' });
+      exact = y - scrollY;   // the browser may round the position; the film uses the exact one
+      if (k >= 1) { stop(); quiet = performance.now(); }
+    }
+    const rest = () => exact;
+    function watch(t, dt, d, p, left) {   // p = the passage, left = px to go until the list stands free
+      if (d) { moved = t; dir = Math.sign(d); }
+      if (run || !live() || dir <= 0 || p < FROM || p > 0.97 || down || !by || performance.now() - at > 4000) return;
+      if (by !== 'wheel' && t - moved < 100) return;   // fingers and keys: once the page has come to rest
+      y0 = scrollY; y1 = Math.round(y0 + left);
+      T = Math.max(900, TIME * Math.sqrt(1 - Math.max(0, p)));   // less to go, less time
+      v0 = by === 'wheel' && dt ? Math.min(1.4 * left, Math.max(0, d) / dt * T / 1000) : 0;
+      run = { t: 0 };
+    }
+    const seen = kind => { by = kind; at = performance.now(); };
+    addEventListener('wheel', e => {
+      if (!live() || e.ctrlKey) return;
+      const now = performance.now();
+      if (e.deltaY < 0) { stop(); quiet = 0; seen('wheel'); return; }
+      // while it plays, and for the trackpad's leftover momentum right after, the wheel does not add to it
+      if (run || (quiet && now - quiet < 160)) { if (!run) quiet = now; e.preventDefault(); e.stopImmediatePropagation(); return; }
+      seen('wheel');
+    }, { passive: false, capture: true });
+    addEventListener('touchstart', () => { down = true; stop(); seen('touch'); }, { passive: true });
+    for (const n of ['touchend', 'touchcancel']) addEventListener(n, () => { down = false; seen('touch'); }, { passive: true });
+    addEventListener('keydown', () => { stop(); seen('key'); });
+    return { step, rest, watch, stop, reset: () => { stop(); by = ''; dir = 0; quiet = 0; } };
+  })();
+
   function tickFilm(t, dt, vw, vh, r) {
     const sy = scrollY, d = sy - lastSY; lastSY = sy;
-    // the last stretch of the section: the strips part and leave an empty hall for the albums
-    const q = Math.min(1, Math.max(0, (scrollP - 0.72) / 0.22));
+    // the way out, measured from where the album list stands: it comes up behind the film (lap = how far it reaches up
+    // under the gallery, its negative margin) and stands free when the passage is over. The passage follows the page
+    // through a critically damped spring, so wheel steps and whole pixels never show in the film's movement.
+    const at = after0 ? after0.getBoundingClientRect().top : r.bottom, lap = (r.bottom - at) / vh;
+    const span = (lap + 0.72) * vh, left = at - Glide.rest() - (1.02 - lap) * vh, goal = 1 - left / span;
+    pass.to(Math.min(1.02, Math.max(-0.02, goal)), dt);
+    const { q, w } = FilmHall.part(Math.min(1, Math.max(0, pass.x)));
+    stick.classList.toggle('over', q > 0 && w < 1);
+    Glide.watch(t, dt, d, goal, left);
     let fastest = 0;
     if (visible) {
-      FilmHall.part(q);
-      fastest = FilmHall.draw(dt, t, api.reduceMotion ? 0 : d * 5, cx, cy, api.reduceMotion);
+      fastest = FilmHall.draw(dt, t, api.reduceMotion ? 0 : d * 5 * (1 - q), cx, cy, api.reduceMotion);
       if (q > 0 && filmHov) showPrint(null);
       else if (!q) chooseFrame(t, dt, fastest);
     }
@@ -378,6 +437,7 @@ window.HomeLanding = (() => {
     raf = requestAnimationFrame(tick);
     const dt = lastT ? Math.min(0.05, (t - lastT) / 1000) : 0; lastT = t;
     if (document.hidden) return;
+    Glide.step(t);
     const vw = innerWidth, vh = innerHeight, r = el.getBoundingClientRect();
     scrollP = Math.min(1, Math.max(0, -r.top / Math.max(1, r.height - vh)));
     const target = api.reduceMotion ? 0 : (hov ? 5 : 64);   // a chosen photograph still drifts towards you, very slowly

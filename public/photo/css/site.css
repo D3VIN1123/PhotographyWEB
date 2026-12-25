@@ -62,6 +62,9 @@ h1, h2, p { margin: 0; }
 body.booting .nav { opacity: 0; }
 .nav > * { pointer-events: auto; }
 .brand { justify-self: start; font-family: var(--serif); font-size: 22px; font-weight: 400; letter-spacing: .005em; white-space: nowrap; }
+.nav-id { justify-self: start; display: flex; align-items: center; gap: 14px; }
+body.on-light .nav .sect-switch, body.menu-open .nav .sect-switch { --sw-fg: #1f1e1b; --sw-bg: #f6f3ec; }
+body.ui-off:not(.menu-open) .sect-switch { pointer-events: none; }
 .nav-where { white-space: nowrap; opacity: .9; }
 .nav-where b { font-weight: 400; opacity: .55; margin-right: 1.1em; }
 .nav-where span { font-family: var(--song); letter-spacing: .3em; margin-left: .3em; }

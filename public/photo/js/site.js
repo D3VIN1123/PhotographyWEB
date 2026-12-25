@@ -1616,7 +1616,9 @@
   // opens a full-screen index (a photograph of the album you point at shows beside the list).
   function buildNav() {
     const site = content.site || {};
-    $('#brand').textContent = site.title || 'Photography';
+    // the name alone; the word "Photography" is the left half of the section switch beside it (public/shared/)
+    const full = site.title || 'Photography', b = $('#brand');
+    b.textContent = full.replace(/\s*Photography\s*$/i, '') || full; b.dataset.title = full; b.setAttribute('aria-label', full);
     menu.innerHTML = `<div class="menu-in">
       <div class="menu-head"><span>Albums</span><span>${pad2(projects.length)}</span></div>
       <nav class="menu-list">${projects.map((p, i) => { const pl = placeOf(p); return `<a href="/photo/${esc(p.slug)}" data-i="${i}"><b>${pad2(i + 1)}</b><span class="t${isCJK(pl.big) ? ' cjk' : ''}">${esc(pl.big)}</span><em>${esc(pl.en)}</em><span class="c">${esc(pl.coords)}</span></a>`; }).join('')}

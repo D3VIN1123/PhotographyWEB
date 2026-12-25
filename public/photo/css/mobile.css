@@ -11,6 +11,7 @@
   .nav { padding: max(0px, env(safe-area-inset-top)) var(--pad) 0; grid-template-columns: 1fr auto; }
   .nav-where { display: none; }
   .brand { font-size: 19px; }
+  .nav-id { gap: 10px; }
   .hud { left: var(--pad); right: var(--pad); bottom: max(16px, env(safe-area-inset-bottom)); max-width: none; gap: 12px; }
   .hud-cap { font-size: 16px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
   .menu-in { grid-template-columns: 1fr; gap: 0; padding-top: calc(var(--nav-h) + 3vh); }

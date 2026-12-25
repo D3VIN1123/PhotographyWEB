@@ -1,0 +1,22 @@
+/* ============================================================
+   The section switch: [ Photography | 3D ] beside the name, on /photo and /3d (Dec 25 2026).
+   One link: a click anywhere slides the block to the other side, then opens the other section (switch.js).
+   Stands in for the root page until there is one. Colours: --sw-fg (block) / --sw-bg (word on the block).
+   ============================================================ */
+.sect-switch {
+  --sw-fg: #ece8df; --sw-bg: #16130f;
+  position: relative; display: inline-grid; grid-template-columns: auto auto; flex: none; height: 26px; padding: 2px;
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--sw-fg) 46%, transparent); color: var(--sw-fg); text-shadow: none;
+  font: 500 9.5px/22px "SF Mono", ui-monospace, Menlo, Consolas, monospace; letter-spacing: .12em; text-transform: uppercase; white-space: nowrap;
+  cursor: pointer; -webkit-tap-highlight-color: transparent; transition: box-shadow .3s, color .4s;
+}
+.sect-switch::after { content: ""; position: absolute; inset: -9px 0; }   /* a taller target for fingers */
+.sect-switch span { position: relative; padding: 0 9px 0 10px; text-align: center; opacity: .78; transition: color .28s ease, opacity .28s ease; }
+.sect-switch i { position: absolute; top: 2px; bottom: 2px; left: 0; width: 0; background: var(--sw-fg); transition: transform .36s cubic-bezier(.6, 0, .2, 1), width .36s cubic-bezier(.6, 0, .2, 1), background .4s; }
+.sect-switch span.on { color: var(--sw-bg); opacity: 1; }
+.sect-switch:not(.set) i, .sect-switch:not(.set) span { transition: none; }
+.sect-switch:hover { box-shadow: inset 0 0 0 1px var(--sw-fg); }
+.sect-switch:hover span { opacity: 1; }
+.sect-switch:focus-visible { outline: 1px solid var(--sw-fg); outline-offset: 3px; }
+@media (max-width: 760px) { .sect-switch { font-size: 8.5px; letter-spacing: .06em; } .sect-switch span { padding: 0 7px; } }
+@media (prefers-reduced-motion: reduce) { .sect-switch i { transition: none; } }

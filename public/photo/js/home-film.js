@@ -30,11 +30,12 @@ window.FilmHall = (() => {
   const NEAR = 2;                     // how many of the nearest strips are in the light and can be chosen; the rest is backdrop
   const BASE = 26;                    // drift, screen px per second at the focal plane
   const SETTLE = 4;                   // how fast a push dies away (1/s): higher = shorter run-on after scrolling
+  const RUSH = 6200;                  // speed the nearest strip reaches on its way out, screen px per second
   const FOV = 50 * Math.PI / 180;     // vertical field of view
   const ZL = 60;                      // depth of the hall, in focal lengths
   let cv, gl, api, poolFn, W = 0, H = 0, dpr = 1, wide = false, F = 1, M = 1, maxTex = 4096;
   let strips = [], boost = 0, hover = null, ok = false, P = {}, quad = null;
-  let cam = [0, 0, 0], camK = 1, dolly = 0, VP = null, speedK = 0, tNow = 0, built = '', pre = null, open = 0;
+  let cam = [0, 0, 0], camK = 1, dolly = 0, VP = null, speedK = 0, tNow = 0, built = '', pre = null, open = 0, turn = 0, rush = 0, wipe = 0, grow = 0;
   const imgs = new Map();   // src → { img, ok, waits: [[strip, frame]] }
   let queue = [], active = 0, firstWant = 0, firstGot = 0;
 
@@ -81,7 +82,11 @@ window.FilmHall = (() => {
         ray=mat2(-.73737,.67549,-.67549,-.73737)*ray;
       }
       c/=16.;
-    } else if (uBlur > 0.0004) { c = vec4(0.0); for (int i = 0; i < 9; i++) c += textureGrad(uTex, vec2(fract(vU + uBlur * (float(i) / 8.0 - 0.5)), vV), gx, gy); c /= 9.0; }
+    } else if (uBlur > 0.0004) {
+      // each pixel starts its samples at a slightly different place: a fine grain instead of repeated ghost edges
+      float j = fract(52.9829189 * fract(dot(gl_FragCoord.xy, vec2(0.06711056, 0.00583715))));
+      c = vec4(0.0); for (int i = 0; i < 17; i++) c += textureGrad(uTex, vec2(fract(vU + uBlur * ((float(i) + j) / 17.0 - 0.5)), vV), gx, gy); c /= 17.0;
+    }
     else c = textureGrad(uTex, vec2(fract(vU), vV), gx, gy);
     if (c.a < 0.03) discard;
     float fu = fract(vU);
@@ -235,7 +240,7 @@ window.FilmHall = (() => {
     gl.uniform2f(u.uRes, cv.width, cv.height);
     gl.uniform1f(u.uTime,api.reduceMotion ? 0 : t / 1000);
     project(u);
-    gl.uniform1f(u.uFade, 1 - ease(Math.min(1, Math.max(0, (open - 0.35) / 0.65))));
+    gl.uniform1f(u.uFade, 1);
     gl.bindVertexArray(quad); gl.drawArrays(gl.TRIANGLES, 0, 3);
   }
 
@@ -257,7 +262,7 @@ window.FilmHall = (() => {
   }
   function setup(canvas, a, pool) {
     texA = texB = photo = hover = VP = null;
-    amount = vel = last = open = boost = dolly = speedK = 0; camK = 1; cam = [0, 0, 0];
+    amount = vel = last = open = boost = dolly = speedK = turn = rush = wipe = grow = 0; camK = 1; cam = [0, 0, 0];
     blend = 1;
     cv = canvas; api = a; poolFn = pool;
     gl = cv.getContext('webgl2', { alpha: true, premultipliedAlpha: true, antialias: true, depth: true });
@@ -317,7 +322,10 @@ window.FilmHall = (() => {
     const back = (X, Y, z) => [(X - W / 2) * z / F, -(Y - H / 2) * z / F, -z];
     strips.forEach(s => {
       const G = s.G, wpx = Wb * (G.d < 0.8 ? G.d : G.d * (1 + (G.d - 0.8) * 3));
-      const A = S(G.a), B = S(G.b), mid = [(A[0] + B[0]) / 2, (A[1] + B[1]) / 2], z = F / G.d;
+      // the nearest strip always reads left to right, so it ends its turn the right way up on every screen
+      let A = S(G.a), B = S(G.b); s.dir = G.dir;
+      if (G === STRIPS[0] && B[0] < A[0]) { [A, B] = [B, A]; s.dir = -G.dir; }
+      const mid = [(A[0] + B[0]) / 2, (A[1] + B[1]) / 2], z = F / G.d;
       const dx = B[0] - A[0], dy = B[1] - A[1], l = Math.hypot(dx, dy);
       s.D = norm([dx / l, -dy / l, G.tilt]); s.N = norm(cross(s.D, [0, 0, 1]));
       s.L = 10 * Math.hypot(W, H) * z / F; s.A = sub(back(mid[0], mid[1], z), scl(s.D, s.L / 2));
@@ -325,6 +333,8 @@ window.FilmHall = (() => {
       // parting (see part): sideways, away from the middle of the screen, far enough to be out of sight
       const m = add(s.A, scl(s.D, s.L / 2)); s.out = m[0] * s.N[0] + m[1] * s.N[1] < 0 ? -1 : 1;
       s.away = Math.hypot(W, H) * 0.72 * z / F + s.Ww * 1.5; s.P = s.A;
+      s.D0 = s.D; s.N0 = s.N; s.ang = Math.atan2(s.D[1], s.D[0]);
+      s.cw = ((s.ang % Math.PI) + Math.PI) % Math.PI;   // how far a clockwise turn is from level with the screen
     });
     const key = strips.map(s => Math.round(texH(s) / 24)).join(',');
     if (key !== built) { built = key; strips.forEach(tape); }
@@ -454,13 +464,37 @@ window.FilmHall = (() => {
   }
   function progress() { return firstWant ? Math.min(1, firstGot / firstWant) : 1; }
 
-  // ---------- the way out: near the end of the section the strips part like a curtain, near ones first, and leave
-  // the strips then leave the empty room for the albums (0 = closed, 1 = gone; driven by scroll, so it runs both ways) ----------
-  function part(q) { open = Math.min(1, Math.max(0, q)); }
-  function partStrips() {
-    const rank = [...strips].sort((x, y) => y.G.d - x.G.d), n = rank.length;
+  // ---------- the way out (0 → 1, driven by scroll, so it runs both ways) ----------
+  // One movement without a stop. The other strips part like a curtain, near ones first; the nearest one turns clockwise
+  // until it lies level, growing all the while until its photographs fill the screen (first half). The growing never
+  // quite ends: it goes on, slower, while the film runs out, its tail crossing the screen from left to right and
+  // uncovering the album list behind it. The film's own run dies down as the tail comes in, so photographs and tail
+  // leave as one piece.
+  const COVER = 0.5, GONE = 0.94, ON = 0.16;   // share of the passage: screen covered, film gone; how fast it still grows after
+  function part(p) {
+    grow = Math.max(0, p) / COVER; open = Math.min(1, grow); wipe = Math.min(1, Math.max(0, (p - COVER) / (GONE - COVER)));
+    return { q: open, w: wipe };
+  }
+  function partStrips(dt) {
+    const [hero, ...rank] = [...strips].sort((x, y) => y.G.d - x.G.d), n = rank.length;
+    turn = ease(open);
+    if (hero) {
+      const a = hero.ang - hero.cw * turn, c = add(hero.A, scl(hero.D0, hero.L / 2));
+      hero.D = turn ? [Math.cos(a), Math.sin(a), 0] : hero.D0; hero.N = turn ? [hero.D[1], -hero.D[0], 0] : hero.N0;
+      // the picture band is 0.56 of the film's width: when it lies level it is a little taller than the screen
+      const full = hero.Ww * 0.56 * F / (H * 1.04), e = grow < 1 ? turn + ON * (grow - 1) * grow * grow : 1 + ON * (grow - 1);
+      const k = Math.pow(full / hero.z, e), x0 = -0.04 * W, was = hero.edge;   // even growth: the same factor in the same time
+      hero.zNow = hero.z * k; hero.phase = 0; hero.gone = wipe >= 1; hero.edge = x0; hero.tail = 0;
+      hero.P = sub([c[0] * (1 - turn) * k, c[1] * (1 - turn) * k, -hero.zNow], scl(hero.D, hero.L / 2));
+      if (open >= 1) {   // level and covering the screen: from here the film has an end, just off the left edge
+        hero.edge = x0 + W * 1.08 * wipe * (0.3 + 0.7 * wipe);
+        hero.P = [(hero.edge - W / 2) * hero.zNow / F, 0, -hero.zNow];
+        hero.phase = (hero.L / 2 - W * 0.54 * full / F) / hero.uLt;   // same photographs as before the film got its end
+        if (dt && was !== undefined) hero.tail = (hero.edge - was) / dt * hero.zNow / F;   // for the motion blur
+      }
+    }
     rank.forEach((s, i) => {
-      const k = Math.min(1, Math.max(0, open * 1.5 - i / n * 0.5)), e = k * k * (3 - 2 * k) * k;   // leaves slowly, then runs
+      const k = Math.min(1, Math.max(0, open * 2 - i / n * 0.5)), e = k * k * (3 - 2 * k) * k;   // leaves slowly, then runs
       s.P = e ? add(s.A, scl(s.N, s.out * s.away * e)) : s.A; s.gone = k >= 1;
     });
   }
@@ -480,21 +514,25 @@ window.FilmHall = (() => {
     camK += ((hover ? 0.3 : 1) - camK) * Math.min(1, dt * 2.5);
     const ex = still ? 0 : Math.sin(t / 9000) * 0.025 * F + mx * 0.07 * F * camK, ey = still ? 0 : Math.cos(t / 11000) * 0.018 * F - my * 0.05 * F * camK;
     const ck = still ? 1 : Math.min(1, dt * 5);
-    cam = [cam[0] + (ex - cam[0]) * ck, cam[1] + (ey - cam[1]) * ck, -dolly];
+    cam = [cam[0] + (ex * (1 - turn) - cam[0]) * ck, cam[1] + (ey * (1 - turn) - cam[1]) * ck, -dolly * (1 - turn)];   // still once the strip is level
     const proj = persp(FOV, W / H, F * 0.05, F * (ZL + 20));
     const view = [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, -cam[0], -cam[1], -cam[2], 1];
     VP = mul(proj, view);
 
     // the film runs
     let fastest = 0;
-    partStrips();
+    partStrips(dt);
+    const run = 1 - Math.min(1, wipe / 0.3);   // the film's own run, dying down as its tail comes in
+    rush += ((still ? 0 : RUSH * open * open) - rush) * Math.min(1, dt * 3.5);   // its own speed: keeps running when the scroll rests
     for (const s of strips) {
       const G = s.G, hov = hover && hover.s === s;
       // a chosen strip winds down like a projector (to 15 % in about half a second) and picks up again in about a
       // second; it never stops dead, and scrolling still pushes it at full strength
       s.slow += ((hov ? 0.15 : 1) - s.slow) * Math.min(1, dt * (hov ? 6 : 2.6));
-      const scr = G.dir * G.sp * G.d * ((still ? 0 : BASE) * s.slow + boost);   // screen px / s
-      s.vel = scr * s.z / F;                                                     // world / s
+      const hero = G === STRIPS[0], dir = hero ? s.dir + (1 - s.dir) * turn : s.dir;   // the nearest one leaves to the right
+      const scr = dir * (G.sp * G.d * ((still ? 0 : BASE) * s.slow + boost) + (hero ? rush : 0)) * (hero ? run : 1);   // screen px / s
+      s.vel = scr * s.z / F * (hero ? Math.pow(s.zNow / s.z, 0.7) : 1);   // close up it would be far too fast: held back
+                                                        // world / s
       s.off -= s.vel * dt / s.uLt;
       s.off -= Math.floor(s.off);   // keep it small, so the loop stays exact however long the page is open
       fastest = Math.max(fastest, Math.abs(scr));
@@ -505,8 +543,8 @@ window.FilmHall = (() => {
 
     gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.viewport(0, 0, cv.width, cv.height);
     gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
-    backdrop(t);
-    if (open < 1) stripsPass(order, still);
+    if (open < 1) backdrop(t);   // once the film covers the screen the hall is gone: the album list lies behind it
+    stripsPass(order, still);
     return fastest;
   }
   const dist = s => Math.hypot(...sub(add(s.P, scl(s.D, s.L / 2)), cam));
@@ -520,9 +558,9 @@ window.FilmHall = (() => {
       if (!s.tex || s.gone) continue;
       gl.bindTexture(gl.TEXTURE_2D, s.tex);
       gl.uniform3fv(u.uA, s.P); gl.uniform3fv(u.uD, s.D); gl.uniform3fv(u.uN, s.N);
-      gl.uniform1f(u.uL, s.L); gl.uniform1f(u.uW, s.Ww); gl.uniform1f(u.uOff, s.off); gl.uniform1f(u.uLt, s.uLt);
+      gl.uniform1f(u.uL, s.L); gl.uniform1f(u.uW, s.Ww); gl.uniform1f(u.uOff, s.off + (s.phase || 0)); gl.uniform1f(u.uLt, s.uLt);
       // motion blur: the film averaged over a 1/30 s shutter (in loop units)
-      gl.uniform1f(u.uBlur, still ? 0 : Math.abs(s.vel) / 30 / s.uLt);
+      gl.uniform1f(u.uBlur, still ? 0 : (Math.abs(s.vel) + Math.abs(s.tail || 0)) / 30 / s.uLt);
       gl.uniform1i(u.uNF, s.frames.length);
       gl.uniform1f(u.uDim, s.G.lit);
       gl.uniform1f(u.uRadius, s.G.blur * Math.min(1.55, M / 760) / s.wpx);

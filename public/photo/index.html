@@ -23,6 +23,7 @@
 <link rel="stylesheet" href="css/home-gallery.css">
 <link rel="stylesheet" href="css/mobile.css">
 <link rel="stylesheet" href="css/loader.css">
+<link rel="stylesheet" href="/shared/switch.css">
 </head>
 <body>
 <div class="loader" id="loader" aria-hidden="true">
@@ -37,7 +38,7 @@
 </div>
 <script src="js/loader.js"></script>
 <header class="nav" id="nav">
-  <a class="brand" id="brand" href="/photo"></a>
+  <div class="nav-id"><a class="brand" id="brand" href="/photo"></a><a class="sect-switch" href="/3d" data-at="photo" aria-label="Photography. Switch to 3D"><i aria-hidden="true"></i><span>Photography</span><span>3D</span></a></div>
   <div class="nav-where" id="where" aria-live="polite"></div>
   <button class="nav-menu" id="menu-btn" type="button" aria-expanded="false" aria-controls="menu"><span>Albums</span><i></i></button>
 </header>
@@ -51,6 +52,7 @@
 </aside>
 
 <noscript><p style="padding:40px;color:#fff">This site needs JavaScript.</p></noscript>
+<script src="/shared/switch.js"></script>
 <script src="js/home-film.js"></script>
 <script src="js/home-gallery.js"></script>
 <script src="js/site.js"></script>
