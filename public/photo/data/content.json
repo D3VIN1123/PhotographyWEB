@@ -1975,21 +1975,6 @@
           "mid": "uploads/26111721fdd5f89a_m.avif"
         },
         {
-          "id": "261117c970dba410",
-          "src": "uploads/261117c970dba410.jpg",
-          "thumb": "uploads/261117c970dba410_s.jpg",
-          "w": 5120,
-          "h": 3415,
-          "caption": "雪峰半掩在云里\nA snow peak, half-hidden in cloud",
-          "focus": [
-            50,
-            50
-          ],
-          "layout": "fit",
-          "mid": "uploads/261117c970dba410_m.avif",
-          "note": "云一直在动，山只露出一会儿，又被盖上。\nThe cloud keeps moving; the mountain shows for a moment, then is covered again."
-        },
-        {
           "id": "261120af4d44f6dc",
           "src": "uploads/261120af4d44f6dc.jpg",
           "mid": "uploads/261120af4d44f6dc_m.avif",
@@ -2018,21 +2003,6 @@
           "font": "",
           "color": "",
           "tone": ""
-        },
-        {
-          "id": "261117481cf55832",
-          "src": "uploads/261117481cf55832.jpg",
-          "thumb": "uploads/261117481cf55832_s.jpg",
-          "w": 5120,
-          "h": 3415,
-          "caption": "雾从松林里慢慢升起\nMist rising slowly through the pines",
-          "focus": [
-            50,
-            50
-          ],
-          "layout": "fill",
-          "fx": "mist",
-          "mid": "uploads/261117481cf55832_m.avif"
         },
         {
           "id": "261117517f58d980",
@@ -3613,20 +3583,6 @@
           "layout": "pair"
         },
         {
-          "id": "261121de0e87e3b6",
-          "src": "uploads/261121de0e87e3b6.jpg",
-          "mid": "uploads/261121de0e87e3b6_m.avif",
-          "thumb": "uploads/261121de0e87e3b6_s.jpg",
-          "w": 5120,
-          "h": 3414,
-          "caption": "窗玻璃里，映着树和另一座殿\nTrees and another hall reflected in the window glass",
-          "focus": [
-            50,
-            50
-          ],
-          "layout": "auto"
-        },
-        {
           "type": "text",
           "id": "ly0ch3qiang0",
           "style": "chapter",
@@ -3809,20 +3765,6 @@
           "csize": "",
           "font": "",
           "color": ""
-        },
-        {
-          "id": "261118f18e6f583c",
-          "src": "uploads/261118f18e6f583c.jpg",
-          "thumb": "uploads/261118f18e6f583c_s.jpg",
-          "w": 5120,
-          "h": 3415,
-          "caption": "The forest appears, disappears, appears again.",
-          "focus": [
-            50,
-            50
-          ],
-          "layout": "fill",
-          "mid": "uploads/261118f18e6f583c_m.avif"
         },
         {
           "id": "261118ec11c54ece",
@@ -6108,5 +6050,75 @@
       "placeEn": "Miyun Observatory · Beijing",
       "coords": "40.56°N · 116.98°E"
     }
-  ]
+  ],
+  "film": {
+    "sig": "f1b7ec57",
+    "src": "uploads/filmf1b7ec57_s.jpg",
+    "cell": [
+      216,
+      144
+    ],
+    "items": [
+      "mwl4fiotklvap/2611177147657ff3",
+      "mwl4oippauve5/2611192b18c88360",
+      "mwmr1dqe105a5/261118f18d129ad8",
+      "mwl4uvcugvpo0/2611172dc15fcf42",
+      "mwjmi8ubzaj03/2611172a1263325c",
+      "mwpc8f4i4e7ja/261120f8b4a62af8",
+      "mwl4kwkz15m33/2611179d99d0a6f6",
+      "mwpc344zeznhz/261121976369b1dd",
+      "mx1aiv98wnz2c/2611295bed1c4eb6",
+      "mx1aljpgudyrp/2611290f1393e64f",
+      "mx1aw49k9rgmj/26112971d299cd93",
+      "mx1b8uc98y0gi/26112962ea0cb0db",
+      "mwl4fiotklvap/2611178cfdd43ee7",
+      "mwl4oippauve5/261119cbfccfb34a",
+      "mwmr1dqe105a5/261119044423be1a",
+      "mwl4uvcugvpo0/261118b2064f560e",
+      "mwjmi8ubzaj03/261117e7fb6a3d7f",
+      "mwpc8f4i4e7ja/26112062dbbd34cd",
+      "mwl4kwkz15m33/2611173c9363bea3",
+      "mwpc344zeznhz/2611213d6f1995a4",
+      "mx1aiv98wnz2c/2611290e116ee41e",
+      "mx1aljpgudyrp/261129aab931e834",
+      "mx1aw49k9rgmj/2611297450e23549",
+      "mx1b8uc98y0gi/2611290973c23400",
+      "mwl4fiotklvap/2611170808587758",
+      "mwl4oippauve5/2611177b7517ad70",
+      "mwmr1dqe105a5/261118a4823904da",
+      "mwl4uvcugvpo0/2611170c8a36b895",
+      "mwjmi8ubzaj03/261119cca0813819",
+      "mwpc8f4i4e7ja/261120d0f276e5c7",
+      "mwl4kwkz15m33/26111717f158cb91",
+      "mwpc344zeznhz/261121688fa7faad",
+      "mx1aiv98wnz2c/2611297ff118c12e",
+      "mx1aljpgudyrp/261129313e69ee47",
+      "mx1aw49k9rgmj/261129ecad407dd2",
+      "mx1b8uc98y0gi/261129920a7347cd",
+      "mwl4fiotklvap/261117d10b7e3751",
+      "mwl4oippauve5/261119b2f8ba6ee4",
+      "mwmr1dqe105a5/26111867e476c898",
+      "mwl4uvcugvpo0/261118c8eec052a6",
+      "mwjmi8ubzaj03/26111726286c8b99",
+      "mwpc8f4i4e7ja/2611202dea1e21fb",
+      "mwl4kwkz15m33/2611179a4ab18e5e",
+      "mwpc344zeznhz/26112111de72f66d",
+      "mx1aiv98wnz2c/26112949c8e424f1",
+      "mx1aljpgudyrp/2611292e7fc0fd2b",
+      "mx1aw49k9rgmj/261129f37d8770e9",
+      "mx1b8uc98y0gi/26112934071fb55d",
+      "mwl4fiotklvap/261117f6e9eaca5e",
+      "mwl4oippauve5/26112969dcf7d45e",
+      "mwmr1dqe105a5/2611186bc8341392",
+      "mwl4uvcugvpo0/2611170caf252438",
+      "mwjmi8ubzaj03/26111924c6a8080d",
+      "mwpc8f4i4e7ja/2611202653ce2fa6",
+      "mwl4kwkz15m33/261117545d96e3c0",
+      "mwpc344zeznhz/2611213d912bccf9",
+      "mx1aiv98wnz2c/2611291601a0cb6e",
+      "mx1aljpgudyrp/26112904ff808648",
+      "mx1aw49k9rgmj/2611295a63dcf8cb",
+      "mx1b8uc98y0gi/2611298cf92aced8"
+    ]
+  }
 }
