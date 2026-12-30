@@ -402,7 +402,7 @@ window.FilmHall = (() => {
       const str = list.find(q => q && t.measureText(q).width <= max); if (!str) return 0;
       t.textAlign = right ? 'right' : 'left'; t.fillText(str, x, y); return t.measureText(str).width;
     };
-    const top = h * 0.055, bot = h * 0.945, name = (pl.en || p.title || '').toUpperCase(), co = String(pl.coords || '').split('·').map(q => q.trim());
+    const top = h * 0.055, bot = h * 0.945, name = (pl.where ? `${pl.lat} · ${pl.where}` : pl.lat).toUpperCase(), co = String(pl.coords || '').split('·').map(q => q.trim());
     const lw = put([`${n} ▸ ${n}A`], f.x0, top, Fw);
     put([name, name.split('·')[0].trim(), String(p.title || '').toUpperCase()], f.x1, top, Fw - lw - fs * 1.6, true);
     if (!s.near) return;   // the far strips stand back: only the frame's name, the lower line would be chatter

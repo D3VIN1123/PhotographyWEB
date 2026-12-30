@@ -22,6 +22,29 @@ EDGE = 2560      # sharp on 2K (2560×1440) screens
 QUALITY = 60     # AVIF 60 looks the same as JPEG 82 at about 40 % of the size
 
 
+def upright(path):
+    """Degrees (clockwise) a JPEG must be turned to stand upright, from its EXIF orientation. sips ignores the tag and
+    AVIF loses it, so such photographs came out lying on their side (South Downs, found Dec 2026)."""
+    try:
+        with open(str(path), "rb") as f:
+            b = f.read(262144)
+        i = 2
+        while b[:2] == b"\xff\xd8" and i + 4 < len(b) and b[i] == 0xFF and b[i + 1] != 0xDA:
+            n = int.from_bytes(b[i + 2:i + 4], "big")
+            if b[i + 1] == 0xE1 and b[i + 4:i + 10] == b"Exif\x00\x00":
+                t = b[i + 10:i + 2 + n]
+                e = "little" if t[:2] == b"II" else "big"
+                o = int.from_bytes(t[4:8], e)
+                for k in range(int.from_bytes(t[o:o + 2], e)):
+                    r = t[o + 2 + k * 12:o + 14 + k * 12]
+                    if int.from_bytes(r[:2], e) == 274:
+                        return {3: 180, 6: 90, 8: 270}.get(int.from_bytes(r[8:10], e), 0)
+            i += 2 + n
+    except Exception:
+        pass
+    return 0
+
+
 def make(src):
     """uploads/<id>.jpg → uploads/<id>_m.jpg; returns the relative path, or '' if not worth it."""
     if not src or not src.startswith("uploads/") or src.startswith("uploads/demo/"):
@@ -42,7 +65,8 @@ def make(src):
         print("would make", rel)
         return ""
     tw, th = even_size(w, h, EDGE)
-    subprocess.run(["sips", "-z", str(th), str(tw), "-s", "format", "avif", "-s", "formatOptions", str(QUALITY),
+    turn = upright(inp)
+    subprocess.run(["sips", "-z", str(th), str(tw)] + (["-r", str(turn)] if turn else []) + ["-s", "format", "avif", "-s", "formatOptions", str(QUALITY),
                     str(inp), "--out", str(out)], check=True, stdout=subprocess.DEVNULL)
     print("made", rel, "%d KB" % (out.stat().st_size // 1024))
     return rel

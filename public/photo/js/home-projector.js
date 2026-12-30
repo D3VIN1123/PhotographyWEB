@@ -1,12 +1,15 @@
 /* ============================================================
-   放映室 "Projection room" (Dec 30 2026): the home page's landing.
+   放映室 "Projection room" (Dec 30 2026): the home page's landing, and its album list under every landing.
    Every album is one frame on a strip of 35 mm film. Scrolling runs the film through a projector; the picture on the wall
    is always clear. Choosing an album (click, Enter) brings the lamp up to full,
    then the camera goes into the wall and arrives exactly on the album's own cover.
 
-   Sits in front of the older landings (home-gallery.js: 时空集 room, 胶片集 film), which stay reachable with the switch at
-   the bottom. Same plug-in calls as they have: html / after / setup / warp / progress. The picture is drawn by
-   projector-scene.js. No WebGL2 (or it is lost) → the older landing takes over.
+   Two places (owner, Dec 30 2026: "for the album list, use the new projector list"):
+   - by itself, behind the light table: the default landing;
+   - as the album list (`below`) under the three other landings of home-gallery.js (胶片集 film, 明月 sea, 时空集 room), which are
+     reached with the switch at the bottom. It lies in the dark behind them; the lamp comes on as they clear away.
+   Same plug-in calls as they have: html / after / setup / warp / progress. The picture is drawn by projector-scene.js.
+   No WebGL2 (or it is lost) → the older landings with a plain list of covers.
 
    Before it lies the light table (light-table.js): the first T px of the section. Its last lit frame lands exactly on the
    picture on the wall, so the table goes out and the projector is simply there.
@@ -31,7 +34,9 @@
   const LAMP = .88;   // brightness of the picture while choosing; 1 = exactly as on the album page
   let ok = null;
   const usable = () => ok === null ? (ok = Scene.supported()) : ok;
-  const on = () => usable() && get(KEY) !== 'old';
+  // ?hero=table (or film, sea, room) opens that landing for this visit only
+  const on = () => { const h = new URLSearchParams(location.search).get('hero'); return usable() && (h === 'table' || !/^(film|sea|room)$/.test(h || '') && get(KEY) !== 'old'); };
+  let below = false, lead = 0, sets = [];   // below: the album list under another landing; lead: px of page before its first frame; sets: 千字文 and the places, [first, how many]
 
   let T = 0, tp = 1, tover = 1, table = false, wallAt = null, gate = -1, pushed = 0, loaded = 0, pictures = null, up = [];   // up: pictures waiting for the graphics card, one per frame   // the light table: its length in px, how far through, how much of it is gone
   let api, el, cv, list = [], N = 0, raf = 0, last = 0, clock = 0;
@@ -43,41 +48,42 @@
   let enter = null, busy = false, ran = false, frames = 0, glow = [1, 1], thumbs = 0, waiting = false, idleAt = 0, odd = 0;
 
   // ---------- markup ----------
-  function html(a) {
-    api = a; const { esc, pad2, placeOf, coverOf, kindOf, isCJK, countOf } = api;
+  function html(a, under) {
+    api = a; const { esc, placeOf, coverOf, kindOf, ui } = api;
     list = api.projects.filter(p => { const c = coverOf(p); return c && kindOf(c) === 'image' && c.src; }); N = list.length;
     if (!N) return '';
+    const n = list.filter(p => p.set).length; sets = n && n < N && list.slice(0, n).every(p => p.set) ? [[0, n, ui('By theme')], [n, N - n, ui('By place')]] : [[0, N, '']];
+    const ways = [['', '放映室'], ['film', '胶片集'], ...(api.content.sheet && window.MoonHall ? [['sea', '明月']] : []), ['room', '时空集']];
     return `
-    <section class="pj" id="pj" aria-label="Albums">
+    <section class="pj${under ? ' below' : ''}" id="pj" aria-label="${ui('Albums')}">
       <div class="pj-stick">
         <canvas class="pj-cv" aria-hidden="true"></canvas>
-        ${Table && Table.supported() ? Table.html(api, list) : ''}
-        <nav class="pj-reel" aria-label="Albums on this reel">${list.map((p, i) => `<button type="button" data-k="${i}" aria-label="${esc(placeOf(p).big)}"><i></i><span>${esc(placeOf(p).big)}</span></button>`).join('')}</nav>
+        ${!under && Table && Table.supported() ? Table.html(api, list) : ''}
+        <nav class="pj-reel" aria-label="${ui('Albums')}" style="--n:${N}">${sets.map(([from, many, name]) => `<div>${name ? `<button type="button" class="pj-set" data-k="${from}">${name}</button>` : ''}${list.slice(from, from + many).map((p, i) => `<button type="button" data-k="${from + i}" aria-label="${esc(placeOf(p).big)}"><i></i><span>${esc(placeOf(p).big)}</span></button>`).join('')}</div>`).join('')}</nav>
         <div class="pj-card" aria-live="polite"></div>
         <div class="pj-foot">
-          <button type="button" class="pj-snd" aria-pressed="false" aria-label="Projector sound" title="Projector sound"><i></i><i></i><i></i><i></i></button>
-          <div class="pj-mode" role="group" aria-label="Landing">
-            <button type="button" class="on" data-old="">放映室</button><button type="button" data-old="film">胶片集</button><button type="button" data-old="room">时空集</button>
-          </div>
+          <button type="button" class="pj-snd" aria-pressed="false" aria-label="${ui('Projector sound')}" title="${ui('Projector sound')}"><i></i><i></i><i></i><i></i></button>${under ? '' : `
+          <div class="pj-mode" role="group" aria-label="Landing">${ways.map(([k, t]) => `<button type="button"${k ? '' : ' class="on"'} data-old="${k}">${t}</button>`).join('')}</div>`}
         </div>
       </div>
     </section>`;
   }
   function card(k) {
-    const { esc, pad2, placeOf, isCJK, countOf, coverOf, capLines } = api;
-    if (k >= N) return `<div class="pj-in end"><div class="pj-no"><span>End of reel</span><i></i><span>${pad2(N)} albums</span></div>
-      <div class="pj-row"><div class="pj-big cjk">完</div><div class="pj-side"><button type="button" class="pj-go" data-rewind><b>Rewind</b><kbd>↑</kbd></button></div></div></div>`;
+    const { esc, pad2, placeOf, isCJK, countOf, ui, frames, setLine } = api;
+    if (k >= N) return `<div class="pj-in end"><div class="pj-no"><span>${ui('End of reel')}</span><i></i><span>${pad2(N)} ${ui('Albums')}</span></div>
+      <div class="pj-row"><div class="pj-big cjk">完</div><div class="pj-side"><button type="button" class="pj-go" data-rewind><b>${ui('Rewind')}</b><kbd>↑</kbd></button></div></div></div>`;
     const p = list[clamp(k, 0, N - 1)], pl = placeOf(p), en = String(pl.en || '').split('·').map(q => q.trim()).filter(q => q && q.toLowerCase() !== String(pl.big).toLowerCase()).join(' · ');
-    return `<div class="pj-in"><div class="pj-no"><span>${pad2(k + 1)} / ${pad2(N)}</span><i></i><span class="pj-at">${esc(pl.coords || pl.en || '')}</span><span class="pj-hint">${matchMedia('(pointer: coarse)').matches ? 'Swipe up' : 'Scroll to run the film'}</span></div>
+    const [from, many, name] = sets.find(q => k < q[0] + q[1]) || sets[0], line = setLine(p);
+    return `<div class="pj-in"><div class="pj-no"><span>${name ? name + ' ' : ''}${pad2(k - from + 1)} / ${pad2(many)}</span><i></i><span class="pj-at${line ? ' cjk' : ''}">${line || esc(pl.coords || '')}</span><span class="pj-hint">${matchMedia('(pointer: coarse)').matches ? ui('Swipe up') : ui('Scroll to run the film')}</span></div>
       <div class="pj-row"><h1 class="pj-big${isCJK(pl.big) ? ' cjk' : ''}${[...pl.big].length > (isCJK(pl.big) ? 3 : 8) ? ' long' : ''}">${esc(pl.big)}</h1>
-      <div class="pj-side">${en ? `<div class="pj-en">${esc(en)}</div>` : ''}<div class="pj-n">${pad2(countOf(p))} frames</div></div></div>
-      <a class="pj-go" href="/photo/${esc(p.slug)}" data-enter><b>Enter album</b><kbd>↵</kbd></a></div>`;
+      <div class="pj-side">${en ? `<div class="pj-en${isCJK(en) ? ' cjk' : ''}">${esc(en)}</div>` : ''}<div class="pj-n">${frames(countOf(p))}</div></div></div>
+      <a class="pj-go" href="/photo/${esc(p.slug)}" data-enter><b>${ui('Enter album')}</b><kbd>↵</kbd></a></div>`;
   }
   // under the projector: only who made the photographs, and the afterword. The albums have all just passed by.
   function after(a) {
     const t = document.createElement('template'); t.innerHTML = Old.after(a);
-    t.content.querySelectorAll('.rm-intro, .rm-albums').forEach(q => q.remove());
-    const up = t.content.querySelector('[data-up]'); if (up) up.textContent = 'Rewind the film ↑';
+    t.content.querySelectorAll('.rm-plain').forEach(q => q.remove());
+    const up = t.content.querySelector('[data-up]'); if (up && !below) up.textContent = a.ui('Rewind the film') + ' ↑';
     return t.innerHTML;
   }
 
@@ -93,7 +99,7 @@
     g.globalCompositeOperation = 'source-over';
   }
   function edge(g, left, right, ink = '#f08a2c') {   // the maker's print beside the holes
-    g.fillStyle = ink; g.font = '600 20px "SF Mono", ui-monospace, Menlo, monospace'; g.textBaseline = 'middle'; g.textAlign = 'center';
+    g.fillStyle = ink; g.font = '20px "DM Mono", ui-monospace, Menlo, monospace'; g.textBaseline = 'middle'; g.textAlign = 'center';
     for (const [t, px, r] of [[left, 1.02 * MM, -Math.PI / 2], [right, (35 - 1.02) * MM, -Math.PI / 2]]) { g.save(); g.translate(px, LH / 2); g.rotate(r); g.fillText(t, 0, 0, LH * .9); g.restore(); }
   }
   const PX = 5.5 * MM, PY = 1.5 * MM, PW = 24 * MM, PH = 16 * MM;
@@ -102,7 +108,7 @@
     const { placeOf, pad2 } = api, p = list[k], [c, g] = strip(), pl = placeOf(p);
     g.fillStyle = '#000'; g.fillRect(PX, PY, PW, PH);
     if (img) { const [a, b] = fit({ w: img.naturalWidth, h: img.naturalHeight }); g.imageSmoothingQuality = 'high'; g.drawImage(img, PX + PW * (1 - a) / 2, PY + PH * (1 - b) / 2, PW * a, PH * b); }
-    edge(g, String(pl.en || p.title || '').split('·')[0].trim().toUpperCase(), `▸ ${pad2(k + 1)}   ${pad2(k + 1)}A`); holes(g); return c;
+    edge(g, String(pl.lat || p.title || '').toUpperCase(), `▸ ${pad2(k + 1)}   ${pad2(k + 1)}A`); holes(g); return c;
   }
   function leaderLayer(k) {   // k = -LEAD … -1
     const n = -k, [c, g] = strip('#14100b'), mxx = PX + PW / 2, my2 = PY + PH / 2;
@@ -134,8 +140,8 @@
   // ---------- the room: where things stand, for wide and for upright screens ----------
   function measure() {
     vw = innerWidth; vh = el.querySelector('.pj-stick').offsetHeight || innerHeight; const a = vw / vh;
-    const coarse = matchMedia('(pointer: coarse)').matches; step = 300;
-    T = table ? (coarse ? 1500 : 2000) : 0; el.style.height = `calc(100svh + ${T + N * step}px)`;
+    const coarse = matchMedia('(pointer: coarse)').matches; step = coarse ? 620 : 300;   // a finger's fling is long: it should pass one album, a hard one two
+    lead = below ? Math.round(Old.lead() * innerHeight) : table ? (coarse ? 1500 : 2000) : 0; el.style.height = `calc(100svh + ${lead + N * step}px)`; where();
     if (a >= 1) {
       const t = Math.max(.287, .467 / a), k = Math.min(1, a / 1.6);
       layout = { cam: { pos: [0, .3, 4], look: [.0, .27, WZ()], tan: t }, wall: [-1.42 * k, .72, 5.75], m: { pos: [mix(.98, 1.16, k), .2, 0], yaw: .335, pitch: .035, scale: .8 } };
@@ -145,6 +151,8 @@
     }
     sizeCanvas();
   }
+  // T: where on the page the first frame is. Under another landing it moves when that one changes its length
+  function where() { if (!below) { T = lead; return; } const l = Math.round(Old.lead() * innerHeight); if (l !== lead) { lead = l; el.style.height = `calc(100svh + ${lead + N * step}px)`; } T = Math.round(el.getBoundingClientRect().top + scrollY + lead); }
   const WZ = () => Scene.WZ;
   function sizeCanvas() {
     const d = Math.min(2, devicePixelRatio || 1), cap = 2.9e6, q = Math.min(1, Math.sqrt(cap / (vw * vh * d * d))) * scale;
@@ -161,9 +169,8 @@
   // ---------- set up ----------
   function setup(view, a) {
     api = a; cancelAnimationFrame(raf); raf = 0; const was = el; el = view.querySelector('#pj'); if (was) { Scene.dispose(); if (Table) Table.dispose(); }
-    document.body.classList.toggle('pj-on', !!el);
     if (!el) { if (was) Sound.stop(); Old.setup(view, a); if (view.querySelector('#sg')) offer(view); return; }
-    document.body.dataset.room = 'projector'; dispatchEvent(new Event('roomchange'));
+    if (below) { Old.setup(view, a); offer(view); } else { document.body.dataset.room = 'projector'; dispatchEvent(new Event('roomchange')); }
     cv = el.querySelector('.pj-cv');
     if (!Scene.setup(cv, LEAD + N + TAIL, -LEAD)) { ok = false; api.go('/photo'); return; }
     const mine = el; cv.addEventListener('webglcontextlost', () => { if (mine.isConnected && !enter) { ok = false; api.go('/photo'); } });
@@ -176,41 +183,44 @@
     const again = back || history.state || {}, seen = list.findIndex(p => p.slug === again.pj);
     table = !!el.querySelector('.lt') && Table.setup(el, a, { p: seen >= 0 ? 1 : 0, quiet: seen >= 0 || !!again.lt, lead: api.coverOf(list[0]).id, albums: () => run(0), about, open: slug => { try { history.replaceState({ lt: 1 }, ''); } catch (e) { /* nothing depends on it */ } back = { lt: 1 }; api.go('/photo/' + slug); } });
     if (!table) el.querySelectorAll('.lt').forEach(q => q.remove()); tp = tover = table && seen < 0 ? 0 : 1; wallAt = null;
-    if (tp >= 1) pictures();   // behind the light table they can wait until it is up
+    if (tp >= 1 && !below) pictures();   // behind the light table they can wait until it is up; under another landing until that one is
     measure();
     // coming back from an album: the same frame is still in the gate
     const k0 = Math.max(0, seen); back = null;
-    waiting = !!document.querySelector('.loader:not(.done)'); x = k0;
+    const loading = !!document.querySelector('.loader:not(.done)'); waiting = loading || below && seen < 0; x = k0;
+    if (below) { if (seen >= 0) pictures(); else if (!loading) later(); }
     if (seen >= 0) scrollTo({ top: T + k0 * step, behavior: 'instant' });
     lastY = scrollY; if (!waiting) { strike(false); if (table) Table.start(); }
-    bind(view); rest(view);
+    bind(view); if (!below) rest(view);
     if (io) io.disconnect(); io = new IntersectionObserver(es => { inView = es[0].isIntersecting; }); io.observe(el);
     raf = requestAnimationFrame(tick);
   }
+  const later = () => setTimeout(() => { if (pictures && el && el.isConnected) pictures(); }, 1500);
   function rest(view) {   // the texts below appear as they come into view
     const r = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); r.unobserve(e.target); } }), { threshold: .2 });
     view.querySelectorAll('.rm .rv').forEach(q => r.observe(q));
     const up = view.querySelector('[data-up]'); if (up) up.addEventListener('click', e => { e.preventDefault(); e.stopPropagation(); if (table) top(); else run(0); });
   }
-  function offer(view) {   // the way back from the older landings
+  function turnTo(k) { put(KEY, k === 'projector' ? k : 'old'); if (k !== 'projector') put('sg-mode', k); history.replaceState(null, '', '/photo'); back = null; scrollTo(0, 0); api.go('/photo'); }
+  function offer(view) {   // the way back from the other landings
     view.querySelectorAll('.sg-mode').forEach(m => {
       const b = document.createElement('button'); b.type = 'button'; b.innerHTML = '<span>放映室</span>'; b.setAttribute('aria-label', '放映室 Projection room');
-      b.addEventListener('click', e => { e.stopPropagation(); put(KEY, 'projector'); scrollTo(0, 0); api.go('/photo'); }); m.prepend(b);
+      b.addEventListener('click', e => { e.stopPropagation(); turnTo('projector'); }); m.prepend(b);
     });
   }
   function strike(leader) {   // the lamp comes on; on a first visit the leader runs through before the first album
     waiting = false; struck = clock + .001;
     if (leader && !api.reduceMotion) { x = Math.round(x) - 4.4; v = 0; }
   }
-  function warp() { if (on() && el && el.isConnected) { if (waiting) strike(!table); if (table) Table.start(); } else Old.warp(); }
-  const progress = () => on() && el && el.isConnected ? (table && tp < 1 ? Table.progress() : thumbs / Math.max(1, N)) : Old.progress();
+  function warp() { if (below) { Old.warp(); if (seen0()) strike(false); later(); } else if (on() && el && el.isConnected) { if (waiting) strike(!table); if (table) Table.start(); } else Old.warp(); }
+  const progress = () => on() && !below && el && el.isConnected ? (table && tp < 1 ? Table.progress() : thumbs / Math.max(1, N)) : Old.progress();
 
   // ---------- input ----------
-  const pinned = () => scrollY < T + N * step + vh * .35, film = () => tp > .9;
+  const pinned = () => { where(); return scrollY < T + N * step + vh * .35 && (!below || scrollY > T - vh * .35); }, film = () => tp > .9;
   const top = () => { scrollTo({ top: 0, behavior: 'instant' }); lastY = 0; dir = -1; movedAt = 0; idleAt = clock; };
   const about = () => { const q = document.querySelector('.rm-about'); if (q) scrollTo({ top: q.getBoundingClientRect().top + scrollY - vh * .06, behavior: 'instant' }); };
   const now = () => clamp(Math.round(x), 0, N);
-  function run(k) { k = clamp(k, 0, N); ran = true; el.classList.add('ran'); dir = Math.sign(T + k * step - scrollY) || dir; scrollTo({ top: T + k * step, behavior: 'instant' }); lastY = scrollY; movedAt = 0; idleAt = clock; gate = k ? -1 : gate; }
+  function run(k) { where(); k = clamp(k, 0, N); ran = true; el.classList.add('ran'); dir = Math.sign(T + k * step - scrollY) || dir; scrollTo({ top: T + k * step, behavior: 'instant' }); lastY = scrollY; movedAt = 0; idleAt = clock; gate = k ? -1 : gate; }
   const inside = (q, X, Y) => { let c = false; for (let i = 0, j = q.length - 1; i < q.length; j = i++) if ((q[i][1] > Y) !== (q[j][1] > Y) && X < (q[j][0] - q[i][0]) * (Y - q[i][1]) / (q[j][1] - q[i][1]) + q[i][0]) c = !c; return c; };
   function pick(X, Y) {   // what is under the pointer: a frame of the film, or the picture on the wall
     X /= vw; Y /= vh;
@@ -234,7 +244,7 @@
     el.querySelector('.pj-card').addEventListener('pointerleave', () => { over = ''; });
     el.querySelector('.pj-reel').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { const k = +b.dataset.k; if (k === now()) go(k); else run(k); } });
     el.querySelector('.pj-snd').addEventListener('click', e => { const s = Sound.toggle(); e.currentTarget.classList.toggle('on', s); e.currentTarget.setAttribute('aria-pressed', s); });
-    el.querySelectorAll('.pj-mode [data-old]').forEach(b => b.addEventListener('click', () => { if (!b.dataset.old || enter) return; put(KEY, 'old'); put('sg-mode', b.dataset.old); scrollTo(0, 0); api.go('/photo'); }));
+    el.querySelectorAll('.pj-mode [data-old]').forEach(b => b.addEventListener('click', () => { if (b.dataset.old && !enter) turnTo(b.dataset.old); }));
     if (bound) return; bound = true;
     const live = () => el && el.isConnected && !document.body.classList.contains('menu-open');
     addEventListener('keydown', e => {
@@ -247,8 +257,8 @@
       if (e.key === 'Enter') { if (!onButton && now() < N) { e.preventDefault(); go(now()); } return; }
       if (e.key === ' ' && onButton) return;
       const d = { ArrowDown: 1, ArrowRight: 1, ' ': e.shiftKey ? -1 : 1, PageDown: 1, ArrowUp: -1, ArrowLeft: -1, PageUp: -1 }[e.key];
-      if (d) { if (k + d > N) return; e.preventDefault(); if (k + d < 0) { if (table) top(); } else run(k + d); }
-      else if (e.key === 'Home') { e.preventDefault(); if (table) top(); else run(0); }
+      if (d) { if (k + d > N) return; if (below && k + d < 0) return; e.preventDefault(); if (k + d < 0) { if (table) top(); } else run(k + d); }
+      else if (e.key === 'Home' && !below) { e.preventDefault(); if (table) top(); else run(0); }
     });
     addEventListener('wheel', e => { if (live()) wheel(e); }, { passive: false, capture: true });
     const hold = e => { if (enter && live()) { e.preventDefault(); e.stopImmediatePropagation(); } };
@@ -263,19 +273,21 @@
   let q = 0, armed = true, wheelAt = 0, firedAt = 0, pace = 0, firePace = 0, push1 = 0, rising = 0, byNotch = false;
   const PUSH = 120;   // px of trackpad that load the film (about 150 with the spring); a mouse: two notches
   const seen0 = () => !!(back || (history.state && history.state.pj));
-  const lean = () => { const k = Math.abs(q), end = (q < 0 && now() === 0 && !table) || (q > 0 && now() === N); return Math.sign(q) * (1 - (1 - k) * (1 - k)) * (end ? .07 : .23); };
+  const lean = () => { const k = Math.abs(q), end = (q < 0 && now() === 0 && !table && !below) || (q > 0 && now() === N); return Math.sign(q) * (1 - (1 - k) * (1 - k)) * (end ? .07 : .23); };
   const soft = d => Math.min(d, 50) + Math.max(0, d - 50) * .35;   // a hard flick counts for less than its length
   function wheel(e) {
-    if (e.ctrlKey || enter) return; const Y = scrollY, k = Math.round((Y - T) / step), unit = e.deltaMode === 1 ? 32 : e.deltaMode === 2 ? 400 : 1, lines = e.deltaMode === 1 || Math.abs(e.deltaY / 4.000244140625 % 1) < 1e-6;   // a mouse on a Mac counts in steps of 4.000244…, a trackpad in whole pixels
+    if (e.ctrlKey || enter) return; where(); const Y = scrollY, k = Math.round((Y - T) / step), unit = e.deltaMode === 1 ? 32 : e.deltaMode === 2 ? 400 : 1, lines = e.deltaMode === 1 || Math.abs(e.deltaY / 4.000244140625 % 1) < 1e-6;   // a mouse on a Mac counts in steps of 4.000244…, a trackpad in whole pixels
     const D = (Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY) * unit, d = Math.abs(D), s = Math.sign(D), t = performance.now(), gap = t - wheelAt; if (!d) return;
     if (Y > T + N * step + 1) { wheelAt = t; armed = false; firedAt = t; return; }   // below the projector the page scrolls as everywhere
+    if (below && Y < T - vh * .06) { wheelAt = t; armed = false; firedAt = t; firePace = pace; return; }   // the landing before it scrolls in its own way
     wheelAt = t; idleAt = clock; const rate = d / clamp(gap, 8, 60), notch = gap > 75 && (d >= 80 || lines);
     // after a click the rest of the swipe runs out; a new push is a pause, a swipe that grows again, or one that keeps on instead of dying away
     rising = d > push1 * 1.25 + 3 ? rising + 1 : 0; push1 += (d - push1) * .3; pace += (rate - pace) * .3; if (!armed) firePace = Math.max(firePace, pace);
     if (!armed) { if (gap > 140 || t - firedAt > 380 && (rising >= 2 || notch) || t - firedAt > 750 && d > 8 && pace > firePace * .75) { armed = true; pace = rate; q = 0; } else { e.preventDefault(); return; } }
     if (Y >= T - 1 && k >= N && s > 0 && now() === N) return;   // the end of the reel: on to About
+    if (below && k <= 0 && s < 0 && now() === 0) return;   // back up to the landing
     e.preventDefault();
-    if (Y < T - 1) {   // the light table: the strips follow the hand
+    if (table && Y < T - 1) {   // the light table: the strips follow the hand
       const to = clamp(Y + s * (notch ? 230 : soft(d) * .6), 0, T); scrollTo({ top: to, behavior: 'instant' }); if (to >= T) { armed = false; firedAt = t; } return;
     }
     if (table && tp < .97) { armed = false; firedAt = t; return; }
@@ -314,8 +326,9 @@
     if (Math.abs(d) > .5) { dir = Math.sign(d); movedAt = t; idleAt = clock; if (!ran) { ran = true; el.classList.add('ran'); } }
     if (table) { onTable(dt, t, Y); if (!table) Y = scrollY; }
     // a hard push on the table ends at the first album: the film waits until the table is gone and the hand has let go
-    if (table && tp < .93) gate = 0; else if (table && gate === 0) gate = t;
-    if (table && gate !== -1 && Y > T && Y < T + N * step && dir > 0 && tp > 0) {
+    const before = table ? tp < .93 : below && Y < T - 1;
+    if (before) gate = 0; else if (gate === 0) { gate = t; if (below) pushed = t; }
+    if (!before && gate !== -1 && Y > T && Y < T + N * step && dir > 0 && tp > 0) {
       if (Math.abs(d) > .5) pushed = t;
       if (gate === 0 || t - pushed < 170 && t - gate < 1300) {
         const put = () => scrollTo({ top: T, behavior: 'instant' }); put(); lastY = Y = scrollY; setTimeout(put);   // again after this frame: the page's eased wheel (Smooth in site.js) writes later in the same one, and lets go only when it sees the page elsewhere
@@ -328,7 +341,7 @@
       goal = Math.abs(raw - Math.round(raw)) < .02 ? Math.round(raw) : clamp(dir > 0 ? Math.ceil(raw - .16) : Math.floor(raw + .16), 0, N);
       if (y > 0 && y < N * step && Math.abs(goal * step - y) > 1 && !document.body.classList.contains('menu-open')) { scrollTo({ top: T + goal * step, behavior: 'instant' }); lastY = scrollY; }
     }
-    if (waiting) return;
+    if (waiting) { if (below && !Old.covers()) strike(false); else return; }
     if (api.reduceMotion) { v = 0; x += (goal - x) * Math.min(1, dt * 14); if (Math.abs(goal - x) < .002) x = goal; return; }
     // a spring with a little give: the claw pulls the frame down and it settles in the gate
     if (t - wheelAt > (byNotch ? 520 : 110)) {   // a mouse's second notch may take its time
@@ -362,6 +375,7 @@
     raf = requestAnimationFrame(tick);
     const real = last ? (t - last) / 1000 : 0; last = t; if (document.hidden) return;
     const dt = Math.min(.05, real); clock += dt;
+    if (below) { where(); if (!enter && Old.covers() && frames > 3) { Sound.speed(0); return; } }   // still behind the landing: nothing of it can be seen
     if (!inView && !enter) { Sound.speed(0); if (table && scrollY > T) { Table.jump(1); tp = tover = 1; } return; }
     if (document.body.classList.contains('menu-open') && !enter) return;
     // nothing touched for a while: only the smoke moves, half the frames are enough
@@ -438,9 +452,13 @@
   })();
 
   window.HomeLanding = {
-    html: a => on() && html(a) || Old.html(a),
-    after: a => on() && a.projects.length && N ? after(a) : Old.after(a),
+    html: a => { below = false; const own = on() && html(a); if (own) return own; const h = Old.html(a); below = !!h && usable(); return h; },
+    after: a => { if (below) { const h = html(a, true); if (h) return h + after(a); below = false; } else if (on() && N) return after(a); return Old.after(a); },
     setup, warp, progress,
+    // the header lies on the dark room, whatever colour the landing before it has
+    ink: () => below && el && el.isConnected && scrollY > T - vh * .45 ? false : null,
+    // before the page is drawn again in the other language: the same album stays in the gate
+    hold() { const k = now(), p = el && el.isConnected && pinned() && film() && !waiting && list[Math.min(k, N - 1)]; try { history.replaceState(null, ''); } catch (e) { /* nothing depends on it */ } back = p ? { pj: p.slug } : { lt: 1 }; return !!p; },
   };
-  window.Projector = { state: () => ({ x, v, blur, lamp, enter: enter && { ...enter }, scale, thumbs, N, step, ...Scene.info() }), run, go, table: () => ({ T, tp, tover, q, armed, ...(Table ? Table.state() : {}) }) };   // for checking
+  window.Projector = { state: () => ({ x, v, blur, lamp, enter: enter && { ...enter }, scale, thumbs, N, step, ...Scene.info() }), run, go, table: () => ({ T, lead, below, waiting, tp, tover, q, armed, ...(Table ? Table.state() : {}) }) };   // for checking
 })();

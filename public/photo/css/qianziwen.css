@@ -1,0 +1,76 @@
+/* ============================================================
+   千字文 — twelve albums by content, one character each (js/qianziwen.js, Dec 29 2026)
+   Family of 时空集 (spatial.css): rooms that change colour, hung photographs, air. Its own parts: the row of twelve characters, place and time under every photograph, the day line at the end.
+   ============================================================ */
+
+/* ---------- place and time of a photograph (any album whose photographs carry "where" / "when") ---------- */
+.ph-at { display: inline-flex; flex-wrap: wrap; align-items: baseline; gap: .1em 1.1em; font-family: var(--lab); font-size: 12px; line-height: 1.6; letter-spacing: .012em; color: var(--pink-2); font-variant-numeric: tabular-nums; }
+.ph-at time { display: inline-flex; align-items: center; white-space: nowrap; }
+.ph-at time i { width: 3px; height: 3px; border-radius: 50%; background: var(--accent); margin: 0 .7em; }
+.ph-at em { font-style: normal; color: var(--accent); translate: -.7em 0; opacity: .8; transition: translate .4s var(--ease), opacity .4s; }
+a.ph-at { transition: color .4s; }
+a.ph-at:hover { color: var(--pink); } a.ph-at:hover em { translate: -.45em -.15em; opacity: 1; }
+.frame figcaption:has(.ph-at) { flex-wrap: wrap; row-gap: 4px; }
+.frame figcaption:has(.ph-at) > b + * { flex: 1 1 0; min-width: 0; }
+.frame figcaption > .ph-at { flex: 0 0 100%; }
+.frame.fe-c figcaption:has(.ph-at), .fe-c figcaption:has(.ph-at) { justify-content: flex-start; text-align: left; }
+.stackframe figcaption > .ph-at, .scr-item figcaption > .ph-at { flex: 0 1 auto; }
+.scr-item figcaption:has(.ph-at) { flex-wrap: wrap; row-gap: 2px; }
+.scr-item figcaption > .ph-at { flex-basis: 100%; }
+.stackframe figcaption > .ph-at { flex-basis: auto; }
+.hud-cap .ph-at { display: flex; margin-top: 5px; color: inherit; opacity: .86; font-size: 12.5px; pointer-events: none; }
+.hud.show .hud-cap a.ph-at { pointer-events: auto; } .hud-cap a.ph-at:hover { color: inherit; opacity: 1; }
+.stack.full .ph-at { color: inherit; }
+.dawn-cap .ph-at { color: inherit; pointer-events: auto; }
+.roll-head .ph-at { margin-left: auto; }
+
+/* ---------- the twelve characters ---------- */
+.qz-set { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); border-top: 1px solid var(--hair); border-left: 1px solid var(--hair); }
+.qz-set a { position: relative; aspect-ratio: 1; display: grid; place-items: center; border-right: 1px solid var(--hair); border-bottom: 1px solid var(--hair); transition: background .5s, color .5s; }
+.qz-set b { font-family: var(--song); font-weight: 400; font-size: clamp(24px, 2.7vw, 50px); line-height: 1; }
+.qz-set small { position: absolute; left: 0; right: 0; bottom: 9%; text-align: center; font-family: var(--lab); font-size: 10.5px; line-height: 1; color: var(--pink-3); }
+.qz-set a:has(small) b { translate: 0 -12%; }
+.qz-set a:hover, .qz-set a:focus-visible { background: color-mix(in srgb, var(--accent) 16%, transparent); }
+.qz-set a.on { background: var(--accent); color: var(--cloth, #f6f3ec); } .qz-set a.on small { color: inherit; opacity: .8; }
+.preface .qz-set { margin-top: clamp(60px, 12vh, 130px); max-width: 980px; }
+.menu .qz-set { grid-column: 1 / -1; } .menu .qz-set a.on { color: var(--paper); }
+.menu-in:has(.qz-set) { row-gap: 5vh; align-content: start; }
+
+body.qz .preface .statement { max-width: 32em; }
+body.qz .scr-head h2, body.qz .scr-head h3 { max-width: 2.6em; }   /* four characters, two and two */
+
+/* ---------- where and when: the end of an album ---------- */
+.qz-end { padding: clamp(100px, 18vh, 200px) var(--gutter) clamp(90px, 16vh, 170px); }
+.qz-day { position: relative; height: 92px; margin: clamp(50px, 9vh, 90px) 0 clamp(30px, 6vh, 64px); }
+.qz-day .ln { position: absolute; left: 0; right: 0; bottom: 30px; height: 1px; background: var(--pink-3); }
+.qz-day .h { position: absolute; bottom: 0; left: calc(var(--x) * 100%); translate: -50% 0; font-family: var(--lab); font-size: 11.5px; color: var(--pink-3); font-variant-numeric: tabular-nums; }
+.qz-day .h:first-of-type { translate: 0 0; } .qz-day .h:nth-of-type(5) { translate: -100% 0; }
+.qz-day .tk { position: absolute; left: calc(var(--x) * 100%); bottom: 30px; width: 13px; height: 46px; margin-left: -6px; padding: 0; border: 0; background: none; cursor: pointer; transform-origin: 50% 100%; transform: scaleY(0); transition: transform 1s cubic-bezier(.2, .8, .2, 1) calc(var(--i) * 40ms); }
+.qz-day .tk::after { content: ""; position: absolute; left: 6px; top: 0; bottom: 0; width: 1.5px; background: var(--accent); }
+.qz-day.in .tk { transform: none; } .qz-day.in .tk:hover { transform: scaleY(1.35); transition: transform .3s; }
+.qz-places { list-style: none; margin: 0 0 clamp(60px, 11vh, 120px); padding: 0; border-top: 1px solid var(--hair); }
+.qz-places li { border-bottom: 1px solid var(--hair); }
+.qz-places li > * { display: grid; grid-template-columns: minmax(5em, 11em) minmax(0, 1fr) auto 2.4em; gap: 28px; align-items: baseline; padding: 17px 0; transition: padding .5s var(--ease); }
+.qz-places a:hover { padding-left: 12px; }
+.qz-places b { font-family: var(--song); font-weight: 500; font-size: 23px; line-height: 1.2; }
+html[lang="en"] .qz-places b { font-family: var(--serif); font-weight: 400; font-size: 27px; }
+.qz-places .s { font-family: var(--read); font-size: 15px; line-height: 1.5; color: var(--pink-2); }
+.qz-places time, .qz-places .n { font-family: var(--lab); font-size: 12px; color: var(--pink-3); font-variant-numeric: tabular-nums; text-align: right; }
+.qz-places .n { color: var(--accent); }
+
+/* ---------- the character on the cover ---------- */
+.cover .plate-big.cjk[class*="t-q"] { font-size: clamp(120px, 17vw, 330px); line-height: .92; }
+.plate-big.cjk[class*="t-q"] { --gold: linear-gradient(178deg, #ffffff 0%, #f1ece2 46%, #cfc4b2 100%); }
+/* the list is longer than the screen now: it goes under a strip of its own paper, not behind the site's name */
+.menu::before { content: ""; position: sticky; top: 0; z-index: 2; display: block; height: var(--nav-h); margin-bottom: calc(var(--nav-h) * -1); background: inherit; }
+
+@media (max-width: 760px) {
+  .qz-set { grid-template-columns: repeat(4, minmax(0, 1fr)); } .qz-set b { font-size: 34px; } .qz-set small { font-size: 11px; }
+  .menu .qz-set { grid-template-columns: repeat(6, minmax(0, 1fr)); } .menu .qz-set b { font-size: 25px; translate: 0 0; } .menu .qz-set small { display: none; }
+  .qz-day { height: 84px; } .qz-day .tk::after { width: 1px; }
+  .qz-places li > * { grid-template-columns: minmax(0, 1fr) auto; gap: 3px 16px; padding: 15px 0; }
+  .qz-places .n { grid-column: 2; grid-row: 1; } .qz-places .s { grid-column: 1 / -1; font-size: 14px; } .qz-places time { grid-column: 1 / -1; text-align: left; }
+  .cover .plate-big.cjk[class*="t-q"] { font-size: min(44vw, 26svh); }
+ .roll-head .ph-at { margin-left: 0; }
+}
+@media (prefers-reduced-motion: reduce) { .qz-day .tk { transition: none; clip-path: none; opacity: 1; transform: none; } }

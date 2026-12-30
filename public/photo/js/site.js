@@ -26,7 +26,7 @@
   const ARROW = '<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg>';
 
   const view = $('#view'), hud = $('#hud'), hudCount = $('#hud-count'), hudCap = $('#hud-cap');
-  const where = $('#where'), menu = $('#menu'), menuBtn = $('#menu-btn');
+  const where = $('#where'), menu = $('#menu'), menuBtn = $('#menu-btn'), langBtn = $('#lang-btn');
 
   // ---------- data ----------
   let content = { site: {}, hero: {}, projects: [] };
@@ -41,15 +41,61 @@
   const pos = ph => { const f = (ph && ph.focus) || [50, 50]; return `object-position:${+f[0] || 50}% ${+f[1] || 50}%`; };
   const isCJK = s => /[\u2e80-\u9fff]/.test(s || '');
   const capLines = c => String(c || '').split(/\n+/).map(x => x.trim()).filter(Boolean);
-  // Captions are written "中文\nEnglish". They are set like the title plate: the English in italic serif,
-  // the Chinese after it, small and letter-spaced.
+  // ---------- language (Dec 29 2026) ----------
+  // The site is bilingual; what changes is which language leads. A visitor whose system speaks Chinese gets the Chinese
+  // name large and the English small, everyone else the other way round. The small 中 / EN switch in the nav overrules it
+  // and is remembered. turnLines() puts every two-line text of the albums ("中文\nEnglish") in that order, once, so the
+  // templates simply set the first line as the main one.
+  const LANG_KEY = 'photo-lang';
+  const systemLang = () => /^zh\b/i.test((navigator.languages && navigator.languages[0]) || navigator.language || '') ? 'zh' : 'en';
+  let lang = (() => { try { const v = localStorage.getItem(LANG_KEY); if (v === 'zh' || v === 'en') return v; } catch (e) { /* private window */ } return systemLang(); })();
+  const UI = { 'Keep scrolling for the sun': '向下滚动，等太阳出来', 'Keep scrolling for the next album': '继续向下滚动，进入下一集', 'Keep scrolling to return home': '继续向下滚动，回到首页', Album: '相册', Albums: '相册', 'Enter album': '进入相册', 'Open album': '打开相册', Index: '首页', 'The beginning': '回到开头', About: '关于作者', 'The photographer': '摄影师', 'About the photographer': '作者介绍', Afterword: '后记', 'Back to the top': '回到顶部', Frames: '张照片', Places: '个地方', Photographer: '摄影师', 'Thousand Character Classic': '千字文', 'Where and when': '时与地', 'See it in its place album': '在原来的地方相册里看这张', 'By theme': '千字文', 'By place': '按地方', 'The same photographs, one journey at a time.': '同样的照片，一次旅行一集。',
+    'End of reel': '片尾', Rewind: '倒回片头', 'Rewind the film': '倒回片头', 'Swipe up': '向上滑动', 'Scroll to run the film': '滚动放映', 'Projector sound': '放映机的声音', 'Back to the table': '回到灯箱', 'Previous photograph': '上一张', 'Next photograph': '下一张', 'Click to look closer': '点击细看' };
+  const ui = t => lang === 'zh' ? UI[t] || t : t;
+  const frames = n => lang === 'zh' ? `${n} 张照片` : `${pad2(n)} frames`;
+  const inOrder = c => { const L = capLines(c); if (L.length < 2) return L; const zh = L.filter(isCJK), en = L.filter(x => !isCJK(x)); return lang === 'zh' ? [...zh, ...en] : [...en, ...zh]; };
+  const raw = new WeakMap();   // the texts as they were written
+  function turnLines() {
+    document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en';
+    const keep = (o, keys) => { let r = raw.get(o); if (!r) { r = {}; keys.forEach(k => { r[k] = o[k]; }); raw.set(o, r); } return r; };
+    for (const p of projects) {
+      p.description = inOrder(keep(p, ['description']).description).join('\n');
+      for (const x of p.photos) {
+        const r = keep(x, ['caption', 'note', 'title', 'kicker']);
+        if (r.caption) x.caption = inOrder(r.caption).join('\n');
+        if (r.note) x.note = inOrder(r.note).join('\n');
+        // chapter titles: 云下 / Beneath the Clouds change places, too (French ones on the Paris page stay)
+        const turn = lang === 'en' && r.kicker && isCJK(r.title) && !isCJK(r.kicker);
+        if (r.title || r.kicker) { x.title = turn ? r.kicker : r.title; x.kicker = turn ? r.title : r.kicker; x.zhTitle = isCJK(r.title) ? r.title : ''; }
+      }
+    }
+  }
+  function setLang(l) {
+    if (l === lang) return; lang = l;
+    try { localStorage.setItem(LANG_KEY, l); } catch (e) { /* private window: for this visit only */ }
+    // the same spot on the page again: the album in the projector's gate, or the same share of the way down
+    const held = route.type === 'home' && window.HomeLanding && HomeLanding.hold && HomeLanding.hold();
+    const k = scrollY / Math.max(1, document.documentElement.scrollHeight - innerHeight);
+    turnLines(); buildNav();
+    render(held ? undefined : () => k * (document.documentElement.scrollHeight - innerHeight));
+  }
+
+  // Captions: the first line leads, the other language follows, smaller.
   function capRich(c) {
     const L = capLines(c); if (!L.length) return '';
-    const zh = L.filter(isCJK).join(' '), en = L.filter(x => !isCJK(x)).join(' ');
-    return `<span class="cr">${en ? `<em class="cr-en">${esc(en)}</em>` : ''}${zh ? `<span class="cr-zh">${esc(zh)}</span>` : ''}</span>`;
+    const zh = L.filter(isCJK).join(' '), en = L.filter(x => !isCJK(x)).join(' '), e = en ? `<em class="cr-en">${esc(en)}</em>` : '', z = zh ? `<span class="cr-zh">${esc(zh)}</span>` : '';
+    return lang === 'zh' && zh ? `<span class="cr zh1">${z}${e}</span>` : `<span class="cr">${e}${z}</span>`;
   }
-  // an album's name for plates, the menu and the nav: big word (place, else title), English line, coordinates
-  const placeOf = p => ({ big: String(p.place || p.title || '').trim(), en: String(p.placeEn || p.subtitle || '').trim(), coords: String(p.coords || '').trim() });
+  // an album's names. big / en = the leading and the second name (whatever the languages); zh / lat = by language;
+  // where = what the English line adds (Kyoto, Hangzhou …). "nameZh" / "nameEn" overrule what is worked out from the title lines.
+  const placeOf = p => {
+    const segs = t => String(t || '').split('·').map(x => x.trim()).filter(Boolean), pe = segs(p.placeEn), title = String(p.title || '').trim(), place = String(p.place || '').trim();
+    const zh = String(p.nameZh || '').trim() || [place, title, ...pe, ...segs(p.subtitle)].find(isCJK) || '';
+    const latin = pe.filter(x => !isCJK(x)), own = String(p.nameEn || '').trim() || (isCJK(title) ? '' : title), lat = own || latin[0] || (isCJK(place) ? '' : place) || '';
+    const more = pe.filter(x => isCJK(x) && x !== zh);
+    const big = (lang === 'zh' ? zh || lat : lat || zh) || title, en = lang === 'zh' ? (big === lat ? '' : lat) : (big === zh ? '' : [zh, ...more].filter(Boolean).join(' · '));
+    return { big, en, zh, lat: lat || title, where: latin.filter(x => x !== lat).join(' · '), coords: String(p.coords || '').trim() };
+  };
 
   function img(ph, cls = '', eager = false) {
     if (!ph || !ph.src) return '';
@@ -66,15 +112,15 @@
   // with a gold fade, Latin in italic serif; beside it the English name, the cover photo's caption and a
   // mono line with the frame count; an outlined button bottom-right.
   function plate(p, o) {
-    const pl = placeOf(p), cov = coverOf(p), i = projects.indexOf(p), H = o.h || 'h2';
+    const pl = placeOf(p), cov = coverOf(p), group = projects.filter(q => !q.set === !p.set), H = o.h || 'h2';
     return `
-      <div class="plate-top reveal"><span>Album ${pad2(i + 1)} / ${pad2(projects.length)}</span>${pl.coords ? `<span>${esc(pl.coords)}</span>` : ''}</div>
+      <div class="plate-top reveal"><span>${p.set ? ui('Thousand Character Classic') : ui('Album')} ${pad2(group.indexOf(p) + 1)} / ${pad2(group.length)}</span>${pl.coords ? `<span>${esc(pl.coords)}</span>` : ''}</div>
       <div class="plate">
         <${H} class="plate-big${isCJK(pl.big) ? ' cjk' : ''} t-${/^[a-z]+$/.test(p.theme || '') ? p.theme : 'plain'} reveal" style="--d:1">${esc(pl.big)}</${H}>
         <div class="plate-side">
-          ${pl.en ? `<div class="plate-en reveal" style="--d:2">${esc(pl.en)}</div>` : ''}
+          ${pl.en ? `<div class="plate-en${isCJK(pl.en) ? ' cjk' : ''} reveal" style="--d:2">${esc(pl.en)}</div>` : ''}
           ${cov && cov.caption ? `<div class="plate-cap reveal" style="--d:3">${capRich(cov.caption)}</div>` : ''}
-          <div class="plate-meta reveal" style="--d:4"><span>${pad2(countOf(p))} frames</span>${pl.big !== p.title ? `<span>${esc(p.title)}</span>` : ''}</div>
+          <div class="plate-meta reveal" style="--d:4"><span>${frames(countOf(p))}</span>${pl.where ? `<span>${esc(pl.where)}</span>` : ''}</div>
         </div>
       </div>
       ${o.btn ? `<span class="plate-btn reveal" style="--d:5"${o.zoom ? ' role="button" tabindex="0" data-zoom' : ''}>${esc(o.btn)} <b>↗</b></span>` : ''}`;
@@ -216,7 +262,7 @@
   // cinnabar; albums without a strip get their place name carved instead (two characters stacked, 白文).
   function sealHTML(p, n) {
     const S = SPATIAL[p.theme];
-    if (S) {
+    if (S && S.strip && !QZ.themes[p.theme]) {
       // a tall window on the strip (1 : 5), like a long 闲章, so whole motifs show
       const svg = S.strip((n % 5) + 1), w = +((/viewBox="0 0 ([\d.]+)/.exec(svg) || [])[1] || 36), off = (n % 4) * 36;
       return `<span class="seal pat ${p.theme}" aria-hidden="true">${svg.replace(/viewBox="0 0 [\d.]+ [\d.]+"/, `viewBox="0 ${off} ${w} ${w * 5}"`).replace('xj-strip', 'seal-pat')}</span>`;
@@ -228,7 +274,7 @@
 
   // what a landing page script gets to work with
   function landingAPI() {
-    return { content, projects, coverOf, placeOf, capRich, capLines, isCJK, esc, pad2, countOf, kindOf, visual, isPortrait, reduceMotion, words, text, seal: sealHTML,
+    return { content, projects, pool: QZ.pool(projects), at: x => atHTML(x, true), whereOf, setLine: p => QZ.themes[p.theme] && p.set ? [...QZ.FULL].map((c, i) => (i && i % 4 === 0 ? ' ' : '') + (c === QZ.themes[p.theme].ch ? `<b>${c}</b>` : c)).join('') : '', coverOf, placeOf, capRich, capLines, isCJK, esc, pad2, countOf, kindOf, visual, isPortrait, reduceMotion, words, text, ui, frames, lang: () => lang, seal: sealHTML,
       go: url => navigate(url) };
   }
 
@@ -334,9 +380,9 @@
     const n = i + 1, v = 'fe-' + 'abc'[i % 3];
     return `<figure class="frame ${v}${isPortrait(ph) ? ' tall' : ''}" style="--ar:${((+ph.w || 3) / (+ph.h || 2)).toFixed(3)}">` +
       `<div class="fe-wrap"><div class="clip" style="aspect-ratio:${+ph.w || 3}/${+ph.h || 2}">${img(ph)}${fxIn(ph)}</div>` +
-      `<div class="fe-col" aria-hidden="true"><span>${pad2(n)}</span><i></i><span>${esc(edge.code)}</span><i></i><span>${esc(edge.coords || 'Dewen Tao')}</span></div></div>` +
-      `<div class="fe-row" aria-hidden="true"><span>${n}</span><span class="tri">▸</span><span>${n}A</span><span class="fe-mid">${esc(edge.code)}</span><span>${n + 1}</span><span class="tri">▸</span></div>` +
-      `<figcaption><b>${pad2(n)}</b>${capRich(ph.caption)}</figcaption></figure>`;
+      `<div class="fe-col" aria-hidden="true"><span>${pad2(n)}</span><i></i><span>${esc(edge.code)}</span><i></i><span>${esc((ph.when && whenOf(ph).filter(t => /\d/.test(t)).join(' ')) || edge.coords || 'Dewen Tao')}</span></div></div>` +
+      `<div class="fe-row" aria-hidden="true"><span>${n}</span><span class="tri">▸</span><span>${n}A</span><span class="fe-mid">${esc(ph.where ? String(ph.where).split('\n').pop() : edge.code)}</span><span>${n + 1}</span><span class="tri">▸</span></div>` +
+      `<figcaption><b>${pad2(n)}</b>${capRich(ph.caption)}${atHTML(ph)}</figcaption></figure>`;
   };
 
   // Side note: a few lines beside a single framed photo ("note": "中文\nEnglish"), lit word by word as it scrolls in
@@ -344,6 +390,7 @@
     const L = String((x && x.note) || '').split(/\n+/).map(t => t.trim()).filter(Boolean);
     if (!L.length) return '';
     const zh = L.filter(isCJK), en = L.filter(t => !isCJK(t));
+    if (lang === 'en' && en.length) return `<div class="snote en1"><p class="sn-en words">${words(en.join(' '))}</p>${zh.length ? `<p class="sn-zh reveal">${esc(zh.join(' '))}</p>` : ''}</div>`;
     return `<div class="snote">${zh.length ? `<p class="sn-zh words">${words(zh.join(' '))}</p>` : ''}${en.length ? `<p class="sn-en reveal">${esc(en.join(' '))}</p>` : ''}</div>`;
   }
 
@@ -355,7 +402,7 @@
     return `
     <section class="paper roll">
       <div class="stick">
-        ${C.length ? `<div class="roll-head"><b>№${pad2(i + 1)}</b><span class="c1">${esc(C[0])}</span>${C[1] ? `<span class="c2">${esc(C.slice(1).join(' '))}</span>` : ''}</div>` : ''}
+        ${C.length ? `<div class="roll-head"><b>№${pad2(i + 1)}</b><span class="c1">${esc(C[0])}</span>${C[1] ? `<span class="c2">${esc(C.slice(1).join(' '))}</span>` : ''}${atHTML(x)}</div>` : ''}
         <div class="roll-track">${L.map((l, j) => `
           <figure class="frame roll-item" style="--ar:${((+l.w || 3) / (+l.h || 2)).toFixed(3)}">
             <div class="clip">${img({ src: l.src, mid: l.mid, caption: l.label, focus: x.focus })}</div>
@@ -375,7 +422,7 @@
     const L = s.items, ch = s.chap;
     const big = ch && ch.title ? String(ch.title).split(/\n+/)[0].trim() : pl.big;
     const en = ch && ch.kicker ? ch.kicker : pl.en;
-    const place = [isCJK(pl.big) ? pl.big : '', pl.en].filter(Boolean).join(' · ');
+    const place = [pl.big, pl.en].filter(Boolean).join(' · ');
     const thumb = x => esc(x.thumb || x.mid || x.src);
     return `
     <section class="paper roll screen">
@@ -384,13 +431,13 @@
           <div class="scr-head reveal">
             <div class="scr-big${isCJK(big) ? ' cjk' : ''}">${esc(big)}</div>
             ${en ? `<div class="scr-en">${esc(en)}</div>` : ''}
-            <div class="scr-n">${pad2(L.length)} frames <i>→</i></div>
+            <div class="scr-n">${frames(L.length)} <i>→</i></div>
           </div>
           ${L.map((x, k) => `
           <figure class="frame roll-item scr-item" style="--ar:${((+x.w || 2) / (+x.h || 3)).toFixed(3)}">
             <div class="scr-num">${pad2(s.from + k + 1)}</div>
             <div class="clip">${img(x)}</div>
-            <figcaption><b>${pad2(s.from + k + 1)}</b>${capRich(x.caption)}${place ? `<span class="scr-pl">${esc(place)}</span>` : ''}</figcaption>
+            <figcaption><b>${pad2(s.from + k + 1)}</b>${capRich(x.caption)}${x.where || x.when ? atHTML(x) : place ? `<span class="scr-pl">${esc(place)}</span>` : ''}</figcaption>
           </figure>`).join('')}
         </div>
         <div class="scr-foot" aria-hidden="true">
@@ -407,24 +454,14 @@
   // the gold fade, each character arriving with the light; the English line large in italic beside the frame number
   // and the chapter (bottom left), a mono line of English up the side of the big characters.
   function dawnHTML(x, i, total, chap) {
-    const f = x.focus || [50, 40], C = String(x.caption || '').split(/\n+/).map(t => t.trim()).filter(Boolean);
-    const zh = C.find(isCJK) || '', en = C.filter(t => !isCJK(t)).join(' ');
-    const ct = chap && chap.title ? String(chap.title).split(/\n+/)[0].trim() : '', ck = chap && chap.kicker ? chap.kicker : '';
-    const big = zh || C[0] || '';
+    const f = x.focus || [50, 40], cap = capRich(x.caption), at = atHTML(x);
     return `
     <section class="dawn" data-count="${pad2(i + 1)}" data-total="${pad2(total)}">
       <div class="stick">
         <div class="bg">${img(x)}</div>
         <div class="dawn-cold"></div><div class="dawn-glow" style="--gx:${+f[0] || 50}%;--gy:${+f[1] || 40}%"></div>
-        <div class="dawn-hint">向下滚动，等太阳出来<span>Keep scrolling for the sun</span></div>
-        ${big ? `<div class="dawn-poster" aria-label="${esc(C.join(' · '))}">
-          <h3 class="dp-zh${isCJK(big) ? '' : ' latin'}">${Array.from(big).map((c, k) => `<span style="--k:${k}">${esc(c)}</span>`).join('')}</h3>
-          ${en && zh ? `<div class="dp-side"><i></i><span>${esc(en)}</span></div>` : ''}
-          <div class="dp-foot">
-            <div class="dp-meta"><span>N° ${pad2(i + 1)} / ${pad2(total)}</span>${ct ? `<i></i><span class="${isCJK(ct) ? 'cjk' : ''}">${esc(ct)}</span>` : ''}${ck ? `<span>${esc(ck)}</span>` : ''}</div>
-            ${en && zh ? `<div class="dp-en">${esc(en)}</div>` : ''}
-          </div>
-        </div>` : ''}
+        <div class="dawn-hint">${ui('Keep scrolling for the sun')}</div>
+        ${cap || at ? `<div class="dawn-cap"><span class="hud-count">${pad2(i + 1)} <em>/ ${pad2(total)}</em></span><div class="hud-cap">${cap}${at}</div></div>` : ''}
       </div>
     </section>`;
   }
@@ -438,7 +475,7 @@
   function panoHTML(x, i, total, pl) {
     const ar = (+x.w || 3) / (+x.h || 1), C = String(x.caption || '').split(/\n+/).map(t => t.trim()).filter(Boolean);
     const zh = C.find(isCJK) || '', en = C.filter(t => !isCJK(t)).join(' ');
-    const place = [isCJK(pl.big) ? pl.big : '', pl.en].filter(Boolean).join(' · ');
+    const place = x.where ? [whereOf(x), whenOf(x).join(' ')].filter(Boolean).join(' · ') : [pl.big, pl.en].filter(Boolean).join(' · ');
     return `
     <section class="paper pano" style="--ar:${ar.toFixed(3)}">
       <div class="stick"><div class="pano-dark" aria-hidden="true"></div>
@@ -467,7 +504,7 @@
       <div class="stick">
         <figure class="frame stackframe">
           <div class="clip layers"${full ? '' : ` style="aspect-ratio:${w}/${h}"`}>${layers}</div>
-          <figcaption><b>№${pad2(i + 1)}</b><span class="cap">${esc(x.caption || '')}</span>
+          <figcaption><b>№${pad2(i + 1)}</b><span class="cap">${esc(x.where ? inOrder(x.caption)[0] || '' : x.caption || '')}</span>${atHTML(x)}
             <span class="when">${esc(L[0].label || '')}</span><span class="ticks">${L.map((l, j) => `<i${j ? '' : ' class="on"'}></i>`).join('')}</span></figcaption>
         </figure>
       </div>
@@ -571,7 +608,9 @@
     asdusk:    { bg: [16, 24, 52], hi: [40, 56, 110, .35], lo: [4, 8, 20, .6], ink: [228, 232, 246], ac: [150, 180, 255], pat: 0 },
     asnight:   { bg: [4, 6, 16], hi: [20, 26, 60, .35], lo: [0, 0, 4, .6], ink: [224, 228, 244], ac: [240, 210, 150], pat: 0 },
   });
-  const BASE_TONE = { indigo: 'indigo', paris: 'stone', huizhou: 'whitewall', beijing: 'hutong', caiyun: 'cloud', xinjiang: 'xjroad', fuji: 'fjsky', alps: 'alspring', dian: 'dncloud', lingyin: 'lyxiang', london: 'lnriver', downs: 'dwchalk', suzhou: 'szwater', astra: 'asdusk' };   // the page colour before the first toned block
+  const QZ = window.Qianziwen;   // 千字文: the set of albums by content (js/qianziwen.js)
+  Object.assign(TONES, QZ.tones);
+  const BASE_TONE = { ...Object.fromEntries(Object.keys(QZ.themes).map(k => [k, k + '1'])), indigo: 'indigo', paris: 'stone', huizhou: 'whitewall', beijing: 'hutong', caiyun: 'cloud', xinjiang: 'xjroad', fuji: 'fjsky', alps: 'alspring', dian: 'dncloud', lingyin: 'lyxiang', london: 'lnriver', downs: 'dwchalk', suzhou: 'szwater', astra: 'asdusk' };   // the page colour before the first toned block
   const NUMERALS = ['壹','贰', '叁', '肆', '伍', '陆', '柒', '捌', '玖', '拾', '拾壹', '拾贰'];
   // Five-colour prayer flags strung across a chapter opening (blue, white, red, green, yellow)
   function flagsHTML() {
@@ -903,14 +942,14 @@
     const orn = SCENES[x.ornament] ? x.ornament : '', t = String(x.title || '');
     return `
     <section class="paper chapter hz-ch${orn ? ' orn-' + orn : ''}"${st.length ? ` style='${st.join(';')}'` : ''} data-seed="${n}"${toneAttr(x)}>
-      <div class="hz-ghost" aria-hidden="true">${esc(t)}</div>
+      <div class="hz-ghost" aria-hidden="true">${esc(x.zhTitle || t)}</div>
       <i class="hz-drop" aria-hidden="true"></i>
       <svg class="hz-ridge" viewBox="0 0 1000 60" preserveAspectRatio="none" aria-hidden="true"><path d="${brushLine(n)}" pathLength="1"/></svg>
       ${orn ? sceneSVG(orn) : ''}
-      <div class="hz-meta reveal"><span>Ch. ${pad2(n)} / ${pad2(chTotal)}</span><i></i><span>${esc(t)}</span><i></i><span>${esc(x.kicker || '')}</span></div>
-      <div class="hz-in">
+      <div class="hz-meta reveal"><span>Ch. ${pad2(n)} / ${pad2(chTotal)}</span><i></i><span>${esc(x.zhTitle || t)}</span><i></i><span>${esc(x.zhTitle && x.zhTitle !== t ? t : x.kicker || '')}</span></div>
+      <div class="hz-in${isCJK(t) ? '' : ' latin'}">
         <div class="hz-seal reveal"><span>${NUMERALS[n - 1] || n}</span></div>
-        ${t ? `<h2 class="hz-title reveal" style="--d:1">${esc(t)}</h2>` : ''}
+        ${t ? `<h2 class="hz-title${isCJK(t) ? '' : ' latin'} reveal" style="--d:1">${esc(t)}</h2>` : ''}
         <div class="hz-side">
           ${x.kicker ? `<div class="hz-kicker reveal" style="--d:2">${esc(x.kicker)}</div>` : ''}
           ${x.caption ? `<p class="hz-text words">${words(x.caption)}</p>` : ''}
@@ -923,14 +962,14 @@
   // sits on the line; the passage is centred beneath. Ornaments: "studs" (the gate's 9 × 9, as fine dots) or a scene.
   function beijingChapterHTML(x, n, st) {
     const orn = x.ornament === 'studs' || SCENES[x.ornament] ? x.ornament : '';
-    const ch = [...String(x.title || '')], h = ch.length > 1 ? Math.floor(ch.length / 2) : 0;
+    const cjk = isCJK(x.title), ch = [...String(x.title || '')], h = cjk && ch.length > 1 ? Math.floor(ch.length / 2) : 0;
     return `
     <section class="paper chapter bj-ch${orn ? ' orn-' + orn : ''}${h ? '' : ' one'}"${st.length ? ` style='${st.join(';')}'` : ''} data-seed="${n}"${toneAttr(x)}>
       ${SCENES[orn] ? sceneSVG(orn) : ''}
       <div class="bj-meta reveal"><span>第${NUMERALS[n - 1] || n}</span><span>Ch. ${pad2(n)} / ${pad2(chTotal)}</span></div>
       <i class="bj-ax grow"></i>
       ${orn === 'studs' ? `<div class="bj-studs" aria-hidden="true">${Array.from({ length: 81 }, (v, i) => `<i style="--i:${(i % 9) + Math.floor(i / 9)}"></i>`).join('')}</div><i class="bj-ax"></i>` : ''}
-      <h2 class="bj-gate">${h ? `<span class="l">${esc(ch.slice(0, h).join(''))}</span><span class="r">${esc(ch.slice(h).join(''))}</span>` : `<span class="c">${esc(ch.join(''))}</span>`}</h2>
+      <h2 class="bj-gate${cjk ? '' : ' latin'}">${h ? `<span class="l">${esc(ch.slice(0, h).join(''))}</span><span class="r">${esc(ch.slice(h).join(''))}</span>` : `<span class="c">${esc(ch.join(''))}</span>`}</h2>
       <i class="bj-ax"></i>
       <div class="bj-seal reveal"><span>${NUMERALS[n - 1] || n}</span></div>
       <div class="bj-side">
@@ -1301,6 +1340,8 @@
     downs:    { strip: n => ganseySVG(n), airs: ['motes', 'glint', 'sand', 'leaves', 'glint', 'stars'], sketches: ['chalk', 'archrock', 'cove', 'oak', 'pier', 'moontree'] },
     suzhou:   { strip: n => songjinSVG(n), airs: ['rain', 'motes', 'leaves', 'bokeh'], sketches: ['canal', 'hexwin', 'taihu', 'vase'] },
     astra:    { strip: n => starmapSVG(n), airs: ['stars', 'stars'], sketches: ['dish', 'dishstars'] },
+    // albums by content: the lattice strip with the lotus, in each chapter's own colour (owner, Dec 30 2026: no copybook squares, no Kaiti)
+    ...Object.fromEntries(Object.entries(QZ.themes).map(([k, t]) => [k, { ...t, strip: n => latticeSVG(n) }])),
   };
   function spatialChapterHTML(x, n, st) {
     const flight = xjFlights.get(x) || [], t = String(x.title || ''), S = SPATIAL[pageTheme];
@@ -1309,16 +1350,52 @@
     return `
     <section class="paper chapter xj-ch" data-air="${air}"${st.length ? ` style='${st.join(';')}'` : ''} data-seed="${n}"${toneAttr(x)}>
       <div class="xj-meta reveal"><span>Ch. ${pad2(n)} / ${pad2(chTotal)}</span><i></i><span>${esc(edge.coords || '')}</span><i></i><span>${pad2(flight.length)} fr</span></div>
-      <div class="xj-in">
+      <div class="xj-in${isCJK(t) ? '' : ' latin'}">
         ${S.strip(n)}
         <div class="xj-num reveal"><span>${NUMERALS[n - 1] || n}</span></div>
-        ${t ? `<h2 class="xj-title reveal" style="--d:1;--n:${Math.max(1, [...t].length)}">${esc(t)}</h2>` : ''}
+        ${t ? `<h2 class="xj-title${isCJK(t) ? '' : ' latin'} reveal" style="--d:1;--n:${Math.max(1, [...t].length)}">${esc(t)}</h2>` : ''}
         <div class="xj-side">
           ${x.kicker ? `<div class="xj-kicker reveal" style="--d:2">${esc(x.kicker)}</div>` : ''}
           ${x.caption ? `<p class="xj-text words">${words(x.caption)}</p>` : ''}
         </div>
       </div>
       ${sketchSVG(sk)}
+    </section>`;
+  }
+  // the twelve characters of the set, each a way into its album
+  function setHTML(cur) {
+    const L = projects.filter(p => p.set && QZ.themes[p.theme]); if (L.length < 2) return '';
+    return `<nav class="qz-set" aria-label="${ui('Thousand Character Classic')}">${L.map(p => { const pl = placeOf(p); return `<a href="/photo/${esc(p.slug)}"${p === cur ? ' class="on" aria-current="page"' : ''} title="${esc([pl.zh, pl.lat].join(' · '))}"><b>${esc(QZ.themes[p.theme].ch)}</b><small>${esc(pl.lat)}</small></a>`; }).join('')}</nav>`;
+  }
+
+  // ---------- place and time of one photograph ("where": "中文\nEnglish", "when") ----------
+  // when = a date (2025-04-11, 2023-01) and a clock time or a word from WHEN; both are printed under the photograph.
+  const WHEN = { dawn: '黎明', 'early-morning': '清晨', morning: '上午', noon: '正午', afternoon: '下午', evening: '黄昏', dusk: '傍晚', night: '夜', spring: '春', summer: '夏', autumn: '秋', winter: '冬', film: '胶片' };
+  const whenOf = x => String(x.when || '').trim().split(/\s+/).filter(Boolean).map(t => /^\d{4}(-\d\d){0,2}$/.test(t) ? t.replace(/-/g, '.') : lang === 'zh' ? WHEN[t] || t : t.replace(/-/g, ' '));
+  const whereOf = x => inOrder(x.where)[0] || '';
+  let homes = new Map();   // photograph (file) → the place album it also hangs in
+  const homeOf = x => homes.get(x.src);
+  function atHTML(x, tag) {
+    const wh = whereOf(x), t = whenOf(x); if (!wh && !t.length) return '';
+    const h = homeOf(x), inner = `${wh ? `<span class="pa-w">${esc(wh)}</span>` : ''}${t.length ? `<time>${t.map(esc).join('<i></i>')}</time>` : ''}`;
+    return h && !tag ? `<a class="ph-at" href="/photo/${esc(h.slug)}" data-find="${esc(x.src)}" title="${esc(ui('See it in its place album'))} · ${esc(placeOf(h).big)}">${inner}<em aria-hidden="true">↗</em></a>` : `<span class="ph-at">${inner}</span>`;
+  }
+  const atAttr = x => x.where || x.when ? ` data-at="${esc(atHTML(x))}"` : '';   // full-screen photographs: shown by the caption line (updateHud)
+  // the end of a 千字文 album: the hours at which its photographs were taken on one line of a day, and the places they come from
+  function whereaboutsHTML(p) {
+    const shots = p.photos.filter(x => x.where || x.when); if (shots.length < 3) return '';
+    const by = new Map(), zhNames = new Set();
+    shots.forEach(x => { const [a] = whereOf(x).split(' · '); if (!a) return; if (!by.has(a)) by.set(a, []); by.get(a).push(x); });
+    const hours = shots.map(x => { const m = /\b(\d\d):(\d\d)\b/.exec(x.when || ''); return m && { x, h: +m[1] + m[2] / 60, t: m[0] }; }).filter(Boolean).sort((a, b) => a.h - b.h);
+    const years = shots.map(x => /^\d{4}/.exec(x.when || '')).filter(Boolean).map(m => +m[0]), y0 = Math.min(...years), y1 = Math.max(...years);
+    return `
+    <section class="paper qz-end">
+      <div class="label reveal"><span>${ui('Where and when')}</span><b>${years.length ? (y0 === y1 ? y0 : y0 + '–' + y1) : ''}</b></div>
+      ${hours.length > 2 ? `<div class="qz-day reveal" role="img" aria-label="${hours.map(h => h.t).join(', ')}"><i class="ln"></i>${[0, 6, 12, 18, 24].map(h => `<span class="h" style="--x:${h / 24}">${pad2(h)}:00</span>`).join('')}${hours.map((h, i) => `<button type="button" tabindex="-1" class="tk" style="--x:${(h.h / 24).toFixed(4)};--i:${i}" data-shot="${esc(h.x.src)}" title="${h.t} · ${esc(whereOf(h.x))}"></button>`).join('')}</div>` : ''}
+      <ul class="qz-places">${[...by].sort((a, b) => b[1].length - a[1].length).map(([a, L]) => { const h = homeOf(L[0]), all = [...new Set(L.map(x => whenOf(x)[0]).filter(t => /^\d{4}/.test(t || '')).map(t => t.slice(0, 7)))].sort(); const sub = [...new Set(L.map(x => whereOf(x).split(' · ').slice(1).join(' · ')).filter(Boolean))];
+        const inner = `<b>${esc(a)}</b><span class="s">${esc(sub.join(lang === 'zh' ? '、' : ', '))}</span><time>${all.join(' · ')}</time><span class="n">${pad2(L.length)}</span>`;
+        return `<li class="reveal">${h ? `<a href="/photo/${esc(h.slug)}">${inner}</a>` : `<span>${inner}</span>`}</li>`; }).join('')}</ul>
+      ${setHTML(p)}
     </section>`;
   }
   function chapterHTML(x, n, st) {
@@ -1526,7 +1603,7 @@
     const photos = p.photos || [], total = countOf(p), idx = projects.indexOf(p);
     const next = projects.length > 1 ? projects[(idx + 1) % projects.length] : null;
     const pl = placeOf(p);
-    edge = { code: (pl.en + (isCJK(pl.big) ? ' ' + pl.big : '')).trim() || p.title, coords: pl.coords };
+    edge = { code: [pl.lat, pl.zh].filter(Boolean).join(' ') || p.title, coords: pl.coords };
     chTotal = photos.filter(x => kindOf(x) === 'text' && x.style === 'chapter').length;
     xjFlights = new Map();
     if (SPATIAL[pageTheme]) {
@@ -1546,8 +1623,9 @@
     if (p.description) {
       html += `
     <section class="paper preface">
-      <div class="label reveal"><span>Album ${pad2(idx + 1)}</span><b>${esc(p.subtitle || plural(total))}</b></div>
+      <div class="label reveal"><span>${p.set ? `${pl.coords} ${pad2(projects.filter(q => q.set).indexOf(p) + 1)}` : `Album ${pad2(projects.filter(q => !q.set).indexOf(p) + 1)}`}</span><b>${esc(p.set ? ui('Thousand Character Classic') : p.subtitle || plural(total))}</b></div>
       <p class="statement words">${words(p.description)}</p>
+      ${p.set ? setHTML(p) : ''}
     </section>`;
     }
     let pairs = 0, singles = 0, chapters = 0, pps = 0;
@@ -1557,10 +1635,10 @@
         html += panoHTML(x0, s.from, total, pl);
       } else if (s.type === 'wide') {   // whole photo, as wide as the screen; its height follows the photo
         const x = s.items[0];
-        html += `<section class="panel shot wide" style="aspect-ratio:${+x.w || 3}/${+x.h || 2}" data-count="${pad2(s.from + 1)}" data-total="${pad2(total)}" data-cap="${esc(x.caption || '')}"><div class="bg">${img(x)}${fxIn(x)}</div></section>`;
+        html += `<section class="panel shot wide" style="aspect-ratio:${+x.w || 3}/${+x.h || 2}" data-count="${pad2(s.from + 1)}" data-total="${pad2(total)}" data-cap="${esc(x.caption || '')}"${atAttr(x)}><div class="bg">${img(x)}${fxIn(x)}</div></section>`;
       } else if (s.type === 'full') {
         const x = s.items[0];
-        html += `<section class="panel shot grow" data-plx="5" style="--ar:${+x.w || 3}/${+x.h || 2}" data-count="${pad2(s.from + 1)}" data-total="${pad2(total)}" data-cap="${esc(x.caption || '')}"><div class="bg">${img(x)}${fxIn(x)}</div></section>`;
+        html += `<section class="panel shot grow" data-plx="5" style="--ar:${+x.w || 3}/${+x.h || 2}" data-count="${pad2(s.from + 1)}" data-total="${pad2(total)}" data-cap="${esc(x.caption || '')}"${atAttr(x)}><div class="bg">${img(x)}${fxIn(x)}</div></section>`;
       } else if (s.type === 'dawn') {
         html += dawnHTML(s.items[0], s.from, total, s.chap);
       } else if (s.type === 'pair') {
@@ -1592,8 +1670,9 @@
           : `<section class="paper spread single ${side}">${frame1(x, s.from)}</section>`;
       }
     }
-    const target = next ? { href: '/photo/' + next.slug, title: next.title, sub: next.subtitle || '', image: coverOf(next), line: 'Keep scrolling for next project' }
-                        : { href: '/photo', title: content.site.title || 'Home', sub: '', image: coverOf(projects[0]), line: 'Keep scrolling to return home' };
+    if (p.set) html += whereaboutsHTML(p);
+    const m = next && placeOf(next), target = next ? { href: '/photo/' + next.slug, title: m.big || next.title, sub: m.en || next.subtitle || '', image: coverOf(next), line: ui('Keep scrolling for the next album') }
+                        : { href: '/photo', title: content.site.title || 'Home', sub: '', image: coverOf(projects[0]), line: ui('Keep scrolling to return home') };
     html += `
     <section class="next" id="next" data-href="${esc(target.href)}">
       <div class="bg">${img(target.image)}</div>
@@ -1618,14 +1697,28 @@
     const site = content.site || {};
     // the name alone; the word "Photography" is the left half of the section switch beside it (public/shared/)
     const full = site.title || 'Photography', b = $('#brand');
+    menuBtn.firstElementChild.textContent = ui('Albums'); menuBtn.setAttribute('aria-label', ui('Albums')); langBtn.dataset.on = lang;
+    langBtn.setAttribute('aria-label', lang === 'zh' ? '切换到英文优先 Switch to English first' : 'Switch to Chinese first 切换到中文优先');
     b.textContent = full.replace(/\s*Photography\s*$/i, '') || full; b.dataset.title = full; b.setAttribute('aria-label', full);
     menu.innerHTML = `<div class="menu-in">
-      <div class="menu-head"><span>Albums</span><span>${pad2(projects.length)}</span></div>
-      <nav class="menu-list">${projects.map((p, i) => { const pl = placeOf(p); return `<a href="/photo/${esc(p.slug)}" data-i="${i}"><b>${pad2(i + 1)}</b><span class="t${isCJK(pl.big) ? ' cjk' : ''}">${esc(pl.big)}</span><em>${esc(pl.en)}</em><span class="c">${esc(pl.coords)}</span></a>`; }).join('')}
-        <a href="/photo" class="home"><b>00</b><span class="t">Index</span><em>The beginning</em></a></nav>
+      <div class="menu-head"><span>${ui('Albums')}</span><span>${pad2(projects.length)}</span></div>
+      ${setHTML(null)}
+      <nav class="menu-list">${projects.map((p, i) => { if (p.set && QZ.themes[p.theme]) return ''; const pl = placeOf(p); return `<a href="/photo/${esc(p.slug)}" data-i="${i}"><b>${pad2(i + 1)}</b><span class="t${isCJK(pl.big) ? ' cjk' : ''}">${esc(pl.big)}</span><em${isCJK(pl.en) ? ' class="cjk"' : ''}>${esc(pl.en)}</em><span class="c">${esc(pl.coords)}</span></a>`; }).join('')}
+        <a href="/photo" class="home"><b>00</b><span class="t${lang === 'zh' ? ' cjk' : ''}">${ui('Index')}</span><em>${ui('The beginning')}</em></a>
+        ${String(site.about || '').trim() ? `<a href="/photo#about" class="home" data-about><b>◦</b><span class="t${lang === 'zh' ? ' cjk' : ''}">${ui('About')}</span><em>${esc(authorName())}</em></a>` : ''}</nav>
       <div class="menu-peek" aria-hidden="true">${projects.map((p, i) => `<div data-i="${i}">${img(coverOf(p))}</div>`).join('')}</div>
     </div>`;
     $$('.menu-list a[data-i]', menu).forEach(a => a.addEventListener('pointerenter', () => peek(+a.dataset.i)));
+    $$('.qz-set a', menu).forEach(a => a.addEventListener('pointerenter', () => peek(projects.findIndex(p => '/photo/' + p.slug === a.getAttribute('href')))));
+    homes = new Map(); projects.filter(p => !p.set).forEach(p => p.photos.forEach(x => (kindOf(x) === 'stack' ? [x, ...(x.layers || [])] : [x]).forEach(l => { if (l.src && !homes.has(l.src)) homes.set(l.src, p); })));
+  }
+  const authorName = () => { const w = content.site || {}, full = String(w.title || ''); return w.author || full.replace(/\s*photograph(y|s)\s*$/i, '').trim() || full; };
+  langBtn.addEventListener('click', () => setLang(lang === 'zh' ? 'en' : 'zh'));
+  // "About" in the menu: the author's words at the foot of the home page, from any page
+  const aboutTop = () => { const e = document.getElementById('about'); return e ? e.getBoundingClientRect().top + scrollY + Math.min(innerHeight * .16, 150) : 0; };
+  function toAbout() {
+    if (location.pathname !== PHOTO) history.pushState(null, '', PHOTO);
+    return render(aboutTop);
   }
   function peek(i) { $$('.menu-peek > div', menu).forEach(d => d.classList.toggle('on', +d.dataset.i === i)); }
   function setMenu(open) {
@@ -1640,10 +1733,10 @@
   menu.addEventListener('click', e => { if (e.target.closest('a')) setMenu(false); });
   function markWhere(r) {
     if (r.type === 'project') {
-      const p = r.project, pl = placeOf(p), i = projects.indexOf(p);
-      where.innerHTML = `<b>${pad2(i + 1)}</b>${esc(pl.en || p.title)}${isCJK(pl.big) ? ` <span>${esc(pl.big)}</span>` : ''}`;
-    } else where.innerHTML = `<b>00</b>Index`;
-    $$('.menu-list a', menu).forEach(a => a.classList.toggle('on', a.getAttribute('href') === r.hash));
+      const p = r.project, pl = placeOf(p), i = projects.filter(q => !q.set === !p.set).indexOf(p);
+      where.innerHTML = `<b>${pad2(i + 1)}</b>${[pl.big, pl.en].filter(Boolean).map(x => isCJK(x) ? `<span>${esc(x)}</span>` : esc(x)).join(' ')}`;
+    } else where.innerHTML = `<b>00</b>${ui('Index')}`;
+    $$('.menu-list a, .qz-set a', menu).forEach(a => a.classList.toggle('on', a.getAttribute('href') === r.hash));
   }
 
   // ---------- router ----------
@@ -1700,7 +1793,14 @@
     return render();
   }
 
-  async function render() {
+  // spot: where on the new page to start (a function, asked once the page stands); left out = the top, or the album just left
+  let findSrc = '';
+  function findShot(src, smooth) {
+    const im = $$('img', view).find(x => x.dataset.full === src || x.getAttribute('src') === src); if (!im) return;
+    const el = im.closest('.stick') ? im.closest('section') : im; cancelSnap(); Smooth.stop();
+    el.scrollIntoView({ block: el === im ? 'center' : 'start', behavior: smooth && !reduceMotion ? 'smooth' : 'instant' });
+  }
+  async function render(spot) {
     if (rendering) return; rendering = true;
     const r = parse(), skip = instant; instant = false;
     cancelSnap(); closeZoom(true); Smooth.stop();
@@ -1714,6 +1814,7 @@
     const theme = r.type === 'project' && /^[a-z]+$/.test(r.project.theme || '') ? r.project.theme : '';
     document.body.dataset.theme = theme;
     document.body.classList.toggle('spatial', !!SPATIAL[theme]);
+    document.body.classList.toggle('qz', !!QZ.themes[theme]);
     document.body.classList.toggle('theme-dark', theme === 'indigo');
     document.body.classList.toggle('home', r.type === 'home');
 
@@ -1724,9 +1825,12 @@
       if (el) top = el.getBoundingClientRect().top + window.scrollY;   // (offsetTop is relative to a positioned parent)
     }
     homeTop = false;
-    window.scrollTo(0, top);
+    if (typeof spot === 'function') top = Math.max(0, spot());
+    window.scrollTo({ top, behavior: 'instant' });
 
     setupView();
+    if (typeof spot === 'function') { const y = Math.max(0, spot()); if (Math.abs(y - window.scrollY) > 2) window.scrollTo({ top: y, behavior: 'instant' }); }   // the landing has only now got its full length
+    if (findSrc) { const f = findSrc; findSrc = ''; requestAnimationFrame(() => findShot(f)); }
     markWhere(r); setMenu(false);
     if (!skip) { view.classList.add('pre'); view.classList.remove('out'); void view.offsetWidth; view.classList.remove('pre'); }
     rendering = false; scrollRef = window.scrollY;
@@ -1947,9 +2051,10 @@
         bjRuler.lastChild.previousSibling.textContent = (k * 7.8).toFixed(1) + ' km';
       }
       // is the nav sitting on paper? then it switches to dark ink
-      let light = Threshold.scroll(vh);
+      let light = Threshold.scroll(vh); const stage = window.HomeLanding && HomeLanding.ink ? HomeLanding.ink() : null;
       for (const el of papers) { if (!el.classList.contains('paper') && !el.hasAttribute('data-onlight')) continue;   // the home page's rooms change colour while you are there
         const r = rect(el); if (r.top <= 42 && r.bottom > 42) { light = !el._dark; break; } }
+      if (stage != null) light = stage;   // the projection room is dark, whatever the landing before it
       if (toneDark) light = false;
       document.body.classList.toggle('tone-dark', toneDark);
       if (light !== onLight) { onLight = light; document.body.classList.toggle('on-light', light); }
@@ -2062,7 +2167,7 @@
     if (!key) { hud.classList.remove('show'); return; }
     const apply = () => {
       hudCount.innerHTML = `${key.dataset.count} <em>/ ${key.dataset.total}</em>`;
-      hudCap.innerHTML = capRich(key.dataset.cap);
+      hudCap.innerHTML = capRich(key.dataset.cap) + (key.dataset.at || '');
       hud.classList.remove('swap');
     };
     if (hud.classList.contains('show')) { hud.classList.add('swap'); hudTimer = setTimeout(apply, 200); }
@@ -2177,14 +2282,17 @@
   });
   document.addEventListener('click', e => {
     const a = e.target.closest('a[href^="/photo"]'); if (!a || e.defaultPrevented) return;
+    if (a.hasAttribute('data-about') && !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.button) { e.preventDefault(); toAbout(); return; }
     if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button || a.target) return;   // new tab / window: let the browser do it
     e.preventDefault();
     const href = a.getAttribute('href').replace(/\/$/, '');
     if (href === PHOTO) homeTop = true;
     if (href === location.pathname || (href === PHOTO && route.type === 'home')) { window.scrollTo({ top: 0, behavior: 'smooth' }); return; }
+    findSrc = a.dataset.find || '';   // from a photograph's place label: the same photograph in its place album
     navigate(href);
   });
-  addEventListener('popstate', render);
+  document.addEventListener('click', e => { const b = e.target.closest('.qz-day [data-shot]'); if (b) findShot(b.dataset.shot, true); });
+  addEventListener('popstate', () => render());
   addEventListener('resize', () => { lastY = -1; sizeRolls(); });
   // a handscroll section is as tall as its strip is wide, so scrolling down unrolls it exactly
   function sizeRolls() {
@@ -2740,7 +2848,10 @@
   async function boot() {
     document.body.classList.add('booting');
     try {
+      // the film's edge print is painted once into a texture, so its typeface has to be here first
+      const type = document.fonts ? Promise.race([Promise.all(['Italiana', 'Instrument Sans', 'DM Mono'].map(f => document.fonts.load(`16px "${f}"`))), new Promise(r => setTimeout(r, 1500))]).catch(() => {}) : 0;
       const res = await fetch('data/content.json?t=' + Date.now(), { cache: 'no-store' });
+      await type;
       content = await res.json();
     } catch (err) {
       view.innerHTML = '<div class="empty">Could not load content.<br>Start the site with <b>python3 server.py</b> (or open the hosted URL).</div>';
@@ -2749,9 +2860,12 @@
     content.site = content.site || {}; content.hero = content.hero || {};
     projects = (content.projects || []).filter(p => p && p.published !== false && p.slug);
     projects.forEach(p => { p.photos = (p.photos || []).filter(Boolean); });   // an empty slot in a photo list must never stop the site
-    buildNav();
+    turnLines(); buildNav();
+    const about = location.hash === '#about';
     fixAddress();
-    await render();
+    await render(about ? aboutTop : null);
+    // the loading screen holds the page at the top; go to the author's words the moment it lets go
+    if (about) (function go() { if (document.documentElement.classList.contains('loading')) return requestAnimationFrame(go); scrollRef = aboutTop(); window.scrollTo({ top: scrollRef, behavior: 'instant' }); })();
     document.body.classList.remove('booting');
     requestAnimationFrame(frame);
   }

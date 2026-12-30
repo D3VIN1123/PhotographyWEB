@@ -13,8 +13,9 @@
   const BG = { ink: ['#0e0e0d', 0], indigo: ['#121827', 0], moss: ['#121713', 0], mist: ['#c9cbcc', 1], paper: ['#ebe8e1', 1], hall: ['#16130f', 0], projector: ['#070606', 0] };
   let key = 'hall';
   try {
-    if (localStorage.getItem('landing') !== 'old' && window.WebGL2RenderingContext) key = 'projector';   // 放映室 (home-projector.js)
-    else key = localStorage.getItem('sg-mode') !== 'room' && window.WebGL2RenderingContext ? 'hall' : (localStorage.getItem('sg-bg') || 'ink');
+    // the same choice as in home-gallery.js / home-projector.js: ?hero=… for this visit, else what was chosen last, else the light table
+    const q = new URLSearchParams(location.search).get('hero'), md = /^(table|film|sea|room)$/.test(q) ? q : localStorage.getItem('landing') === 'old' ? localStorage.getItem('sg-mode') : 'table';
+    key = !window.WebGL2RenderingContext || md === 'room' ? (localStorage.getItem('sg-bg') || 'ink') : md === 'table' ? 'projector' : md === 'sea' ? 'indigo' : 'hall';
   } catch (e) { /* private mode */ }
   const room = BG[key] || BG.ink; L.style.setProperty('--ld-bg', room[0]); L.classList.toggle('light', !!room[1]);
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -54,7 +55,7 @@
       bar.style.transform = `scaleX(${shown.toFixed(4)})`;
       pct.textContent = String(Math.floor(shown * 100)).padStart(3, '0');
       if (shown >= 1) {
-        if (document.getElementById('pj')) { L.classList.add('pj'); finish(); window.HomeLanding.warp(); return; }   // 放映室: the room goes dark, the lamp comes on
+        if (document.getElementById('pj') && !document.getElementById('sg')) { L.classList.add('pj'); finish(); window.HomeLanding.warp(); return; }   // 放映室: the room goes dark, the lamp comes on
         if (!document.getElementById('sg') || reduce) { finish(); return; }   // not the home page: just open
         phase = 'warp'; tw = now; L.classList.add('go');
       }

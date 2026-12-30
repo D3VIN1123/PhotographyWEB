@@ -12,6 +12,9 @@
 <meta name="robots" content="noai, noimageai">
 <meta name="tdm-reservation" content="1">
 <link rel="icon" href="data:,">
+<link rel="preload" href="fonts/Italiana-Regular.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="preload" href="fonts/InstrumentSans-Regular.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="preload" href="fonts/DMMono-Regular.ttf" as="font" type="font/ttf" crossorigin>
 <link rel="stylesheet" href="css/site.css">
 <link rel="stylesheet" href="css/yunnan.css">
 <link rel="stylesheet" href="css/paris.css">
@@ -19,6 +22,7 @@
 <link rel="stylesheet" href="css/beijing.css">
 <link rel="stylesheet" href="css/caiyun.css">
 <link rel="stylesheet" href="css/spatial.css">
+<link rel="stylesheet" href="css/qianziwen.css">
 <link rel="stylesheet" href="css/seamless.css">
 <link rel="stylesheet" href="css/home-gallery.css">
 <link rel="stylesheet" href="css/home-projector.css">
@@ -42,6 +46,7 @@
 <header class="nav" id="nav">
   <div class="nav-id"><a class="brand" id="brand" href="/photo"></a><a class="sect-switch" href="/3d" data-at="photo" aria-label="Photography. Switch to 3D"><i aria-hidden="true"></i><span>Photography</span><span>3D</span></a></div>
   <div class="nav-where" id="where" aria-live="polite"></div>
+  <button class="nav-lang" id="lang-btn" type="button"><span lang="zh">中</span><i aria-hidden="true">/</i><span lang="en">EN</span></button>
   <button class="nav-menu" id="menu-btn" type="button" aria-expanded="false" aria-controls="menu"><span>Albums</span><i></i></button>
 </header>
 <div class="menu" id="menu" hidden></div>
@@ -55,7 +60,9 @@
 
 <noscript><p style="padding:40px;color:#fff">This site needs JavaScript.</p></noscript>
 <script src="/shared/switch.js"></script>
+<script src="js/qianziwen.js"></script>
 <script src="js/home-film.js"></script>
+<script src="js/home-moon.js"></script>
 <script src="js/home-gallery.js"></script>
 <script src="js/projector-scene.js"></script>
 <script src="js/light-table.js"></script>

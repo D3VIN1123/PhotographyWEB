@@ -91,13 +91,13 @@ window.LightTable = (() => {
   // ---------- which photographs ----------
   function choose(list) {
     const byId = new Map(); let total = 0;
-    list.forEach((al, k) => al.photos.forEach(ph => { if (api.kindOf(ph) === 'image' && ph.src && ph.w && ph.h) { total++; byId.set(ph.id, { ph, al, k, n: total }); } }));
+    api.pool.forEach((al, k) => al.photos.forEach(ph => { if (api.kindOf(ph) === 'image' && ph.src && ph.w && ph.h) { total++; byId.set(ph.id, { ph, al, k, n: total }); } }));
     const used = new Set(), out = PICKS.map(r => r.map(id => byId.get(id)).filter(q => q && !used.has(q.ph.id) && used.add(q.ph.id)));
     const seen = new Set(out.flat().map(q => q.al.id));
     const first = api.coverOf(list[0]), f = first && byId.get(first.id);
     if (!f) return null;
     out.forEach((r, i) => { out[i] = r.filter(q => q.ph.id !== first.id); }); out[LAND].splice(GO, 0, f);
-    list.forEach((al, k) => { if (k && !seen.has(al.id)) { const c = api.coverOf(al), q = c && byId.get(c.id); if (q) out[k % 2 ? 0 : 2].splice(3, 0, q); } });
+    api.pool.forEach((al, k) => { if (!seen.has(al.id)) { const c = api.coverOf(al), q = c && byId.get(c.id); if (q) out[k % 2 ? 0 : 2].splice(3, 0, q); } });
     // strips must be long enough to go round behind the screen: top up from the albums when the selection has shrunk
     const spare = [...byId.values()].filter(q => !out.flat().includes(q));
     out.forEach((r, i) => { const min = i === LAND ? 10 : 20; while (r.length < min && spare.length) r.push(spare.splice(Math.floor(spare.length * .37), 1)[0]); });
@@ -193,8 +193,8 @@ window.LightTable = (() => {
 
   function inkAtlas() {
     const c = document.createElement('canvas'), n = all.length * 2, lh = Math.min(32, Math.floor(gl.getParameter(gl.MAX_TEXTURE_SIZE) / n)); c.width = lh * 32; c.height = n * lh; const g = c.getContext('2d');
-    g.fillStyle = '#000'; g.fillRect(0, 0, c.width, c.height); g.fillStyle = '#fff'; g.font = `600 ${lh * .74}px "SF Mono", ui-monospace, Menlo, monospace`; g.textBaseline = 'middle';
-    all.forEach((q, i) => { const pl = api.placeOf(q.al), en = String(pl.en || q.al.title || '').split('·')[0].trim().toUpperCase(), no = i % 36 + 1;
+    g.fillStyle = '#000'; g.fillRect(0, 0, c.width, c.height); g.fillStyle = '#fff'; g.font = `${lh * .74}px "DM Mono", ui-monospace, Menlo, monospace`; g.textBaseline = 'middle';
+    all.forEach((q, i) => { const pl = api.placeOf(q.al), en = String(pl.lat || q.al.title || '').toUpperCase(), no = i % 36 + 1;
       g.fillText(`${no}   ▸ ${no}A`, 0, (i * 2 + .54) * lh); g.fillText(en, 0, (i * 2 + 1.54) * lh); if (q.w0 > 1.2) { g.textAlign = 'left'; g.fillText('DWT 400', lh * (q.row.kind ? 15 : 13), (i * 2 + .54) * lh); } });
     return c;
   }
@@ -202,13 +202,13 @@ window.LightTable = (() => {
   // ---------- set up ----------
   let SMALL = [512, 344];
   function html(A, list) {
-    api = A; const c = choose(list); if (!c) return ''; html.c = c; const { esc, content } = api, site = content.site || {}, n = c.rows.reduce((s, r) => s + r.length, 0);
+    api = A; const c = choose(list); if (!c) return ''; html.c = c; const { esc, content, ui, pool } = api, site = content.site || {}, n = c.rows.reduce((s, r) => s + r.length, 0), all1 = pool.reduce((s, q) => s + api.countOf(q), 0);
     const title = String(site.title || site.author || 'Photography').trim(), cut = title.lastIndexOf(' ');
     return `<div class="lt"><canvas class="lt-cv" aria-hidden="true"></canvas>
       <div class="lt-band"><h1 class="lt-name"><span>${esc(cut > 0 ? title.slice(0, cut) : title)}</span>${cut > 0 ? ` <span>${esc(title.slice(cut + 1))}</span>` : ''}</h1>
-        <div class="lt-side"><div class="lt-say"><div class="lt-who"><span>${n} of ${list.reduce((s, q) => s + api.countOf(q), 0)} frames, ${list.length} places</span></div><div class="lt-cap" aria-hidden="true"></div></div>
-        <div class="lt-ways"><button type="button" data-albums><b>Albums</b><i aria-hidden="true">↓</i></button><button type="button" data-about><b>About</b></button></div></div></div>
-      <div class="lt-view" inert><button type="button" class="lt-x" aria-label="Back to the table"><i></i></button><button type="button" class="lt-pv" data-d="-1" aria-label="Previous photograph">←</button><button type="button" class="lt-pv nx" data-d="1" aria-label="Next photograph">→</button>
+        <div class="lt-side"><div class="lt-say"><div class="lt-who"><span>${api.lang() === 'zh' ? `${pool.length} 个地方，${all1} 张照片中的 ${n} 张` : `${n} of ${all1} frames, ${pool.length} places`}</span></div><div class="lt-cap" aria-hidden="true"></div></div>
+        <div class="lt-ways"><button type="button" data-albums><b>${ui('Albums')}</b><i aria-hidden="true">↓</i></button><button type="button" data-me><b>${ui('About')}</b></button></div></div></div>
+      <div class="lt-view" inert><button type="button" class="lt-x" aria-label="${ui('Back to the table')}"><i></i></button><button type="button" class="lt-pv" data-d="-1" aria-label="${ui('Previous photograph')}">←</button><button type="button" class="lt-pv nx" data-d="1" aria-label="${ui('Next photograph')}">→</button>
         <div class="lt-txt" aria-live="polite"></div></div></div>`;
   }
   function setup(root, A, opt) {
@@ -247,7 +247,7 @@ window.LightTable = (() => {
     cv.addEventListener('pointermove', e => { if (e.pointerType !== 'mouse') return; mouse = true; [px, py] = here(e); });
     cv.addEventListener('pointerleave', () => { px = py = -1; });
     cv.addEventListener('click', e => { if (!settled()) { skip = true; return; } const q = under(...here(e)); if (focus) { if (q && q !== focus && q.row === focus.row) show(q); else if (!q) close(); return; } if (q) show(q); });
-    band.addEventListener('click', e => { if (e.target.closest('[data-albums]')) opt.albums(); else if (e.target.closest('[data-about]')) opt.about(); });
+    band.addEventListener('click', e => { if (e.target.closest('[data-albums]')) opt.albums(); else if (e.target.closest('[data-me]')) opt.about(); });
     band.addEventListener('pointermove', () => { px = py = -1; });
     view.addEventListener('click', e => { const b = e.target.closest('button,a'); if (!b) return; if (b.matches('.lt-x')) close(); else if (b.dataset.d) walk(+b.dataset.d); else if (b.matches('[data-open]') && !(e.metaKey || e.ctrlKey || e.shiftKey || e.altKey)) { e.preventDefault(); e.stopPropagation(); opt.open(b.dataset.open); } });
     let tx = 0, ty = 0; el.addEventListener('touchstart', e => { tx = e.touches[0].clientX; ty = e.touches[0].clientY; }, { passive: true });
@@ -255,11 +255,11 @@ window.LightTable = (() => {
   }
   function words(q) {
     const { esc, placeOf } = api, pl = placeOf(q.al), t = String(q.ph.caption || '').split('\n').map(s => s.trim()).filter(Boolean);
-    const zh = t.find(s => api.isCJK(s)) || '', en = t.find(s => !api.isCJK(s)) || ''; return { big: esc(pl.big), cjk: api.isCJK(pl.big), zh: esc(zh), en: esc(en) };
+    return { big: esc(pl.big), cjk: api.isCJK(pl.big), cap: t.slice(0, 2).map(q => `<span${api.isCJK(q) ? ' class="cjk"' : ''}>${esc(q)}</span>`) };   // the leading language comes first
   }
   function show(q) {
     if (!focus) seenAt = -1; focus = q; wantHot(q); el.classList.add('close'); document.body.classList.add('lt-close'); view.inert = false; const w = words(q), box = view.querySelector('.lt-txt');
-    box.innerHTML = `<div class="lt-t"><b class="${w.cjk ? 'cjk' : ''}">${w.big}</b>${w.en ? `<em>${w.en}</em>` : ''}${w.zh ? `<span>${w.zh}</span>` : ''}</div><a class="lt-open" data-open="${api.esc(q.al.slug)}" href="/photo/${api.esc(q.al.slug)}">Open album <i aria-hidden="true">↗</i></a>`;
+    box.innerHTML = `<div class="lt-t"><b class="${w.cjk ? 'cjk' : ''}">${w.big}</b>${w.cap.join('')}</div><a class="lt-open" data-open="${api.esc(q.al.slug)}" href="/photo/${api.esc(q.al.slug)}">${api.ui('Open album')} <i aria-hidden="true">↗</i></a>`;
   }
   function walk(d) { if (!focus) return; const r = focus.row, n = r.items.length; show(r.items[mod(focus.j + d, n)]); const nx = r.items[mod(focus.j + d, n)]; new Image().src = nx.ph.mid || nx.ph.src; }
   function close() { if (!focus) return false; focus = null; el.classList.remove('close'); document.body.classList.remove('lt-close'); view.inert = true; return true; }
@@ -314,7 +314,7 @@ window.LightTable = (() => {
     const R = q ? clamp(128 / vh, .10, .17) : 0; if (q && loupe.r < .01) { loupe.x = at[0]; loupe.y = at[1]; }
     if (px >= 0) { const k = Math.min(1, dt * 16); loupe.x += (at[0] - loupe.x) * k; loupe.y += (at[1] - loupe.y) * k; } loupe.r += (R - loupe.r) * Math.min(1, dt * (q ? 9 : 13)); if (loupe.r < .002) loupe.r = 0;
     cv.style.cursor = q ? 'none' : focus ? (under(px, py) ? 'default' : 'zoom-out') : '';
-    if (q !== shown && (q || clock - loupe.since > .25)) { shown = q; const c = band.querySelector('.lt-cap'); band.classList.toggle('told', !!q); if (q) { const t = words(q); c.innerHTML = `<b class="${t.cjk ? 'cjk' : ''}">${t.big}</b><span>${t.en || t.zh || 'Click to look closer'}</span>`; } }
+    if (q !== shown && (q || clock - loupe.since > .25)) { shown = q; const c = band.querySelector('.lt-cap'); band.classList.toggle('told', !!q); if (q) { const t = words(q); c.innerHTML = `<b class="${t.cjk ? 'cjk' : ''}">${t.big}</b>${t.cap[0] || `<span>${api.ui('Click to look closer')}</span>`}`; } }
 
     // type on the table
     const on = cam.z < 1.9 && p < .86 && fk < .5; band.style.visibility = on ? '' : 'hidden';

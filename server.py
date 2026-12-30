@@ -176,6 +176,29 @@ DISPLAY_EDGE = 2560   # long side of the copy the website shows (sharp on 2K / 1
 DISPLAY_Q = 60        # AVIF quality: looks the same as JPEG 82 at about 40 % of the size
 
 
+def upright(path):
+    """Degrees (clockwise) a JPEG must be turned to stand upright, from its EXIF orientation. sips ignores the tag and
+    AVIF loses it, so such photographs came out lying on their side (South Downs, found Dec 2026)."""
+    try:
+        with open(str(path), "rb") as f:
+            b = f.read(262144)
+        i = 2
+        while b[:2] == b"\xff\xd8" and i + 4 < len(b) and b[i] == 0xFF and b[i + 1] != 0xDA:
+            n = int.from_bytes(b[i + 2:i + 4], "big")
+            if b[i + 1] == 0xE1 and b[i + 4:i + 10] == b"Exif\x00\x00":
+                t = b[i + 10:i + 2 + n]
+                e = "little" if t[:2] == b"II" else "big"
+                o = int.from_bytes(t[4:8], e)
+                for k in range(int.from_bytes(t[o:o + 2], e)):
+                    r = t[o + 2 + k * 12:o + 14 + k * 12]
+                    if int.from_bytes(r[:2], e) == 274:
+                        return {3: 180, 6: 90, 8: 270}.get(int.from_bytes(r[8:10], e), 0)
+            i += 2 + n
+    except Exception:
+        pass
+    return 0
+
+
 def make_display(path, pid, uploads=None):
     """Make the AVIF display copy (<id>_m.avif) with macOS's built-in `sips`. Returns its path, or ''
     when sips isn't there (another OS) — the backstage then makes a JPEG copy in the browser instead."""
@@ -189,7 +212,8 @@ def make_display(path, pid, uploads=None):
         w, h = [int(line.split(":")[1]) for line in r.splitlines() if "pixel" in line][:2]
         k = DISPLAY_EDGE / float(max(w, h))
         tw, th = max(2, int(round(w * k)) // 2 * 2), max(2, int(round(h * k)) // 2 * 2)
-        subprocess.run([sips, "-z", str(th), str(tw), "-s", "format", "avif", "-s", "formatOptions", str(DISPLAY_Q),
+        turn = upright(path)
+        subprocess.run([sips, "-z", str(th), str(tw)] + (["-r", str(turn)] if turn else []) + ["-s", "format", "avif", "-s", "formatOptions", str(DISPLAY_Q),
                         str(path), "--out", str(out)], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
                        timeout=60)
     except Exception:
@@ -470,16 +494,25 @@ class Handler(BaseHTTPRequestHandler):
 
         if path == "/api/delete-file":
             body = self.read_json() or {}
-            removed = 0
+            removed = kept = 0
+            # one photograph can stand in several albums (its place and the 千字文 set): a file that the saved content
+            # still mentions stays
+            try:
+                used = data_file(sec).read_text("utf-8")
+            except OSError:
+                used = ""
             for src in body.get("files") or []:
                 src = str(src)
                 if not src.startswith("uploads/"):
+                    continue
+                if '"%s"' % src in used:
+                    kept += 1
                     continue
                 target = safe_join(sec["dir"], src)
                 if target and target.is_file() and uploads.resolve() in target.parents:
                     target.unlink()
                     removed += 1
-            return self.send_json({"ok": True, "removed": removed})
+            return self.send_json({"ok": True, "removed": removed, "kept": kept})
 
         if path == "/api/password":
             body = self.read_json() or {}

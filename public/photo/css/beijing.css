@@ -42,10 +42,13 @@ body[data-theme="beijing"] .textblock .pa-doodle { width: clamp(80px, 7vw, 110px
 .bj-ax.grow { flex: 1 1 14vh; min-height: 14vh; }
 .chapter.in .bj-ax { transform: none; }
 .bj-meta { position: absolute; z-index: 2; left: var(--gutter); right: var(--gutter); top: calc(var(--nav-h) + 3vh); display: flex; justify-content: space-between; color: var(--pink-3);
-  font-family: var(--mono); font-size: 10px; letter-spacing: .26em; text-transform: uppercase; }
+  font-family: var(--lab); font-size: 12px; letter-spacing: .012em; }
 .bj-meta span:first-child { font-family: var(--song); letter-spacing: .4em; }
 .bj-gate { position: relative; width: 100%; display: grid; grid-template-columns: 1fr 1fr; column-gap: clamp(44px, 7vw, 130px); margin: 0;
   font-family: var(--song); font-weight: 300; font-size: clamp(96px, 14vw, 250px); line-height: 1.04; letter-spacing: .04em; }
+.bj-gate.latin { font-family: var(--serif); font-weight: 400; font-size: clamp(56px, 9.4vw, 168px); line-height: .98; letter-spacing: 0; }
+.bj-gate.latin::before { display: none; }
+.bj-gate.latin + * .bj-kicker, .bj-gate.latin ~ .bj-side .bj-kicker { font-family: var(--song); letter-spacing: .3em; }
 .bj-gate::before { content: ""; position: absolute; left: 50%; top: 0; bottom: 0; width: 1px; background: var(--axis); transform: scaleY(0); transition: transform 2.4s cubic-bezier(.6, 0, .2, 1) .6s; }
 .chapter.in .bj-gate::before { transform: none; }
 .bj-gate span { display: block; opacity: 0; transition: transform 3s cubic-bezier(.5, 0, .1, 1) .3s, opacity 2.2s ease .3s; }
@@ -59,7 +62,7 @@ body[data-theme="beijing"] .textblock .pa-doodle { width: clamp(80px, 7vw, 110px
 .bj-ch .bj-seal.reveal { filter: none; transform: scale(1.6); transition: transform .5s cubic-bezier(.3, 1.5, .5, 1) 2.2s, opacity .3s ease 2.2s; }
 .bj-ch.in .bj-seal.reveal { opacity: .95; transform: none; }
 .bj-side { max-width: 30em; display: flex; flex-direction: column; align-items: center; gap: 18px; }
-.bj-kicker { font-family: var(--serif); font-style: italic; font-size: clamp(26px, 2.3vw, 38px); line-height: 1.1; }
+.bj-kicker { font-family: var(--serif); font-size: clamp(26px, 2.3vw, 38px); line-height: 1.1; }
 .bj-text { margin: 0; font-family: var(--song); font-weight: 300; font-size: clamp(15px, 1.15vw, 18px); line-height: 2.15; }
 .bj-text .w { opacity: .14; transition: opacity .9s var(--ease); }
 .bj-text .w.on { opacity: .9; }

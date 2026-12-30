@@ -4,6 +4,8 @@
    slowly forward through them; scrolling the page flies further in before the index arrives. Each photograph
    carries film-edge type (frame number ▸ letter, album name, coordinates). Hovering one makes it glow, dims the
    rest and opens its album's title and the photo's caption beside it; clicking enters the album.
+   Three landings share this file's frame: 时空集 room (here), 胶片集 film (home-film.js), 明月 sea (home-moon.js). The light
+   table with 放映室, the projector (home-projector.js), is the default, and the projector is the album list under these three.
    Plugs into site.js through window.HomeLanding (html / setup); site.js passes helpers in `api`.
    ============================================================ */
 window.HomeLanding = (() => {
@@ -23,18 +25,23 @@ window.HomeLanding = (() => {
   const fine = () => matchMedia('(hover: hover) and (pointer: fine)').matches;
   const stored = () => { try { return localStorage.getItem('sg-bg'); } catch (e) { return null; } };
   // landing switch (Dec 2026): 胶片集, the film hall (home-film.js; default since Dec 25) or the 时空集 room
-  const MODES = [{ k: 'room', zh: '时空集', en: 'Room' }, { k: 'film', zh: '胶片集', en: 'Film' }];
-  const storedMode = () => { try { return localStorage.getItem('sg-mode'); } catch (e) { return null; } };
+  const MODES = [{ k: 'film', zh: '胶片集', en: 'Film' }, { k: 'sea', zh: '明月', en: 'Moon over the sea' }, { k: 'room', zh: '时空集', en: 'Room' }];
+  // ?hero=film (or sea, room; table = the light table) opens that one, for this visit only
+  const storedMode = () => { const q = new URLSearchParams(location.search).get('hero'); if (MODES.some(m => m.k === q)) return q; try { return localStorage.getItem('sg-mode'); } catch (e) { return null; } };
+  const firstMode = () => { const m = storedMode(); return m === 'sea' && moonOK ? m : filmOK && m !== 'room' ? 'film' : 'room'; };
+  const HINT = { room: ['Hover a photograph · scroll to go deeper', 'Tap a photograph'], film: ['Scroll to run the film · hover a frame', 'Scroll to run the film'],
+    sea: ['Move, and moon and tide follow · drag to sail', 'Tap the water · swipe to sail'] };
+  const hintFor = m => HINT[m][fine() ? 0 : 1];
   let after0 = null;   // the first block under the gallery
-  let mode = 'room', filmOn = false, filmOK = false, filmHov = null, lastSY = 0;
+  let mode = 'room', filmOn = false, filmOK = false, moonOK = false, filmHov = null, lastSY = 0;
 
   function seeded(n) { return () => { n = (n * 16807) % 2147483647; return (n - 1) / 2147483646; }; }
 
   // photographs from every album, interleaved so neighbours come from different places
   function pick(n) {
-    const { projects, coverOf, kindOf } = api;
+    const { projects: every, pool: projects, coverOf, kindOf } = api;   // pool: each photograph once (place albums before the 千字文 set)
     const want = n || (isPan() ? 30 : innerWidth <= 760 ? 24 : 40), per = Math.max(3, Math.ceil(want / Math.max(1, projects.length)));
-    const lists = projects.map((p, pi) => {
+    const lists = projects.map(p => { const pi = every.indexOf(p);
       const vis = (p.photos || []).filter(x => kindOf(x) === 'image' && x.src);
       const num = new Map(vis.map((x, i) => [x, i + 1]));
       const cov = coverOf(p), rest = vis.filter(x => x !== cov), out = cov && kindOf(cov) === 'image' ? [cov] : [];
@@ -49,7 +56,7 @@ window.HomeLanding = (() => {
 
   function feHTML(it, side) {
     const { esc, pad2, placeOf } = api, pl = placeOf(it.p), n = it.n;
-    const name = (pl.en || it.p.title || '').toUpperCase();
+    const name = pl.lat.toUpperCase();
     return `<div class="sg-fe sg-row"><span><b>${n}</b> ▸ ${n}A</span><span>${esc(name)}</span><span>${n + 1} ▸</span></div>` +
       `<div class="sg-fe sg-col ${side < 0 ? 'r' : 'l'}"><span>${pad2(n)}</span><i></i><span>${esc(pl.big)}</span>${pl.coords ? `<i></i><span>${esc(pl.coords)}</span>` : ''}</div>`;
   }
@@ -59,9 +66,9 @@ window.HomeLanding = (() => {
     const { esc, content } = api, site = content.site || {};
     const list = pick(); if (!list.length) return '';
     filmOK = !!(window.FilmHall && FilmHall.supported());
-    const bg = BGS.find(b => b.k === stored()) || BGS[0], md = filmOK && storedMode() !== 'room' ? 'film' : 'room';
+    const bg = BGS.find(b => b.k === stored()) || BGS[0], md = (moonOK = !!(window.MoonHall && content.sheet && MoonHall.supported()), firstMode());
     return `
-    <section class="sg${md === 'film' ? ' film' : ''}" id="sg" data-bg="${bg.k}">
+    <section class="sg${md === 'room' ? '' : ' ' + md}" data-mode="${md}" id="sg" data-bg="${bg.k}">
       <div class="sg-stick">
         <div class="sg-veil"></div>
         <canvas class="sg-dust back" aria-hidden="true"></canvas>
@@ -69,14 +76,16 @@ window.HomeLanding = (() => {
           ${list.map((it, i) => `<figure class="sg-it" data-i="${i}"><div class="sg-ph"><img src="${esc(it.ph.thumb || it.ph.mid || it.ph.src)}" alt="${esc(it.ph.caption || '')}" draggable="false" decoding="async" style="object-position:${(it.ph.focus || [50, 50]).join('% ')}%"></div></figure>`).join('')}
         </div></div>
         ${filmOK ? '<canvas class="sg-film" aria-hidden="true"></canvas>' : ''}
+        ${moonOK ? '<canvas class="sg-moon" aria-hidden="true"></canvas>' : ''}
         <canvas class="sg-dust front" aria-hidden="true"></canvas>
         <div class="sg-top"><span>A photographic record</span><i></i><span>${esc(site.title || '')}</span></div>
         <div class="sg-info" aria-live="polite"></div>
         ${filmOK ? '<div class="fc" aria-live="polite"></div>' : ''}
+        ${moonOK ? '<div class="wt"><a class="wt-tx" aria-live="polite"></a></div>' : ''}
         <div class="sg-foot">
-          <span class="sg-hint">${md === 'film' ? (fine() ? 'Scroll to run the film · hover a frame' : 'Scroll to run the film') : 'Hover a photograph · scroll to go deeper'}</span>
+          <span class="sg-hint">${hintFor(md)}</span>
           <div class="sg-ctl">
-          ${filmOK ? `<div class="sg-mode" role="group" aria-label="Landing">${MODES.map(m => `<button type="button" data-mode="${m.k}" aria-label="${m.zh} ${m.en}"${m.k === md ? ' class="on"' : ''}><span>${m.zh}</span></button>`).join('')}</div>` : ''}
+          ${filmOK || moonOK ? `<div class="sg-mode" role="group" aria-label="Landing">${MODES.filter(m => m.k === 'room' || (m.k === 'sea' ? moonOK : filmOK)).map(m => `<button type="button" data-mode="${m.k}" aria-label="${m.zh} ${m.en}"${m.k === md ? ' class="on"' : ''}><span>${m.zh}</span></button>`).join('')}</div>` : ''}
           <div class="sg-bgs" role="group" aria-label="Room colour">${BGS.map(b => `<button type="button" data-bg="${b.k}" style="--c:${b.c}" aria-label="${b.k}"${b === bg ? ' class="on"' : ''}><i></i><span>${b.zh}</span></button>`).join('')}</div>
           </div>
         </div>
@@ -224,12 +233,11 @@ window.HomeLanding = (() => {
     }));
     room(BGS.find(b => b.k === el.dataset.bg) || BGS[0]);
     filmOn = false; filmHov = null; ptr.on = false; prints.clear(); lastSY = scrollY; Glide.reset(); pass.x = pass.v = 0;
-    // the first covers are uncovered in the middle of the passage: have them decoded before
-    if (el.classList.contains('film')) [...view.querySelectorAll('.rm-img img')].slice(0, 2).forEach(im => { im.loading = 'eager'; if (im.decode) im.decode().catch(() => {}); });
-    after0 = view.querySelector('.rm-intro');
-    setMode(el.classList.contains('film') ? 'film' : 'room');
+    after0 = view.querySelector('#sg + *');
+    setupMoon();
+    setMode(el.dataset.mode);
     el.querySelectorAll('.sg-mode button[data-mode]').forEach(b => b.addEventListener('click', e => {
-      e.stopPropagation(); setMode(b.dataset.mode);
+      e.stopPropagation(); setMode(b.dataset.mode); if (location.search) history.replaceState(history.state, '', location.pathname);   // a choice made here counts for more than ?hero=
       try { localStorage.setItem('sg-mode', b.dataset.mode); } catch (err) { /* private mode */ }
     }));
     const fc = el.querySelector('.sg-film');
@@ -238,7 +246,7 @@ window.HomeLanding = (() => {
         if (!fc.isConnected) return;
         filmOK = filmOn = false;
         setMode('room');
-        el.querySelectorAll('.sg-mode').forEach(x => x.remove());
+        el.querySelectorAll('.sg-mode button[data-mode="film"]').forEach(x => x.remove());
       });
       fc.addEventListener('pointermove', e => { if (e.pointerType === 'mouse') { ptr.x = e.clientX; ptr.y = e.clientY; ptr.on = true; } }, { passive: true });
       fc.addEventListener('pointerleave', () => { ptr.on = false; });
@@ -273,30 +281,82 @@ window.HomeLanding = (() => {
     hovT = performance.now();
   }
   function cardHTML(d) {
-    const { esc, pad2, placeOf, capRich, isCJK, countOf, projects } = api, p = d.p, ph = d.ph, pl = placeOf(p);
+    const { esc, pad2, placeOf, capRich, isCJK, countOf, projects, ui, frames } = api, p = d.p, ph = d.ph, pl = placeOf(p);
     return `
-      <div class="sg-i-top"><span>Album ${pad2(d.pi + 1)} / ${pad2(projects.length)}</span><i></i><span>${pad2(countOf(p))} frames</span></div>
+      <div class="sg-i-top"><span>${ui('Album')} ${pad2(d.pi + 1)} / ${pad2(projects.length)}</span><i></i><span>${frames(countOf(p))}</span></div>
       <div class="sg-i-big${isCJK(pl.big) ? ' cjk' : ''}">${esc(pl.big)}</div>
-      ${pl.en ? `<div class="sg-i-en">${esc(pl.en)}</div>` : ''}
+      ${pl.en ? `<div class="sg-i-en${isCJK(pl.en) ? ' cjk' : ''}">${esc(pl.en)}</div>` : ''}
       ${ph.caption ? `<div class="sg-i-cap"><b>${pad2(d.n)}</b>${capRich(ph.caption)}</div>` : ''}
-      <div class="sg-i-go">${pl.big !== p.title ? esc(p.title) + ' · ' : ''}Enter album ↗</div>`;
+      <div class="sg-i-go">${ui('Enter album')} ↗</div>`;
   }
 
   // ---------- the film hall (home-film.js) ----------
   function setMode(m) {
-    if (!filmOK) m = 'room';
+    if (m === 'sea' && !(moonOK && MoonHall.setup(el.querySelector('.sg-moon'), api, d => showPlace(d)))) { noMoon(); m = 'film'; }
+    if (m === 'film' && !filmOK) m = 'room';
     if (m === 'film' && !filmOn) {
       filmOn = FilmHall.setup(el.querySelector('.sg-film'), api, n => pick(n));
-      if (!filmOn) { filmOK = false; m = 'room'; el.querySelectorAll('.sg-mode').forEach(x => x.remove()); }
+      if (!filmOn) { filmOK = false; m = 'room'; el.querySelectorAll('.sg-mode button[data-mode="film"]').forEach(x => x.remove()); }
     }
-    mode = m; el.classList.toggle('film', m === 'film'); setHov(null); showPrint(null);
-    const bg = m === 'film' ? HALL : (BGS.find(b => b.k === stored()) || BGS[0]);
-    el.dataset.bg = bg.k; room(bg); Dust.colour();
+    mode = m; for (const k of ['film', 'sea']) el.classList.toggle(k, m === k);
+    const tx = el.querySelector('.wt-tx'); if (tx) { clearTimeout(placeT); tx.innerHTML = ''; tx.classList.remove('on'); }
+    el.classList.remove('ran', 'over-photo', 'entering'); stick.classList.remove('over'); stick.style.opacity = ''; out = -1;
+    setHov(null); showPrint(null);
+    const bg = m === 'film' ? HALL : m === 'sea' ? BGS[1] : (BGS.find(b => b.k === stored()) || BGS[0]);
+    el.dataset.bg = bg.k; room(bg); Dust.colour(); if (m === 'sea') MoonHall.show();
     el.querySelectorAll('.sg-mode button[data-mode]').forEach(b => b.classList.toggle('on', b.dataset.mode === m));
     const hint = el.querySelector('.sg-hint');
-    if (hint) hint.textContent = m === 'film' ? (fine() ? 'Scroll to run the film · hover a frame' : 'Scroll to run the film') : 'Hover a photograph · scroll to go deeper';
-    if (m === 'room') { chrome.forEach(c => { c.style.visibility = ''; }); items.forEach(it => { it.o = -1; }); el._keep = -1; }
+    if (hint) hint.textContent = hintFor(m);
+    if (m !== 'film') { chrome.forEach(c => { c.style.opacity = ''; }); chrome.forEach(c => { c.style.visibility = ''; }); items.forEach(it => { it.o = -1; }); el._keep = -1; }
   }
+  // ---------- 明月 (home-moon.js) ----------
+  let placeT = 0;
+  function showPlace(d) {   // the chosen photograph's album; nothing chosen = the landing's own title
+    const { esc, placeOf, isCJK, countOf, ui, lang } = api, tx = el.querySelector('.wt-tx'); let h;
+    if (!d) { const n = MoonHall.count(); h = `<b class="wt-big cjk">明月</b><span class="wt-side">${lang() === 'zh' ? `<span class="wt-cap cjk">海上生明月，天涯共此时</span><span class="wt-cap">${n} 张照片，${api.pool.length} 个地方</span>` : `<span class="wt-en">Moon over the sea</span><span class="wt-cap">Made of ${n} photographs from ${api.pool.length} places</span>`}</span>`; }
+    else {
+      const p = d.p, pl = placeOf(p), cap = String(d.ph.caption || '').split('\n').map(q => q.trim()).filter(Boolean), en = String(pl.en || '').split('·').map(q => q.trim()).filter(q => q && q.toLowerCase() !== String(pl.big).toLowerCase()).join(' · ');
+      h = `<b class="wt-big${isCJK(pl.big) ? ' cjk' : ''}">${esc(pl.big)}</b><span class="wt-side">${en ? `<span class="wt-en${isCJK(en) ? ' cjk' : ''}">${esc(en)}</span>` : ''}${cap.map(q => `<span class="wt-cap${isCJK(q) ? ' cjk' : ''}">${esc(q)}</span>`).join('')}<span class="wt-go">${ui('Open album')} <i>${api.frames(countOf(p))}</i></span></span>`;
+    }
+    clearTimeout(placeT); tx.classList.remove('on');
+    placeT = setTimeout(() => { if (d) tx.href = '/photo/' + d.p.slug; else tx.removeAttribute('href'); tx.innerHTML = h; tx.classList.add('on'); }, tx.innerHTML ? (d ? 160 : 260) : 0);
+  }
+  function noMoon() { moonOK = false; el.querySelectorAll('.sg-mode button[data-mode="sea"]').forEach(x => x.remove()); }
+  function setupMoon() {
+    const c = el.querySelector('.sg-moon'); if (!c) return; let down = null; const at = e => e.clientY - c.getBoundingClientRect().top;
+    c.addEventListener('webglcontextlost', () => { if (!c.isConnected || !moonOK) return; const was = mode === 'sea'; noMoon(); if (was) setMode('film'); });
+    c.addEventListener('pointerdown', e => { if (e.button) return; down = { x: e.clientX, y: e.clientY, moved: false }; if (e.pointerType === 'mouse') c.setPointerCapture(e.pointerId); });
+    c.addEventListener('pointermove', e => {
+      if (down && !down.moved && Math.abs(e.clientX - down.x) > 8) { MoonHall.grab(e.clientX); down.moved = true; el.classList.add('dragging'); }
+      if (down && down.moved) { MoonHall.pull(e.clientX); return; }
+      if (e.pointerType === 'mouse') el.classList.toggle('over-photo', MoonHall.over(e.clientX, at(e)));
+    });
+    const end = e => {
+      if (!down) return; const d = down; down = null; el.classList.remove('dragging'); if (d.moved) { MoonHall.release(); return; }
+      if (e.type !== 'pointerup' || Math.hypot(e.clientX - d.x, e.clientY - d.y) > 10) return;
+      const p = MoonHall.tap(e.clientX, at(e), e.pointerType !== 'mouse'); if (p) { el.classList.add('entering'); MoonHall.enter(() => api.go('/photo/' + p.slug)); }
+    };
+    c.addEventListener('pointerup', end); c.addEventListener('pointercancel', end); c.addEventListener('pointerleave', () => { MoonHall.out(); el.classList.remove('over-photo'); });
+    c.addEventListener('click', e => e.stopPropagation());
+  }
+  addEventListener('keydown', e => {
+    if (mode !== 'sea' || !el || !el.isConnected || !visible || scrollP > 0.3 || document.body.classList.contains('menu-open') || e.metaKey || e.ctrlKey || e.altKey) return;
+    if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); MoonHall.step(e.key === 'ArrowRight' ? 1 : -1); }
+  });
+  function tickMoon(dt) {
+    if (!visible) return; MoonHall.draw(dt, scrollP, api.reduceMotion);
+    const keep = MoonHall.upright() ? 1 : Math.round(Math.max(0, 1 - scrollP * 2.6) * 100) / 100;
+    if (el._keep !== keep) { el._keep = keep; [el.querySelector('.sg-foot'), el.querySelector('.wt')].forEach(c => { c.style.opacity = keep; c.style.visibility = keep ? '' : 'hidden'; }); }
+  }
+  // ---------- the way out of 明月 and 时空集: the lights go down, and the projector is there in the dark (胶片集 has its own, the passage) ----------
+  // the projector's section is already pinned behind the landing's last two screens (its negative margin, home-gallery.css)
+  let out = -1, wiped = 0;
+  function lightsOut(top, vh) {
+    const k = Math.min(1, Math.max(0, -top / (vh * 0.78))), o = Math.round((1 - k * k * (3 - 2 * k)) * 200) / 200;
+    stick.classList.toggle('over', top < vh && o > 0);
+    if (o === out) return; out = o; stick.style.opacity = o === 1 ? '' : o; stick.style.pointerEvents = o < 0.5 ? 'none' : '';
+  }
+
   // ---------- the print: what a chosen frame shows ----------
   // A small photographic print hangs beside the frame: the whole photograph, upright, on white paper, with its place and
   // caption under it. It is anchored to the frame, not to the pointer, and glides (one transform per frame, sizes
@@ -311,9 +371,9 @@ window.HomeLanding = (() => {
     d.innerHTML = `<img src="${esc(ph.thumb || ph.mid || ph.src)}" alt="" decoding="async" draggable="false" style="aspect-ratio:${ar.toFixed(4)}">
       <div class="fc-tx">
         ${api.seal ? api.seal(it.p, it.n) : ''}
-        <div class="fc-name"><b${isCJK(pl.big) ? ' class="cjk"' : ''}>${esc(pl.big)}</b>${en ? `<em>${esc(en)}</em>` : ''}</div>
+        <div class="fc-name"><b${isCJK(pl.big) ? ' class="cjk"' : ''}>${esc(pl.big)}</b>${en ? `<em${isCJK(en) ? ' class="cjk"' : ''}>${esc(en)}</em>` : ''}</div>
         ${cap.map(q => `<p${isCJK(q) ? ' class="cjk"' : ''}>${esc(q)}</p>`).join('')}
-        <div class="fc-row"><span>${pad2(it.n)} / ${pad2(countOf(it.p))}</span><span>Open album ↗</span></div>
+        <div class="fc-row"><span>${pad2(it.n)} / ${pad2(countOf(it.p))}</span><span>${api.ui('Open album')} ↗</span></div>
       </div>`;
     el.querySelector('.fc').appendChild(d);
     c = { d, w: d.offsetWidth, h: d.offsetHeight }; prints.set(key, c); return c;
@@ -360,7 +420,7 @@ window.HomeLanding = (() => {
   const Glide = (() => {
     const FROM = 0.04, TIME = 3000;
     let run = null, by = '', at = 0, down = false, moved = 0, dir = 0, quiet = 0, y0 = 0, y1 = 0, v0 = 0, T = TIME, exact = 0;
-    const live = () => filmOn && el && el.isConnected && !api.reduceMotion;
+    const live = () => filmOn && mode === 'film' && el && el.isConnected && !api.reduceMotion;
     function stop() { run = null; exact = 0; }
     function step(t) {   // before anything is measured in this frame
       if (!run) return;
@@ -403,10 +463,10 @@ window.HomeLanding = (() => {
     // under the gallery, its negative margin) and stands free when the passage is over. The passage follows the page
     // through a critically damped spring, so wheel steps and whole pixels never show in the film's movement.
     const at = after0 ? after0.getBoundingClientRect().top : r.bottom, lap = (r.bottom - at) / vh;
-    const span = (lap + 0.72) * vh, left = at - Glide.rest() - (1.02 - lap) * vh, goal = 1 - left / span;
+    const span = (lap - 0.28) * vh, left = at - Glide.rest() - (1.02 - lap) * vh, goal = 1 - left / span;
     pass.to(Math.min(1.02, Math.max(-0.02, goal)), dt);
     const { q, w } = FilmHall.part(Math.min(1, Math.max(0, pass.x)));
-    stick.classList.toggle('over', q > 0 && w < 1);
+    stick.classList.toggle('over', at < vh && w < 1); wiped = w;
     Glide.watch(t, dt, d, goal, left);
     let fastest = 0;
     if (visible) {
@@ -416,7 +476,6 @@ window.HomeLanding = (() => {
     }
     // the dust drifts at the film's pace and streaks when it runs fast
     v = 64 + Math.max(0, fastest - 30) * 0.9; travel += v * dt;
-    rest(vh);
     Dust.draw(travel, dt, t);
     const keep = Math.round((1 - Math.min(1, q * 1.6)) * 100) / 100;
     if (el._keep !== keep) { el._keep = keep; chrome.forEach(c => { if (!c.classList.contains('sg-dust')) { c.style.opacity = keep; c.style.visibility = keep ? '' : 'hidden'; } }); }
@@ -430,6 +489,7 @@ window.HomeLanding = (() => {
     if (m !== pan) { pan = m; el.classList.toggle('pan', m); setHov(null); items.forEach(it => { it.o = -1; }); world.style.transform = ''; }
     layout(); Dust.size();
     if (filmOn) { showPrint(null); prints.forEach(c => c.d.remove()); prints.clear(); FilmHall.size(); }
+    if (mode === 'sea') MoonHall.size();
   });
 
   function tick(t) {
@@ -444,10 +504,17 @@ window.HomeLanding = (() => {
     v += (target - v) * Math.min(1, dt * (hov ? 4 : 1.2));
     travel += v * dt;
     cx += (mx - cx) * Math.min(1, dt * 2.4); cy += (my - cy) * Math.min(1, dt * 2.4);
+    const under = after0 && after0.id === 'pj' ? after0.getBoundingClientRect().top : vh;
+    if (mode !== 'film') lightsOut(under, vh);
+    // the projector has the whole screen: nothing of the landing is to be seen
+    if (mode === 'film' ? under < 1.03 * vh - (r.bottom - under) && (pass.x > 0.995 || r.bottom < 0) : under < -0.8 * vh) {
+      if (pass.x < 0.995 && mode === 'film') { pass.x = 1; pass.v = 0; wiped = FilmHall.part(1).w; stick.classList.remove('over'); }
+      lastSY = scrollY; return;
+    }
     if (mode === 'film') { tickFilm(t, dt, vw, vh, r); return; }
+    if (mode === 'sea') { tickMoon(dt); return; }
     if (pan) { tickPan(t, dt, vw, vh, r); return; }
     const T = travel + scrollP * DEPTH * 0.55;
-    rest(vh);
     // the dust keeps drifting forward as you read on below the gallery
     Dust.draw(T + Math.max(0, vh - r.bottom) * 1.1, dt, t);
     if (!visible) return;
@@ -516,7 +583,6 @@ window.HomeLanding = (() => {
     panLen = [Math.max(1, count[0]) * S, Math.max(1, count[1]) * S / (lens / (lens - LAYERS[1]))];
   }
   function tickPan(t, dt, vw, vh, r) {
-    rest(vh);
     Dust.draw(travel + Math.max(0, vh - r.bottom) * 1.1, dt, t);
     if (!visible) return;
     if (el._keep !== 1) { el._keep = 1; chrome.forEach(c => { c.style.opacity = 1; }); }
@@ -547,52 +613,22 @@ window.HomeLanding = (() => {
     info.style.transform = `translate3d(${x.toFixed(0)}px,${y.toFixed(0)}px,0)`;
   }
 
-  // ---------- the rest of the home page, in the same room ----------
-  // No paper after the gallery: the room carries on. The dust keeps drifting, the introduction lights up word by
-  // word, the index lists the albums (hovering one shows its cover floating beside the cursor), and then each album
-  // hangs in the room as one large framed photograph with film-edge type, turned a little until it reaches the
-  // middle of the screen, with a few of its other photographs floating at other depths around it.
-  let chrome = [], albums = [], peek = null, revealIO = null, aura = null, auraOf = null, auraOn = -1;
-  const tints = new Map();
+  // ---------- the rest of the home page ----------
+  // The album list is the projector (home-projector.js puts it between the landing and About). Without WebGL2: a plain
+  // list of covers, made here.
+  let chrome = [], revealIO = null;
   function room(bg) {
     document.body.dataset.room = bg.k;
-    [el, ...document.querySelectorAll('#view .rm')].forEach(x => x.toggleAttribute('data-onlight', bg.light));
+    [el, ...(document.getElementById('pj') ? [] : document.querySelectorAll('#view .rm'))].forEach(x => x.toggleAttribute('data-onlight', bg.light));
     dispatchEvent(new Event('roomchange'));   // site.js looks again at what the nav lies on
-  }
-  function feFor(p, n, side) {
-    const { esc, pad2, placeOf } = api, pl = placeOf(p), name = (pl.en || p.title || '').toUpperCase();
-    return `<div class="sg-fe sg-row"><span><b>${n}</b> ▸ ${n}A</span><span>${esc(name)}</span><span>${n + 1} ▸</span></div>` +
-      `<div class="sg-fe sg-col ${side}"><span>${pad2(n)}</span><i></i><span>${esc(pl.big)}</span>${pl.coords ? `<i></i><span>${esc(pl.coords)}</span>` : ''}</div>`;
   }
   function after(a) {
     api = a;
-    const { esc, pad2, placeOf, capRich, isCJK, countOf, coverOf, kindOf, words, text, projects, content } = api, site = content.site || {};
-    const intro = site.intro || site.tagline || '';
-    const im = (ph, cls, big) => `<img class="${cls || ''}" src="${esc(big ? (ph.mid || ph.src) : (ph.thumb || ph.mid || ph.src))}" alt="${esc(ph.caption || '')}" loading="lazy" decoding="async" draggable="false" style="object-position:${(ph.focus || [50, 50]).join('% ')}%"${big && ph.mid ? ` onerror="if(this.getAttribute('src')!=='${esc(ph.src)}')this.src='${esc(ph.src)}'"` : ''}>`;
+    const { esc, placeOf, isCJK, countOf, coverOf, text, projects, content, ui, frames } = api, site = content.site || {};
     let h = `
-    <section class="rm rm-intro">
-      <div class="rm-label rv"><span>Index</span><i></i><b>${pad2(projects.length)} albums</b></div>
-      ${intro ? `<p class="statement words rm-statement">${words(intro)}</p>` : ''}
-    </section>
-    <section class="rm rm-albums">
-      <div class="rm-aura" aria-hidden="true"><i class="b0"></i><i class="b1"></i><i class="b2"></i></div>`;
-    projects.forEach((p, i) => {
-      const c = coverOf(p); if (!c) return;
-      const pl = placeOf(p), flip = i % 2 === 1, ar = c.w && c.h ? c.w / c.h : 1.5;
-      const n = (p.photos || []).filter(x => kindOf(x) === 'image' && x.src).indexOf(c) + 1 || 1;
-      h += `
-      <a class="rm-al${flip ? ' flip' : ''}${ar < 1 ? ' tall' : ''}" id="proj-${esc(p.slug)}" href="/photo/${esc(p.slug)}" style="--ar:${ar.toFixed(3)}" data-tint="${esc(c.thumb || c.mid || c.src)}" data-i="${i}">
-        <figure class="rm-ph"><div class="rm-img">${im(c, '', true)}<i class="rm-glare" aria-hidden="true"></i></div>${feFor(p, n, flip ? 'l' : 'r')}</figure>
-        <div class="rm-tx">
-          <div class="rm-top"><span>Album ${pad2(i + 1)} / ${pad2(projects.length)}</span><i></i><span>${esc(pl.coords)}</span></div>
-          <h2 class="plate-big rm-big${isCJK(pl.big) ? ' cjk' : ''} t-${/^[a-z]+$/.test(p.theme || '') ? p.theme : 'plain'}">${esc(pl.big)}</h2>
-          ${pl.en ? `<div class="rm-en">${esc(pl.en)}</div>` : ''}
-          ${c.caption ? `<div class="rm-cap">${capRich(c.caption)}</div>` : ''}
-          <div class="rm-meta"><span>${pad2(countOf(p))} frames</span>${pl.big !== p.title ? `<span>${esc(p.title)}</span>` : ''}</div>
-          <span class="rm-go">Enter album <b>↗</b></span>
-        </div>
-      </a>`;
-    });
+    <section class="rm rm-plain" aria-label="${ui('Albums')}">${projects.map(p => { const c = coverOf(p), pl = placeOf(p); return c ? `
+      <a href="/photo/${esc(p.slug)}" id="proj-${esc(p.slug)}"><img src="${esc(c.thumb || c.mid || c.src)}" alt="${esc(c.caption || '')}" loading="lazy" decoding="async" style="aspect-ratio:${c.w || 3}/${c.h || 2}"><b${isCJK(pl.big) ? ' class="cjk"' : ''}>${esc(pl.big)}</b><span>${frames(countOf(p))}</span></a>` : ''; }).join('')}
+    </section>`;
     const links = [];
     if (site.email) links.push(`<a href="mailto:${esc(site.email)}">${esc(site.email)}</a>`);
     if (site.instagram) {
@@ -600,37 +636,37 @@ window.HomeLanding = (() => {
       links.push(`<a href="${esc(/^https?:/.test(ig) ? ig : 'https://instagram.com/' + ig)}" target="_blank" rel="noopener">Instagram</a>`);
     }
     h += `
-    </section>
     ${aboutHTML()}
     <footer class="rm rm-foot">
-      <div class="rm-label rv"><span>Afterword</span><i></i><b>${esc(site.title || '')}</b></div>
+      <div class="rm-label rv"><span>${ui('Afterword')}</span><i></i><b>${esc(site.title || '')}</b></div>
       <p class="rm-foot-text rv">${text(site.footer || site.tagline || '')}</p>
-      <div class="rm-foot-row rv"><nav>${links.join('')}</nav><a class="rm-up" href="/photo" data-up>Back into the room ↑</a></div>
+      <div class="rm-foot-row rv"><nav>${links.join('')}</nav><a class="rm-up" href="/photo" data-up>${ui('Back to the top')} ↑</a></div>
     </footer>`;
     return h;
   }
   // about the photographer (Dec 2026): site.about (English and Chinese lines, written in the backstage), the name,
   // and a few facts counted from the albums themselves
   function aboutHTML() {
-    const { esc, text, isCJK, placeOf, countOf, projects, content } = api, site = content.site || {};
+    const { esc, text, isCJK, placeOf, countOf, pool: projects, content, ui } = api, site = content.site || {}, zh1 = api.lang() === 'zh';
     const about = String(site.about || '').trim(); if (!about) return '';
     const L = about.split(/\n+/).map(t => t.trim()).filter(Boolean);
     const en = L.filter(t => !isCJK(t)), zh = L.filter(isCJK);
+    const E = en.length ? `<span class="en">${en.map(t => text(t)).join('<br>')}</span>` : '', Z = zh.length ? `<span class="zh">${zh.map(t => esc(t)).join('<br>')}</span>` : '';
     const name = site.author || String(site.title || '').replace(/\s*photograph(y|s)\s*$/i, '').trim() || site.title || '';
     const frames = projects.reduce((n, p) => n + countOf(p), 0);
-    const places = projects.map(p => placeOf(p).en || p.title).filter((x, i, a) => x && a.indexOf(x) === i);
+    const places = projects.map(p => placeOf(p).big).filter((x, i, a) => x && a.indexOf(x) === i);
     return `
     <section class="rm rm-about" id="about">
-      <div class="rm-label rv"><span>About</span><i></i><b>The photographer</b></div>
+      <div class="rm-label rv"><span>${ui('About')}</span><i></i><b>${ui('The photographer')}</b></div>
       <div class="rm-ab">
         <div class="rv">
           <h2 class="rm-ab-name">${esc(name)}</h2>
-          <div class="rm-ab-role">${esc(site.role || 'Photographer')}</div>${site.email ? `
+          <div class="rm-ab-role">${esc(!site.role || site.role === 'Photographer' ? ui('Photographer') : site.role)}</div>${site.email ? `
           <a class="rm-ab-mail" href="mailto:${esc(site.email)}">${esc(site.email)}</a>` : ''}
         </div>
         <div>
-          <p class="rm-ab-text rv">${en.map(t => text(t)).join('<br>')}${zh.length ? `<span class="zh">${zh.map(t => esc(t)).join('<br>')}</span>` : ''}</p>
-          <div class="rm-ab-facts rv"><span><b>${String(projects.length).padStart(2, '0')}</b>Albums</span><span><b>${frames}</b>Frames</span><span><b>${places.length}</b>Places</span></div>
+          <p class="rm-ab-text rv${zh1 && zh.length ? ' zh1' : ''}">${(zh1 ? [Z, E] : [E, Z]).join('')}</p>
+          <div class="rm-ab-facts rv"><span><b>${String(api.projects.length).padStart(2, '0')}</b>${ui('Albums')}</span><span><b>${frames}</b>${ui('Frames')}</span><span><b>${places.length}</b>${ui('Places')}</span></div>
           <p class="rm-ab-places rv">${places.map(esc).join(' · ')}</p>
         </div>
       </div>
@@ -638,111 +674,21 @@ window.HomeLanding = (() => {
   }
   function setupRest(view) {
     chrome = [...el.querySelectorAll('.sg-top, .sg-foot, .sg-dust.front')];
-    albums = [...view.querySelectorAll('.rm-al')].map(e => ({ el: e, p: 9 }));
-    aura = view.querySelector('.rm-aura'); auraOf = null; auraOn = -1;
-    peek = view.querySelector('.rm-peek');
     if (revealIO) revealIO.disconnect();
     revealIO = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); revealIO.unobserve(e.target); } }), { threshold: 0.2 });
     view.querySelectorAll('.rm .rv').forEach(x => revealIO.observe(x));
     const up = view.querySelector('[data-up]');
     if (up) up.addEventListener('click', e => { e.preventDefault(); scrollTo({ top: 0, behavior: 'smooth' }); });
-    // the index: the hovered album's cover floats beside the cursor
-    if (peek && fine()) {
-      const img = peek.querySelector('img'); let px = 0, py = 0;
-      view.querySelectorAll('.rm-list a').forEach(a => {
-        a.addEventListener('pointerenter', () => { if (a.dataset.peek) { img.src = a.dataset.peek; peek.classList.add('on'); } });
-        a.addEventListener('pointerleave', () => peek.classList.remove('on'));
-        a.addEventListener('pointermove', e => {
-          const r = peek.parentElement.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
-          const tilt = Math.max(-8, Math.min(8, (x - px) * 0.6)); px = x; py = y;
-          peek.style.transform = `translate3d(${x + 36}px,${y - 90}px,0) rotate(${tilt.toFixed(1)}deg)`;
-        });
-      });
-    }
   }
-  // each album frame: --p is where it sits on the screen (-1 below … 0 centred … 1 above), --a = |p|
-  function rest(vh) {
-    let cur = null, best = 2;
-    for (const a of albums) {
-      const r = a.el.getBoundingClientRect();
-      if (r.bottom < -vh * 0.5 || r.top > vh * 1.5) continue;
-      const p = Math.max(-1, Math.min(1, ((r.top + r.height / 2) - vh / 2) / (vh * 0.9) * -1));
-      if (Math.abs(p) < best) { best = Math.abs(p); cur = a; }
-      if (api.reduceMotion) continue;
-      const k = Math.round(p * 1000) / 1000;
-      if (k !== a.p) { a.p = k; a.el.style.setProperty('--p', k); a.el.style.setProperty('--a', Math.abs(k)); }
-    }
-    // 星云 behind the albums: on while an album is near the middle, in that album's own colour
-    const on = cur && best < 0.85 ? 1 : 0;
-    if (aura && on !== auraOn) { auraOn = on; aura.classList.toggle('on', !!on); }
-    if (aura && cur && cur !== auraOf) { auraOf = cur; tintFor(cur.el.dataset.tint, api.projects[+cur.el.dataset.i], c => { if (auraOf === cur) paint(c); }); }
-  }
-
-  // ---------- 星云 Nebula (owner's name, Dec 10 2026) ----------
-  // The soft glow behind the albums. Rule (owner): only the album's main colour and its close neighbours on the colour
-  // wheel — never a complementary colour — kept fairly pure. The main colour is the album's character, not
-  // necessarily the cover's: Beijing is red. Order: the album's "nebula" field (#hex, backstage) → NEBULA by page
-  // style → the cover's strongest colour family.
-  const NEBULA = {
-    beijing: '#b8322a',   // 宫墙红 palace-wall red
-    huizhou: '#2f7f86',   // 黛青 ink-teal of tiles, ponds and hills
-    paris: '#4a5fa8',     // blue hour over the zinc roofs
-    dian: '#2f4fa0', caiyun: '#2f4fa0', yunnan: '#2f4fa0', indigo: '#2f4fa0',   // 扎染 indigo
-    xinjiang: '#c27a2c',  // 戈壁 ochre
-    fuji: '#3f78c0',      // Fuji sky blue
-    alps: '#3f9a6a',      // alpine meadow green
-    lingyin: '#c7962e',   // incense gold of the temple
-    london: '#3a5d9c',    // the Thames at dusk
-    downs: '#6f9a3c',     // chalk-down grass
-    suzhou: '#3f9686',    // canal celadon
-    astra: '#5a4fb0',     // night-sky violet
-  };
-  const hexHSL = h => { const m = /^#?([0-9a-f]{6})$/i.exec(String(h || '').trim()); if (!m) return null; const n = parseInt(m[1], 16); return hsl(n >> 16, (n >> 8) & 255, n & 255); };
-  function nebula([h, sat]) {
-    const S = Math.round(Math.max(0.55, Math.min(0.8, sat)) * 100);
-    return [`hsl(${Math.round(h)} ${S}% 50%)`, `hsl(${Math.round((h + 344) % 360)} ${S}% 44%)`, `hsl(${Math.round((h + 18) % 360)} ${Math.max(45, S - 8)}% 58%)`];
-  }
-  function tintFor(src, proj, done) {
-    const key = (proj && proj.id) || src; if (!key) return;
-    if (tints.has(key)) { const t = tints.get(key); if (t) done(t); return; }
-    const fixed = proj && (hexHSL(proj.nebula) || hexHSL(NEBULA[proj.theme]));
-    if (fixed) { const t = nebula(fixed); tints.set(key, t); done(t); return; }
-    if (!src) return;
-    tints.set(key, null);
-    const im = new Image();
-    im.onload = () => {   // no colour set: the cover's strongest colour family (hue buckets, weighted by saturation)
-      const B = Array.from({ length: 12 }, () => ({ r: 0, g: 0, b: 0, w: 0 }));
-      try {
-        const cv = document.createElement('canvas'); cv.width = cv.height = 32;
-        const c2 = cv.getContext('2d', { willReadFrequently: true }); c2.drawImage(im, 0, 0, 32, 32);
-        const d = c2.getImageData(0, 0, 32, 32).data;
-        for (let i = 0; i < d.length; i += 4) {
-          const [h, sat, l] = hsl(d[i], d[i + 1], d[i + 2]);
-          if (sat < 0.12 || l < 0.08 || l > 0.94) continue;
-          const w = sat * sat * (1 - Math.abs(l - 0.5)), k = Math.floor(h / 30) % 12;
-          B[k].r += d[i] * w; B[k].g += d[i + 1] * w; B[k].b += d[i + 2] * w; B[k].w += w;
-        }
-      } catch (e) { return; }
-      const top = B.filter(x => x.w > 0).sort((a, b) => b.w - a.w)[0];
-      const t = nebula(top ? hsl(top.r / top.w, top.g / top.w, top.b / top.w) : [30, 0.6, 0.5]);
-      tints.set(key, t); done(t);
-    };
-    im.src = src;
-  }
-  function hsl(r, g, b) {
-    r /= 255; g /= 255; b /= 255;
-    const mx2 = Math.max(r, g, b), mn = Math.min(r, g, b), l = (mx2 + mn) / 2, d = mx2 - mn;
-    if (!d) return [30, 0, l];
-    const s = d / (1 - Math.abs(2 * l - 1));
-    let h = mx2 === r ? ((g - b) / d) % 6 : mx2 === g ? (b - r) / d + 2 : (r - g) / d + 4;
-    return [(h * 60 + 360) % 360, s, l];
-  }
-  function paint(t) { t.forEach((c, i) => aura.style.setProperty('--c' + i, c)); }
 
   // called by the loading screen as the viewer flies in: start at speed, then the usual easing slows it to a drift
-  function warp() { if (el && el.isConnected && !api.reduceMotion) { v = 5600; lastT = 0; panV = innerWidth * 2.2; if (mode === 'film') FilmHall.kick(2600); } }
+  function warp() { if (el && el.isConnected && !api.reduceMotion) { v = 5600; lastT = 0; panV = innerWidth * 2.2; if (mode === 'film') FilmHall.kick(2600); else if (mode === 'sea') MoonHall.start(); } }
 
   // the loading screen asks how far the landing's pictures are (the film hall paints its own, outside the DOM)
-  function progress() { return mode === 'film' && filmOn ? FilmHall.progress() : null; }
-  return { html, after, setup, warp, progress };
+  function progress() { return mode === 'film' && filmOn ? FilmHall.progress() : mode === 'sea' ? MoonHall.progress() : null; }
+  // is the projector still out of sight behind this landing?
+  const covers = () => !!(el && el.isConnected) && (mode === 'film' ? wiped < 0.02 : out > 0.97 || out < 0);
+  // how far down its section (in screens) the projector stands free
+  const lead = () => { const q = document.getElementById('pj'); return !el || !q ? 0 : mode === 'film' ? (el.getBoundingClientRect().bottom - q.getBoundingClientRect().top) / innerHeight - 1 : 0.85; };
+  return { html, after, setup, warp, progress, covers, lead };
 })();
