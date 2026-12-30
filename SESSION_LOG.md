@@ -4,6 +4,14 @@ Shared memory between Claude sessions on different computers (Mac + Windows). Ne
 Each entry: date · computer · what changed on the site · what the owner decided or rejected · what is still open.
 Keep entries short (a few lines). Durable rules go in AGENTS.md, not here.
 
+## 2026-12-30 · Mac · photo: one photograph, one file (photo library in the backstage); Yunnan album deleted
+- Owner: delete the hidden Yunnan album; let albums share one source file, as in Unreal's content browser, ready for the new albums, whose name is **流光记** (it takes the place of 千字文; poetic names, thick albums like
+  moving photo books, many photographs still to come, so nothing about their number or names is fixed).
+- Done: photo library, duplicate check on upload, "also in" on every card, safe deletion. Yunnan's 150 files (270 MB) moved to .backups on the Mac; 20 of its photographs were in no other album.
+- Checked on a throwaway copy with headless Chrome: pick, search, upload the same file / a second export / a new one, delete an entry, a photograph, an album. Not in Safari.
+- 千字文 not deleted: it shares every file with the place albums (0 MB to gain) and holds the place and time of the photographs, which 流光记 needs.
+- Open: published size is about 1.4 GB (Pages allows 1): the 5120 px originals at 4096 px / quality 75 would bring it to about 0.7; the owner has not decided. The deploy of a41b260 waited 2 h 45 min for a GitHub runner, then ran in 3 minutes (live 19:55 UTC); nothing was wrong on our side.
+
 ## 2026-12-30 · Mac · photo: 放映室, light table and projector as the landing and album list
 - Owner: wants an interactive landing with film or slides, album covers thrown by an old projector: blurred while scrolling, solid on Enter, then into the album. Free hand otherwise.
 - Built: 35 mm projector in a dark room (own WebGL2, no libraries), one frame per album, beam in the photograph's colours, focus pull, camera into the wall, ends exactly on

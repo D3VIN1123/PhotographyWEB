@@ -221,6 +221,26 @@ def make_display(path, pid, uploads=None):
     return "uploads/" + out.name if out.exists() else ""
 
 
+def twin_of(tmp, uploads, used):
+    """The file in uploads/ with exactly the same bytes as the one just received, or None: a photograph that stands in
+    several albums is stored once. Same size first (cheap), then sha1; a file the content mentions wins over a leftover."""
+    def digest(p):
+        h = hashlib.sha1()
+        with open(p, "rb") as f:
+            for chunk in iter(lambda: f.read(1048576), b""):
+                h.update(chunk)
+        return h.digest()
+
+    size = tmp.stat().st_size
+    same = [f for f in uploads.iterdir() if f.is_file() and f.suffix not in (".part", ".avif")
+            and not f.stem.endswith(("_s", "_m")) and f.stat().st_size == size]
+    if not same:
+        return None
+    want = digest(tmp)
+    same = sorted((f for f in same if digest(f) == want), key=lambda f: ('"uploads/%s"' % f.name not in used, f.name))
+    return same[0] if same else None
+
+
 def safe_join(base, rel):
     """Resolve rel inside base; return None if it escapes."""
     base = base.resolve()
@@ -484,6 +504,20 @@ class Handler(BaseHTTPRequestHandler):
             if left:
                 tmp.unlink()
                 return self.send_json({"error": "Upload interrupted."}, 400)
+            if query.get("same", [""])[0] == "1" and not thumb and not mid:
+                try:
+                    used = data_file(sec).read_text("utf-8")
+                except OSError:
+                    used = ""
+                twin = twin_of(tmp, uploads, used)
+                if twin:   # already here: point to it instead of keeping a second copy
+                    tmp.unlink()
+                    out = {"ok": True, "same": True, "id": twin.stem, "src": "uploads/" + twin.name}
+                    for key, names in (("mid", ("_m.avif", "_m.jpg")), ("thumb", ("_s.jpg",))):
+                        for n in names:
+                            if key not in out and (uploads / (twin.stem + n)).is_file():
+                                out[key] = "uploads/" + twin.stem + n
+                    return self.send_json(out)
             os.replace(str(tmp), str(uploads / name))
             out = {"ok": True, "id": pid, "src": "uploads/" + name}
             if not thumb and not mid and not video:

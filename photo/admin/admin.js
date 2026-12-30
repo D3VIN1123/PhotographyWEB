@@ -27,6 +27,8 @@
     return m ? { id: m[1], shorts: /\/shorts\//.test(u) } : null;
   }
 
+  const Lib = window.PhotoLibrary;   // one photograph = one source file (library.js)
+  let lib = new Map();               // the library as of the last render, for the "also in" lines
   let doc = null, sel = 'hero', saveTimer = 0, saving = false, queued = false, busy = false;
   // rev = the version of content.json this tab loaded; a save is refused if the file changed since
   // (another tab, another device, or an edit made outside the backstage), so nothing gets overwritten.
@@ -268,7 +270,7 @@
 
   function projectHTML() {
     const p = project(); if (!p) { sel = 'hero'; return heroHTML(); }
-    const i = doc.projects.indexOf(p), base = `projects.${i}`;
+    const i = doc.projects.indexOf(p), base = `projects.${i}`; lib = Lib.index(doc);
     return `${top(esc(p.title || 'Untitled'), `项目页面 Project gallery · /photo/${esc(p.slug || '')}`)}
     <div class="cardbox">
       <div class="grid2">
@@ -309,6 +311,7 @@
       <p class="hint">按住卡片任意空白处拖动 = 排序 · 点击缩略图 = 设置裁切焦点 · 时间叠图里的小图也可以拖动排序。</p>
       <div class="drop" id="drop" data-act="pick"><strong>＋ 添加照片 Add images</strong>拖拽到这里，或点击选择（JPG / PNG / WebP，可多选）</div>
       <div class="adders">
+        <button class="btn" data-act="library"><b>＋ 从照片库选</b> Photo library<small>已经在别的相册里的照片，共用同一份文件，不占空间</small></button>
         <button class="btn" data-act="add-stack"><b>＋ 时间叠图</b> Image stack<small>同一地点不同时间的一组照片，滚动时渐变过渡</small></button>
         <button class="btn" data-act="add-video"><b>＋ 视频文件</b> Video file<small>MP4 / MOV / WebM，最大 ${MAX_VIDEO_MB} MB，静音自动播放</small></button>
         <button class="btn" data-act="add-youtube"><b>＋ YouTube 链接</b> YouTube link<small>粘贴链接，进入画面时静音自动播放</small></button>
@@ -438,6 +441,12 @@
     </div>`;
   }
 
+  // which other albums hang this photograph (the file is shared)
+  const alsoIn = (p, ph) => [...new Set((kindOf(ph) === 'stack' ? ph.layers || [] : [ph]).flatMap(l => Lib.others(lib.get(l.src), p)))];
+  function alsoHTML(p, ph) {
+    const L = alsoIn(p, ph);
+    return L.length ? `<div class="also">也在 Also in ${L.map(q => `<button data-act="go" data-id="${esc(q.id)}">${esc(q.title)}</button>`).join('')}</div>` : '';
+  }
   function photoHTML(p, ph, k, i) {
     const kind = kindOf(ph), base = `projects.${i}.photos.${k}`;
     if (kind === 'text') return textCard(ph, k, base);
@@ -489,6 +498,7 @@
         <div class="tgrid"><label class="mini"><span>地点 Where <em>（中文，第二行英文）</em></span><textarea data-bind="${base}.where" rows="2" placeholder="北京 · 角楼&#10;Beijing · the Corner Tower">${esc(ph.where || '')}</textarea></label>
           <label class="mini"><span>时间 When <em>（年-月-日 时:分；不确定就只写到月或年）</em></span><input type="text" data-bind="${base}.when" value="${esc(ph.when || '')}" placeholder="2025-04-11 20:44"></label></div>
         ${kind === 'image' ? `<textarea data-bind="${base}.note" placeholder="旁注 Side note…（单独一张、不并排时显示在照片旁边；第二行可写英文）" rows="2">${esc(ph.note || '')}</textarea>` : ''}
+        ${alsoHTML(p, ph)}
         ${fxSel ? `<div class="acts">${fxSel}</div>` : ''}
         ${kind === 'image' && (+ph.w || 0) / (+ph.h || 1) >= 2.5 ? `<label class="switch"><input type="checkbox" data-bind="${base}.pano" ${ph.pano === false ? '' : 'checked'}> 全景滑动 Panorama scroll（放大、横向滑过、再显示整张）</label>` : ''}
         <div class="acts">
@@ -528,6 +538,10 @@
     const ctx = c.getContext('2d'); ctx.imageSmoothingQuality = 'high'; ctx.drawImage(bmp, 0, 0, w, h);
     return new Promise(r => c.toBlob(r, 'image/jpeg', q));
   }
+  // a photograph the library already has comes back as an entry that points to the existing file; `reused` remembers which
+  const reused = new WeakSet();
+  function reuse(it) { const e = Lib.entry(it, uid()); reused.add(e); return e; }
+  let likeAll = null;   // the owner's answer for the rest of a batch: true = use the one we have, false = always upload
   async function processFile(file) {
     let bmp;
     try { bmp = await createImageBitmap(file, { imageOrientation: 'from-image' }); }
@@ -539,9 +553,18 @@
       const s = Math.min(1, MAX_EDGE / long); W = Math.round(w * s); H = Math.round(h * s);
       blob = await draw(bmp, W, H, 0.9); ext = 'jpg';
     }
+    // already in the library? the very same file: take it without a word. Only looks the same: ask
+    const like = await Lib.twin(doc, bmp, w, h);
+    if (like) {
+      let use = await Lib.identical(like, blob);
+      if (!use && likeAll !== null) use = likeAll;
+      else if (!use) { const a = await Lib.ask(like, file); use = a.use; if (a.all) likeAll = a.use; }
+      if (use) { bmp.close && bmp.close(); return reuse(like); }
+    }
     const ts = Math.min(1, THUMB_EDGE / long);
     const thumb = await draw(bmp, Math.round(w * ts), Math.round(h * ts), 0.8);
-    const r = await api('POST', '/api/upload?ext=' + ext, blob, true);
+    const r = await api('POST', '/api/upload?same=1&ext=' + ext, blob, true), known = r.same && Lib.index(doc).get(r.src);
+    if (known) { bmp.close && bmp.close(); return reuse(known); }
     const t = await api('POST', `/api/upload?ext=jpg&thumb=1&id=${r.id}`, thumb, true);
     let mid = r.mid || '';
     const ms = MID_EDGE / long;
@@ -550,7 +573,7 @@
       mid = m.src;
     }
     bmp.close && bmp.close();
-    return { id: r.id, src: r.src, mid, thumb: t.src, w: W, h: H, caption: '', focus: [50, 50], layout: 'auto' };
+    return { id: r.same ? uid() : r.id, src: r.src, mid, thumb: t.src, w: W, h: H, caption: '', focus: [50, 50], layout: 'auto' };
   }
 
   // raw upload with a progress callback (fetch cannot report upload progress)
@@ -607,7 +630,7 @@
     files = files.filter(f => /^image\//.test(f.type)).sort(byName); if (!files.length) return;
     if (k === undefined && files.length < 2) { toast('时间叠图至少需要 2 张照片 A stack needs at least 2 images'); return; }
     busy = true;
-    const drop = document.getElementById('drop'), layers = []; let failed = 0;
+    const drop = document.getElementById('drop'), layers = []; let failed = 0; likeAll = null;
     for (let n = 0; n < files.length; n++) {
       if (drop) { drop.classList.add('busy'); drop.innerHTML = `<strong>上传叠图 Uploading stack… ${n + 1} / ${files.length}</strong>${esc(files[n].name)}`; }
       try { const ph = await processFile(files[n]); layers.push({ id: ph.id, src: ph.src, mid: ph.mid, thumb: ph.thumb, w: ph.w, h: ph.h, label: '' }); }
@@ -641,16 +664,20 @@
     const p = project(); if (!p || busy) return;
     files = [...files].filter(f => /^image\//.test(f.type)); if (!files.length) return;
     busy = true;
-    const drop = document.getElementById('drop'); let done = 0, failed = 0;
+    const drop = document.getElementById('drop'); let done = 0, failed = 0, shared = 0, here = 0; likeAll = null;
     for (const f of files) {
       if (drop) { drop.classList.add('busy'); drop.innerHTML = `<strong>上传中 Uploading… ${done + 1} / ${files.length}</strong>${esc(f.name)}`; }
-      try { p.photos.push(await processFile(f)); if (!p.cover) p.cover = p.photos[0].id; }
+      try {
+        const ph = await processFile(f);
+        if (reused.has(ph) && Lib.index(doc).get(ph.src).uses.some(u => u.p === p)) here++;   // already in this very album
+        else { if (reused.has(ph)) shared++; p.photos.push(ph); if (!p.cover) p.cover = (p.photos.find(visual) || {}).id || ''; }
+      }
       catch (e) { failed++; toast(e.message); }
       done++;
     }
     busy = false; dirty(true);
     if (project() === p) render();
-    toast(failed ? `完成，${failed} 张失败` : `已添加 ${files.length} 张照片 ✓`);
+    toast([`已添加 ${files.length - failed - here} 张照片`, shared && `其中 ${shared} 张用照片库里已有的文件`, here && `${here} 张本来就在这个相册，跳过`, failed && `${failed} 张失败`].filter(Boolean).join('，') + (failed ? '' : ' ✓'));
   }
 
   const filesOf = ph => (kindOf(ph) === 'stack' ? (ph.layers || []).flatMap(l => [l.src, l.mid, l.thumb]) : [ph.src, ph.mid, ph.thumb])
@@ -700,7 +727,8 @@
       const t = app.querySelector('[data-bind$=".title"]'); if (t) { t.focus(); t.select(); }
     }
     else if (act === 'delete-project' && p) {
-      if (!confirm(`删除项目「${p.title}」和它的 ${p.photos.length} 张照片？此操作无法撤销。\nDelete this project and its photos? This cannot be undone.`)) return;
+      const sh = p.photos.filter(x => alsoIn(p, x).length).length;
+      if (!confirm(`删除项目「${p.title}」和它的 ${p.photos.length} 张照片？此操作无法撤销。${sh ? `\n其中 ${sh} 张别的相册也在用，那些文件会保留。` : ''}\nDelete this project and its photos? This cannot be undone.`)) return;
       const files = p.photos.flatMap(filesOf);
       doc.projects = doc.projects.filter(x => x !== p);
       if (doc.hero.projectId === p.id) doc.hero.projectId = '';
@@ -710,6 +738,11 @@
     }
     else if (act === 'hero-mode') { doc.hero.mode = el.dataset.mode; dirty(); render(); }
     else if (act === 'pick') document.getElementById('file').click();
+    else if (act === 'library' && p) Lib.open(doc, p, list => {
+      if (!list.length) return;
+      list.forEach(it => p.photos.push(Lib.entry(it, uid()))); if (!p.cover) p.cover = (p.photos.find(visual) || {}).id || '';
+      dirty(true); if (project() === p) render(); toast(`已加入 ${list.length} 张，和原来的相册共用文件 ✓`);
+    });
     else if (act === 'add-stack') addStackFiles(await pickFiles('image/jpeg,image/png,image/webp', true));
     else if (act === 'add-layer' && p) addStackFiles(await pickFiles('image/jpeg,image/png,image/webp', true), k);
     else if (act === 'add-video') addVideoFile();
@@ -741,7 +774,8 @@
     else if (act === 'delete-photo' && p) {
       const ph = p.photos[k];
       const what = { stack: `这组时间叠图（${(ph.layers || []).length} 张）`, video: '这个视频', youtube: '这个 YouTube 视频', text: '这个文字块' }[kindOf(ph)] || '这张照片';
-      if (!confirm(`删除${what}？ Delete?`)) return;
+      const at = alsoIn(p, ph).map(q => q.title).join('、');
+      if (!confirm(at ? `从这个相册拿掉${what}？「${at}」也在用，文件会保留。 Remove from this album? The file stays.` : `删除${what}？ Delete?`)) return;
       p.photos.splice(k, 1); if (p.cover === ph.id) p.cover = (p.photos.find(visual) || {}).id || '';
       render(); await save();
       api('POST', '/api/delete-file', { files: filesOf(ph) }).catch(() => {});

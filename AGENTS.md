@@ -89,7 +89,6 @@ row was written: photos added / removed / reordered, captions, title, cover…) 
 | Fujisan | `mwpc8f4i4e7ja` | fuji | 10 ph / 5 txt | 4cf5492f | v2 | agent 2026-11-21 | lone singles: side notes / pairs (Nov 21); chapter line drawings (code, Nov 21) |
 | Deep in the Alps | `mwl4kwkz15m33` | alps | 10 ph / 5 txt | a7dd6de3 | v2 | agent 2026-11-21 | lone singles: side notes / pairs (Nov 21); chapter line drawings (code, Nov 21) |
 | 灵隐寺 | `mwpc344zeznhz` | lingyin | 12 ph / 5 txt | e469f073 | v3 | agent 2026-12-07 | slug renamed for /photo addresses (Dec 7) |
-| Yunnan | `mwmd69nuoum0t` | yunnan | 51 ph / 9 txt | ea4a7ef2 | v1 | user 2026-11-29 | owner unpublished it |
 | London | `mx1aiv98wnz2c` | london | 31 ph / 5 txt | 102e050e | v1 | agent 2026-11-29 | new: 时空集 london (glen check), 5 chapters; exact duplicate 26112983a95437d9 left out (file kept) |
 | South Downs | `mx1aljpgudyrp` | downs | 32 ph / 6 txt | 1d8ddd0e | v1 | agent 2026-11-29 | new: 时空集 downs (gansey), 6 chapters + moon stack + film; dups dropped from list |
 | 苏州 | `mx1aw49k9rgmj` | suzhou | 11 ph / 4 txt | bb2f0b14 | v2 | agent 2026-12-07 | slug renamed for /photo addresses (Dec 7) |
@@ -171,7 +170,7 @@ public/                THE WHOLE SITE dewentao.com (static, deployed as-is)
 photo/                 photography working files (NOT deployed)
   promo/               announcement pictures for Instagram (Dec 29 2026)
   admin/               backstage UI, served at /admin by server.py — index.html · admin.css · admin.js (photo)
-                       · sections.js (tab bar: one tab per site section) · admin3d.js (3D tab)
+                       · library.js (photo library: one file per photograph) · sheet.js · sections.js (tab bar: one tab per site section) · admin3d.js (3D tab)
   scripts/             build_pages · prune_unused (deploy), ledger, make_display, make_demo
   versions/            frozen copies of earlier looks      docs/  README screenshots (taken from v1)
 3d/                    3D working files (NOT deployed)
@@ -249,7 +248,7 @@ Every content/upload/delete call takes `?section=photo|3d` (left out = photo); e
 header = sha1 of content.json, and PUT must send it back as `If-Match` or gets **409** — so a stale backstage tab,
 or one opened before an agent edited content.json by hand, can't overwrite newer content. This actually happened
 once: keep it) ·
-`POST /api/upload?ext=jpg[&id=…&thumb=1]` (raw body, streamed to disk; images ≤ 60 MB, videos mp4/m4v/mov/webm ≤ 95 MB
+`POST /api/upload?ext=jpg[&id=…&thumb=1][&same=1]` (raw body, streamed to disk; images ≤ 60 MB, videos mp4/m4v/mov/webm ≤ 95 MB
 because GitHub refuses files over 100 MB) · `POST /api/delete-file {files:[…]}` · `POST /api/password`.
 
 Static files are served with HTTP byte ranges (Safari needs them for `<video>`).
@@ -472,7 +471,7 @@ server has no image library.
 - **Captions** may have two lines ("中文\nEnglish"): `capHTML` sets them as main + small line; the HUD joins them.
 - **彩云之南** (project-vpo0) is the showcase for the indigo theme: chapters, handscroll, mist, dawn. Its pre-redesign
   content is in `.backups/content-before-yunnan-redesign.json`.
-- **Yunnan** (`#/p/yunnan`, id `mwmd69nuoum0t`) is a separate project from 彩云之南. Its `theme: "yunnan"`
+- **Yunnan** (`mwmd69nuoum0t`): **the album was deleted at the owner's request on Dec 30 2026** (git before that; Mac: `.backups/yunnan-album-deleted-20261230/`, 20 of its 50 photographs are in no other album). The page style stays in the code, unused. Its `theme: "yunnan"`
   uses `yunnanHTML` in `site.js` and scoped `public/photo/css/yunnan.css`: five English chapters, paper/indigo spreads,
   original-photo handscroll, scroll-lit mountain and a fixed chapter guide. Chapter text (`style: "chapter"`),
   captions, photos and stacks are ordinary backstage modules. The guide derives from these chapters; no new
@@ -484,6 +483,13 @@ server has no image library.
   patterns stay on the page around the photographs. The chapter guide follows the existing auto-hiding chrome.
 
 ## Admin map (`photo/admin/admin.js`)
+
+**Photo library: one photograph = one source file** (Dec 30 2026, owner: like Unreal's content browser; `photo/admin/library.js` = `window.PhotoLibrary`). Albums only point to a file: entries with the same `src`
+are the same photograph, in any number of albums. There is no second list: the library is read from content.json itself. Caption, layout, focus, note belong to each album's own entry (its own `id`).
+- *＋ 从照片库选* in an album: every photograph once, search, filter by album, pick several (`Lib.entry` copies the files' paths and starts from the caption, place and time already known).
+- *Uploading:* a photograph that looks the same as one in the library (`twin`: 24 × 24 grey, likeness > .985; the closest two different ones on the site reach .952) is taken from there if the bytes are the same, else the
+  two are shown side by side and the owner chooses. `POST /api/upload?same=1` never stores identical bytes twice (`twin_of`; answers `same: true`). The 3D section does not send it.
+- *Deleting* an entry or album keeps files another album uses; the card says where else a photograph hangs ("也在"). **By hand or by script: add a photograph to a second album by copying its `src` / `mid` / `thumb`, never the file.**
 
 Content cards and stack layers are reordered with a pointer-based sortable (press anywhere that isn't an input,
 drag; others slide aside via FLIP; the dragged card is moved to `<body>` while lifted because `.cardbox` has a
