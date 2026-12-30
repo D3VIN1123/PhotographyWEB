@@ -245,6 +245,36 @@ server has no image library.
   on `.th-ap`) ringed by a baked dry-brush ensō (`ensoURL`, drawn in with a conic mask). Album covers cross-fade inside it every 5.6 s;
   it breathes, drifts with the mouse and closes/reopens on each change; hovering a name in `.th-list` holds that album. Scrolling
   (290vh section) opens the circle to full screen and fades in the title plate. `hero.projectId` picks the first album.
+- **Light table** (看片台 / 灯箱; Dec 30 2026, **for review**): the first screen, in front of 放映室, for a visitor who gives the site ten seconds.
+  `js/light-table.js` (`window.LightTable`, own WebGL2 canvas, one pass) + `css/light-table.css`. Some 66 photographs on three strips of film on a glowing table (upright screens: four), `site.title` large between them.
+  - *Order:* one photograph full screen (`HERO`) → the camera draws back, it is a frame on the table (`OPEN`, 1 + 3.1 s, once per load) → scrolling slides every strip along its own axis (owner), the large one until the
+    first album's cover is in the middle → past `HALF` it plays to the end by itself: the lamps go out, that cover stays lit and lands exactly on the projector's picture (`wallAt` in home-projector.js).
+  - *Negative → positive* (owner, Dec 30): on loading, every strip is a colour negative (orange film, inverted photographs); once the table is in view the developer runs out from the opening photograph and turns
+    them all, the three colour layers one after the other (`DEV`, `uWave` in the shader). Not on the way back from an album, nor with reduced motion; scrolling or a click hurries it.
+  - *Selection:* `PICKS`, photo ids per strip (small, large, small; every photograph in its own shape). Missing ids are skipped, an album without a picture in it gets its cover added. Not in the backstage yet.
+    **After changing PICKS (or the first album) run `python3 photo/scripts/make_table.py`**: it cuts small AVIF copies into `public/photo/data/table/` (commit them). Without a copy the thumb is used.
+  - *Mouse:* the loupe is the site's zoom glass (2×, refracting rim, nothing drawn on it); its caption takes the place of the line over the buttons. Click = the frame up close, ←/→ along the strip, Enter = its album, Esc or scroll = back.
+  - *Type* is DOM on the table, moved by the camera's own matrix. `body.lt-lit` = dark header ink (the header stays while the table is lit, the brand gives way to the large title).
+  - *Speed:* 60 fps at 3024 × 1720 on the owner's Mac (headless Chrome); 4.1 MB before the page opens (was 14.4). The projector's own pictures load once the table is up (`pictures`).
+    Half the frames after 5 s without input. No WebGL2 → older landing; table's graphics lost → straight to the projector.
+- **放映室 "Projection room"** (Dec 30 2026, **for review**; working name, the owner has not named it): the default landing on this branch.
+  `js/home-projector.js` (scroll, focus, camera, type, sound) + `js/projector-scene.js` (plain WebGL2: `window.ProjectorScene`) + `css/home-projector.css`.
+  A 35 mm projector in a dark room; one film frame per published album, in album order.
+  - *Plug-in:* wraps `window.HomeLanding` of home-gallery.js. localStorage `landing` = `old` → 胶片集 / 时空集 as before (`sg-mode`), else 放映室. Switch bottom right in
+    all three. No WebGL2 / no float targets / context lost → the older landing. Under it only About + afterword (the album list is left out: the film is the list).
+  - *Scroll:* pinned section, `step` px of page = one frame. At rest the film clicks on to the next whole frame and the page is set to that frame too (unseen, it is pinned).
+    Keys: arrows, space, Home, Enter. Click a frame of the film, a mark at the left edge, or the picture. After the last album: 完 and Rewind.
+  - *Entering (`go`):* the lamp comes up to full (`LAMP` → 1), then the camera flies into the wall. `arrival()` must match `.panel.cover .bg img` (116 % tall, top -8 %): change both together.
+    `.pj-hand` covers the page change. The defocus lens (`FS_LENS`) is still in the scene, used only when the lamp first strikes without the light table.
+  - *Always clear* (owner, Dec 30, after comparing soft / finds focus by itself / clear): no blur at rest or while the film runs; the sharp picture travels with the film (`uOff`) and the smoke clears in front of it (`uClear`).
+  - *Charging scroll* (owner: the trackpad was too sensitive): the wheel does not move the page here, `wheel()` loads the film (`q`): it leans out of the gate against a spring, the line by the number fills, at full load it clicks on by
+    one album; let go early and it slides back. One swipe = one album however hard; the rest of the swipe is ignored until a new push (`armed`). Mouse: two notches (owner: keep; the charge waits half a second for the second one). `PUSH` = 120:
+    about 180 px of trackpad per album (owner asked for a shorter trigger, it was about 500). Touch and keys as before.
+  - *Hand-over from the table:* both pictures must have the same place and brightness or it flickers: the room ignores the mouse until the table is gone (`free`), the lamp is not faded, `uKeep` ends at .955.
+    Between two albums only the photographs reach the wall, never the brown film (`in1` in `FS_GATE`).
+  - *Beam:* 30 steps per pixel at half size through moving smoke, coloured by the part of the photograph each ray carries. Colours up to 0.8 leave the finish unchanged.
+  - *Speed:* 61 fps at 2258 × 1284 on the owner's Mac (headless Chrome); fewer pixels by itself when frames run late, half the frames after 6 s without input.
+  - `Projector.state()` / `.run(k)` / `.go(k)` in the console for checking.
 - **Landing page plug-in** (Nov 2026 trial): a script loaded before site.js may set `window.HomeLanding = { html(api), setup(view, api) }`;
   `homeHTML` then uses it instead of the threshold. `js/home-gallery.js` + `css/home-gallery.css` = 时空画廊 (photos floating in a 3D room,
   slow forward drift, film-edge type, hover glow + album card, room-colour swatches; `Dust` = light motes on two canvases

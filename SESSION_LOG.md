@@ -4,6 +4,19 @@ Shared memory between Claude sessions on different computers (Mac + Windows). Ne
 Each entry: date · computer · what changed on the site · what the owner decided or rejected · what is still open.
 Keep entries short (a few lines). Durable rules go in AGENTS.md, not here.
 
+## 2026-12-30 · Mac · photo: 放映室, a projector as the landing (for review)
+- Owner: wants an interactive landing with film or slides, album covers thrown by an old projector: blurred while scrolling, solid on Enter, then into the album. Free hand otherwise.
+- Built: 35 mm projector in a dark room (own WebGL2, no libraries), one frame per album, beam in the photograph's colours, focus pull, camera into the wall, ends exactly on
+  the album's cover. Optional projector sound (off). 胶片集 and 时空集 unchanged, reachable with the switch. The album list under the landing is left out in this version.
+- Checked in headless Chrome: desktop, tablet, phone (both ways up), touch, keys, Back, reduced motion, no WebGL, lost graphics. Not on a real phone, not in Safari.
+- Owner, same day: the projector is good for choosing albums but not strong enough as the first thing a jobhunter's reader, teacher or visitor sees; wants more photographs at first glance, same technical feeling.
+  Built: the light table in front of it (66 photographs, loupe, close look; its last lit frame becomes the projector's picture). Also the comparison the owner asked for: Soft / Finds focus / Clear.
+- Owner chose **always clear** for the projector; switch and blur are out. Light table reworked at the owner's request: strips slide along their axis for a few scrolls, then the projector; title "Dewen Tao Photography";
+  charging scroll on the projector (one swipe = one album); small copies for the table (photo/scripts/make_table.py), 14.4 → 4.1 MB before the page opens.
+- Second round from the owner: no brown strip between projected pictures, shorter swipe (mouse stays at two notches), no flicker from table to projector, the table's film turns from negative to positive on loading,
+  contact email set in site settings and shown under the name in About.
+- Not published: on branch claude/photography-film-projector-5e3146. Open: the selection on the table, the feel of the charge on the owner's own trackpad, names, whether this becomes the default.
+
 ## 2026-12-25 · Mac · 3d: new start page, new loading page
 - Owner: the glass title "feels a bit extra and weird on the website"; wants a start page in the site's own style and a loading page in the new glass and code.
 - Start page = the hall itself from further off, OTHER WORLDS in flat type on the hall's grid, columns + ENTER ARCHIVE on the rail; entering is one camera move.

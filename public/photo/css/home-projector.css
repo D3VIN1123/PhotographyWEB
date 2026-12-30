@@ -1,0 +1,96 @@
+/* ============================================================
+   放映室 "Projection room" (js/home-projector.js + js/projector-scene.js): type over the dark room.
+   One light (the lamp), one ink. Labels are the site's mono capitals, names its serif and Song.
+   ============================================================ */
+body.home[data-room="projector"] { --sg-bg: #070606; --sg-ink: #ece4d6; --sg-ink-2: rgba(236, 228, 214, .58); --pj-lamp: #f0a154; }
+.pj { position: relative; color: var(--sg-ink); }
+.pj-stick { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; background: #050404; }
+.pj-cv { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+
+/* the loading screen goes out like a house light, then the lamp strikes */
+.loader.pj .ld-ui, .loader.pj .ld-cv { opacity: 0; transform: none; transition: opacity .55s ease; }
+
+/* the album in the gate */
+.pj-card { position: absolute; left: var(--pad); bottom: calc(var(--pad) - 2px); width: min(60vw, 1000px); height: 0; }
+.pj-in { position: absolute; left: 0; bottom: 0; width: 100%; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 14px 40px; align-items: end;
+  opacity: 0; filter: blur(12px); transform: translateY(10px); transition: opacity .3s ease, filter .35s ease, transform .4s ease; }
+.pj-in.on { opacity: 1; filter: none; transform: none; transition: opacity .7s ease .08s, filter .8s var(--ease) .08s, transform .9s var(--ease) .08s; }
+.pj-in.gone { opacity: 0; filter: blur(14px); transform: translateY(-8px); }
+.pj.running .pj-in { opacity: .16; filter: blur(9px); transition: opacity .3s ease, filter .3s ease; }
+.pj-no { grid-column: 1 / -1; display: flex; align-items: center; gap: 16px; font-family: var(--mono); font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: var(--sg-ink-2); font-variant-numeric: tabular-nums; }
+.pj-no i { position: relative; width: 72px; height: 1px; background: color-mix(in srgb, currentColor 50%, transparent); }
+.pj-no i::after { content: ""; position: absolute; left: 0; right: 0; top: -1px; height: 3px; background: var(--pj-lamp); transform: scaleX(var(--q, 0)); transform-origin: 0 50%; }   /* how far the film is loaded */
+.pj-no span:first-child { color: var(--sg-ink); }
+.pj-hint { margin-left: auto; color: var(--pj-lamp) !important; transition: opacity .8s ease; }
+.pj.ran .pj-hint { opacity: 0; }
+.pj-row { display: flex; align-items: flex-end; gap: clamp(18px, 2vw, 34px); min-width: 0; }
+.pj-big { margin: 0; font-family: var(--serif); font-style: italic; font-weight: 400; font-size: clamp(48px, 5.6vw, 104px); line-height: .94; letter-spacing: -.012em; white-space: nowrap; }
+.pj-big.cjk { font-family: var(--song); font-style: normal; font-weight: 900; font-size: clamp(50px, 6vw, 108px); line-height: 1; letter-spacing: .02em; }
+.pj-side { padding-bottom: .5em; min-width: 0; }
+.pj-en { font-family: var(--serif); font-style: italic; font-size: clamp(18px, 1.5vw, 26px); line-height: 1.15; }
+.pj-n { margin-top: 7px; font-family: var(--mono); font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: var(--sg-ink-2); white-space: nowrap; }
+.pj-go { display: inline-flex; align-items: center; gap: 14px; height: 44px; margin-bottom: 6px; padding: 0 8px 0 18px; border: 1px solid color-mix(in srgb, var(--sg-ink) 34%, transparent); background: rgba(7, 6, 6, .5); color: var(--sg-ink);
+  font-family: var(--mono); font-size: 12px; letter-spacing: .14em; text-transform: uppercase; white-space: nowrap; cursor: pointer; transition: background-color .35s ease, color .35s ease, border-color .35s ease; }
+.pj-go b { font-weight: 400; }
+.pj-go kbd { display: grid; place-items: center; width: 28px; height: 28px; font: 400 13px/1 var(--mono); letter-spacing: 0; border-left: 1px solid color-mix(in srgb, currentColor 30%, transparent); }
+.pj-go:hover, .pj-go:focus-visible { background: var(--sg-ink); color: #0b0a09; border-color: var(--sg-ink); outline: none; }
+.pj-in.end .pj-go { margin: 0; }
+
+/* the reel: a mark per album at the left edge */
+.pj-reel { position: absolute; left: 0; top: 47%; transform: translateY(-50%); display: flex; flex-direction: column; }
+.pj-reel button { position: relative; display: flex; align-items: center; height: 24px; padding: 0 22px 0 var(--pad); border: 0; background: none; color: var(--sg-ink); cursor: pointer; }
+.pj-reel i { width: 12px; height: 1px; background: currentColor; opacity: .38; transform-origin: 0 50%; transition: transform .5s var(--ease), opacity .4s, background-color .4s; }
+.pj-reel span { position: absolute; left: calc(var(--pad) + 38px); font-family: var(--serif); font-size: 17px; white-space: nowrap; opacity: 0; transform: translateX(-6px); transition: opacity .3s, transform .4s var(--ease); pointer-events: none; text-shadow: 0 0 12px rgba(0, 0, 0, .8); }
+.pj-reel button.on i { transform: scaleX(2.2); opacity: 1; background: var(--pj-lamp); }
+.pj-reel button:hover i { transform: scaleX(2.2); opacity: 1; }
+.pj-reel button:hover span, .pj-reel button:focus-visible span { opacity: 1; transform: none; }
+.pj-reel button:focus-visible { outline: none; }
+.pj-reel button:focus-visible i { transform: scaleX(2.2); opacity: 1; box-shadow: 0 0 0 1px currentColor; }
+
+/* sound, and the three landings */
+.pj-foot { position: absolute; right: var(--pad); bottom: var(--pad); display: flex; align-items: center; gap: 6px; }
+.pj-foot button { height: 40px; border: 0; background: none; color: var(--sg-ink-2); cursor: pointer; transition: color .3s; }
+.pj-foot button:hover, .pj-foot button.on { color: var(--sg-ink); }
+.pj-foot button:focus-visible { outline: 1px solid var(--sg-ink); outline-offset: -4px; }
+.pj-mode { display: flex; margin-right: -11px; text-shadow: 0 0 10px #000, 0 0 3px #000; }
+.pj-mode button { position: relative; padding: 0 11px; font-family: var(--song); font-size: 13px; letter-spacing: .08em; }
+.pj-mode button.on::after { content: ""; position: absolute; left: 11px; right: 12px; bottom: 7px; height: 1px; background: var(--pj-lamp); }
+.pj-snd { display: flex; align-items: center; gap: 2px; width: 40px; padding: 0 12px; }
+.pj-snd i { width: 1px; height: 5px; background: currentColor; transition: height .3s; }
+.pj-snd i:nth-child(2) { height: 13px; } .pj-snd i:nth-child(3) { height: 8px; }
+.pj-snd.on i { animation: pj-snd .9s ease-in-out infinite alternate; }
+.pj-snd.on i:nth-child(2) { animation-delay: -.35s; } .pj-snd.on i:nth-child(3) { animation-delay: -.7s; } .pj-snd.on i:nth-child(4) { animation-delay: -.15s; }
+@keyframes pj-snd { from { height: 3px; } to { height: 15px; } }
+
+/* going in: only the light is left */
+.pj-card, .pj-reel, .pj-foot { transition: opacity .6s ease, filter .6s ease; }
+.pj.entering .pj-card, .pj.entering .pj-reel, .pj.entering .pj-foot { opacity: 0; pointer-events: none; }
+body:has(.pj.entering) .nav { opacity: 0; }
+/* the album's cover, laid over the last frame just as the album page shows it (.panel.cover .bg img) */
+.pj-hand { position: fixed; left: 0; right: 0; top: 0; z-index: 60; height: 100vh; height: 100svh; overflow: hidden; opacity: 0; transition: opacity .2s linear; pointer-events: none; }
+.pj-hand.on { opacity: 1; }
+.pj-hand.off { opacity: 0; transition: opacity .8s ease; }
+.pj-hand img { position: absolute; left: 0; top: -8%; width: 100%; height: 116%; object-fit: cover; }
+
+.pj ~ .rm-about { padding-top: 24vh; }
+
+@media (max-width: 1180px) { .pj-in { grid-template-columns: 1fr; } .pj-in .pj-go { justify-self: start; } }
+@media (max-width: 760px), (max-aspect-ratio: 1/1) {
+  .pj-card { width: auto; right: var(--pad); bottom: calc(var(--pad) + 52px); }
+  .pj-at { display: none; } .pj-hint { margin-left: 0; } 
+  .pj-row { flex-direction: column; align-items: flex-start; gap: 8px; }
+  .pj-big { font-size: clamp(46px, 13.5vw, 96px); } .pj-big.cjk { font-size: clamp(50px, 15vw, 104px); }
+  .pj-big { white-space: normal; max-width: 46vw; } .pj-big.cjk { white-space: nowrap; max-width: none; } .pj-big.cjk.long { font-size: clamp(40px, 11.4vw, 88px); }
+  .pj-side { padding: 0; } .pj-en { font-size: 20px; }
+  .pj-go { height: 46px; margin: 4px 0 0; }
+  .pj-reel { display: none; }
+  .pj-foot { left: calc(var(--pad) - 12px); right: calc(var(--pad) - 11px); bottom: calc(var(--pad) - 8px); justify-content: space-between; }
+  .pj-foot button { height: 44px; }
+}
+@media (pointer: coarse) { .pj-go kbd { display: none; } .pj-go { padding-right: 18px; } }
+@media (max-height: 520px) and (min-aspect-ratio: 1/1) {   /* a phone on its side */
+  .pj-reel, .pj-at, .pj-no i { display: none; } .pj-card { width: 56vw; bottom: calc(var(--pad) - 6px); }
+  .pj-in { grid-template-columns: auto auto; justify-content: start; gap: 8px 26px; } .pj-big, .pj-big.cjk { font-size: 44px; } .pj-hint { margin-left: 16px; }
+}
+@media (prefers-reduced-motion: reduce) { .pj-in, .pj-in.on, .pj-in.gone { filter: none; transform: none; transition: opacity .3s; } .pj-snd i:nth-child(2) { height: 13px; } .pj-snd i:nth-child(3) { height: 8px; }
+.pj-snd.on i { animation: none; height: 9px; } }

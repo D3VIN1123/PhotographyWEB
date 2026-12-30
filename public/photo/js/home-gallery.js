@@ -625,7 +625,8 @@ window.HomeLanding = (() => {
       <div class="rm-ab">
         <div class="rv">
           <h2 class="rm-ab-name">${esc(name)}</h2>
-          <div class="rm-ab-role">${esc(site.role || 'Photographer')}</div>
+          <div class="rm-ab-role">${esc(site.role || 'Photographer')}</div>${site.email ? `
+          <a class="rm-ab-mail" href="mailto:${esc(site.email)}">${esc(site.email)}</a>` : ''}
         </div>
         <div>
           <p class="rm-ab-text rv">${en.map(t => text(t)).join('<br>')}${zh.length ? `<span class="zh">${zh.map(t => esc(t)).join('<br>')}</span>` : ''}</p>
