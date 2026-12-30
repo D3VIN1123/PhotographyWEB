@@ -79,10 +79,10 @@
   // { sig, src, cell: [w, h], items: ["<projectId>/<photoId>", …] } — read by public/photo/js/home-film.js.
   const FILM_CELL = [216, 144], FILM_MAX = 60;
   function filmPick() {
-    const ps = doc.projects.filter(p => p.published !== false && p.slug);
+    const ps = PhotoSheet.once(doc.projects);   // each photograph once, although it can stand in a place album and in the 千字文 set
     const per = Math.max(2, Math.ceil(FILM_MAX / Math.max(1, ps.length)));
-    const lists = ps.map(p => {
-      const vis = (p.photos || []).filter(x => kindOf(x) === 'image' && x.src), step = Math.max(1, vis.length / per), out = [];
+    const lists = ps.map(({ p, photos }) => {
+      const vis = photos.filter(x => kindOf(x) === 'image' && x.src), step = Math.max(1, vis.length / per), out = [];
       for (let i = step / 2; out.length < per && Math.floor(i) < vis.length; i += step) out.push({ p, ph: vis[Math.floor(i)] });
       return out;
     });
@@ -97,7 +97,7 @@
     return h.toString(16).padStart(8, '0');
   }
   let filmBusy = false, filmTimer = 0;
-  function filmLater() { clearTimeout(filmTimer); filmTimer = setTimeout(filmBuild, 3000); }
+  function filmLater() { clearTimeout(filmTimer); filmTimer = setTimeout(() => filmBuild().then(sheetBuild), 3000); }
   async function filmBuild() {
     if (!doc || filmBusy || stale) return;
     const list = filmPick(); if (list.length < 8) return;
@@ -126,6 +126,21 @@
       doc.film = { sig, src: r.src, cell: FILM_CELL.slice(), items: list.map(x => x.p.id + '/' + x.ph.id) };
       if (await save() && old && old !== r.src) api('POST', '/api/delete-file', { files: [old] }).catch(() => {});
     } catch (e) { console.warn('film backdrop:', e); }
+    finally { filmBusy = false; }
+  }
+  // the contact sheet of every published photograph (sheet.js), for the landings that show them all
+  async function sheetBuild() {
+    if (!doc || filmBusy || stale || !window.PhotoSheet) return;
+    const list = PhotoSheet.pick(doc.projects); if (list.length < 8) return;
+    const sig = PhotoSheet.sig(list); if (doc.sheet && doc.sheet.sig === sig) return;
+    filmBusy = true;
+    try {
+      const { blob, meta } = await PhotoSheet.build(list, url); if (!blob || !doc || stale) return;
+      const r = await api('POST', `/api/upload?ext=jpg&thumb=1&id=sheet${sig}`, blob, true);
+      while (saving) await new Promise(res => setTimeout(res, 200));
+      const old = doc.sheet && doc.sheet.src; doc.sheet = { sig, src: r.src, ...meta };
+      if (await save() && old && old !== r.src) api('POST', '/api/delete-file', { files: [old] }).catch(() => {});
+    } catch (e) { console.warn('contact sheet:', e); }
     finally { filmBusy = false; }
   }
   function slugify(s) { return String(s || '').toLowerCase().normalize('NFKD').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, ''); }
@@ -261,9 +276,12 @@
         ${field('副标题 Subtitle <em>（地点 / 年份）</em>', base + '.subtitle', p.subtitle, { ph: 'Iceland · 2026' })}
         ${field('大标题 Big title <em>（封面左下角的大字，留空 = 项目名称）</em>', base + '.place', p.place, { ph: '北京' })}
         ${field('英文名 English name <em>（大字旁的斜体，留空 = 副标题）</em>', base + '.placeEn', p.placeEn, { ph: 'Beijing' })}
+        ${field('中文主名 Name in Chinese <em>（中文访客看到的大字；留空 = 自动从上面几栏里取）</em>', base + '.nameZh', p.nameZh, { ph: '自动' })}
+        ${field('英文主名 Name in English <em>（英文访客看到的大字；留空 = 自动从上面几栏里取）</em>', base + '.nameEn', p.nameEn, { ph: 'Auto' })}
         ${field('坐标 Coordinates <em>（封面右上角）</em>', base + '.coords', p.coords, { ph: '39.92°N · 116.39°E' })}
         ${field('星云颜色 Nebula colour <em>（首页星云的主打色，如 #b8322a；留空 = 按页面风格 / 封面）</em>', base + '.nebula', p.nebula, { ph: '#b8322a' })}
         ${field('简介 Description', base + '.description', p.description, { full: true, area: true })}
+        ${field('合集 Set <em>（填「千字文」= 属于首页上方的内容合集；留空 = 按地方的相册，排在合集下面）</em>', base + '.set', p.set, { ph: '千字文' })}
         ${field('网址名 URL slug <em>（英文小写，用 - 连接）</em>', base + '.slug', p.slug)}
         <label class="field"><span>页面风格 Page style</span><select data-bind="${base}.theme" data-rerender>
           <option value="" ${!p.theme ? 'selected' : ''}>默认 · 米白纸 Paper</option>
@@ -281,7 +299,8 @@
           <option value="london" ${p.theme === 'london' ? 'selected' : ''}>时空集 · London Spatial album — London (glen check)</option>
           <option value="downs" ${p.theme === 'downs' ? 'selected' : ''}>时空集 · South Downs Spatial album — English coast (gansey knit)</option>
           <option value="suzhou" ${p.theme === 'suzhou' ? 'selected' : ''}>时空集 · 苏州 Spatial album — Suzhou (Song brocade)</option>
-          <option value="astra" ${p.theme === 'astra' ? 'selected' : ''}>时空集 · Astra Spatial album — observatory (star chart)</option></select></label>
+          <option value="astra" ${p.theme === 'astra' ? 'selected' : ''}>时空集 · Astra Spatial album — observatory (star chart)</option>
+          ${Object.entries(QZ.themes).map(([k, t]) => `<option value="${k}" ${p.theme === k ? 'selected' : ''}>千字文 · ${t.ch} Thousand Character set — ${k.slice(1)}</option>`).join('')}</select></label>
         <div class="field"><span>状态 Visibility</span><label class="switch" style="height:42px"><input type="checkbox" data-bind="${base}.published" ${p.published === false ? '' : 'checked'}> 在网站上显示 Published</label></div>
       </div>
     </div>
@@ -303,6 +322,7 @@
 
   // ---- subtitle (text) module ----
   // page colour that a text block switches the (indigo) page to as it scrolls in — see TONES in site.js
+  const QZ = window.Qianziwen;   // the 千字文 set: its page styles and colours come from the site's own file
   const TONES = [
     ['', '不变 · 沿用上一段 Keep'], ['indigo', '靛蓝 Indigo'], ['dye', '扎染蓝 Tie-dye blue'], ['jade', '碧青 Jade'],
     ['maroon', '绛红 Maroon'], ['dusk', '暮紫 Dusk'], ['night', '夜 Night'],
@@ -329,6 +349,7 @@
     ['dwdusk', 'Downs · 黄昏 Seaside evening (light)'], ['dwmoon', 'Downs · 月 Moonlight (dark)'],
     ['szwater', '苏州 · 水巷 Canal paper (light)'], ['szwindow', '苏州 · 窗 Ink (dark)'], ['szgarden', '苏州 · 园 Garden grey (light)'], ['szroom', '苏州 · 室 Room (dark)'],
     ['asdusk', 'Astra · 暮 Dusk blue (dark)'], ['asnight', 'Astra · 夜 Deep night (dark)'],
+    ...Object.entries(QZ.themes).flatMap(([k, t]) => t.tones.map((_, i) => [k + (i + 1), `千字文 · ${t.ch} ${i + 1}`])),
   ];
   // 时空集 chapter line drawings (keys = SKETCHES in public/js/site.js)
   const SKETCH_NAMES = {
@@ -390,12 +411,12 @@
             <option value="leaves" ${ph.ornament === 'leaves' ? 'selected' : ''}>时空集 · 青叶 Green leaves (air)</option>
             <option value="rain" ${ph.ornament === 'rain' ? 'selected' : ''}>时空集 · 夜雨 Rain (air)</option>
             <option value="none" ${ph.ornament === 'none' ? 'selected' : ''}>无 None</option></select></label>
-          ${['xinjiang', 'fuji', 'alps', 'dian', 'lingyin', 'london', 'downs', 'suzhou', 'astra'].includes((project() || {}).theme) ? `<label class="mini"><span>线稿 Line drawing（时空集）</span><select data-bind="${base}.sketch">
+          ${['xinjiang', 'fuji', 'alps', 'dian', 'lingyin', 'london', 'downs', 'suzhou', 'astra', ...Object.keys(QZ.themes)].includes((project() || {}).theme) ? `<label class="mini"><span>线稿 Line drawing（时空集）</span><select data-bind="${base}.sketch">
             ${[['', '默认 Default for this chapter'], ['none', '无 None'], ...Object.entries(SKETCH_NAMES)].map(o => `<option value="${o[0]}" ${(ph.sketch || '') === o[0] ? 'selected' : ''}>${o[1]}</option>`).join('')}</select></label>` : ''}`
             : ['paris', 'huizhou', 'beijing'].includes((project() || {}).theme) ? `<label class="mini"><span>小插画 Line drawing</span><select data-bind="${base}.ornament">
             ${[['', '无 None'], ['metro', '地铁口 Métro entrance'], ['cafe', '咖啡桌 Café table'], ['lamp', '路灯 Street lamp'], ['chandelier', '吊灯 Chandelier'], ['eiffel', '铁塔 Eiffel Tower'], ['fish', '鱼灯 Fish lantern'], ['lantern', '灯笼 Lantern'], ['cloud', '祥云 Cloud scroll']]
               .map(o => `<option value="${o[0]}" ${(ph.ornament || '') === o[0] ? 'selected' : ''}>${o[1]}</option>`).join('')}</select></label>` : ''}
-          ${['indigo', 'paris', 'huizhou', 'beijing', 'caiyun', 'xinjiang', 'fuji', 'alps', 'dian', 'lingyin', 'london', 'downs', 'suzhou', 'astra'].includes((project() || {}).theme) ? `<label class="mini"><span title="从这一段开始，整页慢慢染成这个颜色（靛蓝 / 巴黎页面风格有效） The page fades to this colour from this block on">底色 Page colour</span><select data-bind="${base}.tone">
+          ${['indigo', 'paris', 'huizhou', 'beijing', 'caiyun', 'xinjiang', 'fuji', 'alps', 'dian', 'lingyin', 'london', 'downs', 'suzhou', 'astra', ...Object.keys(QZ.themes)].includes((project() || {}).theme) ? `<label class="mini"><span title="从这一段开始，整页慢慢染成这个颜色（靛蓝 / 巴黎页面风格有效） The page fades to this colour from this block on">底色 Page colour</span><select data-bind="${base}.tone">
             ${TONES.map(t => `<option value="${t[0]}" ${(ph.tone || '') === t[0] ? 'selected' : ''}>${t[1]}</option>`).join('')}</select></label>` : ''}
         </div>
         <label class="mini"><span>小标题 Kicker <em>（标题上方的一行小字，章节里显示为英文副题）</em></span><input type="text" data-bind="${base}.kicker" value="${esc(ph.kicker || '')}"></label>
@@ -465,6 +486,8 @@
           <button class="layer add" data-act="add-layer" data-k="${k}" title="添加图层 Add layers">＋</button></div>` : ''}
         ${kind === 'youtube' ? `<input type="text" data-yt="${k}" value="${esc(ph.url || '')}" placeholder="https://youtu.be/…">` : ''}
         <textarea data-bind="${base}.caption" placeholder="说明文字 Caption…（第二行可写英文）" rows="2">${esc(ph.caption || '')}</textarea>
+        <div class="tgrid"><label class="mini"><span>地点 Where <em>（中文，第二行英文）</em></span><textarea data-bind="${base}.where" rows="2" placeholder="北京 · 角楼&#10;Beijing · the Corner Tower">${esc(ph.where || '')}</textarea></label>
+          <label class="mini"><span>时间 When <em>（年-月-日 时:分；不确定就只写到月或年）</em></span><input type="text" data-bind="${base}.when" value="${esc(ph.when || '')}" placeholder="2025-04-11 20:44"></label></div>
         ${kind === 'image' ? `<textarea data-bind="${base}.note" placeholder="旁注 Side note…（单独一张、不并排时显示在照片旁边；第二行可写英文）" rows="2">${esc(ph.note || '')}</textarea>` : ''}
         ${fxSel ? `<div class="acts">${fxSel}</div>` : ''}
         ${kind === 'image' && (+ph.w || 0) / (+ph.h || 1) >= 2.5 ? `<label class="switch"><input type="checkbox" data-bind="${base}.pano" ${ph.pano === false ? '' : 'checked'}> 全景滑动 Panorama scroll（放大、横向滑过、再显示整张）</label>` : ''}

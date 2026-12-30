@@ -24,6 +24,4355 @@
   },
   "projects": [
     {
+      "id": "qzw01sky",
+      "slug": "sky",
+      "title": "天",
+      "subtitle": "千字文",
+      "description": "天，颠也，至高无上。抬头的时候，人会先安静下来。这一集里只有云、光和山顶。\nSky: “the crown of things; nothing stands above it,” says China’s first dictionary. Looking up makes people quiet. Here are clouds, light and summits.",
+      "set": "千字文",
+      "nameZh": "天",
+      "nameEn": "Sky",
+      "place": "天",
+      "placeEn": "Sky",
+      "coords": "天地玄黄",
+      "cover": "261117982ac6039f",
+      "published": true,
+      "theme": "qsky",
+      "photos": [
+        {
+          "type": "text",
+          "style": "chapter",
+          "title": "云腾致雨",
+          "kicker": "Clouds Rise and Turn to Rain",
+          "caption": "云从山谷里升起来，光从云缝里落下去。再过一会儿，可能就要下雨了。\nCloud climbs out of the valley, light falls through its gaps. In a while it may rain.",
+          "id": "qsky1",
+          "tone": "qsky1"
+        },
+        {
+          "id": "261120af4d44f6dc",
+          "src": "uploads/261120af4d44f6dc.jpg",
+          "thumb": "uploads/261120af4d44f6dc_s.jpg",
+          "mid": "uploads/261120af4d44f6dc_m.avif",
+          "w": 5120,
+          "h": 3415,
+          "caption": "乌云裂开，光柱落在湖面上\nThe storm cloud opens, and shafts of light fall on the lake",
+          "focus": [
+            50,
+            50
+          ],
+          "layout": "fill",
+          "where": "云南\nYunnan",
+          "when": "2021-07-25 18:43"
+        },
+        {
+          "id": "26111721fdd5f89a",
+          "src": "uploads/26111721fdd5f89a.jpg",
+          "thumb": "uploads/26111721fdd5f89a_s.jpg",
+          "mid": "uploads/26111721fdd5f89a_m.avif",
+          "w": 5120,
+          "h": 3413,
+          "caption": "日暮，云边镶着光\nDusk, the clouds edged in light",
+          "focus": [
+            50,
+            50
+          ],
+          "layout": "pair",
+          "where": "云南\nYunnan",
+          "when": "2021-07-21 19:24"
+        },
+        {
+          "id": "26112983cc80311e",
+          "src": "uploads/26112983cc80311e.jpg",
+          "thumb": "uploads/26112983cc80311e_s.jpg",
+          "mid": "uploads/26112983cc80311e_m.avif",
+          "w": 5120,
+          "h": 3415,
+          "caption": "山坡上的云\nClouds over the hill",
+          "focus": [
+            50,
+            50
+          ],
+          "layout": "auto",
+          "where": "英格兰\nEngland"
+        },
+        {
+          "id": "261120dcdb85d55c",
+          "src": "uploads/261120dcdb85d55c.jpg",
+          "thumb": "uploads/261120dcdb85d55c_s.jpg",
+          "mid": "uploads/261120dcdb85d55c_m.avif",
+          "w": 5120,
+          "h": 3834,
+          "caption": "云从山谷里散开，江水和村庄露了出来\nCloud lifting from the valley: the river and the villages show through",
+          "focus": [
+            50,
+            50
+          ],
+          "layout": "fill",
+          "where": "云南\nYunnan",
+          "when": "2023-01-13"
+        },
+        {
+          "id": "2611178cfdd43ee7",
+          "src": "uploads/2611178cfdd43ee7.jpg",
+          "thumb": "uploads/2611178cfdd43ee7_s.jpg",
+          "mid": "uploads/2611178cfdd43ee7_m.avif",
+          "w": 5120,
+          "h": 3415,
+          "caption": "云很低，铁塔站在天边\nLow cloud, and the tower on the horizon",
+          "focus": [
+            50,
+            50
+          ],
+          "layout": "wide",
+          "where": "巴黎 · 奥斯曼大道\nParis · Boulevard Haussmann",
+          "when": "2025-04-14 17:38"
+        },
+        {
+          "id": "261129415f0bef30",
+          "src": "uploads/261129415f0bef30.jpg",
+          "thumb": "uploads/261129415f0bef30_s.jpg",
+          "mid": "uploads/261129415f0bef30_m.avif",
+          "w": 5120,
+          "h": 3413,
+          "caption": "大树和白云\nBig trees and white clouds",
+          "focus": [
+            50,
+            50
+          ],
+          "layout": "pair",
+          "where": "伦敦\nLondon",
+          "when": "2024-05-25 afternoon"
+        },
+        {
+          "id": "2611201d7a9ca7db",
+          "src": "uploads/2611201d7a9ca7db.jpg",
+          "thumb": "uploads/2611201d7a9ca7db_s.jpg",
+          "mid": "uploads/2611201d7a9ca7db_m.avif",
+          "w": 5120,
+          "h": 3413,
+          "caption": "云从山顶散开，湖上横着一座桥\nClouds drifting off the summit, a bridge laid across the lake",
+          "focus": [
+            50,
+            50
+          ],
+          "layout": "auto",
+          "where": "日本 · 富士山下\nJapan · below Mount Fuji",
+          "when": "2025-07-25 16:55"
+        },
+        {
+          "type": "text",
+          "style": "chapter",
+          "title": "空谷传声",
+          "kicker": "A Voice Carries in the Empty Valley",
+          "caption": "山谷越空，声音走得越远。站在这里，连风都听得很清楚。\nThe emptier the valley, the further a sound will go. Stand here and even the wind is clear.",
+          "id": "qsky2",
+          "tone": "qsky2"
+        },
+        {
+          "id": "2611175d09c73478",
+          "src": "uploads/2611175d09c73478.jpg",
+          "thumb": "uploads/2611175d09c73478_s.jpg",
+          "mid": "uploads/2611175d09c73478_m.avif",
+          "w": 5120,
+          "h": 3840,
+          "caption": "小路、木屋和对面的雪山\nA path, the chalets, and the snow mountains across the valley",
+          "focus": [
+            50,
+            50
+          ],
+          "layout": "fill",
+          "where": "瑞士 · 少女峰下\nSwitzerland · below the Jungfrau",
+          "when": "2026-04-06 18:12"
+        },
+        {
+          "id": "261117ec83cc68a6",
+          "src": "uploads/261117ec83cc68a6.jpg",
+          "thumb": "uploads/261117ec83cc68a6_s.jpg",
+          "mid": "uploads/261117ec83cc68a6_m.avif",
+          "w": 5120,
+          "h": 3415,
+          "caption": "林线之上的一层薄雪\nA dusting of snow above the tree line",
+          "focus": [
+            50,
+            50
+          ],
+          "layout": "pair",
+          "where": "云南 · 梅里雪山\nYunnan · the Meili range",
+          "when": "2023-01-11 10:54"
+        },
+        {
+          "id": "261117517f58d980",
+          "src": "uploads/261117517f58d980.jpg",
+          "thumb": "uploads/261117517f58d980_s.jpg",
+          "mid": "uploads/261117517f58d980_m.avif",
+          "w": 5120,
+          "h": 3415,
+          "caption": "光从山脊后面落下来\nLight falling from behind the ridge",
+          "focus": [
+            50,
+            50
+          ],
+          "layout": "auto",
+          "where": "云南\nYunnan",
+          "when": "2023-01-09 10:44"
+        },
+        {
+          "id": "2611173c9363bea3",
+          "src": "uploads/2611173c9363bea3.jpg",
+          "thumb": "uploads/2611173c9363bea3_s.jpg",
+          "mid": "uploads/2611173c9363bea3_m.avif",
+          "w": 5120,
+          "h": 1891,
+          "caption": "雪山和峡谷，一整面山墙\nSnow peaks and the gorge, one long wall of mountain",
+          "focus": [
+            50,
+            50
+          ],
+          "layout": "wide",
+          "where": "瑞士 · 少女峰下\nSwitzerland · below the Jungfrau",
+          "when": "2026-04-06 18:16"
+        },
+        {
+          "type": "text",
+          "style": "chapter",
+          "title": "凌摩绛霄",
+          "kicker": "Skimming the Crimson Heaven",
+          "caption": "太阳还没有照到山谷，山顶已经红了。这样的光，一天只有几分钟。\nThe valley is still in shadow and the summit is already red. Light like this lasts a few minutes a day.",
+          "id": "qsky3",
+          "tone": "qsky3"
+        },
+        {
+          "id": "2611176f8555cb3d",
+          "src": "uploads/2611176f8555cb3d.jpg",
+          "thumb": "uploads/2611176f8555cb3d_s.jpg",
+          "mid": "uploads/2611176f8555cb3d_m.avif",
+          "w": 5120,
+          "h": 1346,
+          "caption": "梅里雪山\nThe Meili range",
+          "focus": [
+            50,
+            50
+          ],
+          "layout": "wide",
+          "where": "云南 · 梅里雪山\nYunnan · the Meili range",
+          "when": "2023-01"
+        },
+        {
+          "id": "261117982ac6039f",
+          "src": "uploads/261117982ac6039f.jpg",
+          "thumb": "uploads/261117982ac6039f_s.jpg",
+          "mid": "uploads/261117982ac6039f_m.avif",
+          "w": 5120,
+          "h": 3415,
+          "caption": "云开了一道缝，光只落在山顶\nA gap in the cloud, and the light lands only on the summit",
+          "focus": [
+            50,
+            50
+          ],
+          "layout": "fill",
+          "where": "云南 · 梅里雪山\nYunnan · the Meili range",
+          "when": "2023-01-14 early-morning"
+        },
+        {
+          "type": "text",
+          "title": "等云散开。",
+          "caption": "Wait for the clouds to part.",
+          "align": "center",
+          "id": "qskyv1"
+        },
+        {
+          "id": "2611170caf252438",
+          "src": "uploads/2611170caf252438.jpg",
+          "thumb": "uploads/2611170caf252438_s.jpg",
+          "mid": "uploads/2611170caf252438_m.avif",
+          "w": 5120,
+          "h": 2880,
+          "caption": "日照金山\nSunrise on the golden mountain",
+          "focus": [
+            55,
+            28
+          ],
+          "layout": "auto",
+          "fx": "dawn",
+          "where": "云南 · 梅里雪山\nYunnan · the Meili range",
+          "when": "2023-01-14 early-morning"
+        },
+        {
+          "id": "2611176538f908de",
+          "src": "uploads/2611176538f908de.jpg",
+          "thumb": "uploads/2611176538f908de_s.jpg",
+          "mid": "uploads/2611176538f908de_m.avif",
+          "w": 3992,
+          "h": 2661,
+          "caption": "金色退去之前\nBefore the gold fades",
+          "focus": [
+            50,
+            50
+          ],
+          "layout": "pair",
+          "where": "云南 · 梅里雪山\nYunnan · the Meili range",
+          "when": "2023-01-14 08:23"
+        },
+        {
+          "id": "261120f8b4a62af8",
+          "src": "uploads/261120f8b4a62af8.jpg",
+          "thumb": "uploads/261120f8b4a62af8_s.jpg",
+          "mid": "uploads/261120f8b4a62af8_m.avif",
+          "w": 3413,
+          "h": 5120,
+          "caption": "山顶一朵云，湖面一道光\nA cloud on the summit, a line of light on the water",
+          "focus": [
+            50,
+            50
+          ],
+          "layout": "auto",
+          "where": "日本 · 富士山下\nJapan · below Mount Fuji",
+          "when": "2025-07-25 17:49"
+        },
+        {
+          "id": "26111770f6915682",
+          "src": "uploads/26111770f6915682.jpg",
+          "thumb": "uploads/26111770f6915682_s.jpg",
+          "mid": "uploads/26111770f6915682_m.avif",
+          "w": 5120,
+          "h": 1089,
+          "caption": "整条山脊都烧了起来\nThe whole ridge catches fire",
+          "focus": [
+            50,
+            50
+          ],
+          "layout": "wide",
+          "where": "云南 · 梅里雪山\nYunnan · the Meili range",
+          "when": "2023-01"
+        },
+        {
+          "id": "261129642f3e2076",
+          "src": "uploads/261129642f3e2076.jpg",
+          "thumb": "uploads/261129642f3e2076_s.jpg",
+          "mid": "uploads/261129642f3e2076_m.avif",
+          "w": 5120,
+          "h": 3840,
+          "caption": "傍晚的天\nThe evening sky",
+          "focus": [
+            50,
+            50
+          ],
+          "layout": "fill",
+          "where": "英格兰\nEngland",
+          "when": "2026-01-24 16:24"
+        }
+      ]
+    },
+    {
+      "id": "qzw02earth",
+      "slug": "earth",
+      "title": "地",
+      "subtitle": "千字文",
+      "description": "元气初分，轻清阳为天，重浊阴为地。地是沉下来的那一半：草坡、白崖、梯田，和走在上面的人。\nWhen the first breath divided, the light and clear became sky, the heavy and dim became earth. This is the half that settled: downland, chalk, terraces, and the people walking on them.",
+      "set": "千字文",
+      "nameZh": "地",
+      "nameEn": "Earth",
+      "place": "地",
+      "placeEn": "Earth",
+      "coords": "天地玄黄",
+      "cover": "2611294b17215fcd",
+      "published": true,
+      "theme": "qearth",
+      "photos": [
+        {
+          "type": "text",
+          "style": "chapter",
+          "title": "旷远绵邈",
+          "kicker": "Far and Wide, Without an End",
+          "caption": "草坡一道接着一道，看不见尽头。人走在上面，只是很小的一点。\nOne slope after another, and no end to them. A person walking there is only a dot.",
+          "id": "qearth1",
+          "tone": "qearth1"
+        },
+        {
+          "id": "261117069c258b66",
+          "src": "uploads/261117069c258b66.jpg",
+          "thumb": "uploads/261117069c258b66_s.jpg",
+          "mid": "uploads/261117069c258b66_m.avif",
+          "w": 5120,
+          "h": 3415,
+          "caption": "山坡上的村子，梯田一层一层铺开\nA hillside village, its terraces laid out in steps",
+          "focus": [
+            50,
+            50
+          ],
+          "layout": "fill",
+          "where": "云南\nYunnan",
+          "when": "2022-07-28 14:33"
+        },
+        {
+          "id": "26112907cf215fef",
+          "src": "uploads/26112907cf215fef.jpg",
+          "thumb": "uploads/26112907cf215fef_s.jpg",
+          "mid": "uploads/26112907cf215fef_m.avif",
+          "w": 1523,
+          "h": 1523,
+          "caption": "海岸线，一层一层往远处去\nThe coastline, fold after fold into the distance",
+          "focus": [
+            50,
+            50
+          ],
+          "layout": "pair",
+          "where": "英格兰 · 七姐妹白崖\nEngland · Seven Sisters",
+          "when": "film"
+        },
+        {
+          "id": "2611299b9a9c0995",
+          "src": "uploads/2611299b9a9c0995.jpg",
+          "thumb": "uploads/2611299b9a9c0995_s.jpg",
+          "mid": "uploads/2611299b9a9c0995_m.avif",
+          "w": 1523,
+          "h": 1523,
+          "caption": "悬崖顶上，两个人走着\nTwo people walking along the clifftop",
+          "focus": [
+            50,
+            50
+          ],
+          "layout": "auto",
+          "where": "英格兰 · 七姐妹白崖\nEngland · Seven Sisters",
+          "when": "film"
+        },
+        {
+          "id": "261117d70e3594b7",
+          "src": "uploads/261117d70e3594b7.jpg",
+          "thumb": "uploads/261117d70e3594b7_s.jpg",
+          "mid": "uploads/261117d70e3594b7_m.avif",
+          "w": 5120,
+          "h": 3415,
+          "caption": "湖边的草甸，树刚发了新叶\nA lakeside meadow, the trees in new leaf",
+          "focus": [
+            50,
+            50
+          ],
+          "layout": "fill",
+          "fx": "mist",
+          "where": "云南 · 香格里拉\nYunnan · Shangri-La",
+          "when": "2022-07-29 11:44"
+        },
+        {
+          "id": "2611291601a0cb6e",
+          "src": "uploads/2611291601a0cb6e.jpg",
+          "thumb": "uploads/2611291601a0cb6e_s.jpg",
+          "mid": "uploads/2611291601a0cb6e_m.avif",
+          "w": 5120,
+          "h": 3415,
+          "caption": "草坡和树篱\nA grassy slope and a hedge",
+          "focus": [
+            50,
+            50
+          ],
+          "layout": "fit",
+          "note": "草坡很宽，树篱很矮，\n天空就显得特别大。\nA wide slope, a low hedge,\nand so a very large sky.",
+          "where": "英格兰\nEngland"
+        },
+        {
+          "type": "text",
+          "style": "chapter",
+          "title": "岩岫杳冥",
+          "kicker": "Cliffs and Caves, Deep and Dim",
+          "caption": "海水用了很久，在石头上开出一扇门，又把山切成一面白墙。\nThe sea took its time: it opened a door in the rock, and cut the hill into a white wall.",
+          "id": "qearth2",
+          "tone": "qearth2"
+        },
+        {
+          "id": "2611297a26504bdc",
+          "src": "uploads/2611297a26504bdc.jpg",
+          "thumb": "uploads/2611297a26504bdc_s.jpg",
+          "mid": "uploads/2611297a26504bdc_m.avif",
+          "w": 5120,
+          "h": 3413,
+          "caption": "石门前，两个人坐在草坡上\nTwo people on the grass before the stone arch",
+          "focus": [
+            50,
+            50
+          ],
+          "layout": "fill",
+          "where": "英格兰 · 多塞特海岸\nEngland · the Dorset coast",
+          "when": "2024-05-11 afternoon"
+        },
+        {
+          "id": "2611290f1393e64f",
+          "src": "uploads/2611290f1393e64f.jpg",
+          "thumb": "uploads/2611290f1393e64f_s.jpg",
+          "mid": "uploads/2611290f1393e64f_m.avif",
+          "w": 1523,
+          "h": 1523,
+          "caption": "一整面白垩\nA whole wall of chalk",
+          "focus": [
+            50,
+            50
+          ],
+          "layout": "pair",
+          "where": "英格兰 · 七姐妹白崖\nEngland · Seven Sisters",
+          "when": "film"
+        },
+        {
+          "id": "261129f6534e9712",
+          "src": "uploads/261129f6534e9712.jpg",
+          "thumb": "uploads/261129f6534e9712_s.jpg",
+          "mid": "uploads/261129f6534e9712_m.avif",
+          "w": 1523,
+          "h": 1523,
+          "caption": "悬崖边，草和白石\nAt the cliff edge, grass and white stone",
+          "focus": [
+            50,
+            50
+          ],
+          "layout": "auto",
+          "where": "英格兰 · 七姐妹白崖\nEngland · Seven Sisters",
+          "when": "film"
+        },
+        {
+          "id": "2611293cd421dfae",
+          "src": "uploads/2611293cd421dfae.jpg",
+          "thumb": "uploads/2611293cd421dfae_s.jpg",
+          "mid": "uploads/2611293cd421dfae_m.avif",
+          "w": 5120,
+          "h": 3413,
+          "caption": "雾里的白崖，和崖下的小海滩\nWhite cliffs in haze, a small beach below",
+          "focus": [
+            50,
+            50
+          ],
+          "layout": "fill",
+          "where": "英格兰 · 多塞特海岸\nEngland · the Dorset coast",
+          "when": "2024-05-11 afternoon"
+        },
+        {
+          "id": "26112995cbfa87ee",
+          "src": "uploads/26112995cbfa87ee.jpg",
+          "thumb": "uploads/26112995cbfa87ee_s.jpg",
+          "mid": "uploads/26112995cbfa87ee_m.avif",
+          "w": 1523,
+          "h": 1523,
+          "caption": "退潮后的岩滩，和白色的崖\nThe rocks at low tide, and the white cliff",
+          "focus": [
+            50,
+            50
+          ],
+          "layout": "pair",
+          "where": "英格兰 · 七姐妹白崖\nEngland · Seven Sisters",
+          "when": "film"
+        },
+        {
+          "id": "261129b8b50385ce",
+          "src": "uploads/261129b8b50385ce.jpg",
+          "thumb": "uploads/261129b8b50385ce_s.jpg",
+          "mid": "uploads/261129b8b50385ce_m.avif",
+          "w": 3068,
+          "h": 4091,
+          "caption": "白垩的悬崖，木栅栏，一条小路\nChalk cliffs, a wooden fence, a footpath",
+          "focus": [
+            50,
+            50
+          ],
+          "layout": "auto",
+          "where": "英格兰 · 多塞特海岸\nEngland · the Dorset coast",
+          "when": "2024-05-11 afternoon"
+        },
+        {
+          "type": "text",
+          "style": "chapter",
+          "title": "园莽抽条",
+          "kicker": "In the Garden, the Grasses Shoot",
+          "caption": "五月，金雀花开满了山坡。黄色后面是海，海后面还是海。\nIn May the gorse covers the slope. Behind the yellow is the sea, and behind the sea, more sea.",
+          "id": "qearth3",
+          "tone": "qearth3"
+        },
+        {
+          "id": "2611294b17215fcd",
+          "src": "uploads/2611294b17215fcd.jpg",
+          "thumb": "uploads/2611294b17215fcd_s.jpg",
+          "mid": "uploads/2611294b17215fcd_m.avif",
+          "w": 5120,
+          "h": 3413,
+          "caption": "黄色的花，碧蓝的海\nYellow flowers, a blue-green sea",
+          "focus": [
+            50,
+            50
+          ],
+          "layout": "fill",
+          "where": "英格兰 · 多塞特海岸\nEngland · the Dorset coast",
+          "when": "2024-05-11 afternoon"
+        },
+        {
+          "id": "261129313e69ee47",
+          "src": "uploads/261129313e69ee47.jpg",
+          "thumb": "uploads/261129313e69ee47_s.jpg",
+          "mid": "uploads/261129313e69ee47_m.avif",
+          "w": 5120,
+          "h": 3413,
+          "caption": "坡上的小路，一直通到海边\nA path down the slope, all the way to the sea",
+          "focus": [
+            50,
+            50
+          ],
+          "layout": "pair",
+          "where": "英格兰 · 多塞特海岸\nEngland · the Dorset coast",
+          "when": "2024-05-11 afternoon"
+        },
+        {
+          "id": "261129f03ab0737d",
+          "src": "uploads/261129f03ab0737d.jpg",
+          "thumb": "uploads/261129f03ab0737d_s.jpg",
+          "mid": "uploads/261129f03ab0737d_m.avif",
+          "w": 3840,
+          "h": 5120,
+          "caption": "从坡上看下去，海湾和礁石\nLooking down at the cove and its rocks",
+          "focus": [
+            50,
+            50
+          ],
+          "layout": "auto",
+          "where": "英格兰 · 多塞特海岸\nEngland · the Dorset coast",
+          "when": "2024-05-11 afternoon"
+        },
+        {
+          "id": "26112938a41c4dd2",
+          "src": "uploads/26112938a41c4dd2.jpg",
+          "thumb": "uploads/26112938a41c4dd2_s.jpg",
+          "mid": "uploads/26112938a41c4dd2_m.avif",
+          "w": 5120,
+          "h": 3413,
+          "caption": "礁石立在海里，有人沿着坡走下去\nRocks standing in the sea, people walking down the slope",
+          "focus": [
+            50,
+            50
+          ],
+          "layout": "fill",
+          "where": "英格兰 · 多塞特海岸\nEngland · the Dorset coast",
+          "when": "2024-05-11 afternoon"
+        }
+      ]
+    },
+    {
+      "id": "qzw03ink",
+      "slug": "ink",
+      "title": "玄",
+      "subtitle": "千字文",
+      "description": "玄，黑而有赤色者。最深的黑里，总藏着一点红。这一集大多是黑白：苏州的窗，伦敦的街，和夜里的屋檐。\nXuán: “black, with red in it.” The deepest black always hides a little red. Mostly black and white here: windows in Suzhou, streets in London, eaves in the dark.",
+      "set": "千字文",
+      "nameZh": "玄",
+      "nameEn": "Ink",
+      "place": "玄",
+      "placeEn": "Ink",
+      "coords": "天地玄黄",
+      "cover": "2611297450e23549",
+      "published": true,
+      "theme": "qink",
+      "photos": [
+        {
+          "type": "text",
+          "style": "chapter",
+          "title": "丙舍傍启",
+          "kicker": "The Side Rooms Stand Open",
+          "caption": "老屋的侧门开着，窗也开着。每一扇窗，都把园子剪成一幅画。\nIn the old house the side doors stand open, and so do the windows. Each one cuts the garden into a picture.",
+          "id": "qink1",
+          "tone": "qink1"
+        },
+        {
+          "id": "2611297450e23549",
+          "src": "uploads/2611297450e23549.jpg",
+          "thumb": "uploads/2611297450e23549_s.jpg",
+          "mid": "uploads/2611297450e23549_m.avif",
+          "w": 1818,
+          "h": 1228,
+          "caption": "六角窗，窗下两把椅子\nA hexagonal window, two chairs beneath it",
+          "focus": [
+            50,
+            50
+          ],
+          "layout": "fill",
+          "where": "苏州\nSuzhou"
+        },
+        {
+          "id": "26112971d299cd93",
+          "src": "uploads/26112971d299cd93.jpg",
+          "thumb": "uploads/26112971d299cd93_s.jpg",
+          "mid": "uploads/26112971d299cd93_m.avif",
+          "w": 1818,
+          "h": 1228,
+          "caption": "冰裂纹的花窗\nA window latticed like cracked ice",
+          "focus": [
+            50,
+            50
+          ],
+          "layout": "pair",
+          "where": "苏州\nSuzhou"
+        },
+        {
+          "id": "2611290c40a1fd17",
+          "src": "uploads/2611290c40a1fd17.jpg",
+          "thumb": "uploads/2611290c40a1fd17_s.jpg",
+          "mid": "uploads/2611290c40a1fd17_m.avif",
+          "w": 1818,
+          "h": 1228,
+          "caption": "雕花的窗格，后面透着光\nCarved lattice with light behind it",
+          "focus": [
+            50,
+            50
+          ],
+          "layout": "auto",
+          "where": "苏州\nSuzhou"
+        },
+        {
+          "id": "26112908d49bd9e1",
+          "src": "uploads/26112908d49bd9e1.jpg",
+          "thumb": "uploads/26112908d49bd9e1_s.jpg",
+          "mid": "uploads/26112908d49bd9e1_m.avif",
+          "w": 1818,
+          "h": 1228,
+          "caption": "窗格里框着一幅园景\nThe lattice framing a view of the garden",
+          "focus": [
+            50,
+            50
+          ],
+          "layout": "fit",
+          "note": "窗不是用来看外面的，\n是用来决定看哪一部分的。\nA window is not for looking out;\nit is for choosing what to see.",
+          "where": "苏州\nSuzhou"
+        },
+        {
+          "type": "text",
+          "style": "chapter",
+          "title": "虚堂习听",
+          "kicker": "In an Empty Hall, One Learns to Listen",
+          "caption": "屋子空了，声音就出来了：水、叶子，还有自己的脚步。\nWhen the room is empty the sounds arrive: water, leaves, your own steps.",
+          "id": "qink2",
+          "tone": "qink2"
+        },
+        {
+          "id": "2611295a63dcf8cb",
+          "src": "uploads/2611295a63dcf8cb.jpg",
+          "thumb": "uploads/2611295a63dcf8cb_s.jpg",
+          "mid": "uploads/2611295a63dcf8cb_m.avif",
+          "w": 1818,
+          "h": 1228,
+          "caption": "老屋里的花瓶和窗\nA vase and a window in an old room",
+          "focus": [
+            50,
+            50
+          ],
+          "layout": "pair",
+          "where": "苏州\nSuzhou"
+        },
+        {
+          "id": "26112961c6a79d47",
+          "src": "uploads/26112961c6a79d47.jpg",
+          "thumb": "uploads/26112961c6a79d47_s.jpg",
+          "mid": "uploads/26112961c6a79d47_m.avif",
+          "w": 1818,
+          "h": 1228,
+          "caption": "窗边的人\nSomeone by the window",
+          "focus": [
+            50,
+            50
+          ],
+          "layout": "auto",
+          "where": "苏州\nSuzhou"
+        },
+        {
+          "id": "261129b66e3597f7",
+          "src": "uploads/261129b66e3597f7.jpg",
+          "thumb": "uploads/261129b66e3597f7_s.jpg",
+          "mid": "uploads/261129b66e3597f7_m.avif",
+          "w": 1818,
+          "h": 1228,
+          "caption": "水巷两边的老房子，倒在水里\nOld houses on either side of the canal, reflected in it",
+          "focus": [
+            50,
+            50
+          ],
+          "layout": "fill",
+          "where": "苏州\nSuzhou"
+        },
+        {
+          "id": "26112920258f396d",
+          "src": "uploads/26112920258f396d.jpg",
+          "thumb": "uploads/26112920258f396d_s.jpg",
+          "mid": "uploads/26112920258f396d_m.avif",
+          "w": 1818,
+          "h": 1228,
+          "caption": "白墙前的几块石头\nA few rocks before a white wall",
+          "focus": [
+            50,
+            50
+          ],
+          "layout": "pair",
+          "where": "苏州\nSuzhou"
+        },
+        {
+          "id": "261129f37d8770e9",
+          "src": "uploads/261129f37d8770e9.jpg",
+          "thumb": "uploads/261129f37d8770e9_s.jpg",
+          "mid": "uploads/261129f37d8770e9_m.avif",
+          "w": 1818,
+          "h": 1228,
+          "caption": "满池的荷叶\nA pond full of lotus leaves",
+          "focus": [
+            50,
+            50
+          ],
+          "layout": "auto",
+          "where": "苏州\nSuzhou"
+        },
+        {
+          "id": "261129ecad407dd2",
+          "src": "uploads/261129ecad407dd2.jpg",
+          "thumb": "uploads/261129ecad407dd2_s.jpg",
+          "mid": "uploads/261129ecad407dd2_m.avif",
+          "w": 1818,
+          "h": 1228,
+          "caption": "太湖石和树\nA lake rock and the trees",
+          "focus": [
+            50,
+            50
+          ],
+          "layout": "fill",
+          "where": "苏州\nSuzhou"
+        },
+        {
+          "id": "26112917b2e31b1b",
+          "src": "uploads/26112917b2e31b1b.jpg",
+          "thumb": "uploads/26112917b2e31b1b_s.jpg",
+          "mid": "uploads/26112917b2e31b1b_m.avif",
+          "w": 1818,
+          "h": 1228,
+          "caption": "树影里的一盏竹灯笼\nA bamboo lantern among the leaves",
+          "focus": [
+            50,
+            50
+          ],
+          "layout": "fit",
+          "note": "灯没有点，\n树影先把它画了一遍。\nThe lantern is unlit;\nthe leaves have drawn it first.",
+          "where": "苏州\nSuzhou"
+        },
+        {
+          "type": "text",
+          "style": "chapter",
+          "title": "墨悲丝染",
+          "kicker": "Ink Grieves for the Dyed Silk",
+          "caption": "墨子看见白丝被染黑，哭了。颜色一旦进去，就再也出不来。\nMozi saw white silk go into the dye and wept: once the colour is in, it never comes out.",
+          "id": "qink3",
+          "tone": "qink3"
+        },
+        {
+          "id": "2611290fe1c4bf0c",
+          "src": "uploads/2611290fe1c4bf0c.jpg",
+          "thumb": "uploads/2611290fe1c4bf0c_s.jpg",
+          "mid": "uploads/2611290fe1c4bf0c_m.avif",
+          "w": 3292,
+          "h": 4938,
+          "caption": "老楼下的黑色出租车\nA black cab beneath an old building",
+          "focus": [
+            50,
+            50
+          ],
+          "layout": "pair",
+          "where": "伦敦\nLondon",
+          "when": "2023-09-23 16:24"
+        },
+        {
+          "id": "2611297ff118c12e",
+          "src": "uploads/2611297ff118c12e.jpg",
+          "thumb": "uploads/2611297ff118c12e_s.jpg",
+          "mid": "uploads/2611297ff118c12e_m.avif",
+          "w": 3257,
+          "h": 4886,
+          "caption": "拱门下，一辆自行车\nA bicycle beneath an archway",
+          "focus": [
+            50,
+            50
+          ],
+          "layout": "auto",
+          "where": "伦敦\nLondon",
+          "when": "2023-09-23 16:19"
+        },
+        {
+          "id": "261119baa13203a1",
+          "src": "uploads/261119baa13203a1.jpg",
+          "thumb": "uploads/261119baa13203a1_s.jpg",
+          "mid": "uploads/261119baa13203a1_m.avif",
+          "w": 5120,
+          "h": 3415,
+          "caption": "曲线，一层叠着一层\nCurves, floor upon floor",
+          "focus": [
+            50,
+            50
+          ],
+          "layout": "fill",
+          "where": "北京 · 银河SOHO\nBeijing · Galaxy SOHO",
+          "when": "2022-05-01 21:36"
+        },
+        {
+          "id": "2611192eb8660c14",
+          "src": "uploads/2611192eb8660c14.jpg",
+          "thumb": "uploads/2611192eb8660c14_s.jpg",
+          "mid": "uploads/2611192eb8660c14_m.avif",
+          "w": 3415,
+          "h": 5120,
+          "caption": "暗处的斗拱\nBracket sets in the dark",
+          "focus": [
+            50,
+            50
+          ],
+          "layout": "pair",
+          "where": "北京 · 紫禁城\nBeijing · the Forbidden City",
+          "when": "2022-01-22 11:27"
+        },
+        {
+          "id": "2611192b18c88360",
+          "src": "uploads/2611192b18c88360.jpg",
+          "thumb": "uploads/2611192b18c88360_s.jpg",
+          "mid": "uploads/2611192b18c88360_m.avif",
+          "w": 3415,
+          "h": 5120,
+          "caption": "枝条后面的红柱子\nA red pillar behind the branches",
+          "focus": [
+            50,
+            50
+          ],
+          "layout": "auto",
+          "where": "北京\nBeijing",
+          "when": "2022-05-21 15:41"
+        },
+        {
+          "id": "2611198a921dfd91",
+          "src": "uploads/2611198a921dfd91.jpg",
+          "thumb": "uploads/2611198a921dfd91_s.jpg",
+          "mid": "uploads/2611198a921dfd91_m.avif",
+          "w": 5120,
+          "h": 3415,
+          "caption": "阴影里的琉璃瓦和脊兽\nGlazed tiles and a roof beast, in shadow",
+          "focus": [
+            50,
+            50
+          ],
+          "layout": "fill",
+          "where": "北京\nBeijing",
+          "when": "2022-05-21 15:59"
+        }
+      ]
+    },
+    {
+      "id": "qzw04gold",
+      "slug": "gold",
+      "title": "黄",
+      "subtitle": "千字文",
+      "description": "黄，地之色也。这一集的黄都在高处：寺院的金顶、宫殿的琉璃瓦、歌剧院的灯，和庙墙上的树影。\nHuáng: “the colour of the earth.” Here it has climbed: gilded monastery roofs, glazed palace tiles, the lamps of an opera house, leaf shadows on a temple wall.",
+      "set": "千字文",
+      "nameZh": "黄",
+      "nameEn": "Gold",
+      "place": "黄",
+      "placeEn": "Gold",
+      "coords": "天地玄黄",
+      "cover": "26111853316d8092",
+      "published": true,
+      "theme": "qgold",
+      "photos": [
+        {
+          "type": "text",
+          "style": "chapter",
+          "title": "金生丽水",
+          "kicker": "Gold Is Born in the River Li",
+          "caption": "丽水，就是金沙江，流过云南。江边的山上，寺院的顶是金的。\nThe Li is the River of Golden Sand, which runs through Yunnan. In the hills nearby, the monastery roofs are gold.",
+          "id": "qgold1",
+          "tone": "qgold1"
+        },
+        {
+          "id": "261117320674abde",
+          "src": "uploads/261117320674abde.jpg",
+          "thumb": "uploads/261117320674abde_s.jpg",
+          "mid": "uploads/261117320674abde_m.avif",
+          "w": 5120,
+          "h": 3415,
+          "caption": "乌云压着金顶\nStorm clouds above the golden roofs",
+          "focus": [
+            50,
+            50
+          ],
+          "layout": "fill",
+          "where": "云南 · 香格里拉\nYunnan · Shangri-La",
+          "when": "2023-01-14 17:58"
+        },
+        {
+          "id": "261117c5a99d54a3",
+          "src": "uploads/261117c5a99d54a3.jpg",
+          "thumb": "uploads/261117c5a99d54a3_s.jpg",
+          "mid": "uploads/261117c5a99d54a3_m.avif",
+          "w": 5120,
+          "h": 3415,
+          "caption": "整座寺院，像一座长在山坡上的城\nThe monastery, like a town grown into the hillside",
+          "focus": [
+            50,
+            50
+          ],
+          "layout": "pair",
+          "where": "云南 · 香格里拉\nYunnan · Shangri-La",
+          "when": "2023-01-15 09:00"
+        },
+        {
+          "id": "2611174df24bdb93",
+          "src": "uploads/2611174df24bdb93.jpg",
+          "thumb": "uploads/2611174df24bdb93_s.jpg",
+          "mid": "uploads/2611174df24bdb93_m.avif",
+          "w": 5120,
+          "h": 3414,
+          "caption": "隔着经幡的颜色\nSeen through the colours of the prayer flags",
+          "focus": [
+            50,
+            50
+          ],
+          "layout": "auto",
+          "where": "云南 · 香格里拉\nYunnan · Shangri-La",
+          "when": "2023-01-15 09:02"
+        },
+        {
+          "id": "261119ab670c9d85",
+          "src": "uploads/261119ab670c9d85.jpg",
+          "thumb": "uploads/261119ab670c9d85_s.jpg",
+          "mid": "uploads/261119ab670c9d85_m.avif",
+          "w": 5120,
+          "h": 3415,
+          "caption": "屋脊上的脊兽，一个跟着一个\nRidge beasts, one after another along the eave",
+          "focus": [
+            50,
+            50
+          ],
+          "layout": "fill",
+          "where": "北京 · 紫禁城\nBeijing · the Forbidden City",
+          "when": "2020-05-09 10:35"
+        },
+        {
+          "id": "261119d9a3b7a344",
+          "src": "uploads/261119d9a3b7a344.jpg",
+          "thumb": "uploads/261119d9a3b7a344_s.jpg",
+          "mid": "uploads/261119d9a3b7a344_m.avif",
+          "w": 5120,
+          "h": 3415,
+          "caption": "石栏的缝隙里，一角金顶\nA golden roof through a gap in the stone balustrade",
+          "focus": [
+            50,
+            50
+          ],
+          "layout": "pair",
+          "where": "北京 · 紫禁城\nBeijing · the Forbidden City",
+          "when": "2020-05-09 10:25"
+        },
+        {
+          "id": "261119f315fa0663",
+          "src": "uploads/261119f315fa0663.jpg",
+          "thumb": "uploads/261119f315fa0663_s.jpg",
+          "mid": "uploads/261119f315fa0663_m.avif",
+          "w": 5120,
+          "h": 3415,
+          "caption": "汉白玉栏杆后面的山墙\nA painted gable behind the white marble balustrade",
+          "focus": [
+            50,
+            50
+          ],
+          "layout": "auto",
+          "where": "北京 · 紫禁城\nBeijing · the Forbidden City",
+          "when": "2020-05-09 10:28"
+        },
+        {
+          "id": "26112177447430ed",
+          "src": "uploads/26112177447430ed.jpg",
+          "thumb": "uploads/26112177447430ed_s.jpg",
+          "mid": "uploads/26112177447430ed_m.avif",
+          "w": 5120,
+          "h": 3414,
+          "caption": "古树之间的黄墙与殿宇\nYellow walls and temple halls among old trees",
+          "focus": [
+            50,
+            50
+          ],
+          "layout": "pair",
+          "where": "杭州 · 灵隐寺\nHangzhou · Lingyin Temple",
+          "when": "2026-07-10 17:32"
+        },
+        {
+          "id": "261121688fa7faad",
+          "src": "uploads/261121688fa7faad.jpg",
+          "thumb": "uploads/261121688fa7faad_s.jpg",
+          "mid": "uploads/261121688fa7faad_m.avif",
+          "w": 5120,
+          "h": 3840,
+          "caption": "飞檐下，树影落在黄墙上\nBeneath the upturned eaves, leaf shadows on the yellow wall",
+          "focus": [
+            50,
+            50
+          ],
+          "layout": "auto",
+          "where": "杭州 · 灵隐寺\nHangzhou · Lingyin Temple",
+          "when": "2026-07-10 17:07"
+        },
+        {
+          "type": "text",
+          "style": "chapter",
+          "title": "画彩仙灵",
+          "kicker": "Painted with Spirits and Immortals",
+          "caption": "抬头看，天花板上住着神仙。画的人躺在脚手架上，一笔一笔，把他们请了下来。\nLook up: gods live on the ceiling. Someone lay on a scaffold and invited them down, stroke by stroke.",
+          "id": "qgold2",
+          "tone": "qgold2"
+        },
+        {
+          "id": "2611176a6f0c0195",
+          "src": "uploads/2611176a6f0c0195.jpg",
+          "thumb": "uploads/2611176a6f0c0195_s.jpg",
+          "mid": "uploads/2611176a6f0c0195_m.avif",
+          "w": 5120,
+          "h": 3415,
+          "caption": "老佛爷百货的玻璃穹顶\nThe glass dome of the Galeries Lafayette",
+          "focus": [
+            50,
+            50
+          ],
+          "layout": "fill",
+          "where": "巴黎 · 老佛爷百货\nParis · Galeries Lafayette",
+          "when": "2025-04-14 17:20"
+        },
+        {
+          "id": "2611170808587758",
+          "src": "uploads/2611170808587758.jpg",
+          "thumb": "uploads/2611170808587758_s.jpg",
+          "mid": "uploads/2611170808587758_m.avif",
+          "w": 5120,
+          "h": 3415,
+          "caption": "修复后的圣母院，石头是新的白\nNotre-Dame restored — the stone a new white",
+          "focus": [
+            50,
+            50
+          ],
+          "layout": "pair",
+          "where": "巴黎 · 圣母院\nParis · Notre-Dame",
+          "when": "2025-04-12 18:25"
+        },
+        {
+          "id": "2611174dc4ba915b",
+          "src": "uploads/2611174dc4ba915b.jpg",
+          "thumb": "uploads/2611174dc4ba915b_s.jpg",
+          "mid": "uploads/2611174dc4ba915b_m.avif",
+          "w": 5120,
+          "h": 3415,
+          "caption": "穹顶下的马赛克\nThe mosaic beneath the dome",
+          "focus": [
+            50,
+            50
+          ],
+          "layout": "auto",
+          "where": "巴黎 · 圣心堂\nParis · Sacré-Cœur",
+          "when": "2025-04-14 15:11"
+        },
+        {
+          "id": "2611185d45536ef9",
+          "src": "uploads/2611185d45536ef9.jpg",
+          "thumb": "uploads/2611185d45536ef9_s.jpg",
+          "mid": "uploads/2611185d45536ef9_m.avif",
+          "w": 5120,
+          "h": 3840,
+          "caption": "凡尔赛宫的皇家礼拜堂\nThe Royal Chapel at Versailles",
+          "focus": [
+            50,
+            50
+          ],
+          "layout": "fill",
+          "where": "凡尔赛\nVersailles",
+          "when": "2026 autumn"
+        },
+        {
+          "type": "text",
+          "style": "chapter",
+          "title": "银烛炜煌",
+          "kicker": "Silver Candles, Blazing",
+          "caption": "灯一亮，金色就从墙上流下来。\nWhen the lamps are lit, the gold runs down the walls.",
+          "id": "qgold3",
+          "tone": "qgold3"
+        },
+        {
+          "id": "26111853316d8092",
+          "src": "uploads/26111853316d8092.jpg",
+          "thumb": "uploads/26111853316d8092_s.jpg",
+          "mid": "uploads/26111853316d8092_m.avif",
+          "w": 5120,
+          "h": 3840,
+          "caption": "大休息厅，天花板从头画到尾\nThe Grand Foyer, painted from end to end",
+          "focus": [
+            50,
+            50
+          ],
+          "layout": "fill",
+          "where": "巴黎 · 加尼叶歌剧院\nParis · Palais Garnier",
+          "when": "2026 autumn"
+        },
+        {
+          "id": "261118ffd0a1274d",
+          "src": "uploads/261118ffd0a1274d.jpg",
+          "thumb": "uploads/261118ffd0a1274d_s.jpg",
+          "mid": "uploads/261118ffd0a1274d_m.avif",
+          "w": 5120,
+          "h": 3840,
+          "caption": "柱头上的金叶子\nGold leaf on every capital",
+          "focus": [
+            50,
+            50
+          ],
+          "layout": "pair",
+          "where": "巴黎 · 加尼叶歌剧院\nParis · Palais Garnier",
+          "when": "2026 autumn"
+        },
+        {
+          "id": "2611188a487019b1",
+          "src": "uploads/2611188a487019b1.jpg",
+          "thumb": "uploads/2611188a487019b1_s.jpg",
+          "mid": "uploads/2611188a487019b1_m.avif",
+          "w": 5120,
+          "h": 3840,
+          "caption": "一盏接一盏的吊灯\nChandelier after chandelier",
+          "focus": [
+            50,
+            50
+          ],
+          "layout": "auto",
+          "where": "巴黎 · 加尼叶歌剧院\nParis · Palais Garnier",
+          "when": "2026 autumn"
+        },
+        {
+          "id": "261117f7172e75c1",
+          "src": "uploads/261117f7172e75c1.jpg",
+          "thumb": "uploads/261117f7172e75c1_s.jpg",
+          "mid": "uploads/261117f7172e75c1_m.avif",
+          "w": 3415,
+          "h": 5120,
+          "caption": "烛台一排一排亮着\nRows of candles, lit",
+          "focus": [
+            50,
+            50
+          ],
+          "layout": "pair",
+          "where": "巴黎 · 圣心堂\nParis · Sacré-Cœur",
+          "when": "2025-04-14 15:22"
+        },
+        {
+          "id": "261117515cbf2459",
+          "src": "uploads/261117515cbf2459.jpg",
+          "thumb": "uploads/261117515cbf2459_s.jpg",
+          "mid": "uploads/261117515cbf2459_m.avif",
+          "w": 5120,
+          "h": 3415,
+          "caption": "光从高窗落下来，落在金色的雕像上\nLight from the high windows, falling on a golden statue",
+          "focus": [
+            50,
+            50
+          ],
+          "layout": "auto",
+          "where": "巴黎 · 圣心堂\nParis · Sacré-Cœur",
+          "when": "2025-04-14 15:27"
+        },
+        {
+          "id": "2611189b7db6f76e",
+          "src": "uploads/2611189b7db6f76e.jpg",
+          "thumb": "uploads/2611189b7db6f76e_s.jpg",
+          "mid": "uploads/2611189b7db6f76e_m.avif",
+          "w": 5120,
+          "h": 3840,
+          "caption": "大楼梯，像一场还没开演的戏\nThe Grand Staircase, like a play before the curtain rises",
+          "focus": [
+            50,
+            50
+          ],
+          "layout": "fill",
+          "where": "巴黎 · 加尼叶歌剧院\nParis · Palais Garnier",
+          "when": "2026 autumn"
+        }
+      ]
+    },
+    {
+      "id": "qzw05eaves",
+      "slug": "eaves",
+      "title": "宇",
+      "subtitle": "千字文",
+      "description": "“宇宙”的“宇”，本来的意思是屋檐。古人抬头看见屋檐，就想到了整个空间。\nYǔ, the first half of the Chinese word for universe, once meant the eaves of a house. People looked up at a roof and thought of all of space.",
+      "set": "千字文",
+      "nameZh": "宇",
+      "nameEn": "Eaves",
+      "place": "宇",
+      "placeEn": "Eaves",
+      "coords": "宇宙洪荒",
+      "cover": "26111925a4bea012",
+      "published": true,
+      "theme": "qeaves",
+      "photos": [
+        {
+          "type": "text",
+          "style": "chapter",
+          "title": "宫殿盘郁",
+          "kicker": "Halls and Palaces, Fold upon Fold",
+          "caption": "一重门，一重殿，红墙后面还是红墙。下雪的时候，才看得清它有多大。\nA gate, a hall, and behind the red wall another red wall. Only under snow can you see how large it is.",
+          "id": "qeaves1",
+          "tone": "qeaves1"
+        },
+        {
+          "id": "261119ee99837287",
+          "src": "uploads/261119ee99837287.jpg",
+          "thumb": "uploads/261119ee99837287_s.jpg",
+          "mid": "uploads/261119ee99837287_m.avif",
+          "w": 5120,
+          "h": 3413,
+          "caption": "从景山往南看，雪里的紫禁城\nThe Forbidden City in snow, looking south from Jingshan",
+          "focus": [
+            50,
+            50
+          ],
+          "layout": "fill",
+          "where": "北京 · 紫禁城\nBeijing · the Forbidden City",
+          "when": "2022-01-22 12:56"
+        },
+        {
+          "id": "261119af1e4b06e7",
+          "src": "uploads/261119af1e4b06e7.jpg",
+          "thumb": "uploads/261119af1e4b06e7_s.jpg",
+          "mid": "uploads/261119af1e4b06e7_m.avif",
+          "w": 3415,
+          "h": 5120,
+          "caption": "雪里的角楼\nThe corner tower in snow",
+          "focus": [
+            50,
+            50
+          ],
+          "layout": "pair",
+          "where": "北京 · 角楼\nBeijing · the Corner Tower",
+          "when": "2022-01-22 10:56"
+        },
+        {
+          "id": "26111989f61d665e",
+          "src": "uploads/26111989f61d665e.jpg",
+          "thumb": "uploads/26111989f61d665e_s.jpg",
+          "mid": "uploads/26111989f61d665e_m.avif",
+          "w": 5120,
+          "h": 3415,
+          "caption": "石兽，角楼，一场雪\nA stone beast, the corner tower, a fall of snow",
+          "focus": [
+            50,
+            50
+          ],
+          "layout": "auto",
+          "where": "北京 · 角楼\nBeijing · the Corner Tower",
+          "when": "2022-01-22 12:23"
+        },
+        {
+          "id": "2611191e5e599098",
+          "src": "uploads/2611191e5e599098.jpg",
+          "thumb": "uploads/2611191e5e599098_s.jpg",
+          "mid": "uploads/2611191e5e599098_m.avif",
+          "w": 5120,
+          "h": 3415,
+          "caption": "红墙之上，琉璃瓦和彩画\nGlazed tiles and painted beams above a red wall",
+          "focus": [
+            50,
+            50
+          ],
+          "layout": "fill",
+          "where": "北京 · 紫禁城\nBeijing · the Forbidden City",
+          "when": "2020-05-09 10:20"
+        },
+        {
+          "id": "26111982cc0ec372",
+          "src": "uploads/26111982cc0ec372.jpg",
+          "thumb": "uploads/26111982cc0ec372_s.jpg",
+          "mid": "uploads/26111982cc0ec372_m.avif",
+          "w": 3414,
+          "h": 5120,
+          "caption": "汉白玉栏杆和飞檐\nMarble balustrades and flying eaves",
+          "focus": [
+            50,
+            50
+          ],
+          "layout": "pair",
+          "where": "北京 · 景山\nBeijing · Jingshan",
+          "when": "2026-08-13 19:30"
+        },
+        {
+          "id": "2611190cc77f230e",
+          "src": "uploads/2611190cc77f230e.jpg",
+          "thumb": "uploads/2611190cc77f230e_s.jpg",
+          "mid": "uploads/2611190cc77f230e_m.avif",
+          "w": 5120,
+          "h": 3200,
+          "caption": "景山上的亭子，天快黑了\nA pavilion on Jingshan, as night comes on",
+          "focus": [
+            50,
+            50
+          ],
+          "layout": "auto",
+          "where": "北京 · 景山\nBeijing · Jingshan",
+          "when": "2026-08-13 19:29"
+        },
+        {
+          "id": "26111925a4bea012",
+          "src": "uploads/26111925a4bea012.jpg",
+          "thumb": "uploads/26111925a4bea012_s.jpg",
+          "mid": "uploads/26111925a4bea012_m.avif",
+          "w": 5120,
+          "h": 3840,
+          "caption": "飞檐，和最后一点天光\nUpturned eaves and the last of the light",
+          "focus": [
+            50,
+            50
+          ],
+          "layout": "fill",
+          "where": "北京 · 景山\nBeijing · Jingshan",
+          "when": "2026-08-13 19:33"
+        },
+        {
+          "type": "text",
+          "style": "chapter",
+          "title": "楼观飞惊",
+          "kicker": "Towers That Startle, as If in Flight",
+          "caption": "檐角往上翘，像是下一秒就要飞走。\nThe corners of the roofs curl upward, as if they might take off.",
+          "id": "qeaves2",
+          "tone": "qeaves2"
+        },
+        {
+          "id": "261117b4d8c79bfb",
+          "src": "uploads/261117b4d8c79bfb.jpg",
+          "thumb": "uploads/261117b4d8c79bfb_s.jpg",
+          "mid": "uploads/261117b4d8c79bfb_m.avif",
+          "w": 5120,
+          "h": 3413,
+          "caption": "鼓楼，隔着一层冬天的雾\nThe Drum Tower, behind a veil of winter haze",
+          "focus": [
+            50,
+            50
+          ],
+          "layout": "fill",
+          "where": "北京 · 钟鼓楼\nBeijing · the Drum and Bell Towers",
+          "when": "2024-12-24 13:28"
+        },
+        {
+          "id": "261118ddeb0744cf",
+          "src": "uploads/261118ddeb0744cf.jpg",
+          "thumb": "uploads/261118ddeb0744cf_s.jpg",
+          "mid": "uploads/261118ddeb0744cf_m.avif",
+          "w": 3414,
+          "h": 5120,
+          "caption": "城楼在雨夜里亮起来\nThe gate tower, lit on a rainy night",
+          "focus": [
+            50,
+            50
+          ],
+          "layout": "pair",
+          "where": "云南\nYunnan",
+          "when": "2022-08-01 dusk"
+        },
+        {
+          "id": "26111861a84f38f3",
+          "src": "uploads/26111861a84f38f3.jpg",
+          "thumb": "uploads/26111861a84f38f3_s.jpg",
+          "mid": "uploads/26111861a84f38f3_m.avif",
+          "w": 5120,
+          "h": 3413,
+          "caption": "飞檐挑着最后一点天光\nThe flying eaves hold up the last of the light",
+          "focus": [
+            50,
+            50
+          ],
+          "layout": "auto",
+          "where": "云南\nYunnan",
+          "when": "2022-08-01 dusk"
+        },
+        {
+          "id": "2611198c811ea150",
+          "src": "uploads/2611198c811ea150.jpg",
+          "thumb": "uploads/2611198c811ea150_s.jpg",
+          "mid": "uploads/2611198c811ea150_m.avif",
+          "w": 3415,
+          "h": 5120,
+          "caption": "白塔上的眼光门\nThe niche on the face of the White Dagoba",
+          "focus": [
+            50,
+            50
+          ],
+          "layout": "pair",
+          "where": "北京 · 北海\nBeijing · Beihai",
+          "when": "2022-05-21 16:08"
+        },
+        {
+          "id": "261119a4d7a07103",
+          "src": "uploads/261119a4d7a07103.jpg",
+          "thumb": "uploads/261119a4d7a07103_s.jpg",
+          "mid": "uploads/261119a4d7a07103_m.avif",
+          "w": 3415,
+          "h": 5120,
+          "caption": "白塔，和它脚下的殿顶\nThe White Dagoba above a temple roof",
+          "focus": [
+            50,
+            50
+          ],
+          "layout": "auto",
+          "where": "北京 · 北海\nBeijing · Beihai",
+          "when": "2022-05-21 16:32"
+        },
+        {
+          "id": "261120d0f276e5c7",
+          "src": "uploads/261120d0f276e5c7.jpg",
+          "thumb": "uploads/261120d0f276e5c7_s.jpg",
+          "mid": "uploads/261120d0f276e5c7_m.avif",
+          "w": 4843,
+          "h": 2422,
+          "caption": "朱红的门，框住了整座城\nA vermilion gateway framing the whole city",
+          "focus": [
+            50,
+            50
+          ],
+          "layout": "wide",
+          "where": "日本 · 京都\nJapan · Kyoto",
+          "when": "2025-07-29 13:09"
+        },
+        {
+          "id": "261117bb989ee3b4",
+          "src": "uploads/261117bb989ee3b4.jpg",
+          "thumb": "uploads/261117bb989ee3b4_s.jpg",
+          "mid": "uploads/261117bb989ee3b4_m.avif",
+          "w": 5120,
+          "h": 3414,
+          "caption": "金顶、白塔，和背后的雪山\nGilded roof, a stupa, and the snow range behind",
+          "focus": [
+            50,
+            50
+          ],
+          "layout": "pair",
+          "where": "云南\nYunnan",
+          "when": "2023-01-12 16:35"
+        },
+        {
+          "id": "26112978d2063395",
+          "src": "uploads/26112978d2063395.jpg",
+          "thumb": "uploads/26112978d2063395_s.jpg",
+          "mid": "uploads/26112978d2063395_m.avif",
+          "w": 5120,
+          "h": 3840,
+          "caption": "圣保罗大教堂\nSt Paul’s Cathedral",
+          "focus": [
+            50,
+            50
+          ],
+          "layout": "auto",
+          "where": "伦敦 · 圣保罗大教堂\nLondon · St Paul’s"
+        },
+        {
+          "type": "text",
+          "style": "chapter",
+          "title": "俯仰廊庙",
+          "kicker": "Looking Down, Looking Up, Among the Halls",
+          "caption": "从高处看，一座城就是一片屋顶。每一片瓦下面，都有人在过日子。\nFrom above, a city is a field of roofs. Under every tile someone is getting on with life.",
+          "id": "qeaves3",
+          "tone": "qeaves3"
+        },
+        {
+          "id": "2611172e672913ba",
+          "src": "uploads/2611172e672913ba.jpg",
+          "thumb": "uploads/2611172e672913ba_s.jpg",
+          "mid": "uploads/2611172e672913ba_m.avif",
+          "w": 5120,
+          "h": 3415,
+          "caption": "锌灰色的屋顶，一直铺到远处的教堂\nZinc roofs, all the way to the church in the distance",
+          "focus": [
+            50,
+            50
+          ],
+          "layout": "fill",
+          "where": "巴黎\nParis",
+          "when": "2025-04-13 17:50"
+        },
+        {
+          "id": "2611176cd85be7b9",
+          "src": "uploads/2611176cd85be7b9.jpg",
+          "thumb": "uploads/2611176cd85be7b9_s.jpg",
+          "mid": "uploads/2611176cd85be7b9_m.avif",
+          "w": 5120,
+          "h": 3415,
+          "caption": "一座哥特式的钟楼，孤零零地立在屋顶之间\nA lone Gothic tower among the rooftops",
+          "focus": [
+            50,
+            50
+          ],
+          "layout": "pair",
+          "where": "巴黎\nParis",
+          "when": "2025-04-13 17:48"
+        },
+        {
+          "id": "2611175b74d1e95f",
+          "src": "uploads/2611175b74d1e95f.jpg",
+          "thumb": "uploads/2611175b74d1e95f_s.jpg",
+          "mid": "uploads/2611175b74d1e95f_m.avif",
+          "w": 5120,
+          "h": 3415,
+          "caption": "屋顶上看歌剧院，铁塔站在远处\nThe Opéra from the roof, the tower far off",
+          "focus": [
+            50,
+            50
+          ],
+          "layout": "auto",
+          "where": "巴黎 · 奥斯曼大道\nParis · Boulevard Haussmann",
+          "when": "2025-04-14 17:38"
+        },
+        {
+          "id": "261117408c6d6844",
+          "src": "uploads/261117408c6d6844.jpg",
+          "thumb": "uploads/261117408c6d6844_s.jpg",
+          "mid": "uploads/261117408c6d6844_m.avif",
+          "w": 5120,
+          "h": 3413,
+          "caption": "顺着中轴线往南看\nLooking south along the central axis",
+          "focus": [
+            50,
+            50
+          ],
+          "layout": "fill",
+          "where": "北京 · 钟鼓楼\nBeijing · the Drum and Bell Towers",
+          "when": "2024-12-24 13:06"
+        },
+        {
+          "id": "261118f18d129ad8",
+          "src": "uploads/261118f18d129ad8.jpg",
+          "thumb": "uploads/261118f18d129ad8_s.jpg",
+          "mid": "uploads/261118f18d129ad8_m.avif",
+          "w": 5120,
+          "h": 3415,
+          "caption": "马头墙，一级一级\nHorse-head walls, tier upon tier",
+          "focus": [
+            50,
+            50
+          ],
+          "layout": "pair",
+          "where": "徽州 · 呈坎\nHuizhou · Chengkan",
+          "when": "2026-07"
+        },
+        {
+          "id": "261118feec349dda",
+          "src": "uploads/261118feec349dda.jpg",
+          "thumb": "uploads/261118feec349dda_s.jpg",
+          "mid": "uploads/261118feec349dda_m.avif",
+          "w": 5120,
+          "h": 3415,
+          "caption": "墙上的雨痕，和几把晒着的伞\nRain-streaked walls, and a few parasols",
+          "focus": [
+            50,
+            50
+          ],
+          "layout": "auto",
+          "where": "徽州 · 呈坎\nHuizhou · Chengkan",
+          "when": "2026-07"
+        },
+        {
+          "id": "261118fcb57d7d8f",
+          "src": "uploads/261118fcb57d7d8f.jpg",
+          "thumb": "uploads/261118fcb57d7d8f_s.jpg",
+          "mid": "uploads/261118fcb57d7d8f_m.avif",
+          "w": 5120,
+          "h": 3840,
+          "caption": "抬头，是一方天\nLook up: a square of sky",
+          "focus": [
+            50,
+            50
+          ],
+          "layout": "fill",
+          "where": "徽州 · 呈坎\nHuizhou · Chengkan",
+          "when": "2026-07"
+        }
+      ]
+    },
+    {
+      "id": "qzw06time",
+      "slug": "time",
+      "title": "宙",
+      "subtitle": "千字文",
+      "description": "往古来今，谓之宙。时间本来看不见，除非把快门放慢，或者在同一个地方多站一会儿。\nZhòu: “all the past, and all that is to come.” Time cannot be seen, unless you slow the shutter, or stay a little longer in one place.",
+      "set": "千字文",
+      "nameZh": "宙",
+      "nameEn": "Time",
+      "place": "宙",
+      "placeEn": "Time",
+      "coords": "宇宙洪荒",
+      "cover": "261129af3baa6352",
+      "published": true,
+      "theme": "qtime",
+      "photos": [
+        {
+          "type": "text",
+          "style": "chapter",
+          "title": "川流不息",
+          "kicker": "The River Runs On and Never Rests",
+          "caption": "慢门下，水变成了雾，石头一动不动。\nAt a slow shutter the water turns to mist. The stones do not move.",
+          "id": "qtime1",
+          "tone": "qtime1"
+        },
+        {
+          "id": "ynyd6vi8byyp",
+          "type": "stack",
+          "layout": "scroll",
+          "caption": "江水长卷\nA handscroll of rivers",
+          "focus": [
+            50,
+            50
+          ],
+          "layers": [
+            {
+              "id": "2611173516e899fc",
+              "src": "uploads/2611173516e899fc.jpg",
+              "thumb": "uploads/2611173516e899fc_s.jpg",
+              "w": 5120,
+              "h": 3415,
+              "label": "石头间的流水 · Water between the stones",
+              "mid": "uploads/2611173516e899fc_m.avif"
+            },
+            {
+              "id": "2611179744fb5129",
+              "src": "uploads/2611179744fb5129.jpg",
+              "thumb": "uploads/2611179744fb5129_s.jpg",
+              "w": 5120,
+              "h": 3415,
+              "label": "一块石头，一道白色的水痕 · One stone, one white trail",
+              "mid": "uploads/2611179744fb5129_m.avif"
+            },
+            {
+              "id": "26111714620d7287",
+              "src": "uploads/26111714620d7287.jpg",
+              "thumb": "uploads/26111714620d7287_s.jpg",
+              "w": 5120,
+              "h": 3415,
+              "label": "慢门下，水变成了雾 · At a slow shutter, water turns to mist",
+              "mid": "uploads/26111714620d7287_m.avif"
+            },
+            {
+              "id": "2611177bf2f877b2",
+              "src": "uploads/2611177bf2f877b2.jpg",
+              "thumb": "uploads/2611177bf2f877b2_s.jpg",
+              "w": 5120,
+              "h": 3415,
+              "label": "青苔与碧水 · Moss and jade water",
+              "mid": "uploads/2611177bf2f877b2_m.avif"
+            }
+          ],
+          "src": "uploads/2611173516e899fc.jpg",
+          "thumb": "uploads/2611173516e899fc_s.jpg",
+          "w": 5120,
+          "h": 3415,
+          "mid": "uploads/2611173516e899fc_m.avif",
+          "where": "云南\nYunnan",
+          "when": "2023-01-10 16:51"
+        },
+        {
+          "id": "261129e246f226b6",
+          "src": "uploads/261129e246f226b6.jpg",
+          "thumb": "uploads/261129e246f226b6_s.jpg",
+          "mid": "uploads/261129e246f226b6_m.avif",
+          "w": 5120,
+          "h": 3415,
+          "caption": "布莱顿，慢门下的海浪\nBrighton: a wave at a slow shutter",
+          "focus": [
+            50,
+            50
+          ],
+          "layout": "fill",
+          "where": "英格兰 · 布莱顿\nEngland · Brighton",
+          "when": "2024-01-27 16:45"
+        },
+        {
+          "type": "text",
+          "style": "chapter",
+          "title": "寒来暑往",
+          "kicker": "The Cold Arrives, the Heat Departs",
+          "caption": "同一座山，从日落到入夜；同一道屋檐，太阳从树后走出来。\nThe same mountains, from sunset to nightfall. The same eaves, as the sun steps out from behind the trees.",
+          "id": "qtime2",
+          "tone": "qtime2"
+        },
+        {
+          "id": "mwl4od3dvxndg",
+          "type": "stack",
+          "layers": [
+            {
+              "id": "261117185408b0a3",
+              "src": "uploads/261117185408b0a3.jpg",
+              "thumb": "uploads/261117185408b0a3_s.jpg",
+              "w": 5120,
+              "h": 3840,
+              "label": "日落 Sunset",
+              "mid": "uploads/261117185408b0a3_m.avif"
+            },
+            {
+              "id": "2611174e6626789b",
+              "src": "uploads/2611174e6626789b.jpg",
+              "thumb": "uploads/2611174e6626789b_s.jpg",
+              "w": 5120,
+              "h": 3840,
+              "label": "入夜 Nightfall",
+              "mid": "uploads/2611174e6626789b_m.avif"
+            }
+          ],
+          "caption": "同一座山，从日落到入夜\nThe same mountains, from sunset to nightfall",
+          "focus": [
+            50,
+            50
+          ],
+          "layout": "auto",
+          "src": "uploads/261117185408b0a3.jpg",
+          "thumb": "uploads/261117185408b0a3_s.jpg",
+          "w": 5120,
+          "h": 3840,
+          "mid": "uploads/261117185408b0a3_m.avif",
+          "where": "瑞士 · 少女峰下\nSwitzerland · below the Jungfrau",
+          "when": "2026-04-06"
+        },
+        {
+          "id": "ly0stackeave",
+          "type": "stack",
+          "layers": [
+            {
+              "id": "261121597c310ad9",
+              "src": "uploads/261121597c310ad9.jpg",
+              "thumb": "uploads/261121597c310ad9_s.jpg",
+              "w": 5120,
+              "h": 3840,
+              "mid": "uploads/261121597c310ad9_m.avif",
+              "label": "树荫 In shade"
+            },
+            {
+              "id": "2611212adde88394",
+              "src": "uploads/2611212adde88394.jpg",
+              "thumb": "uploads/2611212adde88394_s.jpg",
+              "w": 5120,
+              "h": 3840,
+              "mid": "uploads/2611212adde88394_m.avif",
+              "label": "日出树梢 Sun through the trees"
+            }
+          ],
+          "caption": "同一道屋檐，太阳从树后出来\nThe same eaves, as the sun comes out from behind the trees",
+          "focus": [
+            50,
+            50
+          ],
+          "layout": "auto",
+          "src": "uploads/261121597c310ad9.jpg",
+          "thumb": "uploads/261121597c310ad9_s.jpg",
+          "w": 5120,
+          "h": 3840,
+          "mid": "uploads/261121597c310ad9_m.avif",
+          "where": "杭州 · 灵隐寺\nHangzhou · Lingyin Temple",
+          "when": "2026-07-10 17:03"
+        },
+        {
+          "id": "2611174a29a1fb5b",
+          "src": "uploads/2611174a29a1fb5b.jpg",
+          "thumb": "uploads/2611174a29a1fb5b_s.jpg",
+          "mid": "uploads/2611174a29a1fb5b_m.avif",
+          "w": 5120,
+          "h": 3413,
+          "caption": "胡同的灰瓦，远处是国贸的楼\nGrey hutong roofs, and the towers of the business district beyond",
+          "focus": [
+            50,
+            50
+          ],
+          "layout": "fill",
+          "where": "北京 · 钟鼓楼\nBeijing · the Drum and Bell Towers",
+          "when": "2024-12-24 13:42"
+        },
+        {
+          "id": "2611186090568414",
+          "src": "uploads/2611186090568414.jpg",
+          "thumb": "uploads/2611186090568414_s.jpg",
+          "mid": "uploads/2611186090568414_m.avif",
+          "w": 5120,
+          "h": 2560,
+          "caption": "桥上走着的两个人\nTwo people crossing the bridge",
+          "focus": [
+            50,
+            50
+          ],
+          "layout": "pair",
+          "where": "巴黎 · 塞纳河\nParis · the Seine",
+          "when": "2026 autumn"
+        },
+        {
+          "id": "261129e5cf433179",
+          "src": "uploads/261129e5cf433179.jpg",
+          "thumb": "uploads/261129e5cf433179_s.jpg",
+          "mid": "uploads/261129e5cf433179_m.avif",
+          "w": 5120,
+          "h": 3413,
+          "caption": "胡同里，一个背着相机的人走过\nA hutong, someone walking by with a camera",
+          "focus": [
+            50,
+            50
+          ],
+          "layout": "auto",
+          "where": "北京 · 胡同\nBeijing · a hutong",
+          "when": "2024-04-11 16:54"
+        },
+        {
+          "type": "text",
+          "style": "chapter",
+          "title": "年矢每催",
+          "kicker": "The Years, Like Arrows, Hurry Us On",
+          "caption": "地铁、巴士、出租车，都在赶。只有钟楼站着不动，由它数着。\nThe Tube, the buses, the cabs are all in a hurry. Only the clock tower stands still, and counts.",
+          "id": "qtime3",
+          "tone": "qtime3"
+        },
+        {
+          "id": "2611296d27dcce8f",
+          "src": "uploads/2611296d27dcce8f.jpg",
+          "thumb": "uploads/2611296d27dcce8f_s.jpg",
+          "mid": "uploads/2611296d27dcce8f_m.avif",
+          "w": 5120,
+          "h": 3415,
+          "caption": "街上，一辆黑色出租车开过\nA black cab passing down the street",
+          "focus": [
+            50,
+            50
+          ],
+          "layout": "fill",
+          "where": "伦敦\nLondon",
+          "when": "2023-09-23 18:28"
+        },
+        {
+          "id": "26112935baf795e2",
+          "src": "uploads/26112935baf795e2.jpg",
+          "thumb": "uploads/26112935baf795e2_s.jpg",
+          "mid": "uploads/26112935baf795e2_m.avif",
+          "w": 5120,
+          "h": 3415,
+          "caption": "地铁车厢\nInside a Tube carriage",
+          "focus": [
+            50,
+            50
+          ],
+          "layout": "pair",
+          "where": "伦敦\nLondon",
+          "when": "2023-12-03 18:47"
+        },
+        {
+          "id": "261129af3baa6352",
+          "src": "uploads/261129af3baa6352.jpg",
+          "thumb": "uploads/261129af3baa6352_s.jpg",
+          "mid": "uploads/261129af3baa6352_m.avif",
+          "w": 5120,
+          "h": 3415,
+          "caption": "红色巴士，开成了一道光\nA red bus turned into a streak of light",
+          "focus": [
+            50,
+            50
+          ],
+          "layout": "auto",
+          "where": "伦敦\nLondon",
+          "when": "2023-09-23 19:44"
+        },
+        {
+          "id": "2611290e116ee41e",
+          "src": "uploads/2611290e116ee41e.jpg",
+          "thumb": "uploads/2611290e116ee41e_s.jpg",
+          "mid": "uploads/2611290e116ee41e_m.avif",
+          "w": 3840,
+          "h": 5120,
+          "caption": "高楼下面，是一片铁轨\nBeneath the towers, a field of railway tracks",
+          "focus": [
+            50,
+            50
+          ],
+          "layout": "pair",
+          "where": "伦敦\nLondon",
+          "when": "2026-02-04 17:45"
+        },
+        {
+          "id": "2611295c989391cb",
+          "src": "uploads/2611295c989391cb.jpg",
+          "thumb": "uploads/2611295c989391cb_s.jpg",
+          "mid": "uploads/2611295c989391cb_m.avif",
+          "w": 5120,
+          "h": 3840,
+          "caption": "天黑了，车站还亮着\nNightfall, and the station still lit",
+          "focus": [
+            50,
+            50
+          ],
+          "layout": "auto",
+          "where": "伦敦\nLondon",
+          "when": "2026-02-04 17:40"
+        },
+        {
+          "id": "2611295751f66197",
+          "src": "uploads/2611295751f66197.jpg",
+          "thumb": "uploads/2611295751f66197_s.jpg",
+          "mid": "uploads/2611295751f66197_m.avif",
+          "w": 5120,
+          "h": 3840,
+          "caption": "对岸的灯，被长曝光拉进水里\nLights across the water, drawn into the river by a long exposure",
+          "focus": [
+            50,
+            50
+          ],
+          "layout": "fill",
+          "where": "伦敦 · 泰晤士河\nLondon · the Thames",
+          "when": "2026-02-07 17:40"
+        },
+        {
+          "id": "26112972660260c7",
+          "src": "uploads/26112972660260c7.jpg",
+          "thumb": "uploads/26112972660260c7_s.jpg",
+          "mid": "uploads/26112972660260c7_m.avif",
+          "w": 3144,
+          "h": 4716,
+          "caption": "暮色里的大本钟\nBig Ben at dusk",
+          "focus": [
+            50,
+            50
+          ],
+          "layout": "pair",
+          "where": "伦敦 · 泰晤士河\nLondon · the Thames",
+          "when": "2023-09-23 17:44"
+        },
+        {
+          "id": "26112949c8e424f1",
+          "src": "uploads/26112949c8e424f1.jpg",
+          "thumb": "uploads/26112949c8e424f1_s.jpg",
+          "mid": "uploads/26112949c8e424f1_m.avif",
+          "w": 5088,
+          "h": 3392,
+          "caption": "河边的国会大厦和大本钟\nThe Houses of Parliament and Big Ben by the river",
+          "focus": [
+            50,
+            50
+          ],
+          "layout": "auto",
+          "where": "伦敦 · 泰晤士河\nLondon · the Thames",
+          "when": "2023-09-23 17:22"
+        },
+        {
+          "id": "2611202653ce2fa6",
+          "src": "uploads/2611202653ce2fa6.jpg",
+          "thumb": "uploads/2611202653ce2fa6_s.jpg",
+          "mid": "uploads/2611202653ce2fa6_m.avif",
+          "w": 3414,
+          "h": 5120,
+          "caption": "取景器里，又是一座富士山 —— 按下快门的人\nIn the viewfinder, another Mount Fuji — the one behind the camera",
+          "focus": [
+            50,
+            50
+          ],
+          "layout": "pair",
+          "where": "日本 · 富士山下\nJapan · below Mount Fuji",
+          "when": "2025-07-25 17:55"
+        },
+        {
+          "id": "2611292e662cbf51",
+          "src": "uploads/2611292e662cbf51.jpg",
+          "thumb": "uploads/2611292e662cbf51_s.jpg",
+          "mid": "uploads/2611292e662cbf51_m.avif",
+          "w": 3989,
+          "h": 2659,
+          "caption": "取景器里的大本钟 —— 按下快门的人\nBig Ben in the viewfinder — the one behind the camera",
+          "focus": [
+            50,
+            50
+          ],
+          "layout": "auto",
+          "where": "伦敦 · 泰晤士河\nLondon · the Thames",
+          "when": "2023-09-23 17:25"
+        }
+      ]
+    },
+    {
+      "id": "qzw07water",
+      "slug": "water",
+      "title": "洪",
+      "subtitle": "千字文",
+      "description": "洪，是大水。水没有自己的颜色，它借天的、借山的、借灯的。这一集从海开始，到湖结束。\nHóng is great water. Water has no colour of its own; it borrows from the sky, the hills, the lamps. This begins at the sea and ends at the lakes.",
+      "set": "千字文",
+      "nameZh": "洪",
+      "nameEn": "Water",
+      "place": "洪",
+      "placeEn": "Water",
+      "coords": "宇宙洪荒",
+      "cover": "261129eb30142a1a",
+      "published": true,
+      "theme": "qflood",
+      "photos": [
+        {
+          "type": "text",
+          "style": "chapter",
+          "title": "海咸河淡",
+          "kicker": "The Sea Is Salt, the River Fresh",
+          "caption": "河绕了几道弯，才走到海边。走到了，就变成另一种味道。\nThe river takes a few bends to reach the sea. Once there, it tastes of something else.",
+          "id": "qwater1",
+          "tone": "qflood1"
+        },
+        {
+          "id": "261129eb30142a1a",
+          "src": "uploads/261129eb30142a1a.jpg",
+          "thumb": "uploads/261129eb30142a1a_s.jpg",
+          "mid": "uploads/261129eb30142a1a_m.avif",
+          "w": 5120,
+          "h": 3413,
+          "caption": "弯弯的沙滩，碧绿的水\nA curving beach, green water",
+          "focus": [
+            50,
+            50
+          ],
+          "layout": "fill",
+          "where": "英格兰 · 多塞特海岸\nEngland · the Dorset coast",
+          "when": "2024-05-11 afternoon"
+        },
+        {
+          "id": "261129d8fa57316c",
+          "src": "uploads/261129d8fa57316c.jpg",
+          "thumb": "uploads/261129d8fa57316c_s.jpg",
+          "mid": "uploads/261129d8fa57316c_m.avif",
+          "w": 1523,
+          "h": 1523,
+          "caption": "河在谷里绕了几道弯，流进海里\nA river loops through the valley to the sea",
+          "focus": [
+            50,
+            50
+          ],
+          "layout": "pair",
+          "where": "英格兰 · 七姐妹白崖\nEngland · Seven Sisters",
+          "when": "film"
+        },
+        {
+          "id": "261129aab931e834",
+          "src": "uploads/261129aab931e834.jpg",
+          "thumb": "uploads/261129aab931e834_s.jpg",
+          "mid": "uploads/261129aab931e834_m.avif",
+          "w": 1523,
+          "h": 1523,
+          "caption": "水面上的云和草坡\nClouds and downland in still water",
+          "focus": [
+            50,
+            50
+          ],
+          "layout": "auto",
+          "where": "英格兰 · 七姐妹白崖\nEngland · Seven Sisters",
+          "when": "film"
+        },
+        {
+          "id": "26111742c532c003",
+          "src": "uploads/26111742c532c003.jpg",
+          "thumb": "uploads/26111742c532c003_s.jpg",
+          "mid": "uploads/26111742c532c003_m.avif",
+          "w": 5120,
+          "h": 2178,
+          "caption": "从高处看，水是碧色的\nFrom above, the water runs jade-green",
+          "focus": [
+            50,
+            50
+          ],
+          "layout": "wide",
+          "where": "云南\nYunnan",
+          "when": "2023-01-10 17:20"
+        },
+        {
+          "id": "26112919d1fd8ca1",
+          "src": "uploads/26112919d1fd8ca1.jpg",
+          "thumb": "uploads/26112919d1fd8ca1_s.jpg",
+          "mid": "uploads/26112919d1fd8ca1_m.avif",
+          "w": 5120,
+          "h": 3413,
+          "caption": "只有海和天\nOnly sea and sky",
+          "focus": [
+            50,
+            50
+          ],
+          "layout": "fill",
+          "where": "英格兰 · 多塞特海岸\nEngland · the Dorset coast",
+          "when": "2024-05-11 afternoon"
+        },
+        {
+          "id": "261129948adba88c",
+          "src": "uploads/261129948adba88c.jpg",
+          "thumb": "uploads/261129948adba88c_s.jpg",
+          "mid": "uploads/261129948adba88c_m.avif",
+          "w": 5120,
+          "h": 3200,
+          "caption": "港口边的彩色房子和船\nColoured houses and boats by the harbour",
+          "focus": [
+            50,
+            50
+          ],
+          "layout": "pair",
+          "where": "英格兰 · 南海岸\nEngland · the south coast",
+          "when": "2024-05-11 evening"
+        },
+        {
+          "id": "26112904ff808648",
+          "src": "uploads/26112904ff808648.jpg",
+          "thumb": "uploads/26112904ff808648_s.jpg",
+          "mid": "uploads/26112904ff808648_m.avif",
+          "w": 5120,
+          "h": 3413,
+          "caption": "泊满帆船的码头\nA marina full of masts",
+          "focus": [
+            50,
+            50
+          ],
+          "layout": "auto",
+          "where": "英格兰 · 南海岸\nEngland · the south coast",
+          "when": "2024-05-12 afternoon"
+        },
+        {
+          "type": "text",
+          "style": "chapter",
+          "title": "渊澄取映",
+          "kicker": "Deep and Clear, It Holds the Reflection",
+          "caption": "水一静，世界就有了两个。\nWhen the water is still, there are two worlds.",
+          "id": "qwater2",
+          "tone": "qflood2"
+        },
+        {
+          "id": "2611173c2bf836d3",
+          "src": "uploads/2611173c2bf836d3.jpg",
+          "thumb": "uploads/2611173c2bf836d3_s.jpg",
+          "mid": "uploads/2611173c2bf836d3_m.avif",
+          "w": 5120,
+          "h": 3838,
+          "caption": "倒过来看，水里的角楼才是真的\nTurned upside down: the corner tower in the moat is the real one",
+          "focus": [
+            50,
+            50
+          ],
+          "layout": "fill",
+          "where": "北京 · 角楼\nBeijing · the Corner Tower",
+          "when": "2026-01-07 17:19"
+        },
+        {
+          "id": "261118d3a376e203",
+          "src": "uploads/261118d3a376e203.jpg",
+          "thumb": "uploads/261118d3a376e203_s.jpg",
+          "mid": "uploads/261118d3a376e203_m.avif",
+          "w": 3415,
+          "h": 5120,
+          "caption": "石桥和它的倒影，合成一个圆\nA stone bridge and its reflection, closing into a circle",
+          "focus": [
+            50,
+            50
+          ],
+          "layout": "pair",
+          "where": "徽州 · 呈坎\nHuizhou · Chengkan",
+          "when": "2026-07"
+        },
+        {
+          "id": "2611187e2ea911de",
+          "src": "uploads/2611187e2ea911de.jpg",
+          "thumb": "uploads/2611187e2ea911de_s.jpg",
+          "mid": "uploads/2611187e2ea911de_m.avif",
+          "w": 5120,
+          "h": 3840,
+          "caption": "院子里的老松和一池水\nAn old pine and a pool in the courtyard",
+          "focus": [
+            50,
+            50
+          ],
+          "layout": "auto",
+          "where": "徽州 · 呈坎\nHuizhou · Chengkan",
+          "when": "2026-07"
+        },
+        {
+          "id": "261120dd8d7fd534",
+          "src": "uploads/261120dd8d7fd534.jpg",
+          "thumb": "uploads/261120dd8d7fd534_s.jpg",
+          "mid": "uploads/261120dd8d7fd534_m.avif",
+          "w": 5120,
+          "h": 3415,
+          "caption": "青苔、石灯笼和一池倒影\nMoss, a stone lantern, a pool of reflections",
+          "focus": [
+            50,
+            50
+          ],
+          "layout": "fill",
+          "where": "日本 · 京都\nJapan · Kyoto",
+          "when": "2025-07-28 16:30"
+        },
+        {
+          "id": "2611202dea1e21fb",
+          "src": "uploads/2611202dea1e21fb.jpg",
+          "thumb": "uploads/2611202dea1e21fb_s.jpg",
+          "mid": "uploads/2611202dea1e21fb_m.avif",
+          "w": 5120,
+          "h": 3450,
+          "caption": "窗外的绿，落在漆黑的桌面上\nThe green outside, fallen onto a black lacquered table",
+          "focus": [
+            50,
+            50
+          ],
+          "layout": "pair",
+          "where": "日本 · 京都\nJapan · Kyoto",
+          "when": "2025-07-28 15:47"
+        },
+        {
+          "id": "2611183656f3a749",
+          "src": "uploads/2611183656f3a749.jpg",
+          "thumb": "uploads/2611183656f3a749_s.jpg",
+          "mid": "uploads/2611183656f3a749_m.avif",
+          "w": 5120,
+          "h": 3840,
+          "caption": "井口里，盛着一井的灯\nA well holding a whole well of lights",
+          "focus": [
+            50,
+            50
+          ],
+          "layout": "auto",
+          "where": "徽州 · 呈坎\nHuizhou · Chengkan",
+          "when": "2026-07"
+        },
+        {
+          "id": "2611172dc15fcf42",
+          "src": "uploads/2611172dc15fcf42.jpg",
+          "thumb": "uploads/2611172dc15fcf42_s.jpg",
+          "mid": "uploads/2611172dc15fcf42_m.avif",
+          "w": 5120,
+          "h": 3413,
+          "caption": "水面上的雾，被阳光梳成一道一道\nMist on the water, combed into rays by the sun",
+          "focus": [
+            50,
+            50
+          ],
+          "layout": "fill",
+          "where": "云南\nYunnan",
+          "when": "2023-01-08 11:55"
+        },
+        {
+          "id": "261129da97f060b1",
+          "src": "uploads/261129da97f060b1.jpg",
+          "thumb": "uploads/261129da97f060b1_s.jpg",
+          "mid": "uploads/261129da97f060b1_m.avif",
+          "w": 5120,
+          "h": 3840,
+          "caption": "金丝雀码头倒在水里\nCanary Wharf, upside down in the water",
+          "focus": [
+            50,
+            50
+          ],
+          "layout": "pair",
+          "where": "伦敦 · 金丝雀码头对岸\nLondon · across from Canary Wharf",
+          "when": "2026-01-28 17:27"
+        },
+        {
+          "id": "26112117c1a27cf7",
+          "src": "uploads/26112117c1a27cf7.jpg",
+          "thumb": "uploads/26112117c1a27cf7_s.jpg",
+          "mid": "uploads/26112117c1a27cf7_m.avif",
+          "w": 5120,
+          "h": 3840,
+          "caption": "柳树和它们的倒影\nWillows, and their reflections in the water",
+          "focus": [
+            50,
+            50
+          ],
+          "layout": "auto",
+          "where": "杭州\nHangzhou",
+          "when": "2026-07-10 19:26"
+        },
+        {
+          "type": "text",
+          "style": "chapter",
+          "title": "钜野洞庭",
+          "kicker": "Great Marshes, Great Lakes",
+          "caption": "赭色的山围着一湖碧蓝。云走过的时候，水的颜色也跟着走。\nOchre mountains around a blue lake. When a cloud passes, the colour of the water goes with it.",
+          "id": "qwater3",
+          "tone": "qflood3"
+        },
+        {
+          "id": "26111763904fd487",
+          "src": "uploads/26111763904fd487.jpg",
+          "thumb": "uploads/26111763904fd487_s.jpg",
+          "mid": "uploads/26111763904fd487_m.avif",
+          "w": 5120,
+          "h": 3840,
+          "caption": "赭色的山把一湖深蓝抱在中间\nOchre mountains holding a lake of deep blue",
+          "focus": [
+            50,
+            50
+          ],
+          "layout": "fill",
+          "where": "新疆\nXinjiang",
+          "when": "2023-04-03 16:39"
+        },
+        {
+          "id": "261121984f9cbada",
+          "src": "uploads/261121984f9cbada.jpg",
+          "thumb": "uploads/261121984f9cbada_s.jpg",
+          "mid": "uploads/261121984f9cbada_m.avif",
+          "w": 5120,
+          "h": 2133,
+          "caption": "从空中看，碧蓝的湖水咬进灰白的沙岸\nFrom the air, blue water biting into pale shores of sand",
+          "focus": [
+            50,
+            50
+          ],
+          "layout": "wide",
+          "where": "新疆\nXinjiang",
+          "when": "2023-04-03 17:23"
+        },
+        {
+          "id": "261119cca0813819",
+          "src": "uploads/261119cca0813819.jpg",
+          "thumb": "uploads/261119cca0813819_s.jpg",
+          "mid": "uploads/261119cca0813819_m.avif",
+          "w": 5120,
+          "h": 3834,
+          "caption": "从高处看，湖水绕过一道道沙岸\nFrom above, the water winds around spits of sand",
+          "focus": [
+            50,
+            50
+          ],
+          "layout": "fill",
+          "where": "新疆\nXinjiang",
+          "when": "2023-04-03 17:22"
+        },
+        {
+          "id": "2611185d1f577096",
+          "src": "uploads/2611185d1f577096.jpg",
+          "thumb": "uploads/2611185d1f577096_s.jpg",
+          "mid": "uploads/2611185d1f577096_m.avif",
+          "w": 5120,
+          "h": 2560,
+          "caption": "秋天的塞纳河，游船往下游开\nThe Seine in autumn, a tour boat heading downstream",
+          "focus": [
+            50,
+            50
+          ],
+          "layout": "wide",
+          "where": "巴黎 · 塞纳河\nParis · the Seine",
+          "when": "2026 autumn"
+        }
+      ]
+    },
+    {
+      "id": "qzw08wild",
+      "slug": "wild",
+      "title": "荒",
+      "subtitle": "千字文",
+      "description": "荒，芜也，长满了草、没有人的地方。走到那里要很久，到了以后，也没有什么事可做。\nHuāng: “overgrown,” a place given back to the grass. It takes a long time to get there, and once there, there is nothing to do.",
+      "set": "千字文",
+      "nameZh": "荒",
+      "nameEn": "Wild",
+      "place": "荒",
+      "placeEn": "Wild",
+      "coords": "宇宙洪荒",
+      "cover": "2611216b2ea9e68c",
+      "published": true,
+      "theme": "qwild",
+      "photos": [
+        {
+          "type": "text",
+          "style": "chapter",
+          "title": "玉出昆冈",
+          "kicker": "Jade Comes from the Kunlun Ridge",
+          "caption": "昆仑山往西，路边只剩石头、雪和电线杆。白的是沙，蓝的是湖。\nWest along the Kunlun, only stones, snow and telegraph poles are left beside the road. The white is sand; the blue, a lake.",
+          "id": "qwild1",
+          "tone": "qwild1"
+        },
+        {
+          "id": "2611216b2ea9e68c",
+          "src": "uploads/2611216b2ea9e68c.jpg",
+          "thumb": "uploads/2611216b2ea9e68c_s.jpg",
+          "mid": "uploads/2611216b2ea9e68c_m.avif",
+          "w": 5120,
+          "h": 3840,
+          "caption": "雪山下是一层层赭色的山，再往下是干了的河床\nSnow peaks above ochre ranges, and below them a dry riverbed",
+          "focus": [
+            50,
+            50
+          ],
+          "layout": "fill",
+          "where": "新疆\nXinjiang",
+          "when": "2023-04"
+        },
+        {
+          "id": "261117503823a557",
+          "src": "uploads/261117503823a557.jpg",
+          "thumb": "uploads/261117503823a557_s.jpg",
+          "mid": "uploads/261117503823a557_m.avif",
+          "w": 5120,
+          "h": 3840,
+          "caption": "白色的沙山，蓝色的湖，灰色的天\nWhite sand hills, a blue lake, a grey sky",
+          "focus": [
+            48,
+            51
+          ],
+          "layout": "pair",
+          "where": "新疆 · 白沙湖\nXinjiang · Baisha Lake",
+          "when": "2023-04-02 19:09"
+        },
+        {
+          "id": "261117e7fb6a3d7f",
+          "src": "uploads/261117e7fb6a3d7f.jpg",
+          "thumb": "uploads/261117e7fb6a3d7f_s.jpg",
+          "mid": "uploads/261117e7fb6a3d7f_m.avif",
+          "w": 5120,
+          "h": 3413,
+          "caption": "风把沙吹成一道道波纹，一直推到水边\nThe wind combs the sand into ripples, right down to the water",
+          "focus": [
+            50,
+            50
+          ],
+          "layout": "auto",
+          "where": "新疆 · 白沙湖\nXinjiang · Baisha Lake",
+          "when": "2023-04-02 19:07"
+        },
+        {
+          "id": "2611172a1263325c",
+          "src": "uploads/2611172a1263325c.jpg",
+          "thumb": "uploads/2611172a1263325c_s.jpg",
+          "mid": "uploads/2611172a1263325c_m.avif",
+          "w": 5120,
+          "h": 3840,
+          "caption": "护栏外是一整片碧蓝，风暴正从山后压过来\nBeyond the guardrail, all turquoise; a storm leaning over the ridge",
+          "focus": [
+            50,
+            50
+          ],
+          "layout": "fill",
+          "where": "新疆 · 白沙湖\nXinjiang · Baisha Lake",
+          "when": "2023-04-02 18:57"
+        },
+        {
+          "id": "2611173561e590d9",
+          "src": "uploads/2611173561e590d9.jpg",
+          "thumb": "uploads/2611173561e590d9_s.jpg",
+          "mid": "uploads/2611173561e590d9_m.avif",
+          "w": 5120,
+          "h": 3840,
+          "caption": "铁丝网后的雪山，碎石一直铺到山脚\nSnow mountains behind the wire, gravel all the way to their feet",
+          "focus": [
+            50,
+            50
+          ],
+          "layout": "pair",
+          "where": "新疆\nXinjiang",
+          "when": "2023-04-02 17:17"
+        },
+        {
+          "id": "261121e12d791457",
+          "src": "uploads/261121e12d791457.jpg",
+          "thumb": "uploads/261121e12d791457_s.jpg",
+          "mid": "uploads/261121e12d791457_m.avif",
+          "w": 4976,
+          "h": 4976,
+          "caption": "站在山口，回头看来时的盘山路\nAt the pass, looking back down the switchback road",
+          "focus": [
+            50,
+            50
+          ],
+          "layout": "auto",
+          "where": "新疆\nXinjiang",
+          "when": "2023-04"
+        },
+        {
+          "type": "text",
+          "style": "chapter",
+          "title": "雁门紫塞",
+          "kicker": "Wild Goose Gate, the Purple Frontier",
+          "caption": "雪线底下，红柳的枝条先红了。春天到这里，总要晚一些。\nBelow the snow line the willow stems turn red first. Spring is always late here.",
+          "id": "qwild2",
+          "tone": "qwild2"
+        },
+        {
+          "id": "2611176c91c55d3f",
+          "src": "uploads/2611176c91c55d3f.jpg",
+          "thumb": "uploads/2611176c91c55d3f_s.jpg",
+          "mid": "uploads/2611176c91c55d3f_m.avif",
+          "w": 5120,
+          "h": 3840,
+          "caption": "红柳一丛丛立在雪山前\nRed willow standing in clumps before the snow range",
+          "focus": [
+            50,
+            50
+          ],
+          "layout": "fill",
+          "where": "新疆\nXinjiang",
+          "when": "2023-04-03 11:35"
+        },
+        {
+          "id": "26111754c066bf73",
+          "src": "uploads/26111754c066bf73.jpg",
+          "thumb": "uploads/26111754c066bf73_s.jpg",
+          "mid": "uploads/26111754c066bf73_m.avif",
+          "w": 5120,
+          "h": 3840,
+          "caption": "河滩上的石头，岩壁下的花，两个人走过\nStones on the riverbed, blossom under the cliff, two people walking past",
+          "focus": [
+            50,
+            50
+          ],
+          "layout": "pair",
+          "where": "新疆 · 杏花村\nXinjiang · the apricot village",
+          "when": "2023-04-04 14:43"
+        },
+        {
+          "id": "26111924c6a8080d",
+          "src": "uploads/26111924c6a8080d.jpg",
+          "thumb": "uploads/26111924c6a8080d_s.jpg",
+          "mid": "uploads/26111924c6a8080d_m.avif",
+          "w": 5120,
+          "h": 3840,
+          "caption": "山在雾里，杏花开在山脚\nMountains in the haze, apricots blooming at their feet",
+          "focus": [
+            50,
+            50
+          ],
+          "layout": "auto",
+          "where": "新疆 · 杏花村\nXinjiang · the apricot village",
+          "when": "2023-04-04 14:07"
+        },
+        {
+          "id": "2611170c8a36b895",
+          "src": "uploads/2611170c8a36b895.jpg",
+          "thumb": "uploads/2611170c8a36b895_s.jpg",
+          "mid": "uploads/2611170c8a36b895_m.avif",
+          "w": 5120,
+          "h": 3415,
+          "caption": "浑黄的江水，撞上黑色的岩壁\nOchre water against black rock",
+          "focus": [
+            50,
+            50
+          ],
+          "layout": "fill",
+          "where": "云南\nYunnan",
+          "when": "2022-07-28 10:01"
+        },
+        {
+          "type": "text",
+          "style": "chapter",
+          "title": "陈根委翳",
+          "kicker": "Old Roots Lie Down and Wither",
+          "caption": "倒下的树长满了青苔，落叶盖住了路。林子不着急，它有很多年。\nMoss has covered the fallen trunk, and leaves the path. The wood is in no hurry; it has years.",
+          "id": "qwild3",
+          "tone": "qwild3"
+        },
+        {
+          "id": "2611292e7fc0fd2b",
+          "src": "uploads/2611292e7fc0fd2b.jpg",
+          "thumb": "uploads/2611292e7fc0fd2b_s.jpg",
+          "mid": "uploads/2611292e7fc0fd2b_m.avif",
+          "w": 3415,
+          "h": 5120,
+          "caption": "林子里的光\nLight in the woods",
+          "focus": [
+            50,
+            50
+          ],
+          "layout": "screen",
+          "where": "英格兰 · 南唐斯\nEngland · South Downs",
+          "when": "2023-10-08 15:52"
+        },
+        {
+          "id": "261129d2a2436e94",
+          "src": "uploads/261129d2a2436e94.jpg",
+          "thumb": "uploads/261129d2a2436e94_s.jpg",
+          "mid": "uploads/261129d2a2436e94_m.avif",
+          "w": 3415,
+          "h": 5120,
+          "caption": "落叶和蕨草\nFallen leaves and bracken",
+          "focus": [
+            50,
+            50
+          ],
+          "layout": "screen",
+          "where": "英格兰 · 南唐斯\nEngland · South Downs",
+          "when": "2023-10-08 15:58"
+        },
+        {
+          "id": "2611294ba4f1560f",
+          "src": "uploads/2611294ba4f1560f.jpg",
+          "thumb": "uploads/2611294ba4f1560f_s.jpg",
+          "mid": "uploads/2611294ba4f1560f_m.avif",
+          "w": 3415,
+          "h": 5120,
+          "caption": "阳光照在蕨草上\nSunlight on the ferns",
+          "focus": [
+            50,
+            50
+          ],
+          "layout": "screen",
+          "where": "英格兰 · 南唐斯\nEngland · South Downs",
+          "when": "2023-10-08 15:50"
+        },
+        {
+          "id": "261117229deb66a1",
+          "src": "uploads/261117229deb66a1.jpg",
+          "thumb": "uploads/261117229deb66a1_s.jpg",
+          "mid": "uploads/261117229deb66a1_m.avif",
+          "w": 5120,
+          "h": 3840,
+          "caption": "枯草里的一道小溪，远处是雪山\nA trickle of water through dry grass, snow peaks beyond",
+          "focus": [
+            50,
+            50
+          ],
+          "layout": "fill",
+          "where": "瑞士 · 少女峰下\nSwitzerland · below the Jungfrau",
+          "when": "2026-04-06 18:39"
+        }
+      ]
+    },
+    {
+      "id": "qzw09sun",
+      "slug": "sun",
+      "title": "日",
+      "subtitle": "千字文",
+      "description": "日，实也，太阳之精不亏。月亮有圆缺，太阳没有；变的是它落在什么上面。\nRì: “the full one; its essence never wanes.” The moon has phases, the sun has none. What changes is the thing it falls on.",
+      "set": "千字文",
+      "nameZh": "日",
+      "nameEn": "Sun",
+      "place": "日",
+      "placeEn": "Sun",
+      "coords": "日月盈昃",
+      "cover": "26111986d2c48eb8",
+      "published": true,
+      "theme": "qsun",
+      "photos": [
+        {
+          "type": "text",
+          "style": "chapter",
+          "title": "曦晖朗曜",
+          "kicker": "Sunlight, Clear and Bright",
+          "caption": "下午的太阳斜着进来，窗格、鸟居、一面墙，都多了一层影子。\nThe afternoon sun comes in at a slant, and the lattice, the torii, the wall each gain a second layer.",
+          "id": "qsun1",
+          "tone": "qsun1"
+        },
+        {
+          "id": "2611213d6f1995a4",
+          "src": "uploads/2611213d6f1995a4.jpg",
+          "thumb": "uploads/2611213d6f1995a4_s.jpg",
+          "mid": "uploads/2611213d6f1995a4_m.avif",
+          "w": 5120,
+          "h": 1891,
+          "caption": "阳光斜照在一排木格窗上\nSunlight slanting across a row of lattice windows",
+          "focus": [
+            50,
+            50
+          ],
+          "layout": "wide",
+          "where": "杭州 · 灵隐寺\nHangzhou · Lingyin Temple",
+          "when": "2026-07-10 17:02"
+        },
+        {
+          "id": "261121ab5a682fef",
+          "src": "uploads/261121ab5a682fef.jpg",
+          "thumb": "uploads/261121ab5a682fef_s.jpg",
+          "mid": "uploads/261121ab5a682fef_m.avif",
+          "w": 5120,
+          "h": 3840,
+          "caption": "窗格后面，殿里的灯亮着\nBehind the lattice, the lamps inside the hall",
+          "focus": [
+            50,
+            50
+          ],
+          "layout": "pair",
+          "where": "杭州 · 灵隐寺\nHangzhou · Lingyin Temple",
+          "when": "2026-07-10 17:11"
+        },
+        {
+          "id": "26112062dbbd34cd",
+          "src": "uploads/26112062dbbd34cd.jpg",
+          "thumb": "uploads/26112062dbbd34cd_s.jpg",
+          "mid": "uploads/26112062dbbd34cd_m.avif",
+          "w": 3392,
+          "h": 3392,
+          "caption": "杉林里的鸟居，阳光照在朱红上\nTorii among the cedars, sunlight on vermilion",
+          "focus": [
+            50,
+            50
+          ],
+          "layout": "auto",
+          "where": "日本 · 京都\nJapan · Kyoto",
+          "when": "2025-07-29 17:17"
+        },
+        {
+          "id": "261120d21494cfd5",
+          "src": "uploads/261120d21494cfd5.jpg",
+          "thumb": "uploads/261120d21494cfd5_s.jpg",
+          "mid": "uploads/261120d21494cfd5_m.avif",
+          "w": 5120,
+          "h": 2560,
+          "caption": "抬头看，鸟居一座接一座\nLooking up: one torii after another",
+          "focus": [
+            50,
+            50
+          ],
+          "layout": "fill",
+          "where": "日本 · 京都\nJapan · Kyoto",
+          "when": "2025-07-29 17:20"
+        },
+        {
+          "id": "2611292c84d03b55",
+          "src": "uploads/2611292c84d03b55.jpg",
+          "thumb": "uploads/2611292c84d03b55_s.jpg",
+          "mid": "uploads/2611292c84d03b55_m.avif",
+          "w": 4968,
+          "h": 3312,
+          "caption": "一面画满红心的墙\nA wall covered in red hearts",
+          "focus": [
+            50,
+            50
+          ],
+          "layout": "fill",
+          "where": "伦敦\nLondon",
+          "when": "2023-09-23 17:29"
+        },
+        {
+          "id": "2611172332d0dffb",
+          "src": "uploads/2611172332d0dffb.jpg",
+          "thumb": "uploads/2611172332d0dffb_s.jpg",
+          "mid": "uploads/2611172332d0dffb_m.avif",
+          "w": 5120,
+          "h": 3415,
+          "caption": "上山的路，尽头是圣心堂\nThe way up, and Sacré-Cœur at the end of it",
+          "focus": [
+            50,
+            50
+          ],
+          "layout": "pair",
+          "where": "巴黎 · 蒙马特\nParis · Montmartre",
+          "when": "2025-04-14 14:22"
+        },
+        {
+          "id": "2611177147657ff3",
+          "src": "uploads/2611177147657ff3.jpg",
+          "thumb": "uploads/2611177147657ff3_s.jpg",
+          "mid": "uploads/2611177147657ff3_m.avif",
+          "w": 3268,
+          "h": 4899,
+          "caption": "坡上的房子，好像随时要滑下来\nA house on the slope, about to slide downhill",
+          "focus": [
+            50,
+            50
+          ],
+          "layout": "auto",
+          "where": "巴黎 · 蒙马特\nParis · Montmartre",
+          "when": "2025-04-14 15:41"
+        },
+        {
+          "type": "text",
+          "style": "chapter",
+          "title": "甲帐对楹",
+          "kicker": "Jewelled Curtains Face the Pillars",
+          "caption": "墙是玻璃做的，光走进来，就有了颜色。\nThe walls are made of glass. Light walks in, and has a colour.",
+          "id": "qsun2",
+          "tone": "qsun2"
+        },
+        {
+          "id": "26111751d1337f0b",
+          "src": "uploads/26111751d1337f0b.jpg",
+          "thumb": "uploads/26111751d1337f0b_s.jpg",
+          "mid": "uploads/26111751d1337f0b_m.avif",
+          "w": 5120,
+          "h": 3415,
+          "caption": "圣礼拜堂：墙是玻璃做的\nSainte-Chapelle: walls made of glass",
+          "focus": [
+            50,
+            50
+          ],
+          "layout": "wide",
+          "where": "巴黎 · 圣礼拜堂\nParis · Sainte-Chapelle",
+          "when": "2025-04-13 16:46"
+        },
+        {
+          "id": "261117103a560a74",
+          "src": "uploads/261117103a560a74.jpg",
+          "thumb": "uploads/261117103a560a74_s.jpg",
+          "mid": "uploads/261117103a560a74_m.avif",
+          "w": 3415,
+          "h": 5120,
+          "caption": "跪着的雕像，背后是一整面蓝\nA kneeling figure against a wall of blue",
+          "focus": [
+            50,
+            50
+          ],
+          "layout": "screen",
+          "where": "巴黎 · 圣母院\nParis · Notre-Dame",
+          "when": "2025-04-12 18:29"
+        },
+        {
+          "id": "261117fb47664c73",
+          "src": "uploads/261117fb47664c73.jpg",
+          "thumb": "uploads/261117fb47664c73_s.jpg",
+          "mid": "uploads/261117fb47664c73_m.avif",
+          "w": 3415,
+          "h": 5120,
+          "caption": "画满星星的拱顶下\nUnder a vault painted with stars",
+          "focus": [
+            50,
+            50
+          ],
+          "layout": "screen",
+          "where": "巴黎 · 圣母院\nParis · Notre-Dame",
+          "when": "2025-04-12 18:29"
+        },
+        {
+          "id": "261117ae403a28b4",
+          "src": "uploads/261117ae403a28b4.jpg",
+          "thumb": "uploads/261117ae403a28b4_s.jpg",
+          "mid": "uploads/261117ae403a28b4_m.avif",
+          "w": 3415,
+          "h": 5120,
+          "caption": "每一格玻璃里，都是一个故事\nA story in every pane",
+          "focus": [
+            50,
+            50
+          ],
+          "layout": "screen",
+          "where": "巴黎 · 圣礼拜堂\nParis · Sainte-Chapelle",
+          "when": "2025-04-13 16:58"
+        },
+        {
+          "id": "2611178dc58e180f",
+          "src": "uploads/2611178dc58e180f.jpg",
+          "thumb": "uploads/2611178dc58e180f_s.jpg",
+          "mid": "uploads/2611178dc58e180f_m.avif",
+          "w": 5120,
+          "h": 3415,
+          "caption": "烛台、彩窗，和一处还在修缮的窗\nCandles, glass, and one window still under repair",
+          "focus": [
+            50,
+            50
+          ],
+          "layout": "fill",
+          "where": "巴黎 · 圣礼拜堂\nParis · Sainte-Chapelle",
+          "when": "2025-04-13 16:53"
+        },
+        {
+          "type": "text",
+          "style": "chapter",
+          "title": "昼眠夕寐",
+          "kicker": "Asleep by Day, Abed by Night",
+          "caption": "天气好的下午，最好的事，是在树下睡一觉。\nOn a fine afternoon the best thing to do is to sleep beneath a tree.",
+          "id": "qsun3",
+          "tone": "qsun3"
+        },
+        {
+          "id": "261129e510f72a1d",
+          "src": "uploads/261129e510f72a1d.jpg",
+          "thumb": "uploads/261129e510f72a1d_s.jpg",
+          "mid": "uploads/261129e510f72a1d_m.avif",
+          "w": 998,
+          "h": 998,
+          "caption": "大树下的长椅上，有人睡着了\nSomeone asleep on a bench beneath the big trees",
+          "focus": [
+            50,
+            50
+          ],
+          "layout": "fit",
+          "note": "大树下的长椅上，\n有人睡着了。\n整个下午都归这张长椅。\nOn the bench beneath the big tree\nsomeone is asleep.\nThe whole afternoon belongs to the bench.",
+          "where": "英格兰\nEngland",
+          "when": "film"
+        },
+        {
+          "id": "261121bd8f174f6e",
+          "src": "uploads/261121bd8f174f6e.jpg",
+          "thumb": "uploads/261121bd8f174f6e_s.jpg",
+          "mid": "uploads/261121bd8f174f6e_m.avif",
+          "w": 5120,
+          "h": 3840,
+          "caption": "竹林里的小路\nA path through the bamboo",
+          "focus": [
+            50,
+            50
+          ],
+          "layout": "fill",
+          "where": "杭州 · 灵隐寺\nHangzhou · Lingyin Temple",
+          "when": "2026-07-10 18:07"
+        },
+        {
+          "id": "261129a2c886a4db",
+          "src": "uploads/261129a2c886a4db.jpg",
+          "thumb": "uploads/261129a2c886a4db_s.jpg",
+          "mid": "uploads/261129a2c886a4db_m.avif",
+          "w": 5120,
+          "h": 3415,
+          "caption": "考文特花园\nCovent Garden",
+          "focus": [
+            50,
+            50
+          ],
+          "layout": "pair",
+          "where": "伦敦 · 考文特花园\nLondon · Covent Garden",
+          "when": "2023-09-23 15:05"
+        },
+        {
+          "id": "2611293659a1c220",
+          "src": "uploads/2611293659a1c220.jpg",
+          "thumb": "uploads/2611293659a1c220_s.jpg",
+          "mid": "uploads/2611293659a1c220_m.avif",
+          "w": 5120,
+          "h": 3415,
+          "caption": "市场里的花和人\nFlowers and people in the market hall",
+          "focus": [
+            50,
+            50
+          ],
+          "layout": "auto",
+          "where": "伦敦 · 考文特花园\nLondon · Covent Garden",
+          "when": "2023-09-23 15:04"
+        },
+        {
+          "type": "text",
+          "style": "chapter",
+          "title": "律吕调阳",
+          "kicker": "The Pitch Pipes Tune the Sun",
+          "caption": "冬至前后，落日正好穿过十七孔桥的桥洞，把它们一个一个点亮。\nAround the winter solstice, the setting sun lines up with the Seventeen-Arch Bridge and lights its arches one by one.",
+          "id": "qsun4",
+          "tone": "qsun4"
+        },
+        {
+          "id": "2611174fd7ed28e8",
+          "src": "uploads/2611174fd7ed28e8.jpg",
+          "thumb": "uploads/2611174fd7ed28e8_s.jpg",
+          "mid": "uploads/2611174fd7ed28e8_m.avif",
+          "w": 5120,
+          "h": 2880,
+          "caption": "金光穿过十七孔桥\nGolden light through the Seventeen-Arch Bridge",
+          "focus": [
+            50,
+            50
+          ],
+          "layout": "wide",
+          "where": "北京 · 颐和园\nBeijing · the Summer Palace",
+          "when": "2025-01-03 16:21"
+        },
+        {
+          "id": "261119b2f8ba6ee4",
+          "src": "uploads/261119b2f8ba6ee4.jpg",
+          "thumb": "uploads/261119b2f8ba6ee4_s.jpg",
+          "mid": "uploads/261119b2f8ba6ee4_m.avif",
+          "w": 5120,
+          "h": 3415,
+          "caption": "柳枝，夕阳，冰面\nWillow, sunset, ice",
+          "focus": [
+            50,
+            50
+          ],
+          "layout": "pair",
+          "where": "北京 · 颐和园\nBeijing · the Summer Palace",
+          "when": "2025-01-03 16:35"
+        },
+        {
+          "id": "26111986d2c48eb8",
+          "src": "uploads/26111986d2c48eb8.jpg",
+          "thumb": "uploads/26111986d2c48eb8_s.jpg",
+          "mid": "uploads/26111986d2c48eb8_m.avif",
+          "w": 5120,
+          "h": 3415,
+          "caption": "太阳落到西山后面\nThe sun going down behind the Western Hills",
+          "focus": [
+            50,
+            50
+          ],
+          "layout": "auto",
+          "where": "北京 · 颐和园\nBeijing · the Summer Palace",
+          "when": "2025-01-03 16:51"
+        },
+        {
+          "id": "261117a15a604a72",
+          "src": "uploads/261117a15a604a72.jpg",
+          "thumb": "uploads/261117a15a604a72_s.jpg",
+          "mid": "uploads/261117a15a604a72_m.avif",
+          "w": 5120,
+          "h": 3415,
+          "caption": "落日，西山，冰面\nSunset, the Western Hills, the ice",
+          "focus": [
+            50,
+            50
+          ],
+          "layout": "fill",
+          "where": "北京 · 颐和园\nBeijing · the Summer Palace",
+          "when": "2025-01-03 16:52"
+        },
+        {
+          "id": "2611290e77ce21b8",
+          "src": "uploads/2611290e77ce21b8.jpg",
+          "thumb": "uploads/2611290e77ce21b8_s.jpg",
+          "mid": "uploads/2611290e77ce21b8_m.avif",
+          "w": 5120,
+          "h": 2000,
+          "caption": "布莱顿，日落时海里的木桩\nBrighton: posts in the sea at sunset",
+          "focus": [
+            50,
+            50
+          ],
+          "layout": "wide",
+          "where": "英格兰 · 布莱顿\nEngland · Brighton",
+          "when": "2024-01-27 15:53"
+        }
+      ]
+    },
+    {
+      "id": "qzw10moon",
+      "slug": "moon",
+      "title": "月",
+      "subtitle": "千字文",
+      "description": "月，阙也。它总是缺一点，所以人们一直抬头看，等它圆。\nYuè: “the one that wanes.” Something is always missing from it, so people keep looking up, waiting for it to be whole.",
+      "set": "千字文",
+      "nameZh": "月",
+      "nameEn": "Moon",
+      "place": "月",
+      "placeEn": "Moon",
+      "coords": "日月盈昃",
+      "cover": "261117f6e9eaca5e",
+      "published": true,
+      "theme": "qmoon",
+      "photos": [
+        {
+          "type": "text",
+          "style": "chapter",
+          "title": "晦魄环照",
+          "kicker": "Dark and Full, It Goes Round and Shines",
+          "caption": "月亮很亮，草地上一棵树。有人举起了一盏灯。\nA bright moon, a tree on the grass. Someone holds up a light.",
+          "id": "qmoon1",
+          "tone": "qmoon1"
+        },
+        {
+          "id": "dw0stackmoon",
+          "type": "stack",
+          "layers": [
+            {
+              "id": "2611294b53e89f75",
+              "src": "uploads/2611294b53e89f75.jpg",
+              "thumb": "uploads/2611294b53e89f75_s.jpg",
+              "w": 5120,
+              "h": 3415,
+              "mid": "uploads/2611294b53e89f75_m.avif",
+              "label": "月下 Moon"
+            },
+            {
+              "id": "2611299db08399b7",
+              "src": "uploads/2611299db08399b7.jpg",
+              "thumb": "uploads/2611299db08399b7_s.jpg",
+              "w": 5120,
+              "h": 3415,
+              "mid": "uploads/2611299db08399b7_m.avif",
+              "label": "一盏灯 A light"
+            }
+          ],
+          "caption": "同一棵树，同一轮月亮 —— 然后有人举起了一盏灯\nThe same tree, the same moon — and then someone holds up a light",
+          "focus": [
+            50,
+            50
+          ],
+          "layout": "auto",
+          "src": "uploads/2611294b53e89f75.jpg",
+          "thumb": "uploads/2611294b53e89f75_s.jpg",
+          "w": 5120,
+          "h": 3415,
+          "mid": "uploads/2611294b53e89f75_m.avif",
+          "where": "英格兰 · 南唐斯\nEngland · South Downs",
+          "when": "2024-02-24 21:36"
+        },
+        {
+          "id": "261117bc049dd110",
+          "src": "uploads/261117bc049dd110.jpg",
+          "thumb": "uploads/261117bc049dd110_s.jpg",
+          "mid": "uploads/261117bc049dd110_m.avif",
+          "w": 3415,
+          "h": 5120,
+          "caption": "月亮挂在穹顶上\nThe moon above the dome",
+          "focus": [
+            50,
+            50
+          ],
+          "layout": "pair",
+          "where": "巴黎 · 卢浮宫\nParis · the Louvre",
+          "when": "2025-04-11 21:35"
+        },
+        {
+          "id": "261117cbae5fb81b",
+          "src": "uploads/261117cbae5fb81b.jpg",
+          "thumb": "uploads/261117cbae5fb81b_s.jpg",
+          "mid": "uploads/261117cbae5fb81b_m.avif",
+          "w": 5120,
+          "h": 3415,
+          "caption": "月亮、金字塔，和水里的另一座金字塔\nThe moon, the pyramid, and another pyramid in the water",
+          "focus": [
+            50,
+            50
+          ],
+          "layout": "auto",
+          "where": "巴黎 · 卢浮宫\nParis · the Louvre",
+          "when": "2025-04-11 21:33"
+        },
+        {
+          "id": "261117f6e9eaca5e",
+          "src": "uploads/261117f6e9eaca5e.jpg",
+          "thumb": "uploads/261117f6e9eaca5e_s.jpg",
+          "mid": "uploads/261117f6e9eaca5e_m.avif",
+          "w": 5120,
+          "h": 3415,
+          "caption": "拿破仑庭院，正中间的金字塔\nThe Cour Napoléon, the pyramid at its centre",
+          "focus": [
+            50,
+            50
+          ],
+          "layout": "fill",
+          "where": "巴黎 · 卢浮宫\nParis · the Louvre",
+          "when": "2025-04-11 21:20"
+        },
+        {
+          "type": "text",
+          "style": "chapter",
+          "title": "璇玑悬斡",
+          "kicker": "The Star Wheel Hangs and Turns",
+          "caption": "璇玑，是古人看星星的仪器。现在的更大，立在密云的山坡上，整夜朝着天。\nThe xuanji was the instrument the ancients used to read the stars. Today’s is larger: it stands on a hillside at Miyun and faces the sky all night.",
+          "id": "qmoon2",
+          "tone": "qmoon2"
+        },
+        {
+          "id": "26112962ea0cb0db",
+          "src": "uploads/26112962ea0cb0db.jpg",
+          "thumb": "uploads/26112962ea0cb0db_s.jpg",
+          "mid": "uploads/26112962ea0cb0db_m.avif",
+          "w": 5120,
+          "h": 2880,
+          "caption": "钢架撑起的天线，背后是星空\nA dish on its steel frame, the stars behind it",
+          "focus": [
+            50,
+            50
+          ],
+          "layout": "fill",
+          "where": "北京 · 密云\nBeijing · Miyun",
+          "when": "2025-12-25 22:40"
+        },
+        {
+          "id": "2611290973c23400",
+          "src": "uploads/2611290973c23400.jpg",
+          "thumb": "uploads/2611290973c23400_s.jpg",
+          "mid": "uploads/2611290973c23400_m.avif",
+          "w": 2880,
+          "h": 5120,
+          "caption": "山坡上的一口天线\nA dish on the hillside",
+          "focus": [
+            50,
+            50
+          ],
+          "layout": "screen",
+          "where": "北京 · 密云\nBeijing · Miyun",
+          "when": "2025-12-25 21:41"
+        },
+        {
+          "id": "26112907c293996c",
+          "src": "uploads/26112907c293996c.jpg",
+          "thumb": "uploads/26112907c293996c_s.jpg",
+          "mid": "uploads/26112907c293996c_m.avif",
+          "w": 3413,
+          "h": 5120,
+          "caption": "车灯照亮了天线的支架\nHeadlights on the dish’s mount",
+          "focus": [
+            50,
+            50
+          ],
+          "layout": "screen",
+          "where": "北京 · 密云\nBeijing · Miyun",
+          "when": "2025-12-25 22:18"
+        },
+        {
+          "id": "2611298cf92aced8",
+          "src": "uploads/2611298cf92aced8.jpg",
+          "thumb": "uploads/2611298cf92aced8_s.jpg",
+          "mid": "uploads/2611298cf92aced8_m.avif",
+          "w": 3413,
+          "h": 5120,
+          "caption": "从下面看天线\nThe dish from below",
+          "focus": [
+            50,
+            50
+          ],
+          "layout": "screen",
+          "where": "北京 · 密云\nBeijing · Miyun",
+          "when": "2025-12-25 22:28"
+        },
+        {
+          "id": "261129920a7347cd",
+          "src": "uploads/261129920a7347cd.jpg",
+          "thumb": "uploads/261129920a7347cd_s.jpg",
+          "mid": "uploads/261129920a7347cd_m.avif",
+          "w": 5120,
+          "h": 3414,
+          "caption": "几口天线，和一辆停着的车\nSeveral dishes and a parked car",
+          "focus": [
+            50,
+            50
+          ],
+          "layout": "fill",
+          "where": "北京 · 密云\nBeijing · Miyun",
+          "when": "2025-12-25 22:34"
+        },
+        {
+          "id": "26112934071fb55d",
+          "src": "uploads/26112934071fb55d.jpg",
+          "thumb": "uploads/26112934071fb55d_s.jpg",
+          "mid": "uploads/26112934071fb55d_m.avif",
+          "w": 5120,
+          "h": 3413,
+          "caption": "网一样的天线，和满天星\nA dish like a net, and a sky full of stars",
+          "focus": [
+            50,
+            50
+          ],
+          "layout": "fill",
+          "where": "北京 · 密云\nBeijing · Miyun",
+          "when": "2025-12-25 21:48"
+        },
+        {
+          "type": "text",
+          "style": "chapter",
+          "title": "辰宿列张",
+          "kicker": "The Stars Are Set in Their Places",
+          "caption": "村子的灯在谷底，星星在头顶。两边都亮着，中间是山。\nThe village lights lie on the valley floor, the stars overhead. Both are lit, with mountains in between.",
+          "id": "qmoon3",
+          "tone": "qmoon3"
+        },
+        {
+          "id": "261117e56ba49aff",
+          "src": "uploads/261117e56ba49aff.jpg",
+          "thumb": "uploads/261117e56ba49aff_s.jpg",
+          "mid": "uploads/261117e56ba49aff_m.avif",
+          "w": 5120,
+          "h": 3413,
+          "caption": "银河与盘山路\nThe Milky Way and the switchback road",
+          "focus": [
+            50,
+            50
+          ],
+          "layout": "fill",
+          "where": "云南\nYunnan",
+          "when": "2023-01-13 23:46"
+        },
+        {
+          "id": "26111717f158cb91",
+          "src": "uploads/26111717f158cb91.jpg",
+          "thumb": "uploads/26111717f158cb91_s.jpg",
+          "mid": "uploads/26111717f158cb91_m.avif",
+          "w": 5120,
+          "h": 3840,
+          "caption": "星空下，木屋亮着灯\nUnder the stars, a chalet with its lights on",
+          "focus": [
+            50,
+            50
+          ],
+          "layout": "pair",
+          "where": "瑞士 · 少女峰下\nSwitzerland · below the Jungfrau",
+          "when": "2026-04-06 21:10"
+        },
+        {
+          "id": "261117fa10889513",
+          "src": "uploads/261117fa10889513.jpg",
+          "thumb": "uploads/261117fa10889513_s.jpg",
+          "mid": "uploads/261117fa10889513_m.avif",
+          "w": 5120,
+          "h": 3840,
+          "caption": "峡谷里的村子、教堂和瀑布\nA village in the gorge: the church, the waterfall",
+          "focus": [
+            50,
+            50
+          ],
+          "layout": "auto",
+          "where": "瑞士 · 少女峰下\nSwitzerland · below the Jungfrau",
+          "when": "2026-04"
+        },
+        {
+          "id": "2611179a4ab18e5e",
+          "src": "uploads/2611179a4ab18e5e.jpg",
+          "thumb": "uploads/2611179a4ab18e5e_s.jpg",
+          "mid": "uploads/2611179a4ab18e5e_m.avif",
+          "w": 5120,
+          "h": 3840,
+          "caption": "星星落满山谷，灯光沿着谷底流\nStars over the valley, lights running along its floor",
+          "focus": [
+            81,
+            13
+          ],
+          "layout": "fill",
+          "where": "瑞士 · 少女峰下\nSwitzerland · below the Jungfrau",
+          "when": "2026-04-06 21:18"
+        },
+        {
+          "id": "261117545d96e3c0",
+          "src": "uploads/261117545d96e3c0.jpg",
+          "thumb": "uploads/261117545d96e3c0_s.jpg",
+          "mid": "uploads/261117545d96e3c0_m.avif",
+          "w": 5120,
+          "h": 3840,
+          "caption": "马特洪峰下，小镇的灯火\nBeneath the Matterhorn, the lights of the town",
+          "focus": [
+            50,
+            50
+          ],
+          "layout": "fill",
+          "where": "瑞士 · 马特洪峰下\nSwitzerland · below the Matterhorn",
+          "when": "2026-04-10 night"
+        }
+      ]
+    },
+    {
+      "id": "qzw11full",
+      "slug": "full",
+      "title": "盈",
+      "subtitle": "千字文",
+      "description": "盈，满器也。花开满了树，荷叶长满了塘，灯笼和人挤满了一条街。\nYíng: “a vessel filled to the brim.” Blossom fills the tree, lotus fills the pond, lanterns and people fill the street.",
+      "set": "千字文",
+      "nameZh": "盈",
+      "nameEn": "Full",
+      "place": "盈",
+      "placeEn": "Full",
+      "coords": "日月盈昃",
+      "cover": "2611192828253a26",
+      "published": true,
+      "theme": "qfull",
+      "photos": [
+        {
+          "type": "text",
+          "style": "chapter",
+          "title": "似兰斯馨",
+          "kicker": "Fragrant as the Orchid",
+          "caption": "山谷里的杏花开了。羊在树下吃草，没有抬头。\nThe apricots are out in the valley. The sheep under the tree keep grazing and do not look up.",
+          "id": "qfull1",
+          "tone": "qfull1"
+        },
+        {
+          "id": "26111726286c8b99",
+          "src": "uploads/26111726286c8b99.jpg",
+          "thumb": "uploads/26111726286c8b99_s.jpg",
+          "mid": "uploads/26111726286c8b99_m.avif",
+          "w": 5120,
+          "h": 3840,
+          "caption": "一树杏花下，羊低头吃草\nUnder an apricot tree in bloom, the sheep keep grazing",
+          "focus": [
+            50,
+            50
+          ],
+          "layout": "fill",
+          "where": "新疆 · 杏花村\nXinjiang · the apricot village",
+          "when": "2023-04-04 15:17"
+        },
+        {
+          "id": "2611175235886527",
+          "src": "uploads/2611175235886527.jpg",
+          "thumb": "uploads/2611175235886527_s.jpg",
+          "mid": "uploads/2611175235886527_m.avif",
+          "w": 5120,
+          "h": 3840,
+          "caption": "岩壁下的几间小屋，杏花开在门前\nA few small houses under the cliff, blossom at the door",
+          "focus": [
+            50,
+            50
+          ],
+          "layout": "pair",
+          "where": "新疆 · 杏花村\nXinjiang · the apricot village",
+          "when": "2023-04-04 15:05"
+        },
+        {
+          "id": "2611179d99d0a6f6",
+          "src": "uploads/2611179d99d0a6f6.jpg",
+          "thumb": "uploads/2611179d99d0a6f6_s.jpg",
+          "mid": "uploads/2611179d99d0a6f6_m.avif",
+          "w": 5120,
+          "h": 2880,
+          "caption": "粉色的花开在老房子前\nPink blossom in front of an old house",
+          "focus": [
+            85,
+            15
+          ],
+          "layout": "auto",
+          "where": "瑞士\nSwitzerland",
+          "when": "2026-04-04"
+        },
+        {
+          "id": "26112957195fa488",
+          "src": "uploads/26112957195fa488.jpg",
+          "thumb": "uploads/26112957195fa488_s.jpg",
+          "mid": "uploads/26112957195fa488_m.avif",
+          "w": 3838,
+          "h": 5120,
+          "caption": "白花开在彩绘的牌楼边\nWhite blossom beside a painted archway",
+          "focus": [
+            50,
+            50
+          ],
+          "layout": "pair",
+          "where": "北京 · 北海\nBeijing · Beihai",
+          "when": "2024-04-11 16:24"
+        },
+        {
+          "id": "261119d784dc057e",
+          "src": "uploads/261119d784dc057e.jpg",
+          "thumb": "uploads/261119d784dc057e_s.jpg",
+          "mid": "uploads/261119d784dc057e_m.avif",
+          "w": 5120,
+          "h": 3415,
+          "caption": "花枝后面，远远的白塔\nThe White Dagoba, far beyond the blossom",
+          "focus": [
+            50,
+            50
+          ],
+          "layout": "auto",
+          "where": "北京 · 北海\nBeijing · Beihai",
+          "when": "2022-05-21 18:02"
+        },
+        {
+          "type": "text",
+          "style": "chapter",
+          "title": "渠荷的历",
+          "kicker": "Lotus in the Channel, Bright and Clear",
+          "caption": "夏天，荷叶把水面盖住了。村子像是浮在上面。\nIn summer the leaves cover the water, and the village seems to float on them.",
+          "id": "qfull2",
+          "tone": "qfull2"
+        },
+        {
+          "id": "2611181b350cff47",
+          "src": "uploads/2611181b350cff47.jpg",
+          "thumb": "uploads/2611181b350cff47_s.jpg",
+          "mid": "uploads/2611181b350cff47_m.avif",
+          "w": 5120,
+          "h": 2560,
+          "caption": "荷塘边的村子，山在后面\nThe village by the lotus pond, the hills behind",
+          "focus": [
+            48,
+            49
+          ],
+          "layout": "wide",
+          "where": "徽州 · 呈坎\nHuizhou · Chengkan",
+          "when": "2026-07"
+        },
+        {
+          "id": "261118a4823904da",
+          "src": "uploads/261118a4823904da.jpg",
+          "thumb": "uploads/261118a4823904da_s.jpg",
+          "mid": "uploads/261118a4823904da_m.avif",
+          "w": 5120,
+          "h": 3414,
+          "caption": "水面上的荷叶\nLotus leaves on still water",
+          "focus": [
+            50,
+            50
+          ],
+          "layout": "pair",
+          "where": "徽州 · 呈坎\nHuizhou · Chengkan",
+          "when": "2026-07"
+        },
+        {
+          "id": "2611182df63a305a",
+          "src": "uploads/2611182df63a305a.jpg",
+          "thumb": "uploads/2611182df63a305a_s.jpg",
+          "mid": "uploads/2611182df63a305a_m.avif",
+          "w": 5120,
+          "h": 3415,
+          "caption": "荷叶中间，一条小船慢慢划过\nA small boat drifting through the lotus leaves",
+          "focus": [
+            50,
+            50
+          ],
+          "layout": "auto",
+          "where": "徽州 · 呈坎\nHuizhou · Chengkan",
+          "when": "2026-07"
+        },
+        {
+          "id": "2611192828253a26",
+          "src": "uploads/2611192828253a26.jpg",
+          "thumb": "uploads/2611192828253a26_s.jpg",
+          "mid": "uploads/2611192828253a26_m.avif",
+          "w": 5120,
+          "h": 3840,
+          "caption": "满塘的荷叶，后面是白墙\nA pond full of lotus, white walls behind",
+          "focus": [
+            50,
+            50
+          ],
+          "layout": "fill",
+          "where": "徽州 · 呈坎\nHuizhou · Chengkan",
+          "when": "2026-07-09 15:04"
+        },
+        {
+          "id": "26112111de72f66d",
+          "src": "uploads/26112111de72f66d.jpg",
+          "thumb": "uploads/26112111de72f66d_s.jpg",
+          "mid": "uploads/26112111de72f66d_m.avif",
+          "w": 5120,
+          "h": 3840,
+          "caption": "暮色里的荷塘，远处岸边亮着灯\nA lotus pond at dusk, lights along the far shore",
+          "focus": [
+            50,
+            50
+          ],
+          "layout": "fill",
+          "where": "杭州\nHangzhou",
+          "when": "2026-07-10 19:35"
+        },
+        {
+          "type": "text",
+          "style": "chapter",
+          "title": "鼓瑟吹笙",
+          "kicker": "Strum the Zither, Blow the Pipes",
+          "caption": "过节了。红纸贴上墙，鱼灯点起来，鼓声一响，整个村子都走到了街上。\nA festival: red paper on the walls, fish lanterns lit. At the first drum the whole village is out in the street.",
+          "id": "qfull3",
+          "tone": "qfull3"
+        },
+        {
+          "id": "261118fb2f717336",
+          "src": "uploads/261118fb2f717336.jpg",
+          "thumb": "uploads/261118fb2f717336_s.jpg",
+          "mid": "uploads/261118fb2f717336_m.avif",
+          "w": 3840,
+          "h": 5120,
+          "caption": "木门两边的对联\nA couplet either side of a wooden door",
+          "focus": [
+            50,
+            50
+          ],
+          "layout": "pair",
+          "where": "徽州 · 呈坎\nHuizhou · Chengkan",
+          "when": "2026-07"
+        },
+        {
+          "id": "261119044423be1a",
+          "src": "uploads/261119044423be1a.jpg",
+          "thumb": "uploads/261119044423be1a_s.jpg",
+          "mid": "uploads/261119044423be1a_m.avif",
+          "w": 5120,
+          "h": 3840,
+          "caption": "白墙上贴满了红色的斗方，过节的样子\nRed diamond papers all over a white wall, dressed for the festival",
+          "focus": [
+            50,
+            50
+          ],
+          "layout": "auto",
+          "where": "徽州 · 呈坎\nHuizhou · Chengkan",
+          "when": "2026-07-09 15:15"
+        },
+        {
+          "id": "261119cbfccfb34a",
+          "src": "uploads/261119cbfccfb34a.jpg",
+          "thumb": "uploads/261119cbfccfb34a_s.jpg",
+          "mid": "uploads/261119cbfccfb34a_m.avif",
+          "w": 3415,
+          "h": 5120,
+          "caption": "雪天里的中国结\nA red knot on a snowy day",
+          "focus": [
+            50,
+            50
+          ],
+          "layout": "pair",
+          "where": "北京\nBeijing",
+          "when": "2022-01-22 11:07"
+        },
+        {
+          "id": "2611177b7517ad70",
+          "src": "uploads/2611177b7517ad70.jpg",
+          "thumb": "uploads/2611177b7517ad70_s.jpg",
+          "mid": "uploads/2611177b7517ad70_m.avif",
+          "w": 3413,
+          "h": 5120,
+          "caption": "冰糖葫芦，北京冬天的颜色\nCandied hawthorns — the colour of a Beijing winter",
+          "focus": [
+            50,
+            50
+          ],
+          "layout": "auto",
+          "where": "北京 · 胡同\nBeijing · a hutong",
+          "when": "2024-12-24 14:04"
+        },
+        {
+          "id": "26111821c829080b",
+          "src": "uploads/26111821c829080b.jpg",
+          "thumb": "uploads/26111821c829080b_s.jpg",
+          "mid": "uploads/26111821c829080b_m.avif",
+          "w": 5120,
+          "h": 3415,
+          "caption": "白天的鱼灯，还没点亮\nA fish lantern by day, not yet lit",
+          "focus": [
+            50,
+            50
+          ],
+          "layout": "fill",
+          "where": "徽州 · 呈坎\nHuizhou · Chengkan",
+          "when": "2026-07"
+        },
+        {
+          "id": "26111867e476c898",
+          "src": "uploads/26111867e476c898.jpg",
+          "thumb": "uploads/26111867e476c898_s.jpg",
+          "mid": "uploads/26111867e476c898_m.avif",
+          "w": 5120,
+          "h": 2560,
+          "caption": "天快黑了，广场上的鱼灯都已经就位\nNearly dark, and the fish lanterns are in place on the square",
+          "focus": [
+            50,
+            50
+          ],
+          "layout": "wide",
+          "fx": "embers",
+          "where": "徽州 · 呈坎\nHuizhou · Chengkan",
+          "when": "2026-07"
+        },
+        {
+          "id": "26111802be906147",
+          "src": "uploads/26111802be906147.jpg",
+          "thumb": "uploads/26111802be906147_s.jpg",
+          "mid": "uploads/26111802be906147_m.avif",
+          "w": 5120,
+          "h": 2560,
+          "caption": "荷塘里亮起来的鱼灯\nFish lanterns lit up on the lotus pond",
+          "focus": [
+            48,
+            51
+          ],
+          "layout": "wide",
+          "fx": "embers",
+          "where": "徽州 · 呈坎\nHuizhou · Chengkan",
+          "when": "2026-07"
+        },
+        {
+          "id": "261118e8a738112b",
+          "src": "uploads/261118e8a738112b.jpg",
+          "thumb": "uploads/261118e8a738112b_s.jpg",
+          "mid": "uploads/261118e8a738112b_m.avif",
+          "w": 3840,
+          "h": 5120,
+          "caption": "鼓点响起，烟花升空\nThe drums begin, the fireworks go up",
+          "focus": [
+            50,
+            50
+          ],
+          "layout": "pair",
+          "where": "徽州 · 呈坎\nHuizhou · Chengkan",
+          "when": "2026-07-08 19:21"
+        },
+        {
+          "id": "2611194c2dce75d7",
+          "src": "uploads/2611194c2dce75d7.jpg",
+          "thumb": "uploads/2611194c2dce75d7_s.jpg",
+          "mid": "uploads/2611194c2dce75d7_m.avif",
+          "w": 3840,
+          "h": 5120,
+          "caption": "人群头顶，烟花开了\nFireworks open above the crowd",
+          "focus": [
+            50,
+            50
+          ],
+          "layout": "auto",
+          "where": "徽州 · 呈坎\nHuizhou · Chengkan",
+          "when": "2026-07-08 19:20"
+        },
+        {
+          "id": "mwmr5qxcdgi6l",
+          "type": "youtube",
+          "yt": "rFMs54AoV8o",
+          "url": "https://youtu.be/rFMs54AoV8o",
+          "thumb": "https://i.ytimg.com/vi/rFMs54AoV8o/hqdefault.jpg",
+          "w": 16,
+          "h": 9,
+          "caption": "鱼灯会 · 短片\nThe fish-lantern festival · a short film",
+          "layout": "fill",
+          "fx": "",
+          "where": "徽州 · 呈坎\nHuizhou · Chengkan",
+          "when": "2026-07"
+        },
+        {
+          "id": "2611186bc8341392",
+          "src": "uploads/2611186bc8341392.jpg",
+          "thumb": "uploads/2611186bc8341392_s.jpg",
+          "mid": "uploads/2611186bc8341392_m.avif",
+          "w": 5043,
+          "h": 3364,
+          "caption": "船上的鱼灯，水里还有一条\nA fish lantern on a boat, and another in the water",
+          "focus": [
+            50,
+            50
+          ],
+          "layout": "fill",
+          "fx": "fireworks",
+          "where": "徽州 · 呈坎\nHuizhou · Chengkan",
+          "when": "2026-07"
+        },
+        {
+          "id": "26111877dee8a785",
+          "src": "uploads/26111877dee8a785.jpg",
+          "thumb": "uploads/26111877dee8a785_s.jpg",
+          "mid": "uploads/26111877dee8a785_m.avif",
+          "w": 5120,
+          "h": 3415,
+          "caption": "石桥上，两条鱼灯迎面相遇\nOn the stone bridge, two fish lanterns meet",
+          "focus": [
+            50,
+            50
+          ],
+          "layout": "fill",
+          "fx": "embers",
+          "where": "徽州 · 呈坎\nHuizhou · Chengkan",
+          "when": "2026-07"
+        }
+      ]
+    },
+    {
+      "id": "qzw12dusk",
+      "slug": "dusk",
+      "title": "昃",
+      "subtitle": "千字文",
+      "description": "昃，太阳偏西的时候。天还没有黑，灯已经亮了，这是一座城最好看的二十分钟。\nZè: the sun leaning west. The sky is not yet dark and the lamps are already lit: the best twenty minutes a city has.",
+      "set": "千字文",
+      "nameZh": "昃",
+      "nameEn": "Dusk",
+      "place": "昃",
+      "placeEn": "Dusk",
+      "coords": "日月盈昃",
+      "cover": "261129c3565021a0",
+      "published": true,
+      "theme": "qdusk",
+      "photos": [
+        {
+          "type": "text",
+          "style": "chapter",
+          "title": "浮渭据泾",
+          "kicker": "A City Floats upon Its Rivers",
+          "caption": "城市都挨着水。天一暗，楼就倒进河里，一直晃到半夜。\nCities keep close to water. As the light goes, their towers fall into the river and sway there until midnight.",
+          "id": "qdusk1",
+          "tone": "qdusk1"
+        },
+        {
+          "id": "261129c3565021a0",
+          "src": "uploads/261129c3565021a0.jpg",
+          "thumb": "uploads/261129c3565021a0_s.jpg",
+          "mid": "uploads/261129c3565021a0_m.avif",
+          "w": 5120,
+          "h": 3415,
+          "caption": "黄昏的伦敦金融城\nThe City of London at dusk",
+          "focus": [
+            50,
+            50
+          ],
+          "layout": "fill",
+          "where": "伦敦 · 泰晤士河\nLondon · the Thames",
+          "when": "2023-10-22 18:12"
+        },
+        {
+          "id": "261129fe1dad4161",
+          "src": "uploads/261129fe1dad4161.jpg",
+          "thumb": "uploads/261129fe1dad4161_s.jpg",
+          "mid": "uploads/261129fe1dad4161_m.avif",
+          "w": 5120,
+          "h": 3840,
+          "caption": "芦苇后面的金丝雀码头\nCanary Wharf beyond the reeds",
+          "focus": [
+            50,
+            50
+          ],
+          "layout": "pair",
+          "where": "伦敦 · 金丝雀码头对岸\nLondon · across from Canary Wharf",
+          "when": "2026-01-28 17:12"
+        },
+        {
+          "id": "2611295bed1c4eb6",
+          "src": "uploads/2611295bed1c4eb6.jpg",
+          "thumb": "uploads/2611295bed1c4eb6_s.jpg",
+          "mid": "uploads/2611295bed1c4eb6_m.avif",
+          "w": 5120,
+          "h": 3840,
+          "caption": "河岸的芦苇，对面亮着灯\nReeds on the bank, lights coming on across the river",
+          "focus": [
+            50,
+            50
+          ],
+          "layout": "auto",
+          "where": "伦敦 · 金丝雀码头对岸\nLondon · across from Canary Wharf",
+          "when": "2026-01-28 17:17"
+        },
+        {
+          "id": "26112959c9b1decf",
+          "src": "uploads/26112959c9b1decf.jpg",
+          "thumb": "uploads/26112959c9b1decf_s.jpg",
+          "mid": "uploads/26112959c9b1decf_m.avif",
+          "w": 5120,
+          "h": 3840,
+          "caption": "蓝调时分的玻璃楼\nGlass towers at blue hour",
+          "focus": [
+            50,
+            50
+          ],
+          "layout": "fill",
+          "where": "伦敦\nLondon",
+          "when": "2026-01-14 16:36"
+        },
+        {
+          "id": "2611191f7b849c12",
+          "src": "uploads/2611191f7b849c12.jpg",
+          "thumb": "uploads/2611191f7b849c12_s.jpg",
+          "mid": "uploads/2611191f7b849c12_m.avif",
+          "w": 3414,
+          "h": 5120,
+          "caption": "湖边的灯，一条船\nLights along the lake, and one boat",
+          "focus": [
+            50,
+            50
+          ],
+          "layout": "pair",
+          "where": "北京\nBeijing",
+          "when": "2024-06-26 20:17"
+        },
+        {
+          "id": "261119c2ba07912d",
+          "src": "uploads/261119c2ba07912d.jpg",
+          "thumb": "uploads/261119c2ba07912d_s.jpg",
+          "mid": "uploads/261119c2ba07912d_m.avif",
+          "w": 5120,
+          "h": 2560,
+          "caption": "夜里的湖岸\nThe lakeshore at night",
+          "focus": [
+            50,
+            50
+          ],
+          "layout": "auto",
+          "where": "北京\nBeijing",
+          "when": "2024-06-26 20:10"
+        },
+        {
+          "id": "26111937bcabcb95",
+          "src": "uploads/26111937bcabcb95.jpg",
+          "thumb": "uploads/26111937bcabcb95_s.jpg",
+          "mid": "uploads/26111937bcabcb95_m.avif",
+          "w": 5120,
+          "h": 3413,
+          "caption": "柳树下的灯\nLights beneath the willows",
+          "focus": [
+            50,
+            50
+          ],
+          "layout": "fill",
+          "where": "北京\nBeijing",
+          "when": "2024-06-26 20:24"
+        },
+        {
+          "id": "261129fb5fc95e63",
+          "src": "uploads/261129fb5fc95e63.jpg",
+          "thumb": "uploads/261129fb5fc95e63_s.jpg",
+          "mid": "uploads/261129fb5fc95e63_m.avif",
+          "w": 5120,
+          "h": 3840,
+          "caption": "橙色的钢架，后面是玻璃幕墙\nAn orange steel lattice against walls of glass",
+          "focus": [
+            50,
+            50
+          ],
+          "layout": "pair",
+          "where": "伦敦\nLondon",
+          "when": "2026-01-14 16:38"
+        },
+        {
+          "id": "261129d8ce4c7dc4",
+          "src": "uploads/261129d8ce4c7dc4.jpg",
+          "thumb": "uploads/261129d8ce4c7dc4_s.jpg",
+          "mid": "uploads/261129d8ce4c7dc4_m.avif",
+          "w": 5120,
+          "h": 3840,
+          "caption": "混凝土走廊，尽头是夜色里的楼\nA concrete walkway, towers in the night beyond",
+          "focus": [
+            50,
+            50
+          ],
+          "layout": "auto",
+          "where": "伦敦\nLondon",
+          "when": "2026-02-08 17:25"
+        },
+        {
+          "type": "text",
+          "style": "chapter",
+          "title": "珠称夜光",
+          "kicker": "The Pearl That Shines by Night",
+          "caption": "宫殿亮了，铁塔亮了，写字楼一格一格也亮了。\nThe palace lights up, the tower lights up, and the offices too, window by window.",
+          "id": "qdusk2",
+          "tone": "qdusk2"
+        },
+        {
+          "id": "261117216b5ecb28",
+          "src": "uploads/261117216b5ecb28.jpg",
+          "thumb": "uploads/261117216b5ecb28_s.jpg",
+          "mid": "uploads/261117216b5ecb28_m.avif",
+          "w": 5120,
+          "h": 3415,
+          "caption": "暮色里的卢浮宫\nThe Louvre at dusk",
+          "focus": [
+            50,
+            50
+          ],
+          "layout": "fill",
+          "where": "巴黎 · 卢浮宫\nParis · the Louvre",
+          "when": "2025-04-11 20:44"
+        },
+        {
+          "id": "261117afd2fe71ad",
+          "src": "uploads/261117afd2fe71ad.jpg",
+          "thumb": "uploads/261117afd2fe71ad_s.jpg",
+          "mid": "uploads/261117afd2fe71ad_m.avif",
+          "w": 3415,
+          "h": 5120,
+          "caption": "从博物馆的窗里看出去\nLooking out through a museum window",
+          "focus": [
+            50,
+            50
+          ],
+          "layout": "pair",
+          "where": "巴黎 · 卢浮宫\nParis · the Louvre",
+          "when": "2025-04-11 20:52"
+        },
+        {
+          "id": "261117d10b7e3751",
+          "src": "uploads/261117d10b7e3751.jpg",
+          "thumb": "uploads/261117d10b7e3751_s.jpg",
+          "mid": "uploads/261117d10b7e3751_m.avif",
+          "w": 5120,
+          "h": 2880,
+          "caption": "把铁塔捏在指尖\nThe tower, between finger and thumb",
+          "focus": [
+            50,
+            50
+          ],
+          "layout": "auto",
+          "where": "巴黎 · 特罗卡德罗\nParis · Trocadéro",
+          "when": "2025-04-14 20:34"
+        },
+        {
+          "id": "26111981ce81218a",
+          "src": "uploads/26111981ce81218a.jpg",
+          "thumb": "uploads/26111981ce81218a_s.jpg",
+          "mid": "uploads/26111981ce81218a_m.avif",
+          "w": 5120,
+          "h": 3413,
+          "caption": "蓝调时分的国贸\nThe business district at blue hour",
+          "focus": [
+            50,
+            50
+          ],
+          "layout": "fill",
+          "where": "北京 · 国贸\nBeijing · the CBD",
+          "when": "2025-06-11 20:13"
+        },
+        {
+          "id": "261119787767ba6e",
+          "src": "uploads/261119787767ba6e.jpg",
+          "thumb": "uploads/261119787767ba6e_s.jpg",
+          "mid": "uploads/261119787767ba6e_m.avif",
+          "w": 3415,
+          "h": 5120,
+          "caption": "胡同口，银河SOHO亮着\nGalaxy SOHO glowing over a hutong lane",
+          "focus": [
+            50,
+            50
+          ],
+          "layout": "pair",
+          "where": "北京 · 银河SOHO\nBeijing · Galaxy SOHO",
+          "when": "2022-05-01 21:21"
+        },
+        {
+          "id": "26112969dcf7d45e",
+          "src": "uploads/26112969dcf7d45e.jpg",
+          "thumb": "uploads/26112969dcf7d45e_s.jpg",
+          "mid": "uploads/26112969dcf7d45e_m.avif",
+          "w": 5120,
+          "h": 3415,
+          "caption": "抬头看国贸的楼，夜里全亮着\nLooking up at the towers of the business district, all lit at night",
+          "focus": [
+            50,
+            50
+          ],
+          "layout": "auto",
+          "where": "北京 · 国贸\nBeijing · the CBD",
+          "when": "2026-01-04 17:42"
+        },
+        {
+          "id": "26111743de9cbf36",
+          "src": "uploads/26111743de9cbf36.jpg",
+          "thumb": "uploads/26111743de9cbf36_s.jpg",
+          "mid": "uploads/26111743de9cbf36_m.avif",
+          "w": 5120,
+          "h": 3415,
+          "caption": "天黑之前的国贸\nThe business district, just before dark",
+          "focus": [
+            50,
+            50
+          ],
+          "layout": "fill",
+          "where": "北京 · 国贸\nBeijing · the CBD",
+          "when": "2025-01-08 18:17"
+        },
+        {
+          "id": "261117b6d28b9f9c",
+          "src": "uploads/261117b6d28b9f9c.jpg",
+          "thumb": "uploads/261117b6d28b9f9c_s.jpg",
+          "mid": "uploads/261117b6d28b9f9c_m.avif",
+          "w": 5120,
+          "h": 3415,
+          "caption": "站在铁塔正下方，往上看\nStanding right beneath the tower, looking up",
+          "focus": [
+            50,
+            50
+          ],
+          "layout": "fill",
+          "fx": "sparkle",
+          "where": "巴黎 · 埃菲尔铁塔\nParis · Eiffel Tower",
+          "when": "2025-04-14 21:52"
+        },
+        {
+          "id": "2611171a96c11a5b",
+          "src": "uploads/2611171a96c11a5b.jpg",
+          "thumb": "uploads/2611171a96c11a5b_s.jpg",
+          "mid": "uploads/2611171a96c11a5b_m.avif",
+          "w": 5120,
+          "h": 3415,
+          "caption": "倒影把金字塔变成了一颗钻石\nThe reflection turns the pyramid into a diamond",
+          "focus": [
+            50,
+            50
+          ],
+          "layout": "pair",
+          "where": "巴黎 · 卢浮宫\nParis · the Louvre",
+          "when": "2025-04-11 21:31"
+        },
+        {
+          "id": "261118c84f9b9f61",
+          "src": "uploads/261118c84f9b9f61.jpg",
+          "thumb": "uploads/261118c84f9b9f61_s.jpg",
+          "mid": "uploads/261118c84f9b9f61_m.avif",
+          "w": 5120,
+          "h": 3840,
+          "caption": "一道光从远处扫过宫殿的屋顶\nA beam of light sweeping over the palace roofs",
+          "focus": [
+            50,
+            50
+          ],
+          "layout": "auto",
+          "where": "巴黎 · 卢浮宫\nParis · the Louvre",
+          "when": "2026 autumn"
+        },
+        {
+          "id": "261117a649cfa9d5",
+          "src": "uploads/261117a649cfa9d5.jpg",
+          "thumb": "uploads/261117a649cfa9d5_s.jpg",
+          "mid": "uploads/261117a649cfa9d5_m.avif",
+          "w": 5120,
+          "h": 3415,
+          "caption": "写字楼的灯，一格一格亮着\nOffice towers lit, window by window",
+          "focus": [
+            50,
+            50
+          ],
+          "layout": "fill",
+          "where": "北京 · 国贸\nBeijing · the CBD",
+          "when": "2025-01-08 18:40"
+        },
+        {
+          "type": "text",
+          "style": "chapter",
+          "title": "弦歌酒宴",
+          "kicker": "Strings and Songs, Wine and Feasts",
+          "caption": "下过雨的街，把每一盏灯都映了两遍。有人回家，有人刚刚出门。\nAfter rain the street shows every lamp twice. Some are going home; some have only just gone out.",
+          "id": "qdusk3",
+          "tone": "qdusk3"
+        },
+        {
+          "id": "2611185b18db75d6",
+          "src": "uploads/2611185b18db75d6.jpg",
+          "thumb": "uploads/2611185b18db75d6_s.jpg",
+          "mid": "uploads/2611185b18db75d6_m.avif",
+          "w": 4959,
+          "h": 3306,
+          "caption": "灯笼一盏接一盏，挂到巷子尽头\nLantern after lantern, all the way down the lane",
+          "focus": [
+            50,
+            50
+          ],
+          "layout": "fill",
+          "where": "云南 · 香格里拉\nYunnan · Shangri-La",
+          "when": "2022-07-28 night"
+        },
+        {
+          "id": "26111822b9e38465",
+          "src": "uploads/26111822b9e38465.jpg",
+          "thumb": "uploads/26111822b9e38465_s.jpg",
+          "mid": "uploads/26111822b9e38465_m.avif",
+          "w": 3414,
+          "h": 5120,
+          "caption": "雨刚停，石板路上还亮着灯\nThe rain has just stopped; lamplight still on the stones",
+          "focus": [
+            50,
+            50
+          ],
+          "layout": "pair",
+          "where": "云南 · 香格里拉\nYunnan · Shangri-La",
+          "when": "2022-07-28 dusk"
+        },
+        {
+          "id": "261118b2064f560e",
+          "src": "uploads/261118b2064f560e.jpg",
+          "thumb": "uploads/261118b2064f560e_s.jpg",
+          "mid": "uploads/261118b2064f560e_m.avif",
+          "w": 5120,
+          "h": 3414,
+          "caption": "伞面上开着一树花\nA tree in blossom on an umbrella",
+          "focus": [
+            50,
+            50
+          ],
+          "layout": "auto",
+          "where": "云南\nYunnan",
+          "when": "2022-08-01 dusk"
+        },
+        {
+          "id": "2611175799cd534f",
+          "src": "uploads/2611175799cd534f.jpg",
+          "thumb": "uploads/2611175799cd534f_s.jpg",
+          "mid": "uploads/2611175799cd534f_m.avif",
+          "w": 5120,
+          "h": 3415,
+          "caption": "木楼亮灯的时候\nWhen the wooden houses light up",
+          "focus": [
+            50,
+            50
+          ],
+          "layout": "pair",
+          "where": "云南 · 香格里拉\nYunnan · Shangri-La",
+          "when": "2022-07-28 dusk"
+        },
+        {
+          "id": "261117abd6dc3ac2",
+          "src": "uploads/261117abd6dc3ac2.jpg",
+          "thumb": "uploads/261117abd6dc3ac2_s.jpg",
+          "mid": "uploads/261117abd6dc3ac2_m.avif",
+          "w": 5120,
+          "h": 3415,
+          "caption": "甜茶馆门口，有人坐着歇脚\nOutside the tea house, someone resting",
+          "focus": [
+            50,
+            50
+          ],
+          "layout": "auto",
+          "where": "云南 · 香格里拉\nYunnan · Shangri-La",
+          "when": "2022-07-28 dusk"
+        },
+        {
+          "id": "261118cbc17c403d",
+          "src": "uploads/261118cbc17c403d.jpg",
+          "thumb": "uploads/261118cbc17c403d_s.jpg",
+          "mid": "uploads/261118cbc17c403d_m.avif",
+          "w": 5120,
+          "h": 3415,
+          "caption": "灯下的扎染，一块挨着一块\nTie-dyed cloth under the lamps, hung edge to edge",
+          "focus": [
+            50,
+            50
+          ],
+          "layout": "fill",
+          "where": "云南\nYunnan",
+          "when": "2022-08-01 dusk"
+        },
+        {
+          "id": "26112999d2cc1857",
+          "src": "uploads/26112999d2cc1857.jpg",
+          "thumb": "uploads/26112999d2cc1857_s.jpg",
+          "mid": "uploads/26112999d2cc1857_m.avif",
+          "w": 5120,
+          "h": 3415,
+          "caption": "雨夜，一把伞走过\nA rainy night, an umbrella passing",
+          "focus": [
+            50,
+            50
+          ],
+          "layout": "pair",
+          "where": "伦敦\nLondon",
+          "when": "2023-11-12 18:21"
+        },
+        {
+          "id": "2611297218aa05cf",
+          "src": "uploads/2611297218aa05cf.jpg",
+          "thumb": "uploads/2611297218aa05cf_s.jpg",
+          "mid": "uploads/2611297218aa05cf_m.avif",
+          "w": 5120,
+          "h": 3415,
+          "caption": "雨里的店面，灯映在地上\nShopfronts in the rain, their lights on the pavement",
+          "focus": [
+            50,
+            50
+          ],
+          "layout": "auto",
+          "where": "伦敦\nLondon",
+          "when": "2023-11-12 18:23"
+        },
+        {
+          "id": "261129d2bc43c16e",
+          "src": "uploads/261129d2bc43c16e.jpg",
+          "thumb": "uploads/261129d2bc43c16e_s.jpg",
+          "mid": "uploads/261129d2bc43c16e_m.avif",
+          "w": 5120,
+          "h": 3415,
+          "caption": "圣诞灯下的双层巴士\nA double-decker beneath the Christmas lights",
+          "focus": [
+            50,
+            50
+          ],
+          "layout": "fill",
+          "where": "伦敦\nLondon",
+          "when": "2023-11-12 16:43"
+        },
+        {
+          "id": "26112042042ff863",
+          "src": "uploads/26112042042ff863.jpg",
+          "thumb": "uploads/26112042042ff863_s.jpg",
+          "mid": "uploads/26112042042ff863_m.avif",
+          "w": 5120,
+          "h": 3413,
+          "caption": "灯笼上写着「不动明王」，香烟慢慢升起\nLanterns inscribed “Fudō Myōō”, incense rising slowly",
+          "focus": [
+            50,
+            50
+          ],
+          "layout": "pair",
+          "where": "日本\nJapan",
+          "when": "2025-07-26 22:05"
+        },
+        {
+          "id": "2611202230fc8111",
+          "src": "uploads/2611202230fc8111.jpg",
+          "thumb": "uploads/2611202230fc8111_s.jpg",
+          "mid": "uploads/2611202230fc8111_m.avif",
+          "w": 5120,
+          "h": 3413,
+          "caption": "湖边的灯亮了，山退成一道影子\nThe lakeside lamps come on; the mountain recedes into a silhouette",
+          "focus": [
+            50,
+            50
+          ],
+          "layout": "auto",
+          "where": "日本 · 富士山下\nJapan · below Mount Fuji",
+          "when": "2025-07-25 19:28"
+        },
+        {
+          "id": "261118ddfe29e7bc",
+          "src": "uploads/261118ddfe29e7bc.jpg",
+          "thumb": "uploads/261118ddfe29e7bc_s.jpg",
+          "mid": "uploads/261118ddfe29e7bc_m.avif",
+          "w": 5056,
+          "h": 3786,
+          "caption": "从天上往下看，路灯把屋顶一块一块缝了起来\nFrom above, the street lights stitch the rooftops together",
+          "focus": [
+            50,
+            50
+          ],
+          "layout": "fill",
+          "where": "云南\nYunnan",
+          "when": "2022-07-29 20:28"
+        }
+      ]
+    },
+    {
       "id": "mwl4fiotklvap",
       "slug": "paris",
       "title": "Paris",
@@ -1933,7 +6282,8 @@
       "theme": "huizhou",
       "place": "徽州",
       "placeEn": "Chengkan · 呈坎",
-      "coords": "29.98°N · 118.37°E"
+      "coords": "29.98°N · 118.37°E",
+      "nameEn": "Huizhou"
     },
     {
       "id": "mwl4uvcugvpo0",
@@ -3050,8 +7400,8 @@
           "h": 5120,
           "caption": "山顶一朵云，湖面一道光\nA cloud on the summit, a line of light on the water",
           "focus": [
-            50,
-            50
+            68,
+            5
           ],
           "layout": "fit",
           "note": "云从山顶升起，像一缕烟；阳光在湖面上铺出一条路，一直铺到岸边。\nThe cloud lifts from the summit like a wisp of smoke, and the sun lays a path across the lake, all the way to the shore."
@@ -5680,7 +10030,8 @@
       ],
       "theme": "downs",
       "place": "South Downs",
-      "placeEn": "Sussex · the Dorset coast"
+      "placeEn": "Sussex · the Dorset coast",
+      "nameZh": "南唐斯"
     },
     {
       "id": "mx1aw49k9rgmj",
@@ -6048,12 +10399,13 @@
       "theme": "astra",
       "place": "Astra",
       "placeEn": "Miyun Observatory · Beijing",
-      "coords": "40.56°N · 116.98°E"
+      "coords": "40.56°N · 116.98°E",
+      "nameZh": "密云天文台"
     }
   ],
   "film": {
-    "sig": "f1b7ec57",
-    "src": "uploads/filmf1b7ec57_s.jpg",
+    "sig": "82db81b0",
+    "src": "uploads/film82db81b0_s.jpg",
     "cell": [
       216,
       144
@@ -6119,6 +10471,260 @@
       "mx1aljpgudyrp/26112904ff808648",
       "mx1aw49k9rgmj/2611295a63dcf8cb",
       "mx1b8uc98y0gi/2611298cf92aced8"
+    ]
+  },
+  "sheet": {
+    "sig": "a51957a1",
+    "src": "uploads/sheeta51957a1_s.jpg",
+    "w": 4096,
+    "h": 4066,
+    "row": 208,
+    "items": [
+      "mwl4fiotklvap/2611172e672913ba 0 0 312 8d8776",
+      "mwl4fiotklvap/2611176cd85be7b9 318 0 312 a1a193",
+      "mwl4fiotklvap/2611172332d0dffb 636 0 312 6d6a65",
+      "mwl4fiotklvap/2611177147657ff3 954 0 139 959079",
+      "mwl4fiotklvap/2611174dc4ba915b 1099 0 312 5b4f45",
+      "mwl4fiotklvap/261117f7172e75c1 1417 0 139 502f15",
+      "mwl4fiotklvap/261117515cbf2459 1562 0 312 644b35",
+      "mwl4fiotklvap/2611176a6f0c0195 1880 0 312 90683c",
+      "mwl4fiotklvap/2611175b74d1e95f 2198 0 312 8a9287",
+      "mwl4fiotklvap/2611178cfdd43ee7 2516 0 312 989584",
+      "mwl4fiotklvap/2611189b7db6f76e 2834 0 277 875528",
+      "mwl4fiotklvap/26111853316d8092 3117 0 277 703811",
+      "mwl4fiotklvap/261118ffd0a1274d 3400 0 277 6d3915",
+      "mwl4fiotklvap/2611188a487019b1 3683 0 277 7d3f12",
+      "mwl4fiotklvap/2611185d1f577096 0 214 416 b1a89e",
+      "mwl4fiotklvap/2611186090568414 422 214 416 a49688",
+      "mwl4fiotklvap/2611170808587758 844 214 312 af814f",
+      "mwl4fiotklvap/261117103a560a74 1162 214 139 1a3a50",
+      "mwl4fiotklvap/261117fb47664c73 1307 214 139 273237",
+      "mwl4fiotklvap/26111751d1337f0b 1452 214 312 49373b",
+      "mwl4fiotklvap/2611178dc58e180f 1770 214 312 614c4f",
+      "mwl4fiotklvap/261117ae403a28b4 2088 214 139 48373a",
+      "mwl4fiotklvap/2611185d45536ef9 2233 214 277 6f5b41",
+      "mwl4fiotklvap/261117d10b7e3751 2516 214 370 7e879c",
+      "mwl4fiotklvap/261117216b5ecb28 2892 214 312 8b8391",
+      "mwl4fiotklvap/261117afd2fe71ad 3210 214 139 6a5446",
+      "mwl4fiotklvap/261117bc049dd110 3355 214 139 31281e",
+      "mwl4fiotklvap/261118c84f9b9f61 3500 214 277 3b2c20",
+      "mwl4fiotklvap/261117cbae5fb81b 0 428 312 4a3825",
+      "mwl4fiotklvap/261117f6e9eaca5e 318 428 312 22373d",
+      "mwl4fiotklvap/2611171a96c11a5b 636 428 312 523415",
+      "mwl4fiotklvap/261117b6d28b9f9c 954 428 312 5c3c25",
+      "mwl4fiotklvap/2611180aad6722fd 1272 428 277 71462a",
+      "mwl4oippauve5/2611173c2bf836d3 1555 428 277 414449",
+      "mwl4oippauve5/261119d9a3b7a344 1838 428 312 9d8c84",
+      "mwl4oippauve5/261119ab670c9d85 2156 428 312 7a4c31",
+      "mwl4oippauve5/2611192b18c88360 2474 428 139 301d16",
+      "mwl4oippauve5/261119f315fa0663 2619 428 312 a79e99",
+      "mwl4oippauve5/2611191e5e599098 2937 428 312 6a5350",
+      "mwl4oippauve5/2611192eb8660c14 3255 428 139 181b1f",
+      "mwl4oippauve5/2611198a921dfd91 3400 428 312 1c1c19",
+      "mwl4oippauve5/261119ee99837287 3718 428 312 998e92",
+      "mwl4oippauve5/261119af1e4b06e7 0 642 139 73767c",
+      "mwl4oippauve5/26111989f61d665e 145 642 312 8b7a78",
+      "mwl4oippauve5/261119cbfccfb34a 463 642 139 504647",
+      "mwl4oippauve5/261117408c6d6844 608 642 312 78929b",
+      "mwl4oippauve5/261117b4d8c79bfb 926 642 312 9fa595",
+      "mwl4oippauve5/2611174a29a1fb5b 1244 642 312 989d95",
+      "mwl4oippauve5/261117a36b770523 1562 642 312 3f3531",
+      "mwl4oippauve5/2611190cc77f230e 1880 642 333 464d5e",
+      "mwl4oippauve5/26111925a4bea012 2219 642 277 4b566a",
+      "mwl4oippauve5/26111982cc0ec372 2502 642 139 6d6e76",
+      "mwl4oippauve5/2611177b7517ad70 2647 642 139 706e67",
+      "mwl4oippauve5/261129e5cf433179 2792 642 312 776649",
+      "mwl4oippauve5/261119d784dc057e 3110 642 312 7d746c",
+      "mwl4oippauve5/26112957195fa488 3428 642 156 545147",
+      "mwl4oippauve5/2611198c811ea150 3590 642 139 7c7c7d",
+      "mwl4oippauve5/261119a4d7a07103 3735 642 139 646162",
+      "mwl4oippauve5/2611174fd7ed28e8 0 856 370 828c95",
+      "mwl4oippauve5/261119b2f8ba6ee4 376 856 312 c79957",
+      "mwl4oippauve5/26111986d2c48eb8 694 856 312 c38446",
+      "mwl4oippauve5/261117a15a604a72 1012 856 312 c17b4c",
+      "mwl4oippauve5/2611191f7b849c12 1330 856 139 35282e",
+      "mwl4oippauve5/261119c2ba07912d 1475 856 416 151e2d",
+      "mwl4oippauve5/26111937bcabcb95 1897 856 312 523112",
+      "mwl4oippauve5/26111743de9cbf36 2215 856 312 1a3859",
+      "mwl4oippauve5/26111981ce81218a 2533 856 312 344164",
+      "mwl4oippauve5/26112969dcf7d45e 2851 856 312 413c3d",
+      "mwl4oippauve5/261119787767ba6e 3169 856 139 2e2122",
+      "mwl4oippauve5/261119baa13203a1 3314 856 312 21262f",
+      "mwl4oippauve5/261117a649cfa9d5 3632 856 312 242b3b",
+      "mwmr1dqe105a5/2611181b350cff47 0 1070 416 53614e",
+      "mwmr1dqe105a5/261118f18d129ad8 422 1070 312 888868",
+      "mwmr1dqe105a5/261118feec349dda 740 1070 312 777759",
+      "mwmr1dqe105a5/261118d3a376e203 1058 1070 139 606559",
+      "mwmr1dqe105a5/261118fb2f717336 1203 1070 156 615d49",
+      "mwmr1dqe105a5/261119044423be1a 1365 1070 277 6f6559",
+      "mwmr1dqe105a5/261118fcb57d7d8f 1648 1070 277 424e3e",
+      "mwmr1dqe105a5/2611183656f3a749 1931 1070 277 3d402a",
+      "mwmr1dqe105a5/2611187e2ea911de 2214 1070 277 5d6254",
+      "mwmr1dqe105a5/261118a4823904da 2497 1070 312 4e5a52",
+      "mwmr1dqe105a5/2611192828253a26 2815 1070 277 67756d",
+      "mwmr1dqe105a5/2611182df63a305a 3098 1070 312 4a5641",
+      "mwmr1dqe105a5/26111821c829080b 3416 1070 312 78715d",
+      "mwmr1dqe105a5/26111867e476c898 0 1284 416 5f5666",
+      "mwmr1dqe105a5/26111802be906147 422 1284 416 394959",
+      "mwmr1dqe105a5/261118e8a738112b 844 1284 156 4c5e6e",
+      "mwmr1dqe105a5/2611194c2dce75d7 1006 1284 156 345969",
+      "mwmr1dqe105a5/2611186bc8341392 1168 1284 312 15100f",
+      "mwmr1dqe105a5/26111877dee8a785 1486 1284 312 4b3021",
+      "mwl4uvcugvpo0/26111721fdd5f89a 1804 1284 312 67879c",
+      "mwl4uvcugvpo0/261120af4d44f6dc 2122 1284 312 2e3d4b",
+      "mwl4uvcugvpo0/261117517f58d980 2440 1284 312 484a50",
+      "mwl4uvcugvpo0/2611172dc15fcf42 2758 1284 312 405058",
+      "mwl4uvcugvpo0/261117069c258b66 3076 1284 312 6d8373",
+      "mwl4uvcugvpo0/261120dcdb85d55c 3394 1284 278 5d787e",
+      "mwl4uvcugvpo0/261118ddfe29e7bc 3678 1284 278 172735",
+      "mwl4uvcugvpo0/26111822b9e38465 0 1498 139 202429",
+      "mwl4uvcugvpo0/261118ddeb0744cf 145 1498 139 1f2942",
+      "mwl4uvcugvpo0/261118b2064f560e 290 1498 312 2e191b",
+      "mwl4uvcugvpo0/2611175799cd534f 608 1498 312 362320",
+      "mwl4uvcugvpo0/261117abd6dc3ac2 926 1498 312 230e09",
+      "mwl4uvcugvpo0/2611185b18db75d6 1244 1498 312 3b1a09",
+      "mwl4uvcugvpo0/261118cbc17c403d 1562 1498 312 432b19",
+      "mwl4uvcugvpo0/26111861a84f38f3 1880 1498 312 2b304b",
+      "mwl4uvcugvpo0/26111853a27245a1 2198 1498 139 23141a",
+      "mwl4uvcugvpo0/2611170c8a36b895 2343 1498 312 4e4c4c",
+      "mwl4uvcugvpo0/ynyd6vi8byyp 2661 1498 312 345471",
+      "mwl4uvcugvpo0/26111742c532c003 2979 1498 489 427d8a",
+      "mwl4uvcugvpo0/261117d70e3594b7 3474 1498 312 2c3934",
+      "mwl4uvcugvpo0/261117320674abde 0 1712 312 554c49",
+      "mwl4uvcugvpo0/261117c5a99d54a3 318 1712 312 60554c",
+      "mwl4uvcugvpo0/2611174df24bdb93 636 1712 312 292728",
+      "mwl4uvcugvpo0/261121199887df62 954 1712 312 464c4e",
+      "mwl4uvcugvpo0/261118c8eec052a6 1272 1712 312 353132",
+      "mwl4uvcugvpo0/261117bb989ee3b4 1590 1712 312 5e676f",
+      "mwl4uvcugvpo0/2611179d8e356f41 1908 1712 312 36524c",
+      "mwl4uvcugvpo0/261117ec83cc68a6 2226 1712 312 626a72",
+      "mwl4uvcugvpo0/261117982ac6039f 2544 1712 312 204960",
+      "mwl4uvcugvpo0/2611176f8555cb3d 2862 1712 791 36697b",
+      "mwl4uvcugvpo0/2611170caf252438 3659 1712 370 505553",
+      "mwl4uvcugvpo0/2611176538f908de 0 1926 312 475f69",
+      "mwl4uvcugvpo0/26111770f6915682 318 1926 978 4e666f",
+      "mwl4uvcugvpo0/261117e56ba49aff 1302 1926 312 0c172e",
+      "mwjmi8ubzaj03/2611173561e590d9 1620 1926 277 99a3ac",
+      "mwjmi8ubzaj03/2611172a1263325c 1903 1926 277 3a5468",
+      "mwjmi8ubzaj03/2611216b2ea9e68c 2186 1926 277 6c6c75",
+      "mwjmi8ubzaj03/261117503823a557 2469 1926 277 88909e",
+      "mwjmi8ubzaj03/261117e7fb6a3d7f 2752 1926 312 66737f",
+      "mwjmi8ubzaj03/26111763904fd487 3070 1926 277 406877",
+      "mwjmi8ubzaj03/261119cca0813819 3353 1926 278 68848e",
+      "mwjmi8ubzaj03/261121984f9cbada 0 2140 499 7f9b9d",
+      "mwjmi8ubzaj03/2611176c91c55d3f 505 2140 277 6c6672",
+      "mwjmi8ubzaj03/26111726286c8b99 788 2140 277 625d57",
+      "mwjmi8ubzaj03/2611175235886527 1071 2140 277 6d675b",
+      "mwjmi8ubzaj03/26111754c066bf73 1354 2140 277 525149",
+      "mwjmi8ubzaj03/26111924c6a8080d 1637 2140 277 67635e",
+      "mwjmi8ubzaj03/261121e12d791457 1920 2140 208 536c80",
+      "mwpc8f4i4e7ja/2611201d7a9ca7db 2134 2140 312 69869b",
+      "mwpc8f4i4e7ja/261120f8b4a62af8 2452 2140 139 507692",
+      "mwpc8f4i4e7ja/2611202230fc8111 2597 2140 312 344047",
+      "mwpc8f4i4e7ja/26112062dbbd34cd 2915 2140 208 281e10",
+      "mwpc8f4i4e7ja/261120d21494cfd5 3129 2140 416 5b5e4a",
+      "mwpc8f4i4e7ja/261120d0f276e5c7 3551 2140 416 3b2f31",
+      "mwpc8f4i4e7ja/261120dd8d7fd534 0 2354 312 384a23",
+      "mwpc8f4i4e7ja/2611202dea1e21fb 318 2354 309 454b29",
+      "mwpc8f4i4e7ja/26112042042ff863 633 2354 312 895625",
+      "mwpc8f4i4e7ja/2611202653ce2fa6 951 2354 139 272f34",
+      "mwl4kwkz15m33/2611179d99d0a6f6 1096 2354 370 777881",
+      "mwl4kwkz15m33/2611175d09c73478 1472 2354 277 5e6868",
+      "mwl4kwkz15m33/2611173c9363bea3 1755 2354 563 74878d",
+      "mwl4kwkz15m33/261117229deb66a1 2324 2354 277 5e6767",
+      "mwl4kwkz15m33/mwl4od3dvxndg 2607 2354 277 2f3f5d",
+      "mwl4kwkz15m33/26111717f158cb91 2890 2354 277 1a3344",
+      "mwl4kwkz15m33/2611179a4ab18e5e 3173 2354 277 23294e",
+      "mwl4kwkz15m33/261117fa10889513 3456 2354 277 2b2e37",
+      "mwl4kwkz15m33/261117545d96e3c0 3739 2354 277 242945",
+      "mwpc344zeznhz/261121976369b1dd 0 2568 416 4b5c56",
+      "mwpc344zeznhz/26112177447430ed 422 2568 312 425139",
+      "mwpc344zeznhz/2611213d6f1995a4 740 2568 563 65554e",
+      "mwpc344zeznhz/261121ab5a682fef 1309 2568 277 554440",
+      "mwpc344zeznhz/261121688fa7faad 1592 2568 277 44493a",
+      "mwpc344zeznhz/ly0stackeave 1875 2568 277 514b40",
+      "mwpc344zeznhz/261121bd8f174f6e 2158 2568 277 2c3d28",
+      "mwpc344zeznhz/26112111de72f66d 2441 2568 277 2c3d4c",
+      "mwpc344zeznhz/26112117c1a27cf7 2724 2568 277 393f4a",
+      "mwpc344zeznhz/2611213d912bccf9 3007 2568 277 615f4c",
+      "mx1aiv98wnz2c/2611295751f66197 3290 2568 277 484e60",
+      "mx1aiv98wnz2c/261129da97f060b1 3573 2568 277 2e3e49",
+      "mx1aiv98wnz2c/261129fe1dad4161 0 2782 277 25394e",
+      "mx1aiv98wnz2c/2611295bed1c4eb6 283 2782 277 1f415e",
+      "mx1aiv98wnz2c/261129c3565021a0 566 2782 312 365477",
+      "mx1aiv98wnz2c/26112959c9b1decf 884 2782 277 40546a",
+      "mx1aiv98wnz2c/261129fb5fc95e63 1167 2782 277 413d3c",
+      "mx1aiv98wnz2c/2611295a3ec420e1 1450 2782 416 0a1b2f",
+      "mx1aiv98wnz2c/261129d8ce4c7dc4 1872 2782 277 2c3234",
+      "mx1aiv98wnz2c/2611290e116ee41e 2155 2782 156 3b4247",
+      "mx1aiv98wnz2c/2611295c989391cb 2317 2782 277 374e65",
+      "mx1aiv98wnz2c/2611290567ad2ddb 2600 2782 277 8c9dac",
+      "mx1aiv98wnz2c/261129c29a4c8522 2883 2782 156 363127",
+      "mx1aiv98wnz2c/2611296d27dcce8f 3045 2782 312 535557",
+      "mx1aiv98wnz2c/2611290fe1c4bf0c 3363 2782 139 515151",
+      "mx1aiv98wnz2c/2611297ff118c12e 3508 2782 139 555555",
+      "mx1aiv98wnz2c/26112935baf795e2 3653 2782 312 635b57",
+      "mx1aiv98wnz2c/261129af3baa6352 0 2996 312 603a2e",
+      "mx1aiv98wnz2c/26112999d2cc1857 318 2996 312 60423e",
+      "mx1aiv98wnz2c/2611297218aa05cf 636 2996 312 446775",
+      "mx1aiv98wnz2c/261129d2bc43c16e 954 2996 312 6b482d",
+      "mx1aiv98wnz2c/26112949c8e424f1 1272 2996 312 9e958e",
+      "mx1aiv98wnz2c/2611292c84d03b55 1590 2996 312 835248",
+      "mx1aiv98wnz2c/26112978d2063395 1908 2996 277 547694",
+      "mx1aiv98wnz2c/261129a2c886a4db 2191 2996 312 5f5445",
+      "mx1aiv98wnz2c/2611293659a1c220 2509 2996 312 41352a",
+      "mx1aiv98wnz2c/261129415f0bef30 2827 2996 312 597477",
+      "mx1aiv98wnz2c/2611291601a0cb6e 3145 2996 312 949486",
+      "mx1aiv98wnz2c/26112983cc80311e 3463 2996 312 b1b0b4",
+      "mx1aiv98wnz2c/26112972660260c7 3781 2996 139 6a675d",
+      "mx1aiv98wnz2c/2611292e662cbf51 0 3210 312 8a7868",
+      "mx1aljpgudyrp/261129b8b50385ce 318 3210 156 748573",
+      "mx1aljpgudyrp/261129f43d37923b 480 3210 489 728879",
+      "mx1aljpgudyrp/2611290f1393e64f 975 3210 208 848ea2",
+      "mx1aljpgudyrp/261129f6534e9712 1189 3210 208 879295",
+      "mx1aljpgudyrp/26112907cf215fef 1403 3210 208 7b8887",
+      "mx1aljpgudyrp/2611299b9a9c0995 1617 3210 208 84908a",
+      "mx1aljpgudyrp/26112995cbfa87ee 1831 3210 208 819299",
+      "mx1aljpgudyrp/261129d8fa57316c 2045 3210 208 8a8d88",
+      "mx1aljpgudyrp/261129aab931e834 2259 3210 208 899593",
+      "mx1aljpgudyrp/2611297a26504bdc 2473 3210 312 7d8680",
+      "mx1aljpgudyrp/26112938a41c4dd2 2791 3210 312 658780",
+      "mx1aljpgudyrp/261129f03ab0737d 3109 3210 156 5f7066",
+      "mx1aljpgudyrp/261129d4337d929d 3271 3210 156 818974",
+      "mx1aljpgudyrp/2611294b17215fcd 3433 3210 312 8d9279",
+      "mx1aljpgudyrp/261129313e69ee47 3751 3210 312 79857c",
+      "mx1aljpgudyrp/261129f61207daa5 0 3424 156 71908e",
+      "mx1aljpgudyrp/261129eb30142a1a 162 3424 312 718b88",
+      "mx1aljpgudyrp/2611291738109b6c 480 3424 156 7d8880",
+      "mx1aljpgudyrp/2611293cd421dfae 642 3424 312 8f918d",
+      "mx1aljpgudyrp/26112919d1fd8ca1 960 3424 312 5a93c1",
+      "mx1aljpgudyrp/2611292e7fc0fd2b 1278 3424 139 312c18",
+      "mx1aljpgudyrp/261129d2a2436e94 1423 3424 139 3f3521",
+      "mx1aljpgudyrp/2611294ba4f1560f 1568 3424 139 2b2819",
+      "mx1aljpgudyrp/261129e510f72a1d 1713 3424 208 585a41",
+      "mx1aljpgudyrp/261129642f3e2076 1927 3424 277 4f7495",
+      "mx1aljpgudyrp/261129948adba88c 2210 3424 333 718886",
+      "mx1aljpgudyrp/26112904ff808648 2549 3424 312 95a3a1",
+      "mx1aljpgudyrp/2611290e77ce21b8 2867 3424 532 a35733",
+      "mx1aljpgudyrp/261129e246f226b6 3405 3424 312 2b4057",
+      "mx1aljpgudyrp/dw0stackmoon 3723 3424 312 2b3d49",
+      "mx1aw49k9rgmj/261129b66e3597f7 0 3638 308 6e6e6e",
+      "mx1aw49k9rgmj/26112971d299cd93 314 3638 308 656565",
+      "mx1aw49k9rgmj/2611290c40a1fd17 628 3638 308 646464",
+      "mx1aw49k9rgmj/2611297450e23549 942 3638 308 555555",
+      "mx1aw49k9rgmj/26112908d49bd9e1 1256 3638 308 616161",
+      "mx1aw49k9rgmj/261129ecad407dd2 1570 3638 308 828282",
+      "mx1aw49k9rgmj/26112920258f396d 1884 3638 308 a8a8a8",
+      "mx1aw49k9rgmj/261129f37d8770e9 2198 3638 308 858585",
+      "mx1aw49k9rgmj/26112917b2e31b1b 2512 3638 308 5c5c5c",
+      "mx1aw49k9rgmj/2611295a63dcf8cb 2826 3638 308 565656",
+      "mx1aw49k9rgmj/26112961c6a79d47 3140 3638 308 656565",
+      "mx1b8uc98y0gi/26112962ea0cb0db 3454 3638 370 1f3143",
+      "mx1b8uc98y0gi/2611290973c23400 3830 3638 117 17273a",
+      "mx1b8uc98y0gi/26112907c293996c 0 3852 139 1d3146",
+      "mx1b8uc98y0gi/261129920a7347cd 145 3852 312 1a2d49",
+      "mx1b8uc98y0gi/26112934071fb55d 463 3852 312 25344b",
+      "mx1b8uc98y0gi/2611298cf92aced8 781 3852 139 0a253c"
     ]
   }
 }

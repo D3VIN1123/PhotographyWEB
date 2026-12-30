@@ -1,0 +1,160 @@
+/* ============================================================
+   Album stages on the home page (js/home-scenes.js, Dec 29 2026)
+   One fixed full-screen stage behind the whole album list; each album holds still on its own scene for a moment
+   (.rm-al is taller than the screen, .rm-in sticks), then the light flows into the next one.
+   ============================================================ */
+.rm-albums { position: relative; z-index: 1; }
+.sc { position: fixed; inset: 0; height: 100lvh; z-index: -1; overflow: hidden; pointer-events: none; contain: strict; }
+.sc-light, .sc-air { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.sc-pic, .sc-a { position: absolute; inset: 0; }
+.sc-a { will-change: opacity; }
+.sc .veil { position: absolute; inset: 0; }
+.sc-l { position: absolute; will-change: transform; }
+.sc-l svg { display: block; overflow: visible; }
+.sc-c { width: 100%; height: 100%; animation-play-state: paused; }
+.sc-a.on .sc-c { animation-play-state: running; }
+/* a little grain, so the wide soft lights never show steps */
+.sc-grain { position: absolute; inset: 0; opacity: .055; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 1.4 -.2'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E"); }
+
+/* how the pieces move: transform and opacity only */
+.sc-c.spin { animation: sc-spin var(--t, 240s) linear infinite; will-change: transform; }
+.sc-c.spin.rev { animation-direction: reverse; }
+.sc-c.breath { animation: sc-breath 9s ease-in-out infinite alternate; will-change: transform; }
+.sc-c.glide { animation: sc-glide 34s ease-in-out infinite alternate; will-change: transform; }
+.sc-c.drift { animation: sc-drift var(--t, 90s) linear infinite alternate; will-change: transform; }
+.sc-c.drift.back { animation-direction: alternate-reverse; }
+.sc-c.bob { animation: sc-bob 11s ease-in-out infinite alternate; will-change: transform; }
+.sc-c.bob.b2 { animation-duration: 8s; animation-direction: alternate-reverse; }
+.sc-c.sway { transform-origin: var(--o, 50% 100%); animation: sc-sway 9s ease-in-out infinite alternate; will-change: transform; }
+.sc-c.sway.s2 { animation-duration: 12s; animation-direction: alternate-reverse; }
+.sc-c.sway.s3 { animation-name: sc-lean; animation-duration: 6s; }
+.sc-c.hang { transform-origin: 50% 0; animation: sc-hang 7s ease-in-out infinite alternate; will-change: transform; }
+.sc-c.shimmer { animation: sc-shimmer 5s ease-in-out infinite alternate; will-change: transform, opacity; }
+.sc-c.float { animation: sc-float 13s ease-in-out infinite alternate; will-change: transform; }
+/* the fish lantern: tail and near fin are pieces of their own and sway behind the body's movement */
+.sc .fish svg { position: absolute; display: block; overflow: visible; }
+.sc .fish .tail { transform-origin: 65% 50%; animation: sc-tail 3.6s ease-in-out infinite alternate; animation-play-state: paused; will-change: transform; }
+.sc .fish .pec { transform-origin: 30% 58%; animation: sc-pec 2.9s ease-in-out infinite alternate; animation-play-state: paused; will-change: transform; }
+.sc-a.on .fish svg { animation-play-state: running; }
+@keyframes sc-tail { from { transform: rotate(-4deg) scaleX(.93); } to { transform: rotate(4.5deg) scaleX(1.03); } }
+@keyframes sc-pec { from { transform: rotate(-6deg); } to { transform: rotate(8deg) scaleY(.92); } }
+.sc-c.walk { animation: sc-walk var(--t) linear infinite; animation-delay: -46s; will-change: transform; }
+.sc-c.ride { animation: sc-ride var(--t) linear infinite; animation-delay: -9s; will-change: transform; }
+.sc-c.row { animation: sc-row var(--t) linear infinite; animation-delay: -30s; will-change: transform; }
+@keyframes sc-spin { to { transform: rotate(360deg); } }
+@keyframes sc-breath { from { transform: scale(.985); } to { transform: scale(1.025); } }
+@keyframes sc-glide { from { transform: translate3d(-2vw, 1vh, 0); } to { transform: translate3d(3vw, -2vh, 0); } }
+@keyframes sc-drift { from { transform: translate3d(-9vw, 0, 0); } to { transform: translate3d(9vw, 0, 0); } }
+@keyframes sc-bob { from { transform: translate3d(-1.6vw, .5vh, 0); } to { transform: translate3d(1.6vw, -.5vh, 0); } }
+@keyframes sc-sway { from { transform: rotate(-.9deg); } to { transform: rotate(1.1deg); } }
+@keyframes sc-lean { from { transform: skewX(-1.6deg); } to { transform: skewX(1.6deg); } }
+@keyframes sc-hang { from { transform: rotate(-.5deg) translateY(-3px); } to { transform: rotate(.5deg) translateY(3px); } }
+@keyframes sc-shimmer { from { transform: translate3d(-5px, 0, 0); opacity: .72; } to { transform: translate3d(6px, 1px, 0); opacity: 1; } }
+@keyframes sc-float { 0% { transform: translate3d(1.6vw, .8vh, 0) rotate(-1.6deg); } 50% { transform: translate3d(-1vw, -1.2vh, 0) rotate(1.4deg); } 100% { transform: translate3d(-2vw, .6vh, 0) rotate(-.8deg); } }
+@keyframes sc-walk { from { transform: translate3d(-40vw, 0, 0); } to { transform: translate3d(108vw, -2vh, 0); } }
+@keyframes sc-ride { from { transform: translate3d(-12vw, 0, 0); } to { transform: translate3d(112vw, 0, 0); } }
+@keyframes sc-row { from { transform: translate3d(108vw, 0, 0); } to { transform: translate3d(-32vw, 0, 0); } }
+/* Paris: a ray going round behind the glass; the window's colours lying on the floor */
+.sc .sweep { position: absolute; inset: 4%; border-radius: 50%; opacity: .5; background: conic-gradient(from 0deg, rgba(255, 244, 220, 0) 0deg, rgba(255, 244, 220, .75) 34deg, rgba(255, 244, 220, 0) 72deg, rgba(255, 244, 220, 0) 190deg, rgba(190, 210, 255, .5) 226deg, rgba(190, 210, 255, 0) 262deg); }
+.sc-a.on .sweep { mix-blend-mode: soft-light; }
+.sc .floor { width: 100%; height: 100%; transform: scaleY(.3) skewX(-24deg); opacity: .62; }
+.sc .floor canvas { display: block; width: 100%; height: 100%; }
+/* Lingyin: sun through the lattice */
+.sc .beams { position: absolute; inset: -20% -10%; opacity: .5; background: repeating-linear-gradient(112deg, rgba(255, 214, 130, 0) 0 5.4vw, rgba(255, 214, 130, .13) 7vw 8.6vw, rgba(255, 214, 130, 0) 10.4vw 12vw); }
+/* Astra: signals arriving at the dish */
+.sc .ping { position: absolute; left: 0; top: 0; width: 60vh; height: 60vh; margin: -30vh 0 0 -30vh; border: 1px solid #ffc9a4; border-radius: 50%; opacity: 0; transform: scale(.05); }
+.sc-a.on .ping { animation: sc-ping 7.5s linear infinite; }
+.sc .ping:nth-child(2) { animation-delay: 2.5s !important; } .sc .ping:nth-child(3) { animation-delay: 5s !important; }
+@keyframes sc-ping { 0% { transform: scale(1); opacity: 0; } 25% { opacity: .4; } 100% { transform: scale(.05); opacity: .75; } }
+.sc.still .sc-c, .sc.still .ping, .sc.still .fish svg { animation: none !important; }
+
+/* ---------- one album ---------- */
+.rm-al { --e: 0; --a: 0; --dir: 1; --on: #f1ece2; --on-2: rgba(241, 236, 226, .72); position: relative; display: block; height: 138vh; height: 138svh; color: var(--on); }
+.rm-al.lt { --on: #1b2126; --on-2: rgba(27, 33, 38, .74); }
+/* Dec 29 2026, owner: the photograph must not stand in front of the scene's subject. Photograph and words share one side of the
+   screen; the other side stays free and home-scenes.js (room()) draws the subject there: rose window, sun, peak, fish … */
+.rm-in { --cw: min(42vw, 46vh * var(--ar)); --cc: min(250px, var(--cw) * .44); position: sticky; top: 0; height: 100vh; height: 100svh; display: grid; justify-content: start; align-content: center; gap: clamp(20px, 3.2vh, 40px); padding: 56px var(--gutter) 0; }
+.rm-al.flip { --dir: -1; }
+.rm-al.flip .rm-in { justify-content: end; }
+.rm-ph { position: relative; z-index: 1; margin: 0; width: var(--cw); will-change: transform;
+  transform: translate3d(0, calc(var(--e) * 5vh), 0) scale(calc(1 - var(--a) * .06)); }
+/* an upright photograph: the words stand beside it, towards the scene */
+.rm-al.tall .rm-in { --cw: min(27vw, 64vh * var(--ar)); grid-template-columns: auto minmax(0, clamp(210px, 19vw, 340px)); align-items: center; gap: clamp(30px, 3.4vw, 64px); }
+.rm-al.tall.flip .rm-in { grid-template-columns: minmax(0, clamp(210px, 19vw, 340px)) auto; }
+.rm-img { position: relative; aspect-ratio: var(--ar); transition: scale 1.4s cubic-bezier(.2, .7, .2, 1); }
+.rm-al:hover .rm-img { scale: 1.022; }
+/* the soft rim: the photograph thins out over its last few per cent; under it lies a blurred copy that reaches further out
+   (.16 of the longer side on every side, PAD in home-scenes.js) and thins out in turn */
+.rm-img img { --s: clamp(26px, 5.2vmin, 60px); position: relative; display: block; width: 100%; height: 100%; object-fit: cover; }
+.rm-al.soft .rm-img img {
+  --g: transparent 0, rgba(0, 0, 0, .06) calc(var(--s) * .18), rgba(0, 0, 0, .28) calc(var(--s) * .4), rgba(0, 0, 0, .72) calc(var(--s) * .68), #000 var(--s), #000 calc(100% - var(--s)), rgba(0, 0, 0, .72) calc(100% - var(--s) * .68), rgba(0, 0, 0, .28) calc(100% - var(--s) * .4), rgba(0, 0, 0, .06) calc(100% - var(--s) * .18), transparent 100%;
+  -webkit-mask-image: linear-gradient(to right, var(--g)), linear-gradient(to bottom, var(--g)); -webkit-mask-composite: source-in;
+  mask-image: linear-gradient(to right, var(--g)), linear-gradient(to bottom, var(--g)); mask-composite: intersect; }
+.rm-halo { --px: 16%; position: absolute; left: calc(var(--px) * -1); width: calc(100% + var(--px) * 2); top: calc(-16% * var(--ar)); height: calc(100% + 32% * var(--ar)); display: block; opacity: 0; transition: opacity .8s ease; }
+.rm-al.tall .rm-halo { left: calc(-16% / var(--ar)); width: calc(100% + 32% / var(--ar)); top: -16%; height: 132%; }
+.rm-al.soft .rm-halo { opacity: 1; }
+.rm-tx { position: relative; z-index: 2; display: flex; flex-direction: column; gap: 14px; will-change: transform, opacity;
+  transform: translate3d(0, calc(var(--e) * 13vh), 0); opacity: calc(1 - var(--a) * 2.1); }
+.rm-al.tall.flip .rm-tx { text-align: right; align-items: flex-end; }
+/* beside a lying photograph: name on the left, what there is to say on the right, as wide as the photograph */
+@media (min-width: 761px) and (min-height: 521px) and (min-aspect-ratio: 1/1) {
+  .rm-al:not(.tall):not(.under) .rm-ph, .rm-al.under .rm-tx { order: 2; }
+  .rm-al:not(.tall) .rm-tx { width: var(--cw); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, var(--cc)); column-gap: 28px; row-gap: 6px; align-items: end; }
+  .rm-al:not(.tall) .rm-top { grid-column: 1 / -1; margin-bottom: 10px; }
+  .rm-al:not(.tall) .rm-big.cjk { font-size: min(6.6vw, 122px, (var(--cw) - var(--cc) - 40px) / var(--n)); }
+  .rm-al:not(.tall) .rm-big { grid-column: 1; grid-row: 2; margin: 0; align-self: end; }
+  .rm-al:not(.tall) .rm-en { grid-column: 1; grid-row: 3 / 5; align-self: start; padding-top: 6px; }
+  .rm-al:not(.tall) .rm-cap { grid-column: 2; grid-row: 2; padding-bottom: 6px; }
+  .rm-al:not(.tall) .rm-meta { grid-column: 2; grid-row: 3; }
+  .rm-al:not(.tall) .rm-go { grid-column: 2; grid-row: 4; margin-top: 6px; justify-self: start; }
+}
+@media (min-width: 761px) and (min-aspect-ratio: 1/1) { .rm-al.tall.flip .rm-ph { order: 2; } }
+.rm-top { display: flex; align-items: center; gap: 1em; width: 100%; font-family: var(--lab); font-size: 12px; letter-spacing: .012em; color: var(--on-2); }
+.rm-top i { flex: 1; height: 1px; background: currentColor; opacity: .5; }
+.rm-big { position: static; margin: 10px 0 0; font-size: clamp(44px, 5.4vw, 112px); line-height: 1; }
+.rm-al .rm-big.cjk { white-space: nowrap; font-size: min(6.6vw, 122px, 17.5vw / var(--n)); }
+.rm-big:not(.cjk) { font-family: var(--serif); font-weight: 400; line-height: .94; text-wrap: balance; }
+.rm-al.lt .rm-big.cjk, .rm-al.lt .rm-big { background: none; color: var(--on); }
+.rm-en { font-family: var(--serif); font-size: clamp(24px, 2vw, 34px); line-height: 1.2; color: var(--on); opacity: .86; }
+.rm-en.cjk { font-family: var(--song); font-size: clamp(19px, 1.5vw, 25px); letter-spacing: .2em; }
+.rm-al.tall.flip .rm-en.cjk { margin-right: -.2em; }
+.rm-cap { font-size: 17px; line-height: 1.55; text-wrap: pretty; }
+.rm-cap .cr { display: flex; flex-direction: column; gap: 4px; }
+.rm-meta { display: flex; flex-wrap: wrap; gap: .2em 1.6em; font-family: var(--lab); font-size: 12px; letter-spacing: .012em; color: var(--on-2); }
+.rm-meta span { white-space: nowrap; }
+.rm-al.tall.flip .rm-meta { justify-content: flex-end; }
+.rm-go { margin-top: 12px; display: inline-flex; align-items: center; gap: .8em; height: 40px; padding: 0 20px; border: 1px solid color-mix(in srgb, var(--on) 46%, transparent); border-radius: 999px; font-family: var(--lab); font-size: 13px; letter-spacing: .012em; transition: background .5s, color .5s, border-color .5s; align-self: flex-start; }
+.rm-al.tall.flip .rm-go { align-self: flex-end; }
+.rm-go b { font-weight: 400; }
+.rm-al:hover .rm-go { background: var(--on); color: #16161a; border-color: var(--on); }
+.rm-al.lt:hover .rm-go { color: #f3f0e8; }
+/* upright screens: the subject above, the photograph under it, the words at the foot */
+@media (max-width: 760px), (max-aspect-ratio: 1/1) {
+  .rm-al { height: 122vh; height: 122svh; }
+  .rm-in, .rm-al.flip .rm-in, .rm-al.tall .rm-in, .rm-al.tall.flip .rm-in { --cw: min(84vw, 30svh * var(--ar)); grid-template-columns: minmax(0, 1fr); align-content: end; justify-content: stretch; justify-items: center; gap: clamp(16px, 2.6svh, 34px); padding: 64px clamp(24px, 6vw, 64px) max(26px, 3.6svh); }
+  .rm-al.tall .rm-in, .rm-al.tall.flip .rm-in { --cw: min(60vw, 32svh * var(--ar)); }
+  .rm-img img { --s: clamp(20px, 5.4vmin, 44px); }
+  .rm-tx, .rm-al.tall.flip .rm-tx { width: 100%; text-align: left; align-items: flex-start; gap: 7px; }
+  .rm-al.tall.flip .rm-go { align-self: flex-start; } .rm-al.tall.flip .rm-meta { justify-content: flex-start; } .rm-al.tall.flip .rm-en.cjk { margin-right: 0; }
+  .rm-big { margin-top: 2px; font-size: clamp(42px, 12.5vw, 92px); }
+  .rm-al .rm-big.cjk { font-size: min(15vw, 84vw / var(--n), 104px); }
+  .rm-cap { font-size: 15px; } .rm-go { margin-top: 6px; }
+}
+/* a phone lying down: the words beside every photograph */
+@media (max-height: 520px) and (min-width: 561px) and (min-aspect-ratio: 1/1) {
+  .rm-al .rm-in.rm-in { --cw: min(29vw, 62vh * var(--ar)); grid-template-columns: auto minmax(0, 23vw); align-items: center; gap: 24px; padding-top: 40px; }
+  .rm-al.flip .rm-in.rm-in { grid-template-columns: minmax(0, 23vw) auto; } .rm-al.flip .rm-ph { order: 2; }
+  .rm-al .rm-tx { gap: 5px; } .rm-al .rm-big.rm-big { margin-top: 2px; font-size: min(38px, 21vw / var(--n, 2)); } .rm-al .rm-big:not(.cjk) { font-size: 34px; } .rm-en, .rm-en.cjk { font-size: 15px; } .rm-cap { font-size: 12.5px; line-height: 1.35; }
+  .rm-go { height: 30px; margin-top: 4px; padding: 0 14px; font-size: 12px; }
+  .rm-top { white-space: nowrap; } .rm-top > :last-child:not(:first-child) { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { .rm-ph, .rm-tx { transform: none; } }
+
+/* the blurred rim may reach past the screen's edge, the page may not */
+.rm-albums { overflow-x: clip; }
+/* large monitors: the words grow with the pictures */
+@media (min-width: 1900px) {
+  .rm-in { --cc: min(330px, var(--cw) * .44); }
+  .rm-top, .rm-meta { font-size: 15px; } .rm-cap { font-size: 21px; } .rm-go { height: 48px; padding: 0 25px; font-size: 16px; }
+}
+@media (min-width: 761px) and (min-aspect-ratio: 1/1) { .rm-al.tall.flip .cr, .rm-al.tall.flip .cr > * { align-items: flex-end; text-align: right; } .rm-al.tall.flip .cr-zh { align-self: flex-end; } }

@@ -4,6 +4,68 @@ Shared memory between Claude sessions on different computers (Mac + Windows). Ne
 Each entry: date · computer · what changed on the site · what the owner decided or rejected · what is still open.
 Keep entries short (a few lines). Durable rules go in AGENTS.md, not here.
 
+## 2026-12-30 · Mac · photo: strip and Song titles back, gold 日照金山 lettering out
+- Owner: copybook squares and Kaiti look like a school book; bring back the pattern strip everywhere; take the 日照金山 lettering away; too many idioms, no poetry; 千字文 as a grouping is so-so.
+  Wants a new grouping proposed first, combining content with the best place albums; build only after the owner agrees.
+- Done: all content albums open with the lattice strip and the light Song title; sunrise photographs have an ordinary small caption (also in 彩云之南).
+- Checked in headless Chrome: 1440 and 390, both languages, three albums plus 彩云之南.
+- Open: owner answers the proposal (places kept whole + seven albums in plain words). 千字文 titles and texts stay as they are until then.
+
+## 2026-12-29 · Mac · photo: 千字文, twelve albums by content above the albums by place
+- Owner: albums by place feel too narrow; organise all photographs by content as a named set (春花秋月 / 天地万象), layout to match, so that each photograph's place and time become useful. Think first.
+  Don't delete the old albums; order: landing, new, old, bio.
+- Done: 天地玄黄 宇宙洪荒 日月盈昃 = twelve albums, 230 of 251 photographs, own colours, chapters, texts, home scenes; place + time on every photograph (click = the same photograph in its place album);
+  day line at the end of each album; the set stands in the Albums menu too. Backstage: fields 地点 / 时间 / 合集, page styles, colours; files used by two albums are no longer deleted with one of them.
+- Checked in headless Chrome: 1440, 768 × 1024, 1180 × 820, phone 390; both languages, all twelve pages, back button, place links, reduced motion, page builder; 60 frames a second. Backstage tried logged in on a
+  copy (form, save, delete). Not on a real phone, in Safari or on Windows.
+- Open: owner looks at it, confirms inferred dates (Paris without date = 2026 autumn, 呈坎 = 2026.07, some Alps / Xinjiang photographs = month only, film and 苏州 without date); whether the place albums go later.
+  Ledger still shows six place albums as changed: the owner's own earlier edits, not touched here.
+
+## 2026-12-29 · Mac · photo: covers stand beside the scene's subject, new fish for 徽州
+- Owner: likes all twelve backgrounds except the 徽州 fish (too cartoonish, above all head and eye); photographs must not cover the main part of a background (新疆's sun, Fuji), size may change.
+- Done: photograph and words now share one side, the sun / peak / rose window / bridge … has the other; on phones the subject is above, the photograph under it, the words at the foot. Covers a little smaller.
+  The fish is redrawn as a silk lantern in the manner of a gongbi carp; it hovers beside the photograph, tail and fin sway (it no longer swims across).
+- Checked in headless Chrome: all twelve on 1440, 820 × 1180, 390 and landscape phone; some on 2560, 1100, 360; both languages, resizing, back button, reduced motion; median 60 frames a second, slowest
+  frame 0.1 s. Not on a real phone, in Safari or on Windows.
+- Open: owner looks at it; landing still to be picked (default 胶片集).
+
+## 2026-12-29 · Mac · photo: a scene behind every album on the home page, language order, About link
+- Owner: put the landing aside for now. Album list: a full-screen animated background per album made from its place, cover in front with a wide blurred rim (the one exception to "no fades"), colours flowing
+  from album to album. Match the visitor's system language by swapping which language is large. Link to the bio in the Albums menu.
+- Done: twelve scenes (`js/home-scenes.js`), soft rim, 中 / EN switch (automatic until used, then remembered), English chapter titles lie flat, About row in the menu and `/photo#about`,
+  two optional name fields per album in the backstage. Details in AGENTS.md.
+- Checked in headless Chrome: 2560, 1440, tablet, phones 390 and 360, landscape phone, reduced motion, back button, page builder; median 60 frames a second, two frames of 0.1 s in a fast run through all albums.
+  Not on a real phone, in Safari or on Windows; the new backstage fields not tried logged in.
+- Open: owner looks at the scenes; landing still to be picked (default 胶片集).
+
+## 2026-12-29 · Mac · photo: 万重山 stays, new sun, two more pictures made of photographs
+- Owner: likes 万重山, keep it; its sun was plain; make one or two more in this spirit, free hand with effects, layout and mouse.
+- 万重山: the sun is now made of the sunsets, lamps and gilded halls in the archive, and turns slowly. A second version (upright slips) is at `?hero=hills&sun=strips`.
+- New: 明月 (a sea of blue photographs, a moon of pale ones) and 扇面 (a folding fan per album, page in the album's colour). 一日 and 万象 are out of the switch, still there by address.
+- Found and fixed: 7 square film scans in South Downs lay on their side on the album page (also on the live site until the next push). Display copies remade from the originals, converter fixed in
+  server.py and make_display.py; all 301 display copies compared with their thumbnails. Old copies in `.backups/before-upright-20261229/`.
+- Checked in headless Chrome: desktop, phone, tablet, landscape, reduced motion, switching, lost graphics; 60 frames a second. Not on a real phone, in Safari or on Windows.
+- Open: owner picks the landing (default still 胶片集). server.py's fix works after the next start of the backstage.
+
+## 2026-12-29 · Mac · photo: three new landings that show every photograph
+- Owner: 镜湖 and 涟漪 are nice for single images; the versions with many photographs on them (built the same day) were rejected and taken out. Asked for something from scratch for viewing many.
+- New, all on trial in the switch: 万重山 (photographs as slips forming mountain ridges), 一日 (all of them sorted by light, dawn to night), 万象 (a wall that swells where you point).
+  Each has its own upright version for phones. Details in AGENTS.md. Default is still 胶片集.
+- New file made by the backstage: a contact sheet of all published photographs (content.json "sheet").
+- Checked in headless Chrome: desktop, 2560 wide, tablet, phone both ways, drag, tap, click, switching, reduced motion, lost graphics. Not on a real phone, in Safari or on Windows;
+  the backstage's own rebuild of the sheet has not been tried logged in.
+- Open: owner picks the landing. The footer placeholders are still there.
+
+## 2026-12-29 · Mac · photo: new English type, two water landings (trial), Instagram pictures
+- Owner: remaster the English fonts; design a more engaging hero landing with motion to play with; a 16:9 Instagram picture announcing the photography site (not 3d yet).
+- Type: Italiana (names) + Instrument Sans (text, labels in sentence case) + DM Mono (film edge only), now served by the site itself. Cormorant was only installed on
+  the Mac, so visitors had been seeing a fallback.
+- Landing: 镜湖 (covers on a still lake) and 涟漪 (a drop opens the next place) added to the switch for comparison; default unchanged. Details in AGENTS.md.
+- Pictures in photo/promo/: peak, twelve albums, paper (16:9, 4K) and the peak upright (9:16).
+- Fixed: the Albums menu was light on light when opened from a dark album.
+- Checked in headless Chrome: desktop, phone and tablet size, drag, swipe, keys, lost graphics, reduced motion, /3d. Not on a real phone, not in Safari, not on Windows.
+- Open: owner picks the landing and the picture. Footer still says "© Studio Name" and hello@example.com (backstage → site): fix before announcing.
+
 ## 2026-12-25 · Mac · 3d: new start page, new loading page
 - Owner: the glass title "feels a bit extra and weird on the website"; wants a start page in the site's own style and a loading page in the new glass and code.
 - Start page = the hall itself from further off, OTHER WORLDS in flat type on the hall's grid, columns + ENTER ARCHIVE on the rail; entering is one camera move.

@@ -78,7 +78,7 @@ urls = ["/photo"]
 for p in projects:
     path = "/photo/" + p["slug"]
     desc = first_line((p.get("description") or "").split("\n")[-1] or p.get("subtitle") or "")
-    write("photo/%s/index.html" % p["slug"], page("%s — %s" % (p.get("title") or p["slug"], site_title), desc, path, cover(p)))
+    write("photo/%s/index.html" % p["slug"], page("%s — %s" % (" ".join(x for x in (p.get("title") or p["slug"], p.get("set") and p.get("nameEn")) if x), site_title), desc, path, cover(p)))
     urls.append(path)
 # ---- 3D section: /3d/<slug> album pages (the 3D page routes them itself, like /photo) ----
 shell3d_path = root / "3d" / "index.html"
