@@ -275,7 +275,7 @@ window.LightTable = (() => {
   }
 
   // ---------- one frame ----------
-  const OPEN = [1.0, 3.1], DEV = [2.7, 2.3];   // seconds: the photograph alone, then the way back · when the negatives start to turn, how long until all are positives
+  const OPEN = [1.0, 3.1], DEV = [2.7, 1.84];   // seconds: the photograph alone, then the way back · when the negatives start to turn, how long until all are positives
   function tick(dt, S) {   // S: goal (0 … 1 of the passage), moving, wall [x, y, height] of the projector's picture on the screen
     if (!gl || lost || !el) return { p, over: 1 };
     clock += dt; const still = api.reduceMotion, w = grip += ((S.moving ? 7.5 : 3.6) - grip) * Math.min(1, dt * 7);

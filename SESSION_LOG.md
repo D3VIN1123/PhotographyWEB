@@ -22,6 +22,7 @@ Keep entries short (a few lines). Durable rules go in AGENTS.md, not here.
 - Checked in headless Chrome: all four landings and the way into the list, album and back, About, language switch, wheel, trackpad-like swipes, finger flings, keys; 1440, 1366 × 680, 768 × 1024, phone both ways; reduced motion,
   no WebGL; 60 frames a second at 2880 × 1720. Not in Safari, on a real phone, or on Windows.
 - Owner: the loupe must cover the whole film strips and not go out on a border. Done; its caption is no longer cut off (two lines, one on low screens).
+- Owner: the turn from negative to positive 25 % faster: 2.3 → 1.84 s (`DEV` in light-table.js); the camera's way back is unchanged.
 - Open: the owner's look at the live site; the selection on the table; the name 放映室; the footer still says "© Studio Name".
 
 ## 2026-12-30 · Mac · photo: strip and Song titles back, gold 日照金山 lettering out
