@@ -241,12 +241,17 @@ window.LightTable = (() => {
     for (const r of rows) if (y > r.y && y < r.y + r.h) { const u = mod(x - r.off, r.L); for (const q of r.items) if (u >= q.x && u <= q.x + q.w) return Math.abs(y - r.y - r.h / 2) < r.ph / 2 ? q : null; }
     return null;
   }
+  function near(X, Y) {   // the same for the loupe: the whole strip counts, edges, perforations and the bars between frames too; so does the sliver of table between two strips
+    if (!M) return null; const [x, y] = apply(invert(M), (X - vw / 2) / vh, Y / vh - .5), far = r => Math.max(r.y - y, y - r.y - r.h, 0);
+    const r = rows.reduce((b, c) => far(c) < far(b) ? c : b); if (far(r) > .01) return null;
+    const u = mod(x - r.off, r.L); return r.items.find(q => u < q.x + q.w + r.gap / 2) || r.items[r.items.length - 1];
+  }
   const settled = () => (started >= 0 && clock - started > OPEN[0] + OPEN[1] * .8 || started < -1) && p < HALF - .06;
   function listen(opt) {
     listening = opt; const here = e => [e.clientX, e.clientY - el.getBoundingClientRect().top];
     cv.addEventListener('pointermove', e => { if (e.pointerType !== 'mouse') return; mouse = true; [px, py] = here(e); });
     cv.addEventListener('pointerleave', () => { px = py = -1; });
-    cv.addEventListener('click', e => { if (!settled()) { skip = true; return; } const q = under(...here(e)); if (focus) { if (q && q !== focus && q.row === focus.row) show(q); else if (!q) close(); return; } if (q) show(q); });
+    cv.addEventListener('click', e => { if (!settled()) { skip = true; return; } const q = (focus ? under : near)(...here(e)); if (focus) { if (q && q !== focus && q.row === focus.row) show(q); else if (!q) close(); return; } if (q) show(q); });
     band.addEventListener('click', e => { if (e.target.closest('[data-albums]')) opt.albums(); else if (e.target.closest('[data-me]')) opt.about(); });
     band.addEventListener('pointermove', () => { px = py = -1; });
     view.addEventListener('click', e => { const b = e.target.closest('button,a'); if (!b) return; if (b.matches('.lt-x')) close(); else if (b.dataset.d) walk(+b.dataset.d); else if (b.matches('[data-open]') && !(e.metaKey || e.ctrlKey || e.shiftKey || e.altKey)) { e.preventDefault(); e.stopPropagation(); opt.open(b.dataset.open); } });
@@ -309,7 +314,7 @@ window.LightTable = (() => {
     const tubes = lampsAt.map((_, i) => { const off = i === rows.length ? .70 : outAt[i]; if (still) return 1; const q = (p - off) / .045; return q <= 0 ? 1 : q >= 1 ? 0 : clamp(1 - q + .55 * Math.sin(q * 19) * (1 - q) * q * 2); }), bandLit = tubes[rows.length];
     const pad = (l, n, v) => { while (l.length < n) l.push(...v); return l; };
     // the loupe
-    const can = mouse && settled() && !focus && fk < .05 && px >= 0 && p < .5, q = can ? under(px, py) : null, at = [(px - vw / 2) / vh, py / vh - .5];
+    const can = mouse && settled() && !focus && fk < .05 && px >= 0 && p < .5, q = can ? near(px, py) : null, at = [(px - vw / 2) / vh, py / vh - .5];
     if (q !== loupe.on) { loupe.on = q; loupe.since = clock; } if (q && clock - loupe.since > .09) wantHot(q);
     const R = q ? clamp(128 / vh, .10, .17) : 0; if (q && loupe.r < .01) { loupe.x = at[0]; loupe.y = at[1]; }
     if (px >= 0) { const k = Math.min(1, dt * 16); loupe.x += (at[0] - loupe.x) * k; loupe.y += (at[1] - loupe.y) * k; } loupe.r += (R - loupe.r) * Math.min(1, dt * (q ? 9 : 13)); if (loupe.r < .002) loupe.r = 0;

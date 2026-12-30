@@ -15,10 +15,10 @@ body.lt-lit .nav .brand { opacity: 0; max-width: 0; margin-right: -14px; pointer
 .lt-name { margin: 0 0 0 -.04em; font-family: var(--serif); font-weight: 400; font-size: min(6.6vw, 12.6vh); line-height: 1; translate: 0 -.04em; letter-spacing: -.012em; white-space: nowrap; }
 .lt-side { display: flex; flex-direction: column; align-items: flex-end; gap: 12px; min-width: 0; flex: 1; }
 .lt-say { position: relative; width: 100%; height: 1.5em; font-size: clamp(14px, 1vw, 17px); line-height: 1.7; text-align: right; }
-.lt-who, .lt-cap { position: absolute; inset: 0; white-space: nowrap; overflow: hidden; transition: opacity .3s ease, translate .45s var(--ease); }
+.lt-who, .lt-cap { position: absolute; inset: auto 0 0; white-space: nowrap; line-height: 1.4; transition: opacity .3s ease, translate .45s var(--ease); }
 .lt-say span { color: var(--lt-ink-2); font-family: var(--read); } .lt-say span.cjk { font-family: var(--song); }
 .lt-say b { margin-right: .7em; font-weight: 400; font-family: var(--serif); font-size: 1.25em; } .lt-say b.cjk { font-family: var(--song); font-weight: 700; font-size: 1.05em; letter-spacing: .05em; }
-.lt-cap { opacity: 0; translate: 0 7px; } .told .lt-cap { opacity: 1; translate: 0 0; } .told .lt-who { opacity: 0; translate: 0 -7px; }
+.lt-cap { white-space: normal; text-wrap: balance; opacity: 0; translate: 0 7px; } .told .lt-cap { opacity: 1; translate: 0 0; } .told .lt-who { opacity: 0; translate: 0 -7px; }
 .lt-ways { display: flex; align-items: center; gap: 8px; }
 .lt-ways button { display: inline-flex; align-items: center; gap: 14px; height: 48px; padding: 0 20px; border: 0; background: none; color: var(--lt-ink); font-family: var(--lab); font-size: 15px; cursor: pointer; transition: background-color .3s ease, color .3s ease; }
 .lt-ways b { font-weight: 400; } .lt-ways i { font-style: normal; font: 400 19px/1 "Helvetica Neue", Helvetica, Arial, sans-serif; transition: translate .4s var(--ease); }
@@ -42,10 +42,11 @@ body.lt-lit .nav .brand { opacity: 0; max-width: 0; margin-right: -14px; pointer
 /* upright screens: the title in two lines, the ways under it */
 .lt.up .lt-band { flex-direction: column; align-items: stretch; justify-content: center; gap: clamp(10px, 1.6vh, 22px); }
 .lt.up .lt-name { font-size: min(15.6vw, 7.4vh); line-height: .94; } .lt.up .lt-name span { display: block; }
-.lt.up .lt-side { flex: none; flex-direction: row; align-items: center; justify-content: space-between; } .lt.up .lt-say { width: auto; flex: 1; text-align: left; font-size: clamp(15px, 2.2vw, 20px); }
+.lt.up .lt-side { flex: none; flex-direction: row; align-items: center; justify-content: space-between; } .lt.up .lt-cap { inset: -1.2em 0; align-content: center; } .lt.up .lt-say { width: auto; flex: 1; text-align: left; font-size: clamp(15px, 2.2vw, 20px); }
 @media (max-width: 760px) { .lt-pv { top: auto; bottom: 124px; } .lt-txt { min-height: 124px; flex-direction: column; align-items: flex-start; justify-content: center; gap: 8px; } .lt.up .lt-ways [data-me] { display: none; } .lt-t b { font-size: 21px; } }
 @media (max-height: 520px) and (min-aspect-ratio: 1/1) { .lt-say { display: none; } .lt-ways button { height: 44px; font-size: 14px; padding: 0 14px; } }
 @media (prefers-reduced-motion: reduce) { .lt *, .lt-view { transition: none; } }
 
 /* the projector's own type waits until the table is out */
 .pj.table .pj-card, .pj.table .pj-reel, .pj.table .pj-foot { opacity: 0; pointer-events: none; }
+@media (max-height: 780px) and (min-aspect-ratio: 19/20) { .lt-cap { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } }   /* no room for a second line */

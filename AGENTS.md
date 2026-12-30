@@ -281,7 +281,7 @@ server has no image library.
     them all, the three colour layers one after the other (`DEV`, `uWave` in the shader). Not on the way back from an album, nor with reduced motion; scrolling or a click hurries it.
   - *Selection:* `PICKS`, photo ids per strip (small, large, small; every photograph in its own shape). Missing ids are skipped, an album without a picture in it gets its cover added. Not in the backstage yet.
     Pictures count for their place albums (`api.pool`). **After changing PICKS (or the first album) run `python3 photo/scripts/make_table.py`**: it cuts small AVIF copies into `public/photo/data/table/` (commit them). Without a copy the thumb is used.
-  - *Mouse:* the loupe is the site's zoom glass (2×, refracting rim, nothing drawn on it); its caption takes the place of the line over the buttons. Click = the frame up close, ←/→ along the strip, Enter = its album, Esc or scroll = back.
+  - *Mouse:* the loupe is the site's zoom glass (2×, refracting rim, nothing drawn on it); its caption takes the place of the line over the buttons. It covers the whole strips (`near`: edges, perforations, bars between frames; owner: must not go out on a border). Click = the frame up close, ←/→ along the strip, Enter = its album, Esc or scroll = back.
   - *Type* is DOM on the table, moved by the camera's own matrix. `body.lt-lit` = dark header ink (the header stays while the table is lit, the brand gives way to the large title).
   - *Speed:* 60 fps at 3024 × 1720 on the owner's Mac (headless Chrome); 4.1 MB before the page opens (was 14.4). The projector's own pictures load once the table is up (`pictures`).
     Half the frames after 5 s without input. No WebGL2 → older landing; table's graphics lost → straight to the projector.
