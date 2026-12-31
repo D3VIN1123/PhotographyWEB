@@ -4,6 +4,11 @@ Shared memory between Claude sessions on different computers (Mac + Windows). Ne
 Each entry: date · computer · what changed on the site · what the owner decided or rejected · what is still open.
 Keep entries short (a few lines). Durable rules go in AGENTS.md, not here.
 
+## 2026-12-31 · Mac — photo: large pictures published as AVIF, site back under 1 GB
+- The deploy had grown to 1.84 GB (GitHub Pages allows 1 GB). Owner: use WebP or whatever format is best → measured JPEG, WebP and AVIF on nine photographs, chose AVIF 75. New `<id>_l.avif` beside each original (320, 529 MB); the deploy
+  publishes these in place of the JPEGs, about 690 MB in all. Originals untouched. See AGENTS.md, "Large copies for the magnifier". Backup: `.backups/before-avif-large-20261231/`.
+- After uploading on Windows: run `python3 photo/scripts/make_display.py --large` on the Mac (Windows has no `sips`).
+
 ## 2026-12-31 · Mac · photo: 西行, the fifth book of 流光记
 - Owner: finished adding photographs; lay the book out; the photographs with people = a chapter named **六月会** (ritual in 青海·黄南); don't forget line drawings and particles.
 - Done: ten chapters, 78 of 79 photographs, captions, own strip, ten new line drawings, two new airs (papers in 六月会, flag colours in 风马). 六月会 holds the 17 photographs of the ritual; the camel riders (沙上) and the person in blue (望远) are elsewhere.

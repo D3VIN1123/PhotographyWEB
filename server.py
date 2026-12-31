@@ -64,6 +64,7 @@ mimetypes.add_type("video/quicktime", ".mov")
 
 SESSIONS = {}  # token -> expiry timestamp
 LOCK = threading.Lock()
+LARGE_LOCK = threading.Lock()
 FAILS = {"count": 0, "until": 0.0}
 
 DEFAULT_CONTENT = {
@@ -219,6 +220,30 @@ def make_display(path, pid, uploads=None):
     except Exception:
         return ""
     return "uploads/" + out.name if out.exists() else ""
+
+
+def make_large(path):
+    """The large copy for the magnifier (<id>_l.avif, every pixel, AVIF 75), made after the upload has been answered.
+    The deploy publishes it instead of the JPEG; photo/scripts/make_display.py fills in any that are missing."""
+    sips = shutil.which("sips")
+    if not sips or path.suffix.lower() not in (".jpg", ".jpeg", ".png"):
+        return
+    out, tmp = path.with_name(path.stem + "_l.avif"), path.with_name(path.stem + "_l.part.avif")
+    try:
+        with LARGE_LOCK:   # one at a time: a batch of uploads must not take the whole computer
+            r = subprocess.run([sips, "-g", "pixelWidth", "-g", "pixelHeight", str(path)], capture_output=True, text=True, timeout=30).stdout
+            w, h = [int(line.split(":")[1]) for line in r.splitlines() if "pixel" in line][:2]
+            turn = upright(path)
+            subprocess.run([sips] + (["-c", str(h // 2 * 2), str(w // 2 * 2)] if w % 2 or h % 2 else []) + (["-r", str(turn)] if turn else []) +
+                           ["-s", "format", "avif", "-s", "formatOptions", "75", str(path), "--out", str(tmp)],
+                           check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=120)
+            if path.exists():      # not deleted meanwhile
+                os.replace(str(tmp), str(out))
+    except Exception:
+        pass
+    finally:
+        if tmp.exists():
+            tmp.unlink()
 
 
 def twin_of(tmp, uploads, used):
@@ -524,6 +549,8 @@ class Handler(BaseHTTPRequestHandler):
                 m = make_display(uploads / name, pid, uploads)
                 if m:
                     out["mid"] = m
+                if uploads == UPLOADS:   # photography only: the 3D pages show their originals
+                    threading.Thread(target=make_large, args=(uploads / name,), daemon=True).start()
             return self.send_json(out)
 
         if path == "/api/delete-file":
@@ -546,6 +573,9 @@ class Handler(BaseHTTPRequestHandler):
                 if target and target.is_file() and uploads.resolve() in target.parents:
                     target.unlink()
                     removed += 1
+                    large = target.with_name(target.stem + "_l.avif")   # its copy for the magnifier goes with it
+                    if large.is_file():
+                        large.unlink()
             return self.send_json({"ok": True, "removed": removed, "kept": kept})
 
         if path == "/api/password":

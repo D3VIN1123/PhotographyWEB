@@ -97,13 +97,15 @@
     return { big, en, zh, lat: lat || title, where: latin.filter(x => x !== lat).join(' · '), coords: String(p.coords || '').trim() };
   };
 
+  // what to show when a picture fails to load: full-size file, then the thumbnail, each once
+  const FALL = `const d=this.dataset,n=d.full&&!d.f1?(d.f1=1,d.full):d.small&&!d.f2?(d.f2=1,d.small):'';if(n)this.src=n`;
   function img(ph, cls = '', eager = false) {
     if (!ph || !ph.src) return '';
     // the page shows the 2400px display copy (mid); the full-size original is only loaded in zoom mode
     return `<img class="${cls}" src="${esc(ph.mid || ph.src)}"${ph.mid ? ` data-full="${esc(ph.src)}"` : ''} alt="${esc(ph.caption || '')}" style="${pos(ph)}" ` +
       `${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async" draggable="false" ` +
-      // a browser that can't show AVIF (Safari before 16.4) falls back to the original file
-      `onload="this.classList.add('loaded')" onerror="if(this.dataset.full&&this.getAttribute('src')!==this.dataset.full){this.src=this.dataset.full}else{this.classList.add('loaded')}">`;
+      // no display copy → the full-size file; a browser that can't show AVIF (Safari before 16.4) → the small JPEG
+      `data-small="${esc(ph.thumb || '')}" onload="this.classList.add('loaded')" onerror="${FALL};this.classList.add('loaded')">`;
   }
 
   // ---------- templates ----------
@@ -536,7 +538,7 @@
     if (x.layout === 'scroll') return rollHTML(x, i);
     const L = (x.layers || []).filter(l => l && l.src); if (!L.length) return '';
     const full = x.layout === 'fill', w = +L[0].w || 3, h = +L[0].h || 2;
-    const layers = L.map((l, j) => `<img class="layer" src="${esc(l.mid || l.src)}"${l.mid ? ` data-full="${esc(l.src)}" onerror="if(this.getAttribute('src')!==this.dataset.full)this.src=this.dataset.full"` : ''} alt="${esc(l.label || x.caption || '')}" data-label="${esc(l.label || '')}" style="opacity:${j ? 0 : 1};${pos(x)}" loading="lazy" decoding="async" draggable="false">`).join('');
+    const layers = L.map((l, j) => `<img class="layer" src="${esc(l.mid || l.src)}"${l.mid ? ` data-full="${esc(l.src)}" data-small="${esc(l.thumb || '')}" onerror="${FALL}"` : ''} alt="${esc(l.label || x.caption || '')}" data-label="${esc(l.label || '')}" style="opacity:${j ? 0 : 1};${pos(x)}" loading="lazy" decoding="async" draggable="false">`).join('');
     return `
     <section class="stack${full ? ' full' : ' paper'}" style="--n:${L.length};--ar:${(w / h).toFixed(3)}">
       <div class="stick">

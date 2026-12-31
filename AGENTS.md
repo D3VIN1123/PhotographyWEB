@@ -157,7 +157,7 @@ public/                THE WHOLE SITE dewentao.com (static, deployed as-is)
     css/site.css       shared styling (themes: yunnan/paris/huizhou/beijing/…css, phones: mobile.css)
     js/site.js         router, templates, threshold, scroll loop, charge, zoom lens (+ home-gallery.js, light-table.js, home-projector.js, projector-scene.js, home-film.js, home-moon.js, loader.js)
     data/content.json  all content (written by the backstage)
-    uploads/           images (<id>.jpg + <id>_s.jpg thumb + <id>_m.avif display copy); uploads/demo/ = placeholders
+    uploads/           images (<id>.jpg original + <id>_s.jpg thumb + <id>_m.avif display copy + <id>_l.avif large copy); uploads/demo/ = placeholders
   shared/              used by several sections: switch.css · switch.js (Photography | 3D)
   3d/                  3D section (/3d): index.html · js/drive.js (drive + dock parts, textures) · js/crystal.js (the hall in glass) · js/scene.js (the older hall, fallback) · js/archive.js (UI + album pages) · js/dotfont.js
                        · js/optics.js (shared lamps, code texture, finish) · js/passage.js (glass way into an album) · css/archive.css · data/works.json · uploads/ (3D media, made by the backstage)
@@ -250,7 +250,11 @@ Static files are served with HTTP byte ranges (Safari needs them for `<video>`).
 them per page was what made scrolling stutter). `img()` uses `mid` (2560px AVIF q60, ≈0.3 MB; browsers without AVIF fall back to the original via `onerror`) and keeps the original in
 `data-full`; `openZoom` swaps the original in for the magnifier. New uploads: the server makes `<id>_m.avif` with `sips` (`make_display` in server.py, returned as `mid`); only where
 sips is missing does `processFile` upload a JPEG copy (`/api/upload?size=m`); `photo/scripts/make_display.py` (macOS `sips`) fills in older photos — run it if a photo has no `mid`.
-Deploys run `photo/scripts/prune_unused.py` so uploads no album references aren't published (GitHub Pages limit is 1 GB).
+**Large copies for the magnifier (Dec 31 2026):** the JPEG originals alone were 1.67 GB, over GitHub Pages' 1 GB. Beside each lies `<id>_l.avif`: every pixel of it, AVIF 75, 529 MB for all 320. Measured on the owner's photographs:
+smaller than WebP for the same likeness and quicker to decode; 65 smears the grain of skies. content.json never mentions them: `src` stays the JPEG (kept in the repo, shown on the local site), and on the deploy
+`photo/scripts/prune_unused.py` puts the `_l.avif` in its place, then leaves out every upload no album references. The whole site publishes at about 690 MB. No copy → the JPEG is published as before.
+The server makes the copy after each upload (`make_large`, macOS only) and deletes it with its original; `python3 photo/scripts/make_display.py --large` fills in what is missing: **run it on the Mac after uploads made on Windows.**
+A browser without AVIF gets the small JPEG thumbnail (`FALL` in site.js).
 
 Images are resized **in the browser** (`admin.js → processFile`, max edge 5120px, thumb 640px; the AVIF display copy is made by the server) because the
 server has no image library.

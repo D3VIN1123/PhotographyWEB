@@ -4,21 +4,26 @@
 The backstage makes these automatically for every new upload. This script fills them in for photos
 uploaded before that existed (or still have an older JPEG copy), and records them in content.json as "mid"
 (hero: "imageMid"). Old <id>_m.jpg copies that nothing uses any more are deleted afterwards.
+It also makes the large copy for the magnifier (<id>_l.avif: every pixel of the original, AVIF 75, about 38 % of the JPEG).
+content.json never mentions it: the deploy (prune_unused.py) publishes it in place of the JPEG, which stays in the repo.
 Uses macOS's built-in `sips`, so it needs no installs. Safe to run again: existing copies are reused.
 
     python3 photo/scripts/make_display.py            # all projects
+    python3 photo/scripts/make_display.py --large    # only the large copies, content.json untouched
     python3 photo/scripts/make_display.py --dry-run  # only list what would be made
 """
 import json
 import os
 import subprocess
 import sys
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]   # repo root (this file: photo/scripts/)
 CONTENT = Path(os.environ.get("CONTENT_DIR") or ROOT / "public" / "photo")
 DATA = CONTENT / "data" / "content.json"
 EDGE = 2560      # sharp on 2K (2560×1440) screens
+LARGE_Q = 75     # chosen Dec 31 2026 against WebP 80/90 and AVIF 55/65/82: 65 smears the grain of skies, 82 is a third bigger for nothing one can see
 QUALITY = 60     # AVIF 60 looks the same as JPEG 82 at about 40 % of the size
 
 
@@ -72,6 +77,37 @@ def make(src):
     return rel
 
 
+def make_large(src):
+    """uploads/<id>.jpg → uploads/<id>_l.avif, same pixels (at most one row / column cut: both sides must be even)."""
+    inp = CONTENT / src
+    out = inp.with_name(inp.stem + "_l.avif")
+    if out.exists() or not inp.exists():
+        return 0
+    w, h = dims(inp)
+    turn = upright(inp)
+    tmp = out.with_name(out.stem + ".part.avif")   # never leave half a file under the real name
+    subprocess.run(["sips"] + (["-c", str(h // 2 * 2), str(w // 2 * 2)] if w % 2 or h % 2 else []) + (["-r", str(turn)] if turn else []) +
+                   ["-s", "format", "avif", "-s", "formatOptions", str(LARGE_Q), str(inp), "--out", str(tmp)],
+                   check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    if odd(tmp):
+        tmp.unlink()
+        raise ValueError("odd size: " + src)
+    os.replace(str(tmp), str(out))
+    return 1
+
+
+def all_large(doc):
+    srcs = {doc.get("hero", {}).get("image")}
+    for p in doc.get("projects", []):
+        for ph in p.get("photos", []):
+            if (ph.get("type") or "image") in ("image", "stack"):
+                srcs.add(ph.get("src"))
+                srcs.update(l.get("src") for l in ph.get("layers", []) or [])
+    srcs = sorted(s for s in srcs if s and s.startswith("uploads/") and not s.startswith("uploads/demo/") and s.lower().endswith((".jpg", ".jpeg", ".png")))
+    with ThreadPoolExecutor(4) as pool:   # sips uses about two cores each
+        print("large copies: %d made, %d photographs" % (sum(pool.map(make_large, srcs)), len(srcs)))
+
+
 def even_size(w, h, edge):
     """Scaled size with the long side = edge and BOTH sides even. Chrome cannot decode the AVIFs sips writes
     when a side is odd (e.g. 2560 x 1707): the image stays blank and never falls back. Found Nov 2026."""
@@ -93,6 +129,10 @@ def dims(path):
 
 def main():
     doc = json.loads(DATA.read_text("utf-8"))
+    if "--dry-run" not in sys.argv:
+        all_large(doc)
+    if "--large" in sys.argv:      # only these; content.json is not touched
+        return
     for p in doc.get("projects", []):
         for ph in p.get("photos", []):
             kind = ph.get("type") or "image"
