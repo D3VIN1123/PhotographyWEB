@@ -87,19 +87,10 @@ body.spatial .chapter.xj-ch { position: relative; min-height: 78vh; padding: 20v
 .xj-sketch path.a { stroke: var(--accent); opacity: .9; }
 .chapter.in .xj-sketch path { stroke-dashoffset: 0; }
 /* the album title on the cover: 新疆 snow into glacier blue · 富士 white into dusk blue · 阿尔卑斯 snow into alpenglow */
-.plate-big.cjk.t-xinjiang { --gold: linear-gradient(178deg, #ffffff 0%, #e1eef0 46%, #8fc6cc 100%); }
-.plate-big.cjk.t-fuji { --gold: linear-gradient(178deg, #ffffff 0%, #e6ebf3 46%, #9fb2d2 100%); }
-.plate-big.cjk.t-dian { --gold: linear-gradient(178deg, #ffffff 0%, #f2e6ea 44%, #b9a8d4 100%); }   /* 彩云: white into rose and violet cloud */
-.plate-big.cjk.t-lingyin { --gold: linear-gradient(178deg, #ffffff 0%, #f4ead2 46%, #d9b25e 100%); }   /* 灵隐: white into temple-wall gold */
 .xj-strip.lattice .ring { stroke-width: 1.1; }
 .xj-strip.zharan .a { fill: #2d3f7a; opacity: 1; }   /* tie-dye stays indigo and white whatever the chapter colour */
 .xj-strip.zharan .c { fill: #eef0f5; opacity: .92; }
-.plate-big.cjk.t-london { --gold: linear-gradient(178deg, #ffffff 0%, #e4e8ee 46%, #a8b4c6 100%); }   /* fog into slate */
-.plate-big.cjk.t-downs { --gold: linear-gradient(178deg, #ffffff 0%, #eef2ef 46%, #9fc8cc 100%); }    /* chalk into sea */
-.plate-big.cjk.t-suzhou { --gold: linear-gradient(178deg, #ffffff 0%, #ecebe8 46%, #b4b2ac 100%); }   /* paper into ink wash */
-.plate-big.cjk.t-astra { --gold: linear-gradient(178deg, #ffffff 0%, #e6e8fa 46%, #a9b6f0 100%); }    /* starlight */
 .xj-strip.check .b { opacity: .38; }
-.plate-big.cjk.t-alps { --gold: linear-gradient(178deg, #ffffff 0%, #f1e6ea 48%, #d6a6b0 100%); }
 
 /* ---------- phones, portrait (Dec 13 2026): the room read top to bottom ----------
    Chapter opening = a vertical poster: the textile strip runs down the left edge the whole height of the chapter,
@@ -146,3 +137,8 @@ body.spatial .chapter.xj-ch { position: relative; min-height: 78vh; padding: 20v
   .xj-strip { transition: none; clip-path: none; }
   .xj-sketch path { transition: none; stroke-dashoffset: 0; }
 }
+
+/* two photographs side by side lie flat on the page (owner, Dec 31 2026); a single one with its note still turns towards you */
+body.spatial .spread.pair, body.spatial .spread.swap .stick { perspective: none; }
+body.spatial .spread.pair .frame, body.spatial .spread.pair .frame:nth-child(2), body.spatial .spread.swap .frame, body.spatial .spread.swap .frame:nth-child(2) { rotate: none; translate: none; will-change: auto; }
+body.spatial .spread.pair .frame .clip, body.spatial .spread.swap .frame .clip { transform: none; }

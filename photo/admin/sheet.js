@@ -5,7 +5,7 @@
 window.PhotoSheet = (() => {
   const W = 4096, GAP = 6, FIRST = v => v.type === 'stack' ? (v.layers || [])[0] : v;
   // the published albums with their photographs, each photograph once: place albums whole and first, then what only the
-  // 千字文 set (projects with a "set") still adds
+  // 流光记 set (projects with a "set") still adds
   function once(projects) {
     const live = projects.filter(p => p.published !== false && p.slug), seen = new Set(), src = x => { const im = FIRST(x); return im && im.src; };
     live.filter(p => !p.set).forEach(p => (p.photos || []).forEach(x => (x.type === 'stack' ? x.layers || [] : [x]).forEach(l => l.src && seen.add(l.src))));

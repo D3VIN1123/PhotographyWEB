@@ -56,10 +56,10 @@ window.ProjectorScene = (() => {
     o=vec4(c/w,1);}`;
 
   const FS_ROOM = HEAD + `in vec2 q;out vec4 o;` + WALL + `
-  uniform vec3 uC,uF,uRt,uU;uniform vec2 uTan;uniform sampler2D tP;uniform vec4 uPh;uniform float uSharp,uDim,uT,uOff;uniform vec3 uWarm;  // uPh = the photograph inside the frame
+  uniform vec3 uC,uF,uRt,uU;uniform vec2 uTan;uniform sampler2D tP;uniform vec4 uPh,uWin;uniform float uSharp,uDim,uT,uOff;uniform vec3 uWarm;  // uPh = the whole photograph in the frame, uWin = the part of it that is shown (centre, size)
   vec3 wall(vec2 h,vec2 px){vec2 f=toF(h);vec3 c=lens(f,0.)*uLamp;
-    float in1=0.;if(uSharp>0.){vec2 p=(f-uPh.xy)/uPh.zw+.5,w=px/(uW.zw*uPh.zw);vec2 e=clamp(p/w+.5,0.,1.)*clamp((1.-p)/w+.5,0.,1.);
-      vec3 s=textureGrad(tP,vec2(p.x,1.-p.y),vec2(w.x,0),vec2(0,w.y)).rgb*e.x*e.y;float on=e.x*e.y*step(0.,f.y)*step(f.y,1.),m=uSharp*mix(1.,on,min(1.,abs(uOff)*40.));c=mix(c,s*mix(uLamp,1.,uDim),m);in1=uSharp*on;}   // uOff: the film is between two frames, the sharp picture goes with it
+    float in1=0.;if(uSharp>0.){vec2 p=(f-uPh.xy)/uPh.zw+.5,w=px/(uW.zw*uPh.zw),g=(f-uWin.xy)/uWin.zw+.5,wg=px/(uW.zw*uWin.zw);vec2 e=clamp(g/wg+.5,0.,1.)*clamp((1.-g)/wg+.5,0.,1.);
+      vec3 s=textureGrad(tP,vec2(p.x,1.-p.y),vec2(w.x,0),vec2(0,w.y)).rgb*e.x*e.y;float mv=min(1.,abs(uOff)*40.),on=e.x*e.y*mix(1.,step(0.,f.y)*step(f.y,1.),mv),m=uSharp*mix(1.,on,mv);c=mix(c,s*mix(uLamp,1.,uDim),m);in1=uSharp*on;}   // uOff: the film is between two frames, the sharp picture goes with it
     float n=vn(h*2.3)*.45+vn(h*vec2(9.,5.))*.25+vn(h*60.)*.3;
     vec3 amb=vec3(.0021,.0019,.0019)*(1.-uDim);
     return c*(1.+(n-.5)*.10*(1.-uSharp))+(halo(h)*uLamp+amb)*(.8+.4*n)*(1.-uDim)*(1.-.75*in1);}
@@ -425,7 +425,7 @@ window.ProjectorScene = (() => {
     const wall = p => { tex(p, 'tB', 0, T.b.t); set(p, 'uW', S.wall[0], S.wall[1], S.wall[2], S.wall[3]); set(p, 'uLamp', S.lamp); set(p, 'uHalo', S.halo); set(p, 'uFit', S.glow[0], S.glow[1]); };
     const eye = p => { set(p, 'uC', ...S.cam.pos); set(p, 'uF', ...cam.F); set(p, 'uRt', ...cam.R); set(p, 'uU', ...cam.U); set(p, 'uTan', cam.tx, cam.ty); };
     gl.bindFramebuffer(gl.FRAMEBUFFER, G.f); gl.viewport(0, 0, w, h); gl.depthMask(true); gl.clearDepth(1); gl.clear(gl.DEPTH_BUFFER_BIT); gl.depthMask(false);
-    o = use(P.room); wall(o); eye(o); const ph = photos.get(S.photo); set(o, 'uSharp', ph ? S.sharp : 0); tex(o, 'tP', 1, ph || T.b.t); const off = S.sharp ? S.film - Math.round(S.film) : 0; set(o, 'uOff', off); set(o, 'uPh', .5, .5 + off * PITCH_F, S.fit[0], S.fit[1]); set(o, 'uDim', S.dim); set(o, 'uT', S.t); set(o, 'uWarm', ...mc.lamp);
+    o = use(P.room); wall(o); eye(o); const ph = photos.get(S.photo); set(o, 'uSharp', ph ? S.sharp : 0); tex(o, 'tP', 1, ph || T.b.t); const off = S.sharp ? S.film - Math.round(S.film) : 0; set(o, 'uOff', off); set(o, 'uPh', .5 + S.whole[0], .5 + S.whole[1] + off * PITCH_F, S.whole[2], S.whole[3]); set(o, 'uWin', .5 + S.shown[0], .5 + S.shown[1] + off * PITCH_F, S.shown[2], S.shown[3]); set(o, 'uDim', S.dim); set(o, 'uT', S.t); set(o, 'uWarm', ...mc.lamp);
     gl.bindVertexArray(B.none); gl.drawArrays(gl.TRIANGLES, 0, 3);
     if (S.dim < 0.995) {
       gl.enable(gl.DEPTH_TEST); gl.depthFunc(gl.LEQUAL); gl.depthMask(true); gl.enable(gl.SAMPLE_ALPHA_TO_COVERAGE);

@@ -27,7 +27,7 @@ lots of empty space. **Type (remastered Dec 29 2026, owner: the English "feels n
 italic Cormorant, which visitors without that font never saw):** all English faces are served from `public/photo/fonts/` (open licences beside them; so an
 album slug must not be `fonts` either). `--serif` = Italiana for names and big lines, always upright (one cut, no fake italic); `--read` / `--lab` =
 Instrument Sans for captions, text and every label, in sentence case without letter-spacing; `--mono` = DM Mono only for type printed on the film's edge
-(`.fe-*`, `.sg-fe`, the strips of 胶片集); heavy Song with a gold fade for big Chinese titles (`--song`, `--gold`; English inside Chinese text falls to
+(`.fe-*`, `.sg-fe`, the strips of 胶片集); heavy Song in one plain colour for big Chinese titles (`--song`; English inside Chinese text falls to
 Instrument Sans through the unicode-range face "Instrument Latin"). Paris keeps its Didot, the unpublished Yunnan page its own serif.
 v2 ("paper + glass") is in `.backups/before-zen-redesign/`; v1 (all-dark) is in `photo/versions/v1-liquid-glass/` — do not delete either.
 
@@ -69,20 +69,14 @@ row was written: photos added / removed / reordered, captions, title, cover…) 
 <!-- ledger:start -->
 | Album | id | Style | Items | Sig | Ver | Last change | Notes |
 |---|---|---|---|---|---|---|---|
-| 天 | `qzw01sky` | qsky | 18 ph / 4 txt | e7ed5e9f | v1 | agent 2026-12-29 | new: 千字文 set, content album with place/time labels |
-| 地 | `qzw02earth` | qearth | 15 ph / 3 txt | 234ea434 | v1 | agent 2026-12-29 | new: 千字文 set, content album with place/time labels |
-| 玄 | `qzw03ink` | qink | 17 ph / 3 txt | 2228b0cd | v1 | agent 2026-12-29 | new: 千字文 set, content album with place/time labels |
-| 黄 | `qzw04gold` | qgold | 18 ph / 3 txt | f965aeb0 | v1 | agent 2026-12-29 | new: 千字文 set, content album with place/time labels |
-| 宇 | `qzw05eaves` | qeaves | 22 ph / 3 txt | 60e5944f | v1 | agent 2026-12-29 | new: 千字文 set, content album with place/time labels |
-| 宙 | `qzw06time` | qtime | 22 ph / 3 txt | a369163b | v1 | agent 2026-12-29 | new: 千字文 set, content album with place/time labels |
-| 洪 | `qzw07water` | qflood | 20 ph / 3 txt | c207fa8e | v1 | agent 2026-12-29 | new: 千字文 set, content album with place/time labels |
-| 荒 | `qzw08wild` | qwild | 14 ph / 3 txt | fa812f3f | v1 | agent 2026-12-29 | new: 千字文 set, content album with place/time labels |
-| 日 | `qzw09sun` | qsun | 21 ph / 4 txt | 0982a737 | v1 | agent 2026-12-29 | new: 千字文 set, content album with place/time labels |
-| 月 | `qzw10moon` | qmoon | 16 ph / 3 txt | 8e9a68d2 | v1 | agent 2026-12-29 | new: 千字文 set, content album with place/time labels |
-| 盈 | `qzw11full` | qfull | 22 ph / 3 txt | a7eb7459 | v1 | agent 2026-12-29 | new: 千字文 set, content album with place/time labels |
-| 昃 | `qzw12dusk` | qdusk | 32 ph / 3 txt | 7d8f7cfe | v1 | agent 2026-12-29 | new: 千字文 set, content album with place/time labels |
+| 山水 | `lgjshan` | lgshan | 55 ph / 5 txt | b1501c0d | v2 | agent 2026-12-31 | captions for 17 photographs the owner added (Dec 31); the owner's own edits kept |
+| 楼台 | `lgjtai` | lgtai | 57 ph / 4 txt | 9ed07e71 | v2 | agent 2026-12-31 | captions for 17 photographs the owner added (Dec 31); the owner's own edits kept |
+| 市井 | `lgjshi` | lgshi | 30 ph / 3 txt | f73f045c | v2 | agent 2026-12-31 | captions for 17 photographs the owner added (Dec 31); the owner's own edits kept |
+| 朝暮 | `lgjzhao` | lgzhao | 37 ph / 5 txt | 52cb1ebb | v2 | agent 2026-12-31 | captions for 17 photographs the owner added (Dec 31); the owner's own edits kept |
+| 西行 | `myaurdbwmkwvi` | lgxi | 81 ph / 12 txt | 7d0a75cd | v3 | agent 2026-12-31 | golden peak: light to play with (HDR) |
+| 拾遗 | `lgjyi` | lgyi | 19 ph / 1 txt | 3220c37d | v1 | agent 2026-12-30 | new: 流光记, laid out from the place albums' photographs |
 | Paris | `mwl4fiotklvap` | paris | 35 ph / 18 txt | 4c1f75f2 | v2 | agent 2026-11-21 | lone singles: side notes / pairs (Nov 21) |
-| 北京 | `mwl4oippauve5` | beijing | 39 ph / 9 txt | 0a9154c5 | v3 | agent 2026-12-07 | slug renamed for /photo addresses (Dec 7) |
+| 北京 | `mwl4oippauve5` | beijing | 39 ph / 8 txt | e7ef9c91 | v4 | agent 2026-12-31 | captions for 17 photographs the owner added (Dec 31); the owner's own edits kept |
 | 徽州 | `mwmr1dqe105a5` | huizhou | 21 ph / 7 txt | 674d2b6a | v3 | agent 2026-12-07 | slug renamed for /photo addresses (Dec 7) |
 | 彩云之南 | `mwl4uvcugvpo0` | dian | 39 ph / 13 txt | bef5cbe6 | v3 | agent 2026-12-07 | slug renamed for /photo addresses (Dec 7) |
 | 新疆 | `mwjmi8ubzaj03` | xinjiang | 14 ph / 6 txt | c8da3d66 | v3 | agent 2026-12-07 | slug renamed for /photo addresses (Dec 7) |
@@ -194,23 +188,23 @@ photo/                 photography working files (NOT deployed)
   "sheet": { … },                 // every published photograph, small, in one image (landing 明月), written by the backstage (sheetBuild) — never by hand
   "projects": [{                  // array order = gallery order = "next project" queue (wraps around)
     "id", "slug", "title", "subtitle", "description",
-    "set": "" | "千字文",           // belongs to the set of albums by content (above the place albums on the home page); "" = an album of a place
+    "set": "" | "流光记",           // belongs to the set of albums by content (above the place albums on the home page); "" = an album of a place
     "nameZh", "nameEn",            // optional: the album's name in Chinese / English when it can't be read from the lines below (placeOf in site.js)
     "place", "placeEn", "coords",  // title plate: big word (else title), English italic line (else subtitle), "39.92°N · 116.39°E"
     "cover": "<photo id>", "published": true, "nebula": "#rrggbb",   // nebula = home-page 星云 main colour ("" = by page style / cover)
-    "theme": "" | "indigo" | "yunnan" | "paris" | "huizhou" | "beijing" | "caiyun" | "xinjiang" | "fuji" | "alps" | "dian" | "lingyin" | "london" | "downs" | "suzhou" | "astra" | "qsky" … "qdusk" (千字文), // page style; indigo = dark tie-dye, yunnan = editorial field journal,
+    "theme": "" | "indigo" | "yunnan" | "paris" | "huizhou" | "beijing" | "caiyun" | "xinjiang" | "fuji" | "alps" | "dian" | "lingyin" | "london" | "downs" | "suzhou" | "astra" | "lgshan" | "lgtai" | "lgshi" | "lgzhao" | "lgyi" (流光记), // page style; indigo = dark tie-dye, yunnan = editorial field journal,
                                   // paris = limestone + Didot, street-sign chapters (public/photo/css/paris.css)
     "photos": [{ "type": "image"|"stack"|"video"|"youtube"|"text",   // missing = image
                  "id", "src", "thumb", "w", "h", "caption",
                  "focus": [x%, y%],             // object-position when cropped to fill
                  "layout": "auto"|"fill"|"fit"|"wide"|"pair"|"screen",   // pair = sit side by side with the next photo; screen = neighbours marked "screen" form one 屏风 row
-                 "where": "北京 · 角楼\nBeijing · the Corner Tower", "when": "2025-04-11 20:44",   // place and time of this photograph (千字文 albums show them beside it); when also
+                 "where": "北京 · 角楼\nBeijing · the Corner Tower", "when": "2025-04-11 20:44",   // place and time of this photograph (流光记 shows them beside it); when also
                                                        // "2026-07" | "2026 autumn" | "2024-12-01 evening" | "film": only as exact as is really known, never guessed
                  "note": "中文\nEnglish",              // side note: shown beside the photo when it ends up as a single framed photo
                                                        // (.spread.single.note, sideNote in site.js); ignored in pairs / full-bleed
                  "mid": "uploads/<id>_m.avif",  // 2560px AVIF display copy the page shows; "src" (5120px) only loads in zoom
                  "pano": false,                 // 2.5:1+ photos only: false = no panorama scroll (shown as a normal photo)
-                 "fx": "" | "mist" | "dawn" | "sparkle" | "embers" | "fireworks" }]   // embers = rising sparks (CSS), fireworks = canvas bursts while on screen (startFireworks)   // sparkle = twinkling lights on the bright parts (sparkleHTML / placeSparkles)  // mist = drifting cloud overlay; dawn = pinned, scroll raises the sun   // fill = always full-bleed, fit = always framed on paper,
+                 "fx": "" | "mist" | "dawn" | "sunlight" | "sparkle" | "embers" | "fireworks" }]   // embers = rising sparks (CSS), fireworks = canvas bursts while on screen (startFireworks)   // sparkle = twinkling lights on the bright parts (sparkleHTML / placeSparkles)  // mist = drifting cloud overlay; dawn = pinned, scroll raises the sun   // fill = always full-bleed, fit = always framed on paper,
                                                        // wide = whole photo at screen width (.panel.wide), snaps by its centre
   }]
 }
@@ -286,7 +280,7 @@ server has no image library.
     Half the frames after 5 s without input. No WebGL2 → older landing; table's graphics lost → straight to the projector.
 - **放映室 "Projection room"** (Dec 30 2026; working name, the owner has not named it): the default landing, and **the album list under all four landings** (owner: "for the album list, use the new projector list").
   `js/home-projector.js` (scroll, focus, camera, type, sound) + `js/projector-scene.js` (plain WebGL2: `window.ProjectorScene`) + `css/home-projector.css`.
-  A 35 mm projector in a dark room; one film frame per published album, in album order (千字文 first, then the places; the marks at the left edge and the counter keep the two apart: `sets`).
+  A 35 mm projector in a dark room; one film frame per published album, in album order (流光记 first, then the places; the marks at the left edge and the counter keep the two apart: `sets`).
   - *Plug-in:* wraps `window.HomeLanding` of home-gallery.js. No WebGL2 / no float targets / context lost → the other landings with a plain list of covers (`.rm-plain`, home-gallery.js).
   - *Under another landing* (`below`, `.pj.below`): the section is already pinned behind the landing's last two screens (negative margins in home-gallery.css) and stands dark until that one clears away: 胶片集 by its passage,
     明月 and 时空集 by their lights going down (`lightsOut`, opacity over time only). Then the lamp strikes. `T` = where on the page the first frame is (`where()`, measured, because the landings differ in length); a flick
@@ -303,6 +297,9 @@ server has no image library.
     Between two albums only the photographs reach the wall, never the brown film (`in1` in `FS_GATE`).
   - *Beam:* 30 steps per pixel at half size through moving smoke, coloured by the part of the photograph each ray carries. Colours up to 0.8 leave the finish unchanged.
   - *Speed:* 61 fps at 2258 × 1284 on the owner's Mac (headless Chrome); fewer pixels by itself when frames run late, half the frames after 6 s without input.
+  - *流光记 as a set* (owner, Dec 31 2026): the line over the title reads 流光记 · 其五, large and in vibrant orange (`.pj-vol`, `volOf`). Three other ways (a heading with all books, a paper leaf round the photograph, a row of small pictures) were shown and rejected.
+  - *One shape for every album* (owner, Dec 31 2026): the picture on the wall and the frames of the film show 3:2 of the cover on wide screens, 5:4 on upright ones: the largest such part, placed by the focus point or by `AIM` (photo id → position). Files are not cut. `whole` = where
+    the full cover lies, `opened` = how far the window is open: only on the way into the album; at the hand-over from the light table the rest of the first cover goes out with the table. After choosing a new upright cover look at its crop and add it to `AIM` if the subject is cut.
   - `Projector.state()` / `.run(k)` / `.go(k)` in the console for checking.
 - **Landing page plug-in** (Nov 2026 trial): a script loaded before site.js may set `window.HomeLanding = { html(api), setup(view, api) }`;
   `homeHTML` then uses it instead of the threshold. `js/home-gallery.js` + `css/home-gallery.css` = 时空画廊 (photos floating in a 3D room,
@@ -375,15 +372,25 @@ server has no image library.
   the backstage after a save that changes the selection (`photo/admin/sheet.js`, `sheetBuild` in admin.js; never by hand). Larger ones load their own thumbnail / display copy (`copy`).
   **Desktop room, Dec 14:** the far ends of the two walls lean 12 % towards the vanishing point, but each wall keeps ≥ 4.5 %
   of the screen width clear of the middle (`fz` / `gap` in `tick`), so the corridor stays open. 
-  **千字文 — albums by content (Dec 29 2026, owner: 不要局限时间地点，把所有照片通过内容来 organise … 春花秋月 / 天地万象 这种 set).** Twelve albums named after the first twelve characters of the
-  Thousand Character Classic, 天地玄黄 宇宙洪荒 日月盈昃: sky earth ink gold · eaves time water wild · sun moon full dusk. Chapter titles are lines from the same text.
-  Home order (owner): landing → 千字文 → place albums (both on the projector's film) → About. **The place albums stay** ("暂时先不要删除"): don't delete them unless the owner says so.
-  - *Data:* ordinary projects with `set: "千字文"`; photographs are the same files as in the place albums, each used once in the set (21 were left out as near doubles).
-    `Qianziwen.pool` / `PhotoSheet.once` make every photograph count once (landings, About facts, film, sheet): place albums speak first.
-  - *Files:* `js/qianziwen.js` (themes, tones; also read by the backstage), `css/qianziwen.css`. Page family 时空集; the strip is 灵隐's lattice with the lotus in every chapter's own colour. **The owner finds this grouping so-so and wants it replaced (Dec 30 2026)**, see SESSION_LOG.
-  - *Place and time:* `atHTML` prints `where` / `when` with every photograph; the label opens the same photograph in its place album (`findShot`). The last page of an album (`whereaboutsHTML`) puts its
+  **流光记 "Notes on Passing Light" — albums by content (Dec 30 2026; it took the place of the twelve 千字文 albums, deleted at the owner's request).** Name chosen by the owner, borrowed from a song by 银临.
+  Five books and loose leaves: 其一 山水 (照雪 · 江行 · 潮信 · 草木) · 其二 楼台 (登楼 · 飞檐 · 听影) · 其三 市井 (长街 · 灯会 · 末班车) · 其四 朝暮 (初晓 · 斜阳 · 晚来 · 借宿) · 其五 西行 (夜雨 · 入山 · 金顶 · 风马 · 六月会 · 沙上 · 望远 · 湖岸 · 日光 · 云上) · 附 拾遗 (no chapters).
+  Book names are the owner's decision; chapter names, English names and texts were proposed by the agent and may change. The framework stays open: many photographs are still to come and become new chapters.
+  - *西行 Westward* (Dec 31 2026, the owner's fifth book, `lgxi`, `/photo/xixing`): the one book that is a journey, from an old town in the rain to Lhasa, then back above the clouds. **六月会** is the owner's name for the chapter of the ritual in 青海·黄南: every
+    photograph of it goes there. Its own strip `pangdenSVG` (striped apron 邦典, crosses, beam-ends, endless knot), ten line drawings (gatetower · horse · banner · flagcone · drum · camel · lookout · shore · potala · cloudsea) and four airs: `lungta` (printed
+    papers, 六月会), `flagbits` (five flag colours, 风马), `ripple` (light on the lake, 湖岸) and `cloud` (large soft clouds, 云上). The page darkens to lamplight after the last drum (`lgxi12`). A one-line page may carry an air too (`ornament` on the text block). More than six chapters: contents in rows of five (`.lg-toc.many`).
+    Most of its photographs hang in no place album; some also hang in 山水, 楼台, 朝暮 or 拾遗, put there by the owner.
+  - *Which book:* by what is seen first. Nature → 山水; a city as a whole or a building → 楼台 (city views: 登楼); people and streets → 市井; a photograph that would not stand without its light → 朝暮. A night view of a city in doubt → 登楼.
+    拾遗 = photographs the owner likes that fit none of the four, never leftovers. No photograph twice within the set; no cover shared with a place album.
+  - *Home order (owner):* landing → 流光记 → place albums (both on the projector's film) → About. **The place albums stay as they are** ("保留现在的地点文件夹"): don't delete, hide or rename them unless the owner says so.
+  - *Data:* ordinary projects with `set: "流光记"`; photographs are the same files (and the same photo ids) as in the place albums, 200 of the 247 modules there. `Liuguang.pool` / `PhotoSheet.once` make every photograph count once: place albums speak first.
+    The first album's cover must also be a photograph of a place album with the same id, or the light table does not start (`choose` in light-table.js); put it into its `PICKS` and run make_table.py.
+  - *Files:* `js/liuguang.js` (volumes, themes, tones; also read by the backstage), `css/liuguang.css`. Page family 时空集; the strip is 灵隐's lattice with the lotus in every chapter's own colour (西行 has its own).
+  - *Book parts:* contents after the preface (`contentsHTML`), a bookmark of the chapters at the right edge while reading (`markHTML`, `.lg-mark`, not on phones), blank pages with one line (text module without a title, centred: `.lg-line`), the books of the set at the end (`setHTML`).
+  - *Old addresses* `/photo/sky` … `/photo/dusk` are forwarded to the book that holds most of their photographs (`OLD_SLUGS`).
+  - *Place and time:* `atHTML` prints `where` / `when` with every photograph; the label opens the same photograph in its place album (`findShot`). The last page of a book (`whereaboutsHTML`) puts its
     photographs on one day line from 0 to 24 h (tick = jump to it) and lists places and dates. Times are camera times corrected to local time and checked against the sun's height; unsure ones show only the part of the day.
-  - *New photographs:* add them to the place album as always; into the set only if the owner asks. Deleting an album or photograph in the backstage keeps files that another album still uses (server.py, `delete-file`).
+    `photo/docs/photo-places.json` keeps place and time per photo id for 238 of the 247, most of those in no book too: use it when one is added.
+  - *New photographs:* add them to the place album as always; into a book only if the owner asks. Deleting an album or photograph in the backstage keeps files that another album still uses (server.py, `delete-file`).
   The album index list is no longer on the home page
   (the nav's "Albums" menu has it). `aboutHTML` = "About" section before the afterword (`site.about`, `site.role`,
   `site.author` optional; facts counted from the albums). Before this: `.backups/before-home-glow/`. The "Matrix" trial (canvas slideshow with character transitions) was not chosen;
@@ -410,16 +417,21 @@ server has no image library.
   a leftover photo becomes a `.spread.single`. `fill` forces full-bleed, `fit` forces framed.
   **Dec 10 2026:** two photos of different shapes side by side share one height (`.spread.pair.even`, grid columns =
   their aspect ratios, so top and bottom edges line up); two portraits: every other pair on the page lines up that
-  way, the rest keep the stagger. Full-screen photos back to back keep a small gap (`.panel.shot + .panel.shot`).
+  way, the rest keep the stagger. Full-screen photos back to back keep a wide gap (`.panel.shot + .panel.shot`).
   **屏风 folding screen** (`screenHTML`, `.roll.screen`): 3+ portraits in a row (auto/pair/fit, no note/fx) or photos
   with layout "screen" stand on one strip, pinned, sliding sideways with scroll (handscroll machinery: `sizeRolls`,
-  roll loop). Chapter title + kicker + "NN frames →" on the left, panels fold in a zigzag that flattens mid-screen,
-  progress hairline + clickable mini-map. Phones / reduced motion: swipe (`.screen.native`). Backup: `.backups/before-screen/`.
+  roll loop).
+  **The row only slides** (owner, Dec 31 2026: "直接平移就行，什么动画都不需要"): photographs lie flat and whole, no fold, no drift inside the frame, no opening, no hover effect, in every theme. Rejected before: the zigzag fold, and a solid turning from face to face ("looks trash").
+  Phones / reduced motion: swipe (`.screen.native`). Backup: `.backups/before-screen/`.
+  **Words under the row (Dec 31 2026, owner: progress bar and mini-map out, "变成会随着照片渐变的文字"):** one photograph speaks at a time (`sayHTML`, `Say`, `.scr-say`): its caption large, the other language, place and
+  time small; its number above the frame turns gold. Scrolling hands the turn from the first photograph to the last; the words change along one soft front (a mask on the type only, never on photographs) in ≈ 1 s of time, so the
+  line never stops half written; going back it runs the other way. Colour = the photograph's average from content.json `sheet`, made purer and mixed 32 % into the ink (`hueOf`). No caption → the chapter's name. Captions under the
+  single panels show only on phones.
 - **Paper sections** (`.paper`): light background, dark ink (`--pink*` tokens), serif (`--serif`, system fonts
   only — no web-font download). While a `.paper` section is under the nav the scroll loop sets `body.on-light`,
   which turns the nav type to dark ink.
-- **Scroll-driven motion** (all in `frame`): `.panel.grow` gets `--f` (1 = framed inside paper margins, 0 =
-  full-bleed) so panels open up as they reach the centre; `.words` statements light up word by word. A pair of two landscapes is a `.spread.swap`: a 230vh section with a sticky `.stick`,
+- **Scroll-driven motion** (all in `frame`): `.panel.grow` gets `--f` (1 = far, 0 =
+  full-bleed): the whole photograph flies closer; `.words` statements light up word by word. A pair of two landscapes is a `.spread.swap`: a 230vh section with a sticky `.stick`,
   where the loop trades the two photos' sizes (`--s`, grid columns 7fr/4fr ↔ 4fr/7fr) and rewinds on scroll-up.
   Landscape + portrait pairs do not swap. Clicking any photo (`ZOOMABLE`: framed photos, full-screen shots, the album cover, time stacks — not home-page
   panels, which are links, and not videos) opens it full screen (`openZoom` / `closeZoom`; `zoomFrom` animates from the
@@ -442,6 +454,10 @@ server has no image library.
   n/N, caption, place, mini-map with the visible part boxed, "4.70 : 1 · Panorama". Too short to pan / reduced motion →
   shown whole (`.pano.still`). Zoomable.
 - **Sunrise** (`dawnHTML`, fx dawn): scrolling raises the sun on a pinned photograph; the ordinary small caption (`.dawn-cap`) comes with the light. The gold poster lettering was removed (owner, Dec 30 2026).
+- **Sunlight one can play with** (fx `sunlight`, `js/dawn-light.js`, Dec 31 2026; the golden peak in 西行): the pinned sunrise, drawn by WebGPU from the photograph's own colours. Scroll brings the light down the mountain; then the mouse or a finger
+  carries it over the snow; left alone the photograph is itself again. On an HDR screen the lit snow is brighter than the page's white (`HEAD`), with a switch. No WebGPU → the older sunrise.
+- **Full-screen photographs fly closer** (owner, Dec 31 2026): `.panel.grow` scales whole from .7 to 1 as it comes up (`--f`), no cropping frame, no parallax inside, and stays full on the way out. The space between two of them is `clamp(36px, 12vw, 210px)`.
+  A 屏风 rests on its last photograph for half a screen (`ro.hold`) before the page moves on. In 时空集 albums two photographs side by side lie flat; only single ones with a note still turn.
 - Handscroll (`rollHTML`) photos all share one height and top line (no stagger, Dec 10 2026). Aligned pairs
   (`.even`) keep the film-edge row under both photos so their tops line up.
 - **Time stacks** (`stackHTML`, `stacks` in `frame`): a tall section with a sticky frame; scroll progress cross-fades
@@ -542,11 +558,11 @@ domain). Keep these.
   "none" = off; drawn in stroke by stroke when the chapter scrolls in; names for the backstage in `SKETCH_NAMES` in admin.js) — numeral, vertical title, text); the page re-dyes per
   chapter (tones xj… / fj… / al… / dn… / ly… / ln… / dw… / sz… / as…). Framed photos turn towards you via `--p/--a` (set in `Xj.scroll`) and glow on hover. `.xj-air`
   (fixed canvas behind the page, html background off) = the chapter's air from the chapter block's `ornament`: snow · sand · glint ·
-  motes · petals · bokeh · fireflies · stars · leaves · rain. A per-chapter fly-through was tried and removed at the owner's request
+  motes · petals · bokeh · fireflies · stars · leaves · rain · lungta · flagbits · ripple · cloud. A per-chapter fly-through was tried and removed at the owner's request
   (`.backups/site-xinjiang-with-flights.js`). Content backups: `content-before-xinjiang.json`, `content-before-fuji-alps.json`,
   `content-before-dian-lingyin.json` (彩云之南 as the zen `caiyun` page, before it became 时空集),
   `content-before-four-albums.json` (London / South Downs / 苏州 / Astra as uploaded, Nov 29).
-- **Title colour**: `.plate-big.cjk.t-<theme>` sets `--gold` per album (gold only for 北京).
+- **Title colour**: big Chinese titles are one plain ivory, no gradients on any title (owner, Dec 31 2026). The per-album `--gold` fades are gone.
 
 - **AVIF display copies must have even width and height.** Chrome cannot decode sips' AVIFs with an odd side (2560×1707):
   the image stays blank and `onerror` never fires, so there is no fallback. `make_display` (server.py) and
@@ -563,7 +579,7 @@ domain). Keep these.
   property. `.next .bg img` is driven by `--charge` and has no `data-plx`.
 - There is no CSS scroll-snap (the owner found it too pushy). `trySnap` eases a full-screen panel into place only
   when scrolling has rested within `SNAP_NEAR` (10 % of the screen) of its exact fit; any input cancels it.
-- `.panel.grow` clips only its `.bg` / `.shade`; the glass card is not clipped and follows the frame inward with the
+- `.panel.grow` scales only its `.bg` / `.shade`; the glass card is not clipped and follows the frame inward with the
   `translate` property (`transform` on cards is used by hover).
 - Changing a project's `slug` changes its URL (`/photo/<slug>`); keep the old one working via `OLD_SLUGS` in site.js.
 - When adding content fields: update the schema above, `admin.js` (form), `site.js` (template) and

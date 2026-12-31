@@ -39,7 +39,7 @@ window.HomeLanding = (() => {
 
   // photographs from every album, interleaved so neighbours come from different places
   function pick(n) {
-    const { projects: every, pool: projects, coverOf, kindOf } = api;   // pool: each photograph once (place albums before the 千字文 set)
+    const { projects: every, pool: projects, coverOf, kindOf } = api;   // pool: each photograph once (place albums before the 流光记 set)
     const want = n || (isPan() ? 30 : innerWidth <= 760 ? 24 : 40), per = Math.max(3, Math.ceil(want / Math.max(1, projects.length)));
     const lists = projects.map(p => { const pi = every.indexOf(p);
       const vis = (p.photos || []).filter(x => kindOf(x) === 'image' && x.src);

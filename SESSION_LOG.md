@@ -4,6 +4,40 @@ Shared memory between Claude sessions on different computers (Mac + Windows). Ne
 Each entry: date · computer · what changed on the site · what the owner decided or rejected · what is still open.
 Keep entries short (a few lines). Durable rules go in AGENTS.md, not here.
 
+## 2026-12-31 · Mac · photo: 西行, the fifth book of 流光记
+- Owner: finished adding photographs; lay the book out; the photographs with people = a chapter named **六月会** (ritual in 青海·黄南); don't forget line drawings and particles.
+- Done: ten chapters, 78 of 79 photographs, captions, own strip, ten new line drawings, two new airs (papers in 六月会, flag colours in 风马). 六月会 holds the 17 photographs of the ritual; the camel riders (沙上) and the person in blue (望远) are elsewhere.
+  Left out of the list: 26123199c9ae26bb, almost the same eaves at night as the one kept (file still on disk).
+- Checked in headless Chrome: whole page at 1440 and 390, both languages, home (projector), menu, 60 fps, no console errors. Not in Safari, on a real phone, or logged in to the backstage.
+- For the owner to confirm: places left blank (lake, desert stupas, camels, red canyon, blossom valley, wheat field, prayer-flag hill); two dates of 六月会 come from the files (2024-07-27).
+- Second round: the owner reordered the book, chose the prayer-flag hill as the cover and added three apricot-blossom photographs (from 新疆), which now form a 屏风 at the start of 入山. Design adjusted to the new order: petals and a rose accent in 入山,
+  blossom branch over the horse, side notes for three photographs that had come to stand alone, warm dark page after the drums stop, stronger sand, new airs for lake and clouds. Backup: .backups/before-xixing-2-20261231/.
+- Third round, owner: 流光记 · 其一 … over the title in the projection room, and ideas to show the six as one set → three drafts at /photo?set=a|b|c, not decided. All albums: photographs side by side lie flat, a 屏风 rests on its last photograph,
+  three times the space between full-screen photographs, and these fly closer whole instead of opening a crop. The golden peak: light to play with, HDR where the screen can. Not seen on a real HDR screen by the agent. Backup: .backups/before-pj-set-20261231/.
+- The three drafts for 流光记 as a set were rejected and taken out (Mac: .backups/pj-set-drafts-abc-20261231/): instead 流光记 · 其几 is large and vibrant orange.
+- Projection room: every album's picture in one shape, 3:2 on wide screens (4:3 was tried first), 5:4 on upright ones (owner: "crop them by minimum loss"). Read as the pictures of the album list, not the photographs inside the albums.
+- Fourth round, owner: the 屏风 had broken edges → first made a solid turning from face to face, which the owner rejected (Mac: .backups/screen-prism-rejected-20261231/); then the zigzag fold too: the row now only slides, photographs flat and whole, no other motion. No gradients on any title. Backup: .backups/before-screen-prism-20261231/.
+- Open: photographs that now hang both in 西行 and in 山水 / 楼台 / 朝暮 / 拾遗. Nothing pushed yet. Backup: .backups/before-xixing-20261231/.
+
+## 2026-12-31 · Mac · photo: folding screen speaks instead of measuring
+- Owner: the progress bar under the 屏风 out, words that change gradually with the photographs in its place. Done in all albums; captions under the single panels went into that line (phones keep them).
+- Checked in the built-in browser: all 17 albums at 1440 × 900, 流光记 also at 640 high, 820 and 390 wide, both languages, contrast ≥ 4.5. Not in Safari.
+- Deploy of 8c6ee79 failed on GitHub's side (its Actions incident; "no artifact found"); the live site was still a41b260. Backup: .backups/before-screen-words-20261231/.
+- The 17 photographs the owner added to 流光记 and 北京 have captions now (written from what can be seen). Place only on the one with a street sign (Rose Street WC2, Covent Garden); the other places and all dates are for the owner to give.
+- Open: the owner's new photographs stand at the end of their chapters, as the backstage adds them: snow mountains and lakes in 草木 (would suit 照雪 / 江行), two sunlit ridges in 繁星 (斜阳), the snowy roofs in 北京 · 夜 (雪). Order not touched.
+
+## 2026-12-30 · Mac · photo: 流光记, four books and loose leaves in place of 千字文
+- Owner decided: series **流光记** (name borrowed from a song by 银临), four books **山水 · 楼台 · 市井 · 朝暮** and **拾遗** as an appendix. City views go into 楼台, chapter **登楼**. Wants a 古风, poetic tone, nothing literal, nothing fixed too tightly.
+  Then: build them, in front of the place albums; keep the place albums; delete the twelve 千字文 albums.
+- Final naming: 其一 山水 Mountains & Water (照雪 · 江行 · 潮信 · 草木) · 其二 楼台 Halls & Towers (登楼 · 飞檐 · 听影) · 其三 市井 Streets & People (长街 · 灯会 · 末班车) · 其四 朝暮 Dawn & Dusk (初晓 · 斜阳 · 晚来 · 借宿) · 附 拾遗 Gleanings.
+  草木, 灯会 and 斜阳 were added while laying out; 江行 stands before 潮信 so that the snow runs down to the sea. Chapter and English names are proposals.
+- Done: 200 of the 247 photographs, clips and stacks laid out; contents page, bookmark, one-line pages; old 千字文 addresses forwarded. Place and time of 238 of the 247 kept in photo/docs/photo-places.json (the other nine are not known or not worked out).
+  Backup on the Mac: .backups/before-liuguangji-20261230/.
+- Checked in headless Chrome: all five from top to bottom at 1440, first pages at 820 and 390, both languages, home (table, projector, the other three landings), menu, links, forwards, page builder. Not in Safari, on a real phone, on Windows, or logged in to the backstage.
+- Planned (owner, Dec 31): a fifth book **西行** for photographs from western Sichuan and Tibet (川藏), before 拾遗; not built, the photographs are not uploaded yet. The owner is choosing photographs in the backstage in the meantime.
+- Open: the owner's look at selection, chapter names and texts. Ideas not used: new names for the place albums (旧雪 北京, 鱼龙夜 徽州, 杏花西 新疆, 浮金 巴黎). The rule "at most a fifth shared with the place albums" cannot hold
+  until new photographs arrive: for now every photograph in a book also hangs in its place album, with the same caption.
+
 ## 2026-12-30 · Mac · photo: one photograph, one file (photo library in the backstage); Yunnan album deleted
 - Owner: delete the hidden Yunnan album; let albums share one source file, as in Unreal's content browser, ready for the new albums, whose name is **流光记** (it takes the place of 千字文; poetic names, thick albums like
   moving photo books, many photographs still to come, so nothing about their number or names is fixed).

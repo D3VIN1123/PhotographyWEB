@@ -36,7 +36,7 @@
   const usable = () => ok === null ? (ok = Scene.supported()) : ok;
   // ?hero=table (or film, sea, room) opens that landing for this visit only
   const on = () => { const h = new URLSearchParams(location.search).get('hero'); return usable() && (h === 'table' || !/^(film|sea|room)$/.test(h || '') && get(KEY) !== 'old'); };
-  let below = false, lead = 0, sets = [];   // below: the album list under another landing; lead: px of page before its first frame; sets: 千字文 and the places, [first, how many]
+  let below = false, lead = 0, sets = [];   // below: the album list under another landing; lead: px of page before its first frame; sets: 流光记 and the places, [first, how many]
 
   let T = 0, tp = 1, tover = 1, table = false, wallAt = null, gate = -1, pushed = 0, loaded = 0, pictures = null, up = [];   // up: pictures waiting for the graphics card, one per frame   // the light table: its length in px, how far through, how much of it is gone
   let api, el, cv, list = [], N = 0, raf = 0, last = 0, clock = 0;
@@ -68,14 +68,16 @@
       </div>
     </section>`;
   }
+  const volOf = p => { const Q = window.Liuguang; return p.set && Q && Q.themes[p.theme] ? Q.vol(p.theme, api.lang() === 'zh' ? 'zh' : 'en') : ''; };
   function card(k) {
     const { esc, pad2, placeOf, isCJK, countOf, ui, frames, setLine } = api;
     if (k >= N) return `<div class="pj-in end"><div class="pj-no"><span>${ui('End of reel')}</span><i></i><span>${pad2(N)} ${ui('Albums')}</span></div>
       <div class="pj-row"><div class="pj-big cjk">完</div><div class="pj-side"><button type="button" class="pj-go" data-rewind><b>${ui('Rewind')}</b><kbd>↑</kbd></button></div></div></div>`;
     const p = list[clamp(k, 0, N - 1)], pl = placeOf(p), en = String(pl.en || '').split('·').map(q => q.trim()).filter(q => q && q.toLowerCase() !== String(pl.big).toLowerCase()).join(' · ');
     const [from, many, name] = sets.find(q => k < q[0] + q[1]) || sets[0], line = setLine(p);
-    return `<div class="pj-in"><div class="pj-no"><span>${name ? name + ' ' : ''}${pad2(k - from + 1)} / ${pad2(many)}</span><i></i><span class="pj-at${line ? ' cjk' : ''}">${line || esc(pl.coords || '')}</span><span class="pj-hint">${matchMedia('(pointer: coarse)').matches ? ui('Swipe up') : ui('Scroll to run the film')}</span></div>
-      <div class="pj-row"><h1 class="pj-big${isCJK(pl.big) ? ' cjk' : ''}${[...pl.big].length > (isCJK(pl.big) ? 3 : 8) ? ' long' : ''}">${esc(pl.big)}</h1>
+    const vol = volOf(p);   // a book of 流光记: the set and its number, large, in orange (owner, Dec 31 2026)
+    return `<div class="pj-in"><div class="pj-no${vol ? ' set' : ''}"><span${vol ? ' class="pj-vol"' : ''}>${vol ? esc(vol) : `${name ? name + ' ' : ''}${pad2(k - from + 1)} / ${pad2(many)}`}</span><i></i><span class="pj-at${line ? ' cjk' : ''}">${line || esc(pl.coords || '')}</span><span class="pj-hint">${matchMedia('(pointer: coarse)').matches ? ui('Swipe up') : ui('Scroll to run the film')}</span></div>
+      <div class="pj-row"><h1 class="pj-big${isCJK(pl.big) ? ' cjk' : ''}${[...pl.big].length > (isCJK(pl.big) ? 3 : 8) ? ' long' : ''}${!isCJK(pl.big) && pl.big.length > 11 ? ' xl' : ''}">${esc(pl.big)}</h1>
       <div class="pj-side">${en ? `<div class="pj-en${isCJK(en) ? ' cjk' : ''}">${esc(en)}</div>` : ''}<div class="pj-n">${frames(countOf(p))}</div></div></div>
       <a class="pj-go" href="/photo/${esc(p.slug)}" data-enter><b>${ui('Enter album')}</b><kbd>↵</kbd></a></div>`;
   }
@@ -103,11 +105,21 @@
     for (const [t, px, r] of [[left, 1.02 * MM, -Math.PI / 2], [right, (35 - 1.02) * MM, -Math.PI / 2]]) { g.save(); g.translate(px, LH / 2); g.rotate(r); g.fillText(t, 0, 0, LH * .9); g.restore(); }
   }
   const PX = 5.5 * MM, PY = 1.5 * MM, PW = 24 * MM, PH = 16 * MM;
+  // Every album is shown in one shape (owner, Dec 31 2026): 3:2 on wide screens, 5:4 on upright ones, the largest such part of the
+  // cover, placed by its focus point. Nothing is cut from the file: on the way into the album the window opens to the whole cover.
+  // AIM: covers that lose much to the common shape, and which part of them to keep (photo id → x %, y %).
+  const AIM = { '261118e8a738112b': [50, 80], '261120f8b4a62af8': [50, 48], '261129b8b50385ce': [50, 35], '2611290973c23400': [50, 93] };   // 徽州 · 富士 · South Downs · 密云
+  const shape = () => innerWidth / innerHeight >= 1 ? 3 / 2 : 5 / 4, box = () => fit({ w: shape(), h: 1 });
+  function whole(ph) {   // where the whole cover lies when its shown part fills the box: centre (from the middle), size; in parts of the frame
+    const [w, h] = box(), r = ph.w && ph.h ? ph.w / ph.h : 1.5, fo = AIM[ph.id] || ph.focus || [50, 50], W = r > shape() ? r * h / 1.5 : w, H = r > shape() ? h : 1.5 * w / r;
+    return [(w - W) * (fo[0] / 100 - .5), (h - H) * (.5 - fo[1] / 100), W, H];
+  }
+  let film1 = () => {}, opened = 0, cutFor = 0;   // how far the window is open; the shape the film was cut for
   function fit(ph) { const a = (ph.w && ph.h ? ph.w / ph.h : 1.5) / 1.5; return a >= 1 ? [1, 1 / a] : [a, 1]; }
   function frameLayer(k, img) {
     const { placeOf, pad2 } = api, p = list[k], [c, g] = strip(), pl = placeOf(p);
     g.fillStyle = '#000'; g.fillRect(PX, PY, PW, PH);
-    if (img) { const [a, b] = fit({ w: img.naturalWidth, h: img.naturalHeight }); g.imageSmoothingQuality = 'high'; g.drawImage(img, PX + PW * (1 - a) / 2, PY + PH * (1 - b) / 2, PW * a, PH * b); }
+    if (img) { const [a, b] = box(), [sx, sy, sw, sh] = whole({ w: img.naturalWidth, h: img.naturalHeight, focus: api.coverOf(p).focus, id: api.coverOf(p).id }); g.save(); g.beginPath(); g.rect(PX + PW * (1 - a) / 2, PY + PH * (1 - b) / 2, PW * a, PH * b); g.clip(); g.imageSmoothingQuality = 'high'; g.drawImage(img, PX + PW * (.5 + sx - sw / 2), PY + PH * (.5 - sy - sh / 2), PW * sw, PH * sh); g.restore(); }
     edge(g, String(pl.lat || p.title || '').toUpperCase(), `▸ ${pad2(k + 1)}   ${pad2(k + 1)}A`); holes(g); return c;
   }
   function leaderLayer(k) {   // k = -LEAD … -1
@@ -147,9 +159,9 @@
       layout = { cam: { pos: [0, .3, 4], look: [.0, .27, WZ()], tan: t }, wall: [-1.42 * k, .72, 5.75], m: { pos: [mix(.98, 1.16, k), .2, 0], yaw: .335, pitch: .035, scale: .8 } };
     } else {
       const t = Math.max(.40, .185 / a);
-      layout = { cam: { pos: [0, .3, 4], look: [0, .3, WZ()], tan: t }, wall: [0, .3 + 11 * t * .40, 11 * t * a * 2 * .90], m: { pos: [4 * t * a * .34, .3 - 4 * t * .30, 0], yaw: .30, pitch: .09, scale: .62 } };
+      layout = { cam: { pos: [0, .3, 4], look: [0, .3, WZ()], tan: t }, wall: [0, .3 + 11 * t * .40, 11 * t * a * 2 * 1.08], m: { pos: [4 * t * a * .34, .3 - 4 * t * .30, 0], yaw: .30, pitch: .09, scale: .62 } };
     }
-    sizeCanvas();
+    sizeCanvas(); if (cutFor && cutFor !== shape() && !pictures) film1();   // the screen was turned: cut the film anew
   }
   // T: where on the page the first frame is. Under another landing it moves when that one changes its length
   function where() { if (!below) { T = lead; return; } const l = Math.round(Old.lead() * innerHeight); if (l !== lead) { lead = l; el.style.height = `calc(100svh + ${lead + N * step}px)`; } T = Math.round(el.getBoundingClientRect().top + scrollY + lead); }
@@ -161,9 +173,9 @@
   // the end of the way in: the photograph lies on the screen just as the album page's cover does (.panel.cover .bg img:
   // object-fit cover in a box 116 % as tall as the screen, moved up by 8 %)
   function arrival(k) {
-    const c = api.coverOf(list[k]), f = fit(c), W = layout.wall[2] * f[0], H = layout.wall[2] / 1.5 * f[1], a = vw / vh, fo = c.focus || [50, 50];
+    const c = api.coverOf(list[k]), f = whole(c), W = layout.wall[2] * f[2], H = layout.wall[2] / 1.5 * f[3], a = vw / vh, fo = c.focus || [50, 50], X = layout.wall[0] + layout.wall[2] * f[0], Y = layout.wall[1] + layout.wall[2] / 1.5 * f[1];
     const V = Math.min(H / 1.16, W / a);
-    return { pos: [layout.wall[0] + (V * a - W) * (.5 - fo[0] / 100), layout.wall[1] - (V * 1.16 - H) * (.5 - fo[1] / 100), WZ() + V / 2 / layout.cam.tan], dir: [0, 0, -1] };
+    return { pos: [X + (V * a - W) * (.5 - fo[0] / 100), Y - (V * 1.16 - H) * (.5 - fo[1] / 100), WZ() + V / 2 / layout.cam.tan], dir: [0, 0, -1] };
   }
 
   // ---------- set up ----------
@@ -179,7 +191,8 @@
     for (let k = -LEAD; k < 0; k++) Scene.layer(k, leaderLayer(k));
     for (let k = N; k < N + TAIL; k++) Scene.layer(k, tailLayer(k));
     list.forEach((p, k) => Scene.layer(k, frameLayer(k)));
-    pictures = () => { pictures = null; list.forEach((p, k) => { const c = api.coverOf(p), here = el; load(c.thumb || c.mid || c.src, c.src).then(im => up.push(() => { if (el === here) Scene.layer(k, frameLayer(k, im)); }), () => {}).then(() => { thumbs++; }); }); };
+    cutFor = 0; opened = 0; pictures = () => { pictures = null; film1(); };
+    film1 = () => { cutFor = shape(); list.forEach((p, k) => { const c = api.coverOf(p), here = el; load(c.thumb || c.mid || c.src, c.src).then(im => up.push(() => { if (el === here) Scene.layer(k, frameLayer(k, im)); }), () => {}).then(() => { thumbs++; }); }); };
     const again = back || history.state || {}, seen = list.findIndex(p => p.slug === again.pj);
     table = !!el.querySelector('.lt') && Table.setup(el, a, { p: seen >= 0 ? 1 : 0, quiet: seen >= 0 || !!again.lt, lead: api.coverOf(list[0]).id, albums: () => run(0), about, open: slug => { try { history.replaceState({ lt: 1 }, ''); } catch (e) { /* nothing depends on it */ } back = { lt: 1 }; api.go('/photo/' + slug); } });
     if (!table) el.querySelectorAll('.lt').forEach(q => q.remove()); tp = tover = table && seen < 0 ? 0 : 1; wallAt = null;
@@ -226,7 +239,7 @@
     X /= vw; Y /= vh;
     for (let k = Math.ceil(x - 2.7); k <= x + 2.7; k++) if (k >= 0 && k < N && inside(Scene.frameAt((x - k) * Scene.PITCH), X, Y)) return { k, film: true };
     const k = now(); if (k >= N) return null;
-    const f = fit(api.coverOf(list[k])), [cx0, cy0, W] = layout.wall, a = Scene.project([cx0 - W * f[0] / 2, cy0 + W * f[1] / 3, WZ()]), b = Scene.project([cx0 + W * f[0] / 2, cy0 - W * f[1] / 3, WZ()]);
+    const f = box(), [cx0, cy0, W] = layout.wall, a = Scene.project([cx0 - W * f[0] / 2, cy0 + W * f[1] / 3, WZ()]), b = Scene.project([cx0 + W * f[0] / 2, cy0 - W * f[1] / 3, WZ()]);
     return X > a[0] && X < b[0] && Y > a[1] && Y < b[1] ? { k, film: false } : null;
   }
   let bound = false;
@@ -301,6 +314,7 @@
   // ---------- into the album ----------
   function go(k) {
     if (enter || busy || k >= N) return;
+    if (table && tover < 1) { Table.jump(1); tp = tover = 1; }   // clicked while the light table was still going out: nothing of it may lie over the flight
     run(k); enter = { k, t: 0, from: blur, fly: 0, ready: Scene.hasPhoto(k) }; el.classList.add('entering'); cv.style.cursor = ''; Sound.focus();
     full(k).then(() => { if (enter) enter.ready = true; });
   }
@@ -356,7 +370,7 @@
     const raw = clamp(Y / T), moving = touching || t - movedAt < 130; let goal = raw;
     if (!moving && raw > Table.HALF && raw < 1) { goal = dir > 0 || raw > .9 ? 1 : Table.HALF - .05; if (!document.body.classList.contains('menu-open')) { scrollTo({ top: goal * T, behavior: 'instant' }); lastY = scrollY; } }
     if (tp >= 1 && goal >= 1) { tover = 1; return; }
-    if (!wallAt) { const f = fit(api.coverOf(list[0])), [x0, y0, W] = layout.wall, C = { pos: layout.cam.pos, dir: layout.cam.look.map((v, i) => v - layout.cam.pos[i]), tan: layout.cam.tan }, q = Scene.project([x0, y0, WZ()], C), u = Scene.project([x0, y0 + W / 3 * f[1], WZ()], C), b = Scene.project([x0, y0 - W / 3 * f[1], WZ()], C); wallAt = [(q[0] - .5) * vw / vh, (u[1] + b[1]) / 2 - .5, b[1] - u[1]]; }
+    if (!wallAt) { const f = whole(api.coverOf(list[0])), W = layout.wall[2], x0 = layout.wall[0] + f[0] * W, y0 = layout.wall[1] + f[1] * W / 1.5, C = { pos: layout.cam.pos, dir: layout.cam.look.map((v, i) => v - layout.cam.pos[i]), tan: layout.cam.tan }, q = Scene.project([x0, y0, WZ()], C), u = Scene.project([x0, y0 + W / 3 * f[3], WZ()], C), b = Scene.project([x0, y0 - W / 3 * f[3], WZ()], C); wallAt = [(q[0] - .5) * vw / vh, (u[1] + b[1]) / 2 - .5, b[1] - u[1]]; }
     const s = Table.tick(dt, { goal, moving, wall: wallAt, list }); tp = s.p; tover = s.over; if (pictures && (s.calm || goal > .05)) pictures();
     if (Table.lost()) { table = false; tp = tover = 1; el.querySelectorAll('.lt').forEach(q => q.remove()); measure(); run(0); }
   }
@@ -423,9 +437,13 @@
     }
     const k = clamp(Math.round(x), 0, N - 1), grow = 1 + f * .022, flick = still ? 0 : Math.min(1, speed / 3) * .05 * (Math.sin(clock * 151) * .5 + Math.sin(clock * 97) * .5);
     const weave = still ? [0, 0] : [Math.sin(clock * 61) * .0012 * Math.min(1, speed), Math.sin(clock * 47) * .002 * Math.min(1, speed)];
-    const ft = fit(api.coverOf(list[k])); glow = glow.map((g, i) => g + (ft[i] - g) * Math.min(1, dt * 7));
+    // the album page takes the whole cover, so the window opens on the way in. The light table lies on top with the whole first cover:
+    // what is more than the common shape goes out together with the table
+    opened = enter ? ease(fly * 1.7) : 0;
+    const bx = box(), wh = whole(api.coverOf(list[k])), shown = [wh[0] * opened, wh[1] * opened, mix(bx[0], wh[2], opened), mix(bx[1], wh[3], opened)];
+    glow = glow.map((g, i) => g + (Math.min(1, shown[i + 2]) - g) * Math.min(1, dt * 7));
     Scene.draw({
-      t: clock, film: x, smear: still ? 0 : v / 60 * .9, weave, blur: f * .046, sharp, photo: k, fit: ft,
+      t: clock, film: x, smear: still ? 0 : v / 60 * .9, weave, blur: f * .046, sharp, photo: k, whole: wh, shown,
       wall: [L.wall[0], L.wall[1], L.wall[2] * grow, L.wall[2] / 1.5 * grow], lamp: lamp * bright * (1 - flick) * (1 + .01 * m * Math.sin(clock * 2.3)), halo: 1, glow, frame: still ? 0 : ++frames,
       dim: ease((fly - .35) / .6), haze: haze * lamp, clear: clamp(1 - f / .3) * (1 - fly), spin, wound, ring, cam, machine: L.m, motes: still ? 0 : vw < 760 ? 260 : 520, grain: .016, seed: still ? 1 : Math.floor(clock * 24) % 997,
     });

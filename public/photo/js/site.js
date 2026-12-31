@@ -49,7 +49,7 @@
   const LANG_KEY = 'photo-lang';
   const systemLang = () => /^zh\b/i.test((navigator.languages && navigator.languages[0]) || navigator.language || '') ? 'zh' : 'en';
   let lang = (() => { try { const v = localStorage.getItem(LANG_KEY); if (v === 'zh' || v === 'en') return v; } catch (e) { /* private window */ } return systemLang(); })();
-  const UI = { 'Keep scrolling for the sun': '向下滚动，等太阳出来', 'Keep scrolling for the next album': '继续向下滚动，进入下一集', 'Keep scrolling to return home': '继续向下滚动，回到首页', Album: '相册', Albums: '相册', 'Enter album': '进入相册', 'Open album': '打开相册', Index: '首页', 'The beginning': '回到开头', About: '关于作者', 'The photographer': '摄影师', 'About the photographer': '作者介绍', Afterword: '后记', 'Back to the top': '回到顶部', Frames: '张照片', Places: '个地方', Photographer: '摄影师', 'Thousand Character Classic': '千字文', 'Where and when': '时与地', 'See it in its place album': '在原来的地方相册里看这张', 'By theme': '千字文', 'By place': '按地方', 'The same photographs, one journey at a time.': '同样的照片，一次旅行一集。',
+  const UI = { 'Keep scrolling for the sun': '向下滚动，等太阳出来', 'Keep scrolling for the next album': '继续向下滚动，进入下一集', 'Keep scrolling to return home': '继续向下滚动，回到首页', Album: '相册', Albums: '相册', 'Enter album': '进入相册', 'Open album': '打开相册', Index: '首页', 'The beginning': '回到开头', About: '关于作者', 'The photographer': '摄影师', 'About the photographer': '作者介绍', Afterword: '后记', 'Back to the top': '回到顶部', Frames: '张照片', Places: '个地方', Photographer: '摄影师', 'Notes on Passing Light': '流光记', Contents: '目录', 'Where and when': '时与地', 'See it in its place album': '在原来的地方相册里看这张', 'By theme': '流光记', 'By place': '按地方', 'The same photographs, one journey at a time.': '同样的照片，一次旅行一集。',
     'End of reel': '片尾', Rewind: '倒回片头', 'Rewind the film': '倒回片头', 'Swipe up': '向上滑动', 'Scroll to run the film': '滚动放映', 'Projector sound': '放映机的声音', 'Back to the table': '回到灯箱', 'Previous photograph': '上一张', 'Next photograph': '下一张', 'Click to look closer': '点击细看' };
   const ui = t => lang === 'zh' ? UI[t] || t : t;
   const frames = n => lang === 'zh' ? `${n} 张照片` : `${pad2(n)} frames`;
@@ -109,12 +109,12 @@
   // ---------- templates ----------
   // The title plate laid over a full-bleed photo (album covers, home panels, the opened threshold):
   // a mono line along the top (album number, coordinates); bottom-left a big title — Chinese in heavy Song
-  // with a gold fade, Latin in italic serif; beside it the English name, the cover photo's caption and a
+  // in one plain colour, Latin in italic serif; beside it the English name, the cover photo's caption and a
   // mono line with the frame count; an outlined button bottom-right.
   function plate(p, o) {
     const pl = placeOf(p), cov = coverOf(p), group = projects.filter(q => !q.set === !p.set), H = o.h || 'h2';
     return `
-      <div class="plate-top reveal"><span>${p.set ? ui('Thousand Character Classic') : ui('Album')} ${pad2(group.indexOf(p) + 1)} / ${pad2(group.length)}</span>${pl.coords ? `<span>${esc(pl.coords)}</span>` : ''}</div>
+      <div class="plate-top reveal"><span>${p.set ? esc(QZ.vol(p.theme, lang)) : `${ui('Album')} ${pad2(group.indexOf(p) + 1)} / ${pad2(group.length)}`}</span>${pl.coords ? `<span>${esc(pl.coords)}</span>` : ''}</div>
       <div class="plate">
         <${H} class="plate-big${isCJK(pl.big) ? ' cjk' : ''} t-${/^[a-z]+$/.test(p.theme || '') ? p.theme : 'plain'} reveal" style="--d:1">${esc(pl.big)}</${H}>
         <div class="plate-side">
@@ -274,7 +274,7 @@
 
   // what a landing page script gets to work with
   function landingAPI() {
-    return { content, projects, pool: QZ.pool(projects), at: x => atHTML(x, true), whereOf, setLine: p => QZ.themes[p.theme] && p.set ? [...QZ.FULL].map((c, i) => (i && i % 4 === 0 ? ' ' : '') + (c === QZ.themes[p.theme].ch ? `<b>${c}</b>` : c)).join('') : '', coverOf, placeOf, capRich, capLines, isCJK, esc, pad2, countOf, kindOf, visual, isPortrait, reduceMotion, words, text, ui, frames, lang: () => lang, seal: sealHTML,
+    return { content, projects, pool: QZ.pool(projects), at: x => atHTML(x, true), whereOf, setLine: p => p.set ? chaptersOf(p).map(x => esc(x.title).replace(/ /g, '\u00a0') + '\u00a0·').join(' ').slice(0, -2) : '', coverOf, placeOf, capRich, capLines, isCJK, esc, pad2, countOf, kindOf, visual, isPortrait, reduceMotion, words, text, ui, frames, lang: () => lang, seal: sealHTML,
       go: url => navigate(url) };
   }
 
@@ -346,7 +346,7 @@
         if (j - i >= 2) { out.push({ type: 'screen', items: photos.slice(i, j), from: num[i], chap }); i = j - 1; alt = 0; continue; }
       }
       if (isPano(p)) { out.push({ type: 'pano', items: [p], from: num[i] }); alt = 1; continue; }
-      if (p.fx === 'dawn') { out.push({ type: 'dawn', items: [p], from: num[i], chap }); alt = 0; continue; }
+      if (p.fx === 'dawn' || p.fx === 'sunlight') { out.push({ type: 'dawn', items: [p], from: num[i], chap }); alt = 0; continue; }
       if (lay === 'wide') { out.push({ type: 'wide', items: [p], from: num[i] }); alt = 1; continue; }
       if (lay === 'pair' && photos[i + 1] && kindOf(photos[i + 1]) === 'image' && photos[i + 1].src) {   // "pair with the next photo"
         out.push({ type: 'pair', items: [p, photos[i + 1]], from: num[i] }); i++; alt = 0; continue;
@@ -416,8 +416,49 @@
   // 屏风 folding screen (Dec 2026, after a friend's site): a row of photographs standing side by side like the panels of
   // a screen. The section is pinned and scrolling down slides the row sideways (it rides on the handscroll machinery:
   // class "roll", sizeRolls, the roll loop in frame). Added on top of the idea: the panels fold in a gentle zigzag,
-  // like a real 屏风, and straighten as they reach the middle of the screen; a progress hairline and a small map of
-  // the whole row (bottom right; click it to jump). The chapter it belongs to names it on the left.
+  // like a real 屏风, and straighten as they reach the middle of the screen. The chapter it belongs to names it on the left.
+  // Under the row stand the words of one photograph at a time (Dec 31 2026, owner: no progress bar, words that change with
+  // the photographs): scrolling hands the turn from the first photograph to the last, and its words write themselves over
+  // the ones before, in a colour taken from the photograph (sayHTML, Say). Phones swipe the row and keep the captions below each one.
+  let hues = null;   // photograph (file) → its average colour, from the contact sheet (content.json "sheet")
+  function hueOf(x) {
+    if (!hues) {
+      const at = new Map(((content.sheet || {}).items || []).map(t => { const a = t.split(' '); return [a[0], a[4]]; }));
+      hues = new Map(); (content.projects || []).forEach(p => p.photos.forEach(q => { const c = at.get(p.id + '/' + q.id); if (c && q.src) hues.set(q.src, c); }));
+    }
+    const c = hues.get(x.src); if (!/^[0-9a-f]{6}$/i.test(c || '')) return '';
+    const v = [0, 2, 4].map(k => parseInt(c.substr(k, 2), 16) / 255), hi = Math.max(...v), lo = Math.min(...v), d = hi - lo; if (d < .02) return '';
+    const h = hi === v[0] ? (v[1] - v[2]) / d + 6 : hi === v[1] ? (v[2] - v[0]) / d + 2 : (v[0] - v[1]) / d + 4;
+    return `hsl(${Math.round(h * 60) % 360} ${Math.round(Math.min(.8, d / (1 - Math.abs(hi + lo - 1)) * 2.2) * 100)}% 58%)`;   // an average is dull: same hue, purer
+  }
+  function sayHTML(x, n, chap) {   // no caption yet: the chapter's name stands in
+    const own = capLines(x.caption), C = own.length ? own : chap.filter(Boolean), one = C[0] || '', rest = C.slice(1).join(' '), c = hueOf(x), at = atHTML(x);
+    return `
+          <div class="ss"${c ? ` style="--c:${c}"` : ''}><p class="ss-1${isCJK(one) ? ' cjk' : ''}">${esc(one)}</p>
+            <div class="ss-2"><b>${pad2(n)}</b>${rest ? `<span>${esc(rest)}</span>` : ''}${at}</div></div>`;
+  }
+  // The change itself runs in time, not with the scroll, so it never stops half written. One soft front crosses the line:
+  // new words on one side, old ones on the other; left to right going on, right to left going back.
+  const Say = {
+    soft: 190,
+    show(ro, i) { ro.says.forEach((el, k) => { el.className = k === i ? 'ss on' : 'ss'; }); ro.said = i; ro.wave = null; },
+    tick(dt) {
+      for (const ro of rolls) {
+        if (!ro.says || ro.native || ro.turn == null) continue;
+        if (ro.said == null) this.show(ro, ro.turn);
+        if (!ro.wave) {
+          if (ro.turn === ro.said) continue;
+          const a = ro.said, b = ro.turn, on = b > a, W = Math.max(ro.wide[a] || 0, ro.wide[b] || 0) + this.soft;
+          ro.wave = { b, on, W, k: 0, T: .55 + W / 1500 };
+          ro.says[on ? b : a].className = 'ss on left'; ro.says[on ? a : b].className = 'ss on right';
+        }
+        const w = ro.wave; w.k = Math.min(1, w.k + dt / w.T * (ro.turn === w.b ? 1 : 2.4));   // already past this one: hurry
+        if (w.k >= 1) { this.show(ro, w.b); continue; }
+        const e = w.k * w.k * (3 - 2 * w.k);
+        ro.say.style.setProperty('--w', ((w.on ? e : 1 - e) * w.W).toFixed(1) + 'px');
+      }
+    },
+  };
   function screenHTML(s, pl) {
     const L = s.items, ch = s.chap;
     const big = ch && ch.title ? String(ch.title).split(/\n+/)[0].trim() : pl.big;
@@ -440,10 +481,7 @@
             <figcaption><b>${pad2(s.from + k + 1)}</b>${capRich(x.caption)}${x.where || x.when ? atHTML(x) : place ? `<span class="scr-pl">${esc(place)}</span>` : ''}</figcaption>
           </figure>`).join('')}
         </div>
-        <div class="scr-foot" aria-hidden="true">
-          <div class="scr-bar"><i></i></div>
-          <div class="scr-map" title="Jump"><b class="${isCJK(big) ? 'cjk' : ''}">${esc(Array.from(big)[0] || '')}</b>${L.map(x => `<span style="--ar:${((+x.w || 2) / (+x.h || 3)).toFixed(3)}"><img src="${thumb(x)}" alt="" loading="lazy" decoding="async"></span>`).join('')}<i class="scr-win"></i></div>
-        </div>
+        <div class="scr-say">${L.map((x, k) => sayHTML(x, s.from + k + 1, [big, en])).join('')}</div>
       </div>
     </section>`;
   }
@@ -456,7 +494,7 @@
   function dawnHTML(x, i, total, chap) {
     const f = x.focus || [50, 40], cap = capRich(x.caption), at = atHTML(x);
     return `
-    <section class="dawn" data-count="${pad2(i + 1)}" data-total="${pad2(total)}">
+    <section class="dawn${x.fx === 'sunlight' ? ' play' : ''}" data-count="${pad2(i + 1)}" data-total="${pad2(total)}">
       <div class="stick">
         <div class="bg">${img(x)}</div>
         <div class="dawn-cold"></div><div class="dawn-glow" style="--gx:${+f[0] || 50}%;--gy:${+f[1] || 40}%"></div>
@@ -608,7 +646,8 @@
     asdusk:    { bg: [16, 24, 52], hi: [40, 56, 110, .35], lo: [4, 8, 20, .6], ink: [228, 232, 246], ac: [150, 180, 255], pat: 0 },
     asnight:   { bg: [4, 6, 16], hi: [20, 26, 60, .35], lo: [0, 0, 4, .6], ink: [224, 228, 244], ac: [240, 210, 150], pat: 0 },
   });
-  const QZ = window.Qianziwen;   // 千字文: the set of albums by content (js/qianziwen.js)
+  const QZ = window.Liuguang;   // 流光记: the set of albums by content (js/liuguang.js)
+  const chaptersOf = p => p.photos.filter(x => kindOf(x) === 'text' && x.style === 'chapter');
   Object.assign(TONES, QZ.tones);
   const BASE_TONE = { ...Object.fromEntries(Object.keys(QZ.themes).map(k => [k, k + '1'])), indigo: 'indigo', paris: 'stone', huizhou: 'whitewall', beijing: 'hutong', caiyun: 'cloud', xinjiang: 'xjroad', fuji: 'fjsky', alps: 'alspring', dian: 'dncloud', lingyin: 'lyxiang', london: 'lnriver', downs: 'dwchalk', suzhou: 'szwater', astra: 'asdusk' };   // the page colour before the first toned block
   const NUMERALS = ['壹','贰', '叁', '肆', '伍', '陆', '柒', '捌', '玖', '拾', '拾壹', '拾贰'];
@@ -1215,6 +1254,30 @@
     return `<svg class="xj-strip lattice" viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMin slice" aria-hidden="true">${out}</svg>`;
   }
 
+  // 西行: 邦典, the striped woven apron, with the crosses of 氆氇 cloth, the round beam-ends of the red eaves and now and then
+  // the endless knot that is sewn on the black curtains of the palace in Lhasa
+  function pangdenSVG(seed) {
+    const rnd = seeded(seed * 19 + 5), W = 36, H = 640;
+    let out = '', y = 4, k = seed;
+    while (y < H) {
+      for (let n = 5 + Math.floor(rnd() * 4); n--;) {   // stripes of uneven width
+        const h = 1.6 + rnd() * 4.6; out += `<rect class="${rnd() < .42 ? 'a' : 'b'}" x="1" y="${y.toFixed(1)}" width="34" height="${h.toFixed(1)}"/>`; y += h + 1.6 + rnd() * 1.4;
+      }
+      y += 3;
+      if (k % 3 === 0) {   // the endless knot
+        const cy = y + 17, at = (u, v) => `${(18 + (u + v) * .707).toFixed(1)} ${(cy + (u - v) * .707).toFixed(1)}`; let d = '';
+        for (const o of [-6, 0, 6]) d += `M${at(-9, o)}L${at(9, o)}M${at(o, -9)}L${at(o, 9)}`;
+        for (const e of [-9, 9]) d += `M${at(e, e < 0 ? 0 : -6)}Q${at(e * 1.45, e < 0 ? 3 : -3)} ${at(e, e < 0 ? 6 : 0)}M${at(e < 0 ? 0 : -6, e)}Q${at(e < 0 ? 3 : -3, e * 1.45)} ${at(e < 0 ? 6 : 0, e)}`;
+        out += `<path class="ring sa" d="${d}"/>`; y += 38;
+      } else if (k % 3 === 1) {   // crosses
+        for (const [x, c] of [[9, 'a'], [27, 'b']]) out += `<path class="${c}" d="M${x - 1.6} ${y + 1}h3.2v4.4h4.4v3.2h-4.4v4.4h-3.2v-4.4h-4.4v-3.2h4.4Z"/>`;
+        y += 17;
+      } else { for (const x of [6, 18, 30]) out += `<circle class="b" cx="${x}" cy="${y + 5}" r="3.4"/>`; y += 14; }   // beam-ends
+      k++;
+    }
+    return `<svg class="xj-strip pangden" viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMin slice" aria-hidden="true">${out}</svg>`;
+  }
+
   // 时空集 line drawings (chapter "sketch"): one small single-line drawing per chapter, of something in its photographs,
   // drawn in beside the title as the chapter scrolls in. 200×200; [path, 'a'] = drawn in the chapter's accent colour.
   const ring = (x, y, r) => `M${x - r} ${y}a${r} ${r} 0 1 0 ${2 * r} 0a${r} ${r} 0 1 0 ${-2 * r} 0`;
@@ -1315,7 +1378,49 @@
     lotus: ['M30 150Q30 110 90 110Q150 110 150 150Q150 170 90 170Q30 170 30 150Z', 'M90 140V110', 'M90 140L60 122M90 140L120 122M90 140L48 150M90 140L132 150', 'M90 170V196',
       ['M140 62Q128 32 140 14Q152 32 140 62Z', 'a'], 'M140 62Q146 120 136 196', 'M10 188H190'],
   };
+  // 市井: a stand of candied hawthorn
+  SKETCHES.tanghulu = ['M100 196V96', 'M84 96Q76 60 92 40H108Q124 60 116 96Z', 'M84 82H116M86 60H114', ['M90 52L52 22M88 68L40 54M112 52L150 20M114 68L162 56M100 40V6', 'a'],
+    [[[52, 22], [61, 29], [70, 36], [40, 54], [52, 57.5], [64, 61], [150, 20], [140, 28], [130.5, 36], [162, 56], [150, 59], [138, 62], [100, 6], [100, 17], [100, 28]].map(([x, y]) => ring(x, y, 5)).join(''), 'a'], 'M70 196H130'];
+  // 西行
+  SKETCHES.gatetower = ['M28 196V134H172V196', 'M82 196V172Q82 154 100 154Q118 154 118 172V196', 'M22 134H178M30 126H170', 'M44 126V112M64 126V112M84 126V112M116 126V112M136 126V112M156 126V112',
+    'M14 104Q38 108 52 94H148Q162 108 186 104L176 112H24Z', 'M60 94V82M80 94V82M120 94V82M140 94V82', 'M30 74Q52 78 64 64H136Q148 78 170 74L160 82H40Z', 'M72 64V54M100 64V54M128 64V54',
+    'M46 46Q66 50 78 34H122Q134 50 154 46L144 54H56Z', 'M100 34V26M96 22a4 4 0 1 0 8 0a4 4 0 1 0 -8 0', ['M50 119H150M66 88H134M78 59H122', 'a'], ['M24 20L20 34M50 8L46 22M150 10L146 24M178 30L174 44M190 70L186 84M12 60L8 74', 'a']];
+  SKETCHES.horse = ['M44 100Q46 82 66 82Q92 88 112 81Q130 76 141 92Q152 108 161 128L170 140Q170 149 161 148L151 140Q141 126 127 121', 'M127 121Q122 128 114 128Q90 133 68 125', 'M118 128L121 154L116 180H123L128 154L127 122',
+    'M106 129L104 154L97 178H104L111 155L114 128', 'M44 100Q43 116 52 124L45 148L49 180H56L54 150L68 125', 'M62 126L66 150L61 178H68L74 150L76 128', 'M44 96Q30 106 32 142Q38 128 42 112', 'M143 95L146 84L151 101',
+    ['M112 81Q122 68 134 76Q146 84 152 100', 'a'], 'M196 14Q164 22 138 34Q112 46 80 40M162 23Q150 36 152 52M120 41Q104 52 92 60M138 34Q126 22 112 20',
+    [flower(80, 40, .8) + flower(100, 45, .7) + flower(92, 60, .8) + flower(152, 52, .8) + flower(112, 20, .8) + flower(132, 32, .7) + flower(176, 20, .8) + flower(40, 72, .5) + flower(24, 184, .6) + flower(146, 184, .6), 'a'], 'M12 194H188'];
+  SKETCHES.banner = [['M100 32V22M96 18a4 4 0 1 0 8 0a4 4 0 1 0 -8 0', 'a'], 'M84 50Q86 34 100 32Q114 34 116 50', 'M78 52Q100 44 122 52V92Q100 100 78 92Z', 'M78 62Q100 54 122 62M78 82Q100 90 122 82', 'M72 94Q100 108 128 94L132 104Q100 120 68 104Z',
+    'M88 108V122M112 108V122', 'M6 122H194M6 132H194', [[22, 48, 74, 100, 126, 152, 178].map(x => ring(x, 145, 6)).join(''), 'a'], 'M6 158H194M14 158V196M186 158V196', 'M40 196V174H78V196M122 196V174H160V196', 'M34 174H84M116 174H166'];
+  SKETCHES.flagcone = (() => {   // strings of prayer flags run down from one pole
+    let s = '', a = '', b = '';
+    [[14, 158, 76], [46, 168, 84], [80, 174, 92], [120, 174, 108], [154, 168, 116], [186, 158, 124]].forEach(([x, y, qx], i) => {
+      s += `M100 34Q${qx} 112 ${x} ${y}`;
+      for (let k = 2; k < 9; k++) {
+        const t = k / 9.4, X = (1 - t) ** 2 * 100 + 2 * t * (1 - t) * qx + t * t * x, Y = (1 - t) ** 2 * 34 + 2 * t * (1 - t) * 112 + t * t * y, d = `M${X.toFixed(1)} ${Y.toFixed(1)}l6 2.4l-1 7l-6 -2.4Z`;
+        if ((k + i) % 2) a += d; else b += d;
+      }
+    });
+    return ['M100 178V22', ring(100, 16, 5), s, [a, 'a'], b, 'M4 100L26 78L44 92L62 74M138 76L156 92L174 70L196 98', 'M6 186Q100 172 194 186'];
+  })();
+  SKETCHES.drum = ['M56 122Q50 50 100 24Q150 50 144 122Q100 136 56 122Z', 'M64 116Q60 58 100 34Q140 58 136 116Q100 127 64 116Z', ring(100, 78, 12) + ring(85, 100, 12) + ring(115, 100, 12),
+    ['M80 80Q74 64 84 56Q85 65 91 61Q92 50 100 42Q108 50 109 61Q115 65 116 56Q126 64 120 80', 'a'], 'M95 129V164M105 129V164', ring(100, 174, 10), ['M92 182Q86 190 88 198M100 184V198M108 182Q114 190 112 198', 'a'], 'M158 96L186 46M184 48a4 4 0 1 0 6 -5a4 4 0 1 0 -6 5',
+    ['M20 40l9 3l-3 9l-9 -3ZM34 92l8 -2l2 8l-8 2ZM14 140l9 2l-2 9l-9 -2ZM168 126l8 3l-3 8l-8 -3ZM150 14l8 -2l2 8l-8 2ZM172 172l9 -1l1 9l-9 1Z', 'a']];
+  SKETCHES.camel = ['M16 72Q16 62 28 58Q40 52 47 63Q49 80 54 91Q61 102 70 88Q78 62 89 60Q99 64 103 84Q108 86 112 83Q119 58 129 58Q140 64 143 84Q156 88 158 106', 'M16 72Q18 80 28 78L37 76Q38 100 49 115Q58 128 72 128Q104 135 138 126', 'M41 56L44 48L48 60',
+    'M66 127L62 154L57 188H66L71 156L78 129', 'M84 131L91 156L86 188H95L100 156L96 132', 'M130 128L124 154L131 188H140L135 156L148 123', 'M158 106Q158 118 148 123L160 152L155 188H164L170 150L160 114', 'M158 98Q168 110 165 128', ['M80 78Q104 98 134 76M88 86V104Q104 112 126 104V84', 'a'],
+    'M4 192Q100 184 196 193', ['M10 34Q50 22 90 32M110 28Q150 18 190 30', 'a']];
+  SKETCHES.lookout = ['M4 94L26 70L42 84L66 54L90 86L112 66L122 80M160 76L174 62L196 86', 'M66 54L60 78M26 70L22 86M174 62L176 80', 'M125 104Q119 92 123 80L119 78L126 74Q128 66 138 67L140 60L145 66Q157 66 159 78L164 82L159 86Q162 96 157 104L153 99L149 107L144 100L139 107L134 100L129 107Z', 'M133 106V116M149 106V116',
+    'M122 114Q102 122 97 148L90 196M160 114Q182 122 187 148L194 196', 'M121 118Q141 128 161 118Q168 136 141 146Q114 136 121 118Z', 'M112 196L116 160M170 196L167 160', ['M4 128Q40 118 66 130Q82 138 96 136M4 142Q38 132 62 144Q78 152 94 150', 'a'], 'M4 166Q40 158 88 172'];
+  SKETCHES.shore = ['M4 96L28 74L44 84L70 52L86 62L108 40L130 66L148 58L172 82L196 90', 'M70 52L58 84M86 62L76 90M108 40L98 82M130 66L122 90M148 58L142 86M44 84L36 96', 'M4 102Q100 110 196 102', ['M18 118H82M96 116H178M38 128H122M140 130H190M60 138H100', 'a'], 'M4 152Q100 144 196 154',
+    ring(134, 154, 4) + 'M134 158V172L130 188M134 172L138 188M134 162L127 171M134 162L141 171', ['M56 172q7 -8 12 0q6 -8 12 0M86 186q5 -6 9 0q5 -6 9 0M30 158q5 -6 9 0q5 -6 9 0', 'a']];
+  SKETCHES.potala = ['M70 112L73 54H129L132 112', 'M67 54H135M75 47H127', ['M84 47L90 37H112L118 47M101 37V28M78 47V40M124 47V40', 'a'], 'M18 134L25 88H71M131 80H176L184 134', 'M21 88H71M131 80H180', 'M18 134L10 172M184 134L192 172',
+    ['M82 66V74M94 66V74M108 66V74M120 66V74M82 84V92M94 84V92M108 84V92M120 84V92', 'a'], 'M34 98V106M46 98V106M58 98V106M34 114V122M46 114V122M58 114V122M144 92V100M156 92V100M168 92V100M144 108V116M156 108V116M168 108V116', 'M56 172L112 146L70 132L104 112', 'M66 172L124 146L84 131',
+    'M4 194Q36 172 100 174Q164 172 196 194'];
+  SKETCHES.cloudsea = ['M44 100L66 74L78 84L102 42L124 76L136 66L160 100', 'M102 42L96 74L104 92M66 74L64 90M136 66L138 88', ['M6 108Q16 94 32 102Q44 88 60 100Q74 88 88 102Q102 90 116 102Q130 88 146 100Q160 90 172 102Q184 96 194 108', 'a'], 'M4 130Q18 116 34 126Q50 112 68 126Q82 116 96 128',
+    'M108 134Q122 120 138 130Q154 118 170 130Q184 124 196 136', ['M20 156Q36 142 54 152Q70 140 88 154Q102 146 116 156', 'a'], 'M124 166Q140 152 158 162Q174 154 190 166', 'M10 182Q30 170 50 180Q70 168 94 182', ring(166, 34, 9)];
   const SKETCH_NAMES = {
+    tanghulu: '糖葫芦 Candied hawthorn',
+    gatetower: '雨夜城楼 Gate tower in rain', horse: '草甸上的马 Horse in a meadow', banner: '金幢与白点檐 Golden banner on the eaves', flagcone: '经幡 Prayer flags', drum: '神鼓与纸片 Festival drum',
+    camel: '骆驼 Camel', lookout: '望山的人 Looking at the mountains', shore: '湖岸与水鸟 Lake shore', potala: '布达拉宫 The Potala', cloudsea: '云海 Sea of clouds',
     road: '公路电线杆 Road & poles', dunes: '沙丘 Dunes', lake: '湖与山 Lake & mountains', willow: '红柳 Red willow', blossom: '花枝 Blossom branch',
     fuji: '富士山 Mount Fuji', lakelamp: '湖边路灯 Lakeside lamp', torii: '鸟居 Torii', toro: '石灯笼 Stone lantern', chochin: '灯笼 Paper lantern',
     chalet: '木屋 Chalet', peaks: '山光 Peaks in glow', starhut: '星下木屋 Hut under stars', matterhorn: '马特洪峰 Matterhorn',
@@ -1329,7 +1434,7 @@
     const [d, cls] = Array.isArray(p) ? p : [p, ''];
     return `<path d="${d}"${cls ? ` class="${cls}"` : ''} pathLength="1" style="--k:${k}"/>`;
   }).join('')}</svg>`;
-  const XJ_AIR = ['snow', 'sand', 'glint', 'motes', 'petals', 'bokeh', 'fireflies', 'stars', 'leaves', 'rain'];
+  const XJ_AIR = ['snow', 'sand', 'glint', 'motes', 'petals', 'bokeh', 'fireflies', 'stars', 'leaves', 'rain', 'lungta', 'flagbits', 'ripple', 'cloud'];
   const SPATIAL = {
     xinjiang: { strip: n => ikatSVG(n), airs: ['snow', 'sand', 'glint', 'motes', 'petals'], sketches: ['road', 'dunes', 'lake', 'willow', 'blossom'] },
     fuji:     { strip: n => seigaihaSVG(n), airs: ['glint', 'fireflies', 'motes', 'leaves', 'bokeh'], sketches: ['fuji', 'lakelamp', 'torii', 'toro', 'chochin'] },
@@ -1341,14 +1446,14 @@
     suzhou:   { strip: n => songjinSVG(n), airs: ['rain', 'motes', 'leaves', 'bokeh'], sketches: ['canal', 'hexwin', 'taihu', 'vase'] },
     astra:    { strip: n => starmapSVG(n), airs: ['stars', 'stars'], sketches: ['dish', 'dishstars'] },
     // albums by content: the lattice strip with the lotus, in each chapter's own colour (owner, Dec 30 2026: no copybook squares, no Kaiti)
-    ...Object.fromEntries(Object.entries(QZ.themes).map(([k, t]) => [k, { ...t, strip: n => latticeSVG(n) }])),
+    ...Object.fromEntries(Object.entries(QZ.themes).map(([k, t]) => [k, { ...t, strip: k === 'lgxi' ? pangdenSVG : latticeSVG }])),
   };
   function spatialChapterHTML(x, n, st) {
     const flight = xjFlights.get(x) || [], t = String(x.title || ''), S = SPATIAL[pageTheme];
     const air = XJ_AIR.includes(x.ornament) ? x.ornament : S.airs[(n - 1) % S.airs.length];
     const sk = x.sketch === 'none' ? '' : SKETCHES[x.sketch] ? x.sketch : (S.sketches || [])[n - 1] || '';
     return `
-    <section class="paper chapter xj-ch" data-air="${air}"${st.length ? ` style='${st.join(';')}'` : ''} data-seed="${n}"${toneAttr(x)}>
+    <section class="paper chapter xj-ch" data-air="${air}"${st.length ? ` style='${st.join(';')}'` : ''} data-seed="${n}" data-ch="${n}"${toneAttr(x)}>
       <div class="xj-meta reveal"><span>Ch. ${pad2(n)} / ${pad2(chTotal)}</span><i></i><span>${esc(edge.coords || '')}</span><i></i><span>${pad2(flight.length)} fr</span></div>
       <div class="xj-in${isCJK(t) ? '' : ' latin'}">
         ${S.strip(n)}
@@ -1362,11 +1467,18 @@
       ${sketchSVG(sk)}
     </section>`;
   }
-  // the twelve characters of the set, each a way into its album
+  // the books of the set, each a way into its album
   function setHTML(cur) {
     const L = projects.filter(p => p.set && QZ.themes[p.theme]); if (L.length < 2) return '';
-    return `<nav class="qz-set" aria-label="${ui('Thousand Character Classic')}">${L.map(p => { const pl = placeOf(p); return `<a href="/photo/${esc(p.slug)}"${p === cur ? ' class="on" aria-current="page"' : ''} title="${esc([pl.zh, pl.lat].join(' · '))}"><b>${esc(QZ.themes[p.theme].ch)}</b><small>${esc(pl.lat)}</small></a>`; }).join('')}</nav>`;
+    return `<nav class="lg-set" aria-label="${ui('Notes on Passing Light')}">${L.map(p => { const pl = placeOf(p), t = QZ.themes[p.theme]; return `<a href="/photo/${esc(p.slug)}"${p === cur ? ' class="on" aria-current="page"' : ''} title="${esc([pl.zh, pl.lat].join(' · '))}"><i>${esc(t.no[lang === 'zh' ? 0 : 1])}</i><b>${esc(pl.big)}</b><small>${esc(pl.en)}</small></a>`; }).join('')}</nav>`;
   }
+  // a book's contents: its chapters, a click goes there. The same list again as a narrow bookmark at the right edge while you read (.lg-mark)
+  function contentsHTML(p) {
+    const C = chaptersOf(p); if (C.length < 2) return '';
+    const at = C.map(x => p.photos.indexOf(x)), n = C.map((x, i) => p.photos.slice(at[i], at[i + 1]).filter(visual).length);
+    return `<nav class="lg-toc${C.length > 6 ? ' many' : ''}" aria-label="${ui('Contents')}" style="--n:${C.length}">${C.map((x, i) => `<button type="button" class="reveal" style="--d:${i}" data-to-ch="${i + 1}"><i>${pad2(i + 1)}</i><b class="${isCJK(x.title) ? 'cjk' : ''}">${esc(x.title)}</b><small>${esc(x.kicker || '')}</small><span>${frames(n[i])}</span></button>`).join('')}</nav>`;
+  }
+  const markHTML = p => { const C = chaptersOf(p); return C.length < 2 ? '' : `<nav class="lg-mark is-hidden" aria-label="${ui('Contents')}">${C.map((x, i) => `<button type="button" data-to-ch="${i + 1}"><span>${esc(x.title)}</span><i></i></button>`).join('')}</nav>`; };
 
   // ---------- place and time of one photograph ("where": "中文\nEnglish", "when") ----------
   // when = a date (2025-04-11, 2023-01) and a clock time or a word from WHEN; both are printed under the photograph.
@@ -1381,7 +1493,7 @@
     return h && !tag ? `<a class="ph-at" href="/photo/${esc(h.slug)}" data-find="${esc(x.src)}" title="${esc(ui('See it in its place album'))} · ${esc(placeOf(h).big)}">${inner}<em aria-hidden="true">↗</em></a>` : `<span class="ph-at">${inner}</span>`;
   }
   const atAttr = x => x.where || x.when ? ` data-at="${esc(atHTML(x))}"` : '';   // full-screen photographs: shown by the caption line (updateHud)
-  // the end of a 千字文 album: the hours at which its photographs were taken on one line of a day, and the places they come from
+  // the end of a book of 流光记: the hours at which its photographs were taken on one line of a day, and the places they come from
   function whereaboutsHTML(p) {
     const shots = p.photos.filter(x => x.where || x.when); if (shots.length < 3) return '';
     const by = new Map(), zhNames = new Set();
@@ -1389,10 +1501,10 @@
     const hours = shots.map(x => { const m = /\b(\d\d):(\d\d)\b/.exec(x.when || ''); return m && { x, h: +m[1] + m[2] / 60, t: m[0] }; }).filter(Boolean).sort((a, b) => a.h - b.h);
     const years = shots.map(x => /^\d{4}/.exec(x.when || '')).filter(Boolean).map(m => +m[0]), y0 = Math.min(...years), y1 = Math.max(...years);
     return `
-    <section class="paper qz-end">
+    <section class="paper lg-end">
       <div class="label reveal"><span>${ui('Where and when')}</span><b>${years.length ? (y0 === y1 ? y0 : y0 + '–' + y1) : ''}</b></div>
-      ${hours.length > 2 ? `<div class="qz-day reveal" role="img" aria-label="${hours.map(h => h.t).join(', ')}"><i class="ln"></i>${[0, 6, 12, 18, 24].map(h => `<span class="h" style="--x:${h / 24}">${pad2(h)}:00</span>`).join('')}${hours.map((h, i) => `<button type="button" tabindex="-1" class="tk" style="--x:${(h.h / 24).toFixed(4)};--i:${i}" data-shot="${esc(h.x.src)}" title="${h.t} · ${esc(whereOf(h.x))}"></button>`).join('')}</div>` : ''}
-      <ul class="qz-places">${[...by].sort((a, b) => b[1].length - a[1].length).map(([a, L]) => { const h = homeOf(L[0]), all = [...new Set(L.map(x => whenOf(x)[0]).filter(t => /^\d{4}/.test(t || '')).map(t => t.slice(0, 7)))].sort(); const sub = [...new Set(L.map(x => whereOf(x).split(' · ').slice(1).join(' · ')).filter(Boolean))];
+      ${hours.length > 2 ? `<div class="lg-day reveal" role="img" aria-label="${hours.map(h => h.t).join(', ')}"><i class="ln"></i>${[0, 6, 12, 18, 24].map(h => `<span class="h" style="--x:${h / 24}">${pad2(h)}:00</span>`).join('')}${hours.map((h, i) => `<button type="button" tabindex="-1" class="tk" style="--x:${(h.h / 24).toFixed(4)};--i:${i}" data-shot="${esc(h.x.src)}" title="${h.t} · ${esc(whereOf(h.x))}"></button>`).join('')}</div>` : ''}
+      <ul class="lg-places">${[...by].sort((a, b) => b[1].length - a[1].length).map(([a, L]) => { const h = homeOf(L[0]), all = [...new Set(L.map(x => whenOf(x)[0]).filter(t => /^\d{4}/.test(t || '')).map(t => t.slice(0, 7)))].sort(); const sub = [...new Set(L.map(x => whereOf(x).split(' · ').slice(1).join(' · ')).filter(Boolean))];
         const inner = `<b>${esc(a)}</b><span class="s">${esc(sub.join(lang === 'zh' ? '、' : ', '))}</span><time>${all.join(' · ')}</time><span class="n">${pad2(L.length)}</span>`;
         return `<li class="reveal">${h ? `<a href="/photo/${esc(h.slug)}">${inner}</a>` : `<span>${inner}</span>`}</li>`; }).join('')}</ul>
       ${setHTML(p)}
@@ -1432,6 +1544,9 @@
     if (FONTS[x.font]) st.push(`--tf:${FONTS[x.font]}`);
     if (/^#[0-9a-f]{6}$/i.test(x.color || '')) st.push(`--tc:${x.color}`);
     if (chapterNo) return chapterHTML(x, chapterNo, st);
+    // 流光记: a blank page with one line on it, in the leading language, the other small underneath
+    if (!x.title && QZ.themes[pageTheme]) return `
+    <section class="paper textblock center lg-line"${XJ_AIR.includes(x.ornament) ? ` data-air="${x.ornament}"` : ''}${toneAttr(x)}><div class="lg-verse reveal">${capRich(x.caption)}</div></section>`;
     return `
     <section class="paper textblock ${align}${DRAW_THEMES.has(pageTheme) && DOODLES[x.ornament] ? ' has-doodle' : ''}"${st.length ? ` style='${st.join(';')}'` : ''}${toneAttr(x)}>
       <div class="tb-in">
@@ -1603,7 +1718,7 @@
     const photos = p.photos || [], total = countOf(p), idx = projects.indexOf(p);
     const next = projects.length > 1 ? projects[(idx + 1) % projects.length] : null;
     const pl = placeOf(p);
-    edge = { code: [pl.lat, pl.zh].filter(Boolean).join(' ') || p.title, coords: pl.coords };
+    edge = { code: [pl.lat, pl.zh].filter(Boolean).join(' ') || p.title, coords: pl.coords || (p.set ? QZ.vol(p.theme, lang) : '') };
     chTotal = photos.filter(x => kindOf(x) === 'text' && x.style === 'chapter').length;
     xjFlights = new Map();
     if (SPATIAL[pageTheme]) {
@@ -1623,11 +1738,12 @@
     if (p.description) {
       html += `
     <section class="paper preface">
-      <div class="label reveal"><span>${p.set ? `${pl.coords} ${pad2(projects.filter(q => q.set).indexOf(p) + 1)}` : `Album ${pad2(projects.filter(q => !q.set).indexOf(p) + 1)}`}</span><b>${esc(p.set ? ui('Thousand Character Classic') : p.subtitle || plural(total))}</b></div>
+      <div class="label reveal"><span>${p.set ? esc(QZ.vol(p.theme, lang)) : `Album ${pad2(projects.filter(q => !q.set).indexOf(p) + 1)}`}</span><b>${esc(p.set ? frames(total) : p.subtitle || plural(total))}</b></div>
       <p class="statement words">${words(p.description)}</p>
-      ${p.set ? setHTML(p) : ''}
+      ${p.set ? contentsHTML(p) : ''}
     </section>`;
     }
+    if (p.set) html += markHTML(p);
     let pairs = 0, singles = 0, chapters = 0, pps = 0;
     for (const s of layoutShots(photos, { screens: true })) {
       const x0 = s.items[0];
@@ -1638,7 +1754,7 @@
         html += `<section class="panel shot wide" style="aspect-ratio:${+x.w || 3}/${+x.h || 2}" data-count="${pad2(s.from + 1)}" data-total="${pad2(total)}" data-cap="${esc(x.caption || '')}"${atAttr(x)}><div class="bg">${img(x)}${fxIn(x)}</div></section>`;
       } else if (s.type === 'full') {
         const x = s.items[0];
-        html += `<section class="panel shot grow" data-plx="5" style="--ar:${+x.w || 3}/${+x.h || 2}" data-count="${pad2(s.from + 1)}" data-total="${pad2(total)}" data-cap="${esc(x.caption || '')}"${atAttr(x)}><div class="bg">${img(x)}${fxIn(x)}</div></section>`;
+        html += `<section class="panel shot grow" style="--ar:${+x.w || 3}/${+x.h || 2}" data-count="${pad2(s.from + 1)}" data-total="${pad2(total)}" data-cap="${esc(x.caption || '')}"${atAttr(x)}><div class="bg">${img(x)}${fxIn(x)}</div></section>`;
       } else if (s.type === 'dawn') {
         html += dawnHTML(s.items[0], s.from, total, s.chap);
       } else if (s.type === 'pair') {
@@ -1709,7 +1825,7 @@
       <div class="menu-peek" aria-hidden="true">${projects.map((p, i) => `<div data-i="${i}">${img(coverOf(p))}</div>`).join('')}</div>
     </div>`;
     $$('.menu-list a[data-i]', menu).forEach(a => a.addEventListener('pointerenter', () => peek(+a.dataset.i)));
-    $$('.qz-set a', menu).forEach(a => a.addEventListener('pointerenter', () => peek(projects.findIndex(p => '/photo/' + p.slug === a.getAttribute('href')))));
+    $$('.lg-set a', menu).forEach(a => a.addEventListener('pointerenter', () => peek(projects.findIndex(p => '/photo/' + p.slug === a.getAttribute('href')))));
     homes = new Map(); projects.filter(p => !p.set).forEach(p => p.photos.forEach(x => (kindOf(x) === 'stack' ? [x, ...(x.layers || [])] : [x]).forEach(l => { if (l.src && !homes.has(l.src)) homes.set(l.src, p); })));
   }
   const authorName = () => { const w = content.site || {}, full = String(w.title || ''); return w.author || full.replace(/\s*photograph(y|s)\s*$/i, '').trim() || full; };
@@ -1736,7 +1852,7 @@
       const p = r.project, pl = placeOf(p), i = projects.filter(q => !q.set === !p.set).indexOf(p);
       where.innerHTML = `<b>${pad2(i + 1)}</b>${[pl.big, pl.en].filter(Boolean).map(x => isCJK(x) ? `<span>${esc(x)}</span>` : esc(x)).join(' ')}`;
     } else where.innerHTML = `<b>00</b>${ui('Index')}`;
-    $$('.menu-list a, .qz-set a', menu).forEach(a => a.classList.toggle('on', a.getAttribute('href') === r.hash));
+    $$('.menu-list a, .lg-set a', menu).forEach(a => a.classList.toggle('on', a.getAttribute('href') === r.hash));
   }
 
   // ---------- router ----------
@@ -1745,7 +1861,7 @@
   let stacks = [], mediaIO = null, dawns = [], rolls = [], panos = [];
   let panels = [], papers = [], wordSets = [], swaps = [], onLight = false, nextEl = null, revealIO = null;
   let toneMarks = [], toneKey = '', toneDark = false;
-  let ynChapters = [], ynGuide = null, ynActive = -1, bjRuler = null;
+  let ynChapters = [], ynGuide = null, ynActive = -1, bjRuler = null, lgMark = null, lgCh = [];
   const TONE_VARS = ['--cloth', '--cloth-hi', '--cloth-lo', '--pink', '--pink-2', '--pink-3', '--accent', '--pat'];
   const mixTone = (a, b, k) => {
     const m = (p, q) => p.map((v, i) => v + (q[i] - v) * k);
@@ -1780,7 +1896,9 @@
   }
   // albums renamed when the site moved to /photo (Dec 2026): old links keep working
   const OLD_SLUGS = { 'project-uve5': 'beijing', 'project-05a5': 'huizhou', 'project-vpo0': 'caiyun', 'project-aj04': 'xinjiang',
-    'project-znhz': 'lingyin', 'project-rgmj': 'suzhou', ber: 'beijing' };
+    'project-znhz': 'lingyin', 'project-rgmj': 'suzhou', ber: 'beijing',
+    // the twelve albums of 千字文 (Dec 29–30 2026) → the book of 流光记 that holds most of their photographs
+    sky: 'shanshui', earth: 'shanshui', ink: 'loutai', gold: 'loutai', eaves: 'loutai', time: 'shijing', water: 'shanshui', wild: 'shanshui', sun: 'zhaomu', moon: 'zhaomu', full: 'shijing', dusk: 'zhaomu' };
   function fixAddress() {
     const old = location.hash.match(/^#\/p\/(.+)$/) || location.pathname.match(/^\/photo\/([^/]+)\/?$/);
     const slug = old && decodeURIComponent(old[1]);
@@ -1814,7 +1932,7 @@
     const theme = r.type === 'project' && /^[a-z]+$/.test(r.project.theme || '') ? r.project.theme : '';
     document.body.dataset.theme = theme;
     document.body.classList.toggle('spatial', !!SPATIAL[theme]);
-    document.body.classList.toggle('qz', !!QZ.themes[theme]);
+    document.body.classList.toggle('lg', !!QZ.themes[theme]);
     document.body.classList.toggle('theme-dark', theme === 'indigo');
     document.body.classList.toggle('home', r.type === 'home');
 
@@ -1849,7 +1967,8 @@
     $$('.frame, .paper .reveal, .chapter, .pa-doodle', view).forEach(el => revealIO.observe(el));
     papers = document.body.classList.contains('theme-dark') ? [] : $$('.paper, .sg, .rm', view).filter(el => !el.closest('.yn-dark') && !el.classList.contains('yn-photo-page'));   // dark sections and photographs keep the light nav
     dawns = $$('.dawn', view).map(el => ({ el, sun: -1 }));
-    rolls = $$('.roll', view).map(el => ({ el, track: $('.roll-track', el), items: $$('.roll-item', el), w: 0, p: -1, screen: el.classList.contains('screen') }));
+    if (window.DawnLight && !reduceMotion) for (const o of dawns) if (o.el.classList.contains('play')) DawnLight.play(o.el, { tip: lang === 'zh' ? (matchMedia('(pointer: coarse)').matches ? '用手指带着光走' : '移动鼠标，带着光走') : (matchMedia('(pointer: coarse)').matches ? 'Carry the light with a finger' : 'Move the mouse to carry the light'), hdr: lang === 'zh' ? '开关 HDR' : 'HDR on or off' });
+    rolls = $$('.roll', view).map(el => ({ el, track: $('.roll-track', el), items: $$('.roll-item', el), w: 0, p: -1, screen: el.classList.contains('screen'), say: $('.scr-say', el), says: $('.scr-say', el) && $$('.ss', el) }));
     panos = $$('.pano', view).map(el => ({ el, dark: $('.pano-dark', el), dk: -1, im: $('.pano-img', el), bar: $('.pano-bar', el), win: $('.pb-map i', el), ar: +getComputedStyle(el).getPropertyValue('--ar') || 3, key: '' }));
     sizeRolls();
     $$('.chapter svg.contour', view).forEach(drawContour);
@@ -1875,6 +1994,7 @@
     Xj.setup();
     if (window.HomeLanding) window.HomeLanding.setup(view, landingAPI());
     bjRuler = $('.bj-ruler', view);
+    lgMark = $('.lg-mark', view); lgCh = lgMark ? $$('.xj-ch', view) : [];
     lastY = -1;
   }
 
@@ -1886,7 +2006,7 @@
       if (cv) { cv.remove(); cv = null; }
       frames = []; chs = []; parts = []; air = '';
       if (!on) return;
-      chs = $$('.xj-ch', view);
+      chs = $$('.xj-ch, .lg-line[data-air]', view);
       frames = $$('.frame', view).filter(f => !f.closest('.roll')).map(el => ({ el, p: 9 }));
       cv = document.createElement('canvas'); cv.className = 'xj-air'; cv.setAttribute('aria-hidden', 'true');
       document.body.appendChild(cv); ctx = cv.getContext('2d'); air = chs[0] ? chs[0].dataset.air : 'snow'; size();
@@ -1900,6 +2020,9 @@
       parts = Array.from({ length: n }, () => spawn(true));
     }
     addEventListener('resize', () => { if (on) size(); });
+    let puffC = null;
+    const puff = () => { if (puffC) return puffC; puffC = document.createElement('canvas'); puffC.width = puffC.height = 128; const g = puffC.getContext('2d'), q = g.createRadialGradient(64, 64, 0, 64, 64, 64); q.addColorStop(0, 'rgba(255,255,255,1)'); q.addColorStop(.45, 'rgba(255,255,255,.55)'); q.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = q; g.fillRect(0, 0, 128, 128); return puffC; };
+    const FLAGS = [[62, 112, 176], [238, 236, 228], [200, 62, 50], [62, 140, 96], [226, 172, 60]];   // blue, white, red, green, yellow
     // one particle of the current air; "fresh" scatters it over the whole screen instead of an edge
     function spawn(fresh, p) {
       p = p || {};
@@ -1907,12 +2030,14 @@
       p.k = k; p.z = z; p.life = 8 + Math.random() * 10; p.age = fresh ? Math.random() * p.life : 0; p.ph = Math.random() * 6.28; p.rot = Math.random() * 6.28;
       p.x = Math.random() * W; p.y = Math.random() * H;
       if (!fresh) {   // enter from the side they travel from, spread out so they don't arrive in a line
-        if (k === 'snow' || k === 'petals' || k === 'leaves' || k === 'rain') p.y = -10 - Math.random() * H * 0.12;
-        else if (k === 'sand') p.x = -10 - Math.random() * W * 0.12;
+        if (k === 'snow' || k === 'petals' || k === 'leaves' || k === 'rain' || k === 'lungta') p.y = -10 - Math.random() * H * 0.12;
+        else if (k === 'sand' || k === 'flagbits') p.x = -10 - Math.random() * W * 0.12;
         else if (k === 'glint' || k === 'motes' || k === 'bokeh') p.y = H + 10 + Math.random() * H * 0.12;
         // fireflies and stars simply appear where they are
       }
-      p.r = k === 'rain' ? 8 + Math.random() * 10 : k === 'bokeh' ? 6 + Math.random() * 12 : k === 'leaves' ? 3 + Math.random() * 3 : k === 'fireflies' ? 1 + Math.random() * 1.2 : k === 'stars' ? 0.4 + Math.random() * 0.8 : k === 'petals' ? 2.6 + Math.random() * 3 : k === 'sand' ? 0.6 + Math.random() * 0.9 : k === 'snow' ? 0.9 + Math.random() * 1.8 : k === 'glint' ? 0.5 + Math.random() * 0.8 : 0.7 + Math.random() * 1.6;
+      p.c = Math.floor(Math.random() * 5); p.v = 0.7 + Math.random() * 1.1;
+      p.few = Math.random() > .1;
+      p.r = k === 'cloud' ? 130 + Math.random() * 190 : k === 'ripple' ? 7 + Math.random() * 20 : k === 'lungta' ? 3.5 + Math.random() * 5 : k === 'flagbits' ? 2.4 + Math.random() * 2.6 : k === 'rain' ? 8 + Math.random() * 10 : k === 'bokeh' ? 6 + Math.random() * 12 : k === 'leaves' ? 3 + Math.random() * 3 : k === 'fireflies' ? 1 + Math.random() * 1.2 : k === 'stars' ? 0.4 + Math.random() * 0.8 : k === 'petals' ? 2.6 + Math.random() * 3 : k === 'sand' ? 0.6 + Math.random() * 0.9 : k === 'snow' ? 0.9 + Math.random() * 1.8 : k === 'glint' ? 0.5 + Math.random() * 0.8 : 0.7 + Math.random() * 1.6;
       return p;
     }
     function scroll(vh) {
@@ -1940,9 +2065,11 @@
         glint: dark ? [200, 244, 244] : [40, 150, 160], motes: dark ? [238, 150, 104] : [196, 120, 70], petals: [232, 164, 178],
         bokeh: dark ? [246, 190, 110] : [210, 140, 80], fireflies: [214, 240, 120], stars: dark ? [240, 244, 255] : [90, 100, 130],
         leaves: dark ? [150, 196, 98] : [104, 150, 70], rain: dark ? [196, 210, 236] : [96, 110, 136],
+        ripple: dark ? [214, 236, 246] : [44, 116, 172], cloud: [255, 255, 255],
+        lungta: dark ? [250, 240, 224] : [150, 112, 84], flagbits: [0, 0, 0],
       };
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, W, H);
-      const s = t / 1000;
+      const s = t / 1000, lgxi = document.body.dataset.theme === 'lgxi';
       for (const p of parts) {
         p.age += dt;
         if (p.age > p.life) { const sw = p.swap && p.age > p.life; spawn(sw, p); if (sw) { p.age = 0; p.swap = false; } }
@@ -1955,6 +2082,10 @@
         else if (p.k === 'fireflies') { p.x += Math.sin(s * 0.9 + p.ph) * 16 * dt; p.y += Math.cos(s * 0.7 + p.ph * 1.3) * 12 * dt; }
         else if (p.k === 'stars') { /* still: they only move with the scroll */ }
         else if (p.k === 'rain') { p.y += (380 + 420 * z) * dt; p.x += (40 + 30 * z) * dt; }
+        else if (p.k === 'cloud') { p.x += (7 + 12 * z) * dt; }
+        else if (p.k === 'ripple') { p.x += Math.sin(s * 0.5 + p.ph) * 7 * dt; }
+        else if (p.k === 'lungta') { p.y += (16 + 30 * z) * dt; p.x += (Math.sin(s * 0.9 + p.ph) * 34 + Math.sin(s * 0.23) * 22) * dt; p.rot += dt * p.v * 0.7; }   // printed papers: tumbling, all caught by the same slow gusts
+        else if (p.k === 'flagbits') { p.x += (46 + 70 * z + Math.sin(s * 0.4) * 26) * dt; p.y += Math.sin(s * 1.6 + p.ph) * 16 * dt; p.rot += dt * p.v; }   // scraps of prayer flag on a steady wind
         else if (p.k === 'leaves') { p.y += (12 + 18 * z) * dt; p.x += (Math.sin(s * 0.8 + p.ph) * 30 + 6) * dt; p.rot += dt * (0.6 + z); }
         else { p.y += (18 + 26 * z) * dt; p.x += (Math.sin(s * 1.1 + p.ph) * 26 + 10) * dt; p.rot += dt * (0.8 + z); }
         p.y -= dy * (p.k === 'stars' ? 0.08 * z : 0.25 + z * 0.5);   // nearer particles slide further when you scroll: depth (stars are far)
@@ -1967,7 +2098,25 @@
         else if (p.k === 'fireflies') a *= Math.max(0, Math.sin(s * 0.9 + p.ph * 2)) ** 2;
         else if (p.k === 'bokeh') a *= 0.22;
         else if (p.k === 'rain') a *= 0.4;
-        const c = C[p.k];
+        const c = p.k === 'flagbits' ? FLAGS[p.c] : p.k === 'sand' && lgxi ? [176, 126, 78] : C[p.k];
+        if (p.k === 'cloud') {   // a few large soft white clouds, wider than high
+          if (p.few) continue;
+          const r = p.r * (W <= 760 ? .55 : 1) * (0.6 + z * 0.7); ctx.globalAlpha = a * (dark ? .1 : .8); ctx.drawImage(puff(), p.x - r * 1.5, p.y - r * .62, r * 3, r * 1.24); ctx.globalAlpha = 1; continue;
+        }
+        if (p.k === 'ripple') {   // light lying on water: short level strokes that come and go
+          a *= .75 * Math.max(0, Math.sin(s * (.8 + z) + p.ph)); if (a < .01) continue;
+          const w = p.r * (0.6 + z * 0.7); ctx.fillStyle = `rgba(${c[0]},${c[1]},${c[2]},${a.toFixed(3)})`; ctx.beginPath(); ctx.ellipse(p.x, p.y, w, .55 + z * .5, 0, 0, 6.283); ctx.fill(); continue;
+        }
+        if (p.k === 'lungta' || p.k === 'flagbits') {   // a small square of paper or cloth, seen turning over
+          const r = p.r * (0.6 + z * 0.7), turn = Math.cos(s * p.v * 1.7 + p.ph), w = r * (p.k === 'lungta' ? 1 : 1.35);
+          ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.rot * 0.5 + p.ph); ctx.scale(1, Math.abs(turn) < 0.12 ? 0.12 : turn);
+          ctx.fillStyle = `rgba(${c[0]},${c[1]},${c[2]},${(a * (p.k === 'lungta' ? .72 : 1) * (0.62 + 0.38 * Math.abs(turn))).toFixed(3)})`; ctx.fillRect(-w, -r, w * 2, r * 2);
+          if (p.k === 'lungta' && r > 4 && turn > 0) {   // the printed side: a frame and a few lines
+            ctx.strokeStyle = `rgba(${dark ? '120,52,40' : '250,240,226'},${(a * 0.7).toFixed(3)})`; ctx.lineWidth = 0.7;
+            ctx.strokeRect(-w * .68, -r * .68, w * 1.36, r * 1.36); ctx.strokeRect(-w * .3, -r * .3, w * .6, r * .6);
+          }
+          ctx.restore(); continue;
+        }
         if (p.k === 'rain') {   // a thin slanted streak
           const r = p.r * (0.6 + z * 0.7);
           ctx.strokeStyle = `rgba(${c[0]},${c[1]},${c[2]},${a.toFixed(3)})`; ctx.lineWidth = 0.5 + z * 0.6;
@@ -1976,7 +2125,8 @@
         } ctx.fillStyle = `rgba(${c[0]},${c[1]},${c[2]},${a.toFixed(3)})`;
         const r = p.r * (0.6 + z * 0.7);
         ctx.beginPath();
-        if (p.k === 'sand') ctx.ellipse(p.x, p.y, r * 2.6, r * 0.7, 0.08, 0, 6.283);
+        if (p.k === 'sand' && lgxi) ctx.ellipse(p.x, p.y, r * 7, r * 0.8, 0.06, 0, 6.283);   // 沙上: long streaks
+        else if (p.k === 'sand') ctx.ellipse(p.x, p.y, r * 2.6, r * 0.7, 0.08, 0, 6.283);
         else if (p.k === 'petals') ctx.ellipse(p.x, p.y, r, r * 0.55, p.rot, 0, 6.283);
         else if (p.k === 'leaves') ctx.ellipse(p.x, p.y, r, r * 0.42, p.rot, 0, 6.283);
         else ctx.arc(p.x, p.y, r, 0, 6.283);
@@ -2019,9 +2169,9 @@
           const shift = -(r.top / vh) * p.plx * r.height;
           for (const im of p.imgs) im.style.transform = `translate3d(0,${shift.toFixed(1)}px,0)`;
         }
-        // framed → full-bleed: a panel sits inside paper margins until it is centred
+        // far → near: a full-screen photograph comes up small and whole and flies closer until it fills the screen; never cropped, and it stays full on the way out (owner)
         if (p.grow) {
-          const k = Math.min(1, Math.max(0, (Math.abs(r.top) / vh - 0.1) / 0.6)), f = +(k * k * (3 - 2 * k)).toFixed(3);
+          const k = Math.min(1, Math.max(0, r.top / vh / 0.92)), f = +(k * k * (3 - 2 * k)).toFixed(3);
           if (f !== p.f) { p.f = f; p.el.style.setProperty('--f', f); }
         }
       }
@@ -2044,6 +2194,11 @@
       }
       if (toneMarks.length) applyTones(vh);
       // 北京: the central-axis ruler on the right reads how far along the page you are (0 → 7.8 km)
+      if (lgMark) {
+        const tops = lgCh.map(el => rect(el).top), at = tops.filter(t => t < vh * .5).length;
+        const off = !at || !!(nextEl && rect(nextEl).top < vh * .7); lgMark.classList.toggle('is-hidden', off); lgMark.inert = off;
+        [...lgMark.children].forEach((b, i) => { if (b.classList.contains('on') !== (i === at - 1)) b.classList.toggle('on', i === at - 1); });
+      }
       if (bjRuler) {
         const max = Math.max(1, document.documentElement.scrollHeight - vh * 2), k = Math.max(0, Math.min(1, (y - vh) / max));
         bjRuler.classList.toggle('is-hidden', y < vh * 0.75 || !!(nextEl && rect(nextEl).top < vh * 0.7));
@@ -2110,7 +2265,7 @@
       for (const ro of rolls) {
         if (ro.native) continue;
         const r = rect(ro.el); if (r.bottom < -100 || r.top > vh + 100) continue;
-        const p = +Math.min(1, Math.max(0, -r.top / Math.max(1, r.height - vh))).toFixed(4);
+        const p = +Math.min(1, Math.max(0, -r.top / Math.max(1, r.height - vh - (ro.hold || 0)))).toFixed(4);
         if (p === ro.p) continue; ro.p = p;
         const shift = p * ro.w;
         ro.track.style.transform = `translate3d(${(-shift).toFixed(1)}px,0,0)`;
@@ -2120,11 +2275,13 @@
           for (const it of ro.items) {
             if (it._cx == null) it._cx = it.offsetLeft + it.offsetWidth / 2;   // cached: reading offsets here would force a layout
             const c = it._cx - shift - vw / 2;
+            if (ro.screen) continue;   // 屏风: the row only slides (owner, Dec 31 2026)
             const im = it._im || (it._im = $('img', it)); if (im) im.style.transform = `translate3d(${(-c * 0.06).toFixed(1)}px,0,0)`;
-            if (ro.screen) {   // 屏风: panels fold in a zigzag, flat in the middle of the screen
-              const k = Math.min(1, Math.abs(c) / (vw * 0.55)), sgn = it._sg || (it._sg = ro.items.indexOf(it) % 2 ? -1 : 1);
-              it.style.transform = `perspective(1600px) rotateY(${(sgn * k * k * 11).toFixed(2)}deg)`;
-            }
+          }
+          if (ro.says) {   // whose turn it is to speak: from the first photograph to the last over the whole run
+            const I = ro.items, x = I[0]._cx + (I[I.length - 1]._cx - I[0]._cx) * p;
+            let n = 0; I.forEach((it, k) => { if (Math.abs(it._cx - x) < Math.abs(I[n]._cx - x)) n = k; });
+            if (n !== ro.turn) { I.forEach((it, k) => it.classList.toggle('now', k === n)); ro.turn = n; }
           }
         }
       }
@@ -2146,6 +2303,7 @@
       }
     }
     Threshold.tick(t);
+    Say.tick(dt);
     Xj.tick(t, dt);
     // charge bookkeeping
     if (nextEl && !charge.done) {
@@ -2259,13 +2417,6 @@
   });
 
   // ---------- link handling ----------
-  document.addEventListener('click', e => {   // 屏风 map: click a spot to slide the row there
-    const m = e.target.closest && e.target.closest('.scr-map'); if (!m) return;
-    const ro = rolls.find(r => r.el === m.closest('.roll')); if (!ro || ro.native || !ro.w) return;
-    const r = m.getBoundingClientRect(), vf = +getComputedStyle(ro.el).getPropertyValue('--vf') || 0.3;
-    const p = Math.min(1, Math.max(0, ((e.clientX - r.left) / r.width - vf / 2) / Math.max(0.01, 1 - vf)));
-    cancelSnap(); window.scrollTo({ top: ro.el.getBoundingClientRect().top + window.scrollY + p * ro.w, behavior: reduceMotion ? 'auto' : 'smooth' });
-  });
   document.addEventListener('click', e => {
     const b = e.target.closest('button[data-yn-jump], button[data-yn-top], button[data-yn-river]');
     if (!b) return;
@@ -2291,7 +2442,8 @@
     findSrc = a.dataset.find || '';   // from a photograph's place label: the same photograph in its place album
     navigate(href);
   });
-  document.addEventListener('click', e => { const b = e.target.closest('.qz-day [data-shot]'); if (b) findShot(b.dataset.shot, true); });
+  document.addEventListener('click', e => { const b = e.target.closest('[data-to-ch]'), c = b && $(`.xj-ch[data-ch="${b.dataset.toCh}"]`, view); if (c) { cancelSnap(); Smooth.stop(); window.scrollTo({ top: c.getBoundingClientRect().top + scrollY, behavior: 'instant' }); } });
+  document.addEventListener('click', e => { const b = e.target.closest('.lg-day [data-shot]'); if (b) findShot(b.dataset.shot, true); });
   addEventListener('popstate', () => render());
   addEventListener('resize', () => { lastY = -1; sizeRolls(); });
   // a handscroll section is as tall as its strip is wide, so scrolling down unrolls it exactly
@@ -2317,8 +2469,9 @@
       if (ro.screen) ro.el.classList.toggle('native', ro.native);   // phones / reduced motion: swipe the row by hand
       if (ro.native) { ro.w = 0; ro.el.style.height = ''; ro.track.style.transform = ''; continue; }
       ro.w = Math.max(0, ro.track.scrollWidth - window.innerWidth);
-      ro.el.style.height = (window.innerHeight + ro.w) + 'px'; ro.p = -1;
-      if (ro.screen) ro.el.style.setProperty('--vf', Math.min(1, window.innerWidth / Math.max(1, ro.track.scrollWidth)).toFixed(4));
+      ro.hold = ro.screen ? Math.round(window.innerHeight * .5) : 0;   // 屏风: the row rests on its last photograph for half a screen before the page moves on (owner)
+      ro.el.style.height = (window.innerHeight + ro.w + ro.hold) + 'px'; ro.p = -1;
+      if (ro.says) ro.wide = ro.says.map(el => el.offsetWidth);
       ro.items.forEach(it => { it._cx = null; });
     }
   }

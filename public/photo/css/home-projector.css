@@ -21,16 +21,21 @@ body.home[data-room="projector"], .pj, .pj ~ .rm { --sg-bg: #070606; --sg-ink: #
 .pj.running .pj-in { opacity: .16; filter: blur(9px); transition: opacity .3s ease, filter .3s ease; }
 .pj-no { grid-column: 1 / -1; display: flex; align-items: center; gap: 16px; font-family: var(--lab); font-size: 13px; letter-spacing: .012em; color: var(--sg-ink-2); font-variant-numeric: tabular-nums; white-space: nowrap; }
 .pj-at.cjk { font-family: var(--song); letter-spacing: .22em; } .pj-at b { font-weight: 700; color: var(--pj-lamp); }
-.pj-no i { position: relative; width: 72px; height: 1px; background: color-mix(in srgb, currentColor 50%, transparent); }
+.pj-at { max-width: 36vw; white-space: normal; word-break: keep-all; line-height: 1.5; text-wrap: balance; }   /* a long book: its chapters in two or three lines, clear of the projector */
+.pj-no i { position: relative; flex: none; width: 72px; height: 1px; background: color-mix(in srgb, currentColor 50%, transparent); }
 .pj-no i::after { content: ""; position: absolute; left: 0; right: 0; top: -1px; height: 3px; background: var(--pj-lamp); transform: scaleX(var(--q, 0)); transform-origin: 0 50%; }   /* how far the film is loaded */
 .pj-no span:first-child { color: var(--sg-ink); }
+.pj-no .pj-vol:first-child { font-family: var(--serif); font-size: clamp(25px, 2.5vw, 44px); line-height: 1.15; letter-spacing: 0; color: #ff7a14; }   /* 流光记 · 其五: large, vibrant orange (owner, Dec 31 2026) */
+.pj-no .pj-vol:lang(zh) { font-family: var(--song); font-weight: 700; letter-spacing: .02em; }
+.pj-no.set .pj-at:not(:lang(zh)) { display: none; }   /* English: the set's name is long, no room for the chapters beside it */
 .pj-hint { margin-left: auto; color: var(--pj-lamp) !important; transition: opacity .8s ease; }
 .pj.ran .pj-hint { opacity: 0; }
 .pj-row { display: flex; align-items: flex-end; gap: clamp(18px, 2vw, 34px); min-width: 0; }
 .pj-big { margin: 0; font-family: var(--serif); font-weight: 400; font-size: clamp(50px, 5.9vw, 108px); line-height: .94; letter-spacing: -.005em; white-space: nowrap; }
 .pj-big.cjk { font-family: var(--song); font-weight: 900; font-size: clamp(50px, 6vw, 108px); line-height: 1; letter-spacing: .02em; }
+.pj-big.xl { font-size: clamp(40px, 4.3vw, 80px); }   /* Mountains & Water: room for the second name and the button */
 .pj-side { padding-bottom: .5em; min-width: 0; }
-.pj-en { font-family: var(--serif); font-size: clamp(20px, 1.6vw, 28px); line-height: 1.15; } .pj-en.cjk { font-family: var(--song); font-weight: 700; letter-spacing: .06em; }
+.pj-en { font-family: var(--serif); font-size: clamp(20px, 1.6vw, 28px); line-height: 1.15; } .pj-en.cjk { font-family: var(--song); font-weight: 700; letter-spacing: .06em; white-space: nowrap; }
 .pj-n { margin-top: 7px; font-family: var(--lab); font-size: 13px; letter-spacing: .012em; color: var(--sg-ink-2); white-space: nowrap; }
 .pj-go { display: inline-flex; align-items: center; gap: 14px; height: 44px; margin-bottom: 6px; padding: 0 8px 0 18px; border: 1px solid color-mix(in srgb, var(--sg-ink) 34%, transparent); background: rgba(7, 6, 6, .5); color: var(--sg-ink);
   font-family: var(--lab); font-size: 14px; letter-spacing: .012em; white-space: nowrap; cursor: pointer; transition: background-color .35s ease, color .35s ease, border-color .35s ease; }
@@ -39,7 +44,7 @@ body.home[data-room="projector"], .pj, .pj ~ .rm { --sg-bg: #070606; --sg-ink: #
 .pj-go:hover, .pj-go:focus-visible { background: var(--sg-ink); color: #0b0a09; border-color: var(--sg-ink); outline: none; }
 .pj-in.end .pj-go { margin: 0; }
 
-/* the reel: a mark per album at the left edge, 千字文 and the places apart; it must fit between the header and the title */
+/* the reel: a mark per album at the left edge, 流光记 and the places apart; it must fit between the header and the title */
 .pj-reel { position: absolute; left: 0; top: calc(50% - 5vh); transform: translateY(-50%); display: flex; flex-direction: column; gap: clamp(8px, 2vh, 22px); }
 .pj-reel div { display: flex; flex-direction: column; align-items: flex-start; }
 .pj-reel button { position: relative; display: flex; align-items: center; height: clamp(11px, 53vh / var(--n), 24px); padding: 0 22px 0 var(--pad); border: 0; background: none; color: var(--sg-ink); cursor: pointer; }
@@ -79,10 +84,11 @@ body:has(.pj.entering) .nav { opacity: 0; }
 
 .pj ~ .rm-about { padding-top: 24vh; }
 
-@media (max-width: 1180px) { .pj-in { grid-template-columns: 1fr; } .pj-in .pj-go { justify-self: start; } }
+@media (max-width: 1180px) { .pj-no.set .pj-at { display: none; } .pj-in { grid-template-columns: 1fr; } .pj-in .pj-go { justify-self: start; } }
 @media (max-width: 760px), (max-aspect-ratio: 1/1) {
   .pj-card { width: auto; right: var(--pad); bottom: calc(var(--pad) + 52px); }
-  .pj-at { display: none; } .pj-hint { margin-left: 0; } 
+  .pj-at { display: none; } .pj-hint { margin-left: 0; }
+  .pj-no .pj-vol:first-child { font-size: clamp(22px, 6.4vw, 44px); } .pj-no .pj-vol:not(:lang(zh)) { font-size: clamp(19px, 5.2vw, 38px); }
   .pj-row { flex-direction: column; align-items: flex-start; gap: 8px; }
   .pj-big { font-size: clamp(46px, 13.5vw, 96px); } .pj-big.cjk { font-size: clamp(50px, 15vw, 104px); }
   .pj-big { white-space: normal; max-width: 46vw; } .pj-big.cjk { white-space: nowrap; max-width: none; } .pj-big.cjk.long { font-size: clamp(40px, 11.4vw, 88px); }

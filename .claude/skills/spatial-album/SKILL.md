@@ -26,7 +26,7 @@ captions, verify on desktop + phone). This skill adds what is specific to 时空
   CSS `rotate: y` + `translate: z`) and glow on hover. Full-width photos stay as they are.
 - **The air** (`Xj`, one fixed canvas behind the page): each chapter's `ornament` picks its particles; they switch over
   gently when the chapter changes, wrap round the screen, and slide with scroll by depth. Kinds: snow · sand · glint ·
-  motes · petals · bokeh · fireflies · stars · leaves · rain. Pick what is *in that chapter's photos* (stars only over star photos,
+  motes · petals · bokeh · fireflies · stars · leaves · rain · lungta (printed papers) · flagbits (prayer-flag colours) · ripple (light on water) · cloud. Pick what is *in that chapter's photos* (stars only over star photos,
   fireflies on summer dusk, petals under blossom).
 
 ## Rules the owner has set (do not break)
@@ -66,8 +66,8 @@ on one side of the page.
      `ring`, `flower`, `star`) and their label in `SKETCH_NAMES` in admin.js. Draw what is in the photos; check them all on
      one sheet before shipping.
    - A new air kind only if the place needs one: add it to `XJ_AIR`, its spawn edge, size, colour (`C`), motion, draw.
-3. **CSS** (`public/photo/css/spatial.css`): a `body[data-theme="<theme>"]` block with the first tone's vars, and
-   `.plate-big.cjk.t-<theme>` (the cover title's colour, taken from the place).
+3. **CSS** (`public/photo/css/spatial.css`): a `body[data-theme="<theme>"]` block with the first tone's vars.
+   Cover titles are one plain colour, no gradient (owner, Dec 31 2026).
 4. **Backstage** (`photo/admin/admin.js`): theme `<option>` labelled `时空集 · <place>`, the theme in the tone-select list, its
    tones in `TONES`; new air kinds in the chapter Ornament select.
 5. **Content**: a Python script (back up `content.json` to `.backups/` first, check the file did not change meanwhile,

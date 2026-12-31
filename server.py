@@ -529,7 +529,7 @@ class Handler(BaseHTTPRequestHandler):
         if path == "/api/delete-file":
             body = self.read_json() or {}
             removed = kept = 0
-            # one photograph can stand in several albums (its place and the 千字文 set): a file that the saved content
+            # one photograph can stand in several albums (its place and the 流光记 set): a file that the saved content
             # still mentions stays
             try:
                 used = data_file(sec).read_text("utf-8")

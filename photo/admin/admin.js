@@ -81,7 +81,7 @@
   // { sig, src, cell: [w, h], items: ["<projectId>/<photoId>", …] } — read by public/photo/js/home-film.js.
   const FILM_CELL = [216, 144], FILM_MAX = 60;
   function filmPick() {
-    const ps = PhotoSheet.once(doc.projects);   // each photograph once, although it can stand in a place album and in the 千字文 set
+    const ps = PhotoSheet.once(doc.projects);   // each photograph once, although it can stand in a place album and in the 流光记 set
     const per = Math.max(2, Math.ceil(FILM_MAX / Math.max(1, ps.length)));
     const lists = ps.map(({ p, photos }) => {
       const vis = photos.filter(x => kindOf(x) === 'image' && x.src), step = Math.max(1, vis.length / per), out = [];
@@ -283,7 +283,7 @@
         ${field('坐标 Coordinates <em>（封面右上角）</em>', base + '.coords', p.coords, { ph: '39.92°N · 116.39°E' })}
         ${field('星云颜色 Nebula colour <em>（首页星云的主打色，如 #b8322a；留空 = 按页面风格 / 封面）</em>', base + '.nebula', p.nebula, { ph: '#b8322a' })}
         ${field('简介 Description', base + '.description', p.description, { full: true, area: true })}
-        ${field('合集 Set <em>（填「千字文」= 属于首页上方的内容合集；留空 = 按地方的相册，排在合集下面）</em>', base + '.set', p.set, { ph: '千字文' })}
+        ${field('合集 Set <em>（填「流光记」= 属于首页上方的内容合集；留空 = 按地方的相册，排在合集下面）</em>', base + '.set', p.set, { ph: '流光记' })}
         ${field('网址名 URL slug <em>（英文小写，用 - 连接）</em>', base + '.slug', p.slug)}
         <label class="field"><span>页面风格 Page style</span><select data-bind="${base}.theme" data-rerender>
           <option value="" ${!p.theme ? 'selected' : ''}>默认 · 米白纸 Paper</option>
@@ -302,7 +302,7 @@
           <option value="downs" ${p.theme === 'downs' ? 'selected' : ''}>时空集 · South Downs Spatial album — English coast (gansey knit)</option>
           <option value="suzhou" ${p.theme === 'suzhou' ? 'selected' : ''}>时空集 · 苏州 Spatial album — Suzhou (Song brocade)</option>
           <option value="astra" ${p.theme === 'astra' ? 'selected' : ''}>时空集 · Astra Spatial album — observatory (star chart)</option>
-          ${Object.entries(QZ.themes).map(([k, t]) => `<option value="${k}" ${p.theme === k ? 'selected' : ''}>千字文 · ${t.ch} Thousand Character set — ${k.slice(1)}</option>`).join('')}</select></label>
+          ${Object.entries(QZ.themes).map(([k, t]) => `<option value="${k}" ${p.theme === k ? 'selected' : ''}>流光记 · ${t.ch} Notes on Passing Light, ${t.no[1]}</option>`).join('')}</select></label>
         <div class="field"><span>状态 Visibility</span><label class="switch" style="height:42px"><input type="checkbox" data-bind="${base}.published" ${p.published === false ? '' : 'checked'}> 在网站上显示 Published</label></div>
       </div>
     </div>
@@ -325,7 +325,7 @@
 
   // ---- subtitle (text) module ----
   // page colour that a text block switches the (indigo) page to as it scrolls in — see TONES in site.js
-  const QZ = window.Qianziwen;   // the 千字文 set: its page styles and colours come from the site's own file
+  const QZ = window.Liuguang;   // the 流光记 set: its page styles and colours come from the site's own file
   const TONES = [
     ['', '不变 · 沿用上一段 Keep'], ['indigo', '靛蓝 Indigo'], ['dye', '扎染蓝 Tie-dye blue'], ['jade', '碧青 Jade'],
     ['maroon', '绛红 Maroon'], ['dusk', '暮紫 Dusk'], ['night', '夜 Night'],
@@ -352,10 +352,12 @@
     ['dwdusk', 'Downs · 黄昏 Seaside evening (light)'], ['dwmoon', 'Downs · 月 Moonlight (dark)'],
     ['szwater', '苏州 · 水巷 Canal paper (light)'], ['szwindow', '苏州 · 窗 Ink (dark)'], ['szgarden', '苏州 · 园 Garden grey (light)'], ['szroom', '苏州 · 室 Room (dark)'],
     ['asdusk', 'Astra · 暮 Dusk blue (dark)'], ['asnight', 'Astra · 夜 Deep night (dark)'],
-    ...Object.entries(QZ.themes).flatMap(([k, t]) => t.tones.map((_, i) => [k + (i + 1), `千字文 · ${t.ch} ${i + 1}`])),
+    ...Object.entries(QZ.themes).flatMap(([k, t]) => t.tones.map((_, i) => [k + (i + 1), `流光记 · ${t.ch} ${i + 1}`])),
   ];
   // 时空集 chapter line drawings (keys = SKETCHES in public/js/site.js)
   const SKETCH_NAMES = {
+    tanghulu: '糖葫芦 Candied hawthorn', gatetower: '雨夜城楼 Gate tower in rain', horse: '草甸上的马 Horse in a meadow', banner: '金幢与白点檐 Golden banner on the eaves', flagcone: '经幡 Prayer flags', drum: '神鼓与纸片 Festival drum',
+    camel: '骆驼 Camel', lookout: '望山的人 Looking at the mountains', shore: '湖岸与水鸟 Lake shore', potala: '布达拉宫 The Potala', cloudsea: '云海 Sea of clouds',
     road: '公路电线杆 Road & poles', dunes: '沙丘 Dunes', lake: '湖与山 Lake & mountains', willow: '红柳 Red willow', blossom: '花枝 Blossom branch',
     fuji: '富士山 Mount Fuji', lakelamp: '湖边路灯 Lakeside lamp', torii: '鸟居 Torii', toro: '石灯笼 Stone lantern', chochin: '灯笼 Paper lantern',
     chalet: '木屋 Chalet', peaks: '山光 Peaks in glow', starhut: '星下木屋 Hut under stars', matterhorn: '马特洪峰 Matterhorn',
@@ -413,6 +415,10 @@
             <option value="stars" ${ph.ornament === 'stars' ? 'selected' : ''}>时空集 · 星光 Stars (air)</option>
             <option value="leaves" ${ph.ornament === 'leaves' ? 'selected' : ''}>时空集 · 青叶 Green leaves (air)</option>
             <option value="rain" ${ph.ornament === 'rain' ? 'selected' : ''}>时空集 · 夜雨 Rain (air)</option>
+            <option value="lungta" ${ph.ornament === 'lungta' ? 'selected' : ''}>时空集 · 风马纸 Lungta papers (air)</option>
+            <option value="flagbits" ${ph.ornament === 'flagbits' ? 'selected' : ''}>时空集 · 五色经幡 Prayer-flag colours (air)</option>
+            <option value="ripple" ${ph.ornament === 'ripple' ? 'selected' : ''}>时空集 · 湖面波光 Light on the lake (air)</option>
+            <option value="cloud" ${ph.ornament === 'cloud' ? 'selected' : ''}>时空集 · 云 Clouds (air)</option>
             <option value="none" ${ph.ornament === 'none' ? 'selected' : ''}>无 None</option></select></label>
           ${['xinjiang', 'fuji', 'alps', 'dian', 'lingyin', 'london', 'downs', 'suzhou', 'astra', ...Object.keys(QZ.themes)].includes((project() || {}).theme) ? `<label class="mini"><span>线稿 Line drawing（时空集）</span><select data-bind="${base}.sketch">
             ${[['', '默认 Default for this chapter'], ['none', '无 None'], ...Object.entries(SKETCH_NAMES)].map(o => `<option value="${o[0]}" ${(ph.sketch || '') === o[0] ? 'selected' : ''}>${o[1]}</option>`).join('')}</select></label>` : ''}`
@@ -477,6 +483,7 @@
             <option value="" ${!ph.fx ? 'selected' : ''}>无特效 No effect</option>
             <option value="mist" ${ph.fx === 'mist' ? 'selected' : ''}>流云 Drifting mist</option>
             <option value="dawn" ${ph.fx === 'dawn' ? 'selected' : ''}>日照金山 Sunrise on scroll</option>
+            <option value="sunlight" ${ph.fx === 'sunlight' ? 'selected' : ''}>日照金山 · 可以玩的光 Light to play with (HDR)</option>
             <option value="sparkle" ${ph.fx === 'sparkle' ? 'selected' : ''}>闪烁灯光 Sparkling lights</option>
             <option value="embers" ${ph.fx === 'embers' ? 'selected' : ''}>飞火 Rising sparks</option>
             <option value="fireworks" ${ph.fx === 'fireworks' ? 'selected' : ''}>烟花 Fireworks</option></select>` : '';

@@ -5,7 +5,7 @@
      serif   — Italiana, upright: thin horizontals, swelling verticals, the stroke logic of the heavy Song beside it
      read    — Instrument Sans for captions, running text and every label (sentence case, no letter-spacing)
      mono    — DM Mono, only for the type printed along the film's edge
-     song    — heavy Song for big Chinese titles, with a gold fade over photographs
+     song    — heavy Song for big Chinese titles, one plain colour
    Sections: tokens · base · nav + menu · panels · title plate · home threshold · home index ·
              project · film-edge text · HUD · next · auto-hiding chrome
    ============================================================ */
@@ -37,7 +37,6 @@
   --lab: var(--read);                                                                      /* labels, numbers, buttons: sentence case */
   --mono: "DM Mono", "SF Mono", ui-monospace, Menlo, Consolas, monospace;                  /* only what is printed on the film's edge */
   --song: "Instrument Latin", "Songti SC", "STSong", "Noto Serif SC", "Source Han Serif SC", "SimSun", serif;
-  --gold: linear-gradient(178deg, #f7e6b9 0%, #dcb36c 36%, #bf8f47 64%, #8f672e 100%);
   --gutter: clamp(22px, 7vw, 130px);
   --nav-h: 76px;
   --font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Helvetica Neue", "Hiragino Sans GB", "Microsoft YaHei", Arial, sans-serif;
@@ -140,10 +139,10 @@ body.home:not(.menu-open) .nav-where { opacity: 0; }
   position: relative; display: block; height: 100vh; height: 100svh; min-height: 520px;
   overflow: hidden; background: var(--bg);
 }
-/* .grow panels sit inside paper margins and open up to full-bleed as they reach the centre
-   of the screen (--f: 1 = framed, 0 = full; driven by the scroll loop) */
+/* .grow panels fly closer as they come up: the whole photograph, small and far (--f: 1), then as wide as the screen (0).
+   Scaled from its top edge, so the space to what stands above it stays the same. Driven by the scroll loop */
 .panel.grow { --f: 0; background: transparent; }
-.panel.grow .bg, .panel.grow .shade { clip-path: inset(calc(var(--f) * 8vh) calc(var(--f) * 7vw)); }
+.panel.grow .bg, .panel.grow .shade { transform: scale(calc(1 - var(--f) * .3)); transform-origin: 50% 0; }
 .panel.grow .bg { background: var(--bg); }
 .bg { position: absolute; inset: 0; overflow: hidden; }
 .bg img {
@@ -180,7 +179,7 @@ body.home:not(.menu-open) .nav-where { opacity: 0; }
 }
 .plate-big.cjk {
   font-family: var(--song); font-style: normal; font-weight: 900; font-size: clamp(84px, 12.5vw, 220px); line-height: .92; letter-spacing: -.03em;
-  background: var(--gold); -webkit-background-clip: text; background-clip: text; color: transparent; text-shadow: none;
+  color: #f7f3ea;   /* one plain colour, no gradient on titles (owner, Dec 31 2026) */
   filter: drop-shadow(0 3px 24px rgba(0, 0, 0, .28));
 }
 .plate-side { min-width: 0; display: flex; flex-direction: column; gap: 14px; padding-bottom: .5em; text-shadow: 0 1px 18px rgba(0, 0, 0, .35); }
@@ -299,7 +298,7 @@ body.home:not(.menu-open) .nav-where { opacity: 0; }
 .empty { min-height: 100vh; display: grid; place-items: center; text-align: center; color: var(--pink-2); padding: 40px; }
 
 /* ---------- Project page ---------- */
-.shot .bg img { top: -5%; height: 110%; }
+.shot .bg img { top: 0; height: 100%; }
 /* full width: the whole photo across the screen, height set by the photo (not by the screen) */
 .panel.wide { height: auto; min-height: 0; }
 .panel.wide .bg img { top: 0; height: 100%; }
@@ -444,7 +443,7 @@ body.home:not(.menu-open) .nav-where { opacity: 0; }
 }
 .snd svg { flex: none; }
 .snd .on { display: none; } .snd.on .on { display: inline; } .snd.on .off { display: none; }
-.panel.media .snd { right: calc(var(--pad) + var(--f, 0) * 7vw); bottom: calc(var(--pad) + var(--f, 0) * 8vh); }
+.panel.media .snd { right: calc(var(--pad) + var(--f, 0) * 15vw); bottom: calc(var(--pad) + var(--f, 0) * 30vh); }
 
 /* full-screen view of a photo (click to open, click again to close) */
 .zoom { position: fixed; inset: 0; z-index: 80; cursor: zoom-out; background: rgba(20, 20, 18, 0); transition: background .7s var(--ease); }
@@ -595,6 +594,13 @@ body.ui-off .scroll-hint { opacity: 0; }
   background: radial-gradient(42vmax 30vmax at var(--gx) var(--gy), rgba(255, 176, 92, .55), rgba(255, 140, 60, .12) 55%, transparent 75%);
   mix-blend-mode: screen; opacity: calc(var(--sun) * .55);
 }
+.dawn-cv { position: absolute; left: 0; top: 0; width: 100%; height: 100%; pointer-events: none; }   /* js/dawn-light.js: the photograph in the light the hand carries */
+.dawn.lit .bg img { filter: none; scale: none; } .dawn.lit .dawn-cold, .dawn.lit .dawn-glow { display: none; }
+.dawn-play { position: absolute; right: var(--gutter); bottom: 34px; display: flex; align-items: center; gap: 16px; font-family: var(--lab); font-size: 13px; color: #f4efe6; text-shadow: 0 1px 18px rgba(0, 0, 0, .55); opacity: 0; pointer-events: none; transition: opacity .8s ease; }
+.dawn-play.on { opacity: 1; } .dawn-play.on button { pointer-events: auto; }
+.dawn-play span { transition: opacity 1.2s ease; } .dawn-play.done span { opacity: 0; }
+.dawn-play button { height: 28px; padding: 0 9px; border: 1px solid rgba(244, 239, 230, .5); background: none; color: inherit; font: inherit; font-size: 12px; cursor: pointer; } .dawn-play button[hidden] { display: none; }
+.dawn-play button[aria-pressed="true"] { background: #f4efe6; color: #14110d; text-shadow: none; }
 .dawn-hint {
   position: absolute; left: 50%; bottom: 9vh; translate: -50% 0; text-align: center; pointer-events: none;
   font-family: var(--read); font-size: 16px; letter-spacing: 0; color: rgba(236, 227, 210, .8);
@@ -649,8 +655,8 @@ body.ui-off .scroll-hint { opacity: 0; }
 
 /* ============================================================
    屏风 folding screen (Dec 2026) — three or more portraits in a row, or photos with layout "screen" (screenHTML).
-   Rides on the handscroll: pinned, scrolling down slides the row sideways. Panels share one height, fold in a soft
-   zigzag that straightens in the middle (roll loop in site.js), hairline progress + a small map of the row.
+   Rides on the handscroll: pinned, scrolling down slides the row sideways. Panels share one height and lie
+   flat, the row only slides (roll loop in site.js); under them the words of one photograph at a time.
    ============================================================ */
 .screen .stick { justify-content: center; }
 .screen .roll-track { gap: clamp(36px, 4.2vw, 84px); align-items: flex-start; padding-right: max(var(--gutter), 8vw); }
@@ -660,28 +666,36 @@ body.ui-off .scroll-hint { opacity: 0; }
 .scr-en { font-family: var(--lab); font-size: clamp(13px, 1.25vw, 22px); letter-spacing: .012em; color: var(--pink); }
 .scr-n { font-family: var(--lab); font-size: 12px; letter-spacing: .012em; color: var(--pink-3); }
 .scr-n i { font-style: normal; color: var(--accent); }
-.roll-item.scr-item { height: auto; width: calc(64vh * var(--ar, .67)); margin-top: 0; transform-origin: 50% 50%; will-change: transform; }
+.roll-item.scr-item { height: auto; width: calc(64vh * var(--ar, .67)); margin-top: 0; }
 .scr-item .clip { height: 64vh; }
+/* the row slides and nothing else moves (owner, Dec 31 2026: no animation at all): no fold, drift, opening, hover or turning, in every theme */
+.screen .scr-item, .screen .scr-item .clip, .screen .scr-item .clip img, .screen .scr-head, .screen .scr-item figcaption {
+  transform: none !important; rotate: none !important; translate: none !important; scale: none !important; transition: none !important; will-change: auto !important; }
+.screen .scr-item .clip { clip-path: none !important; filter: none !important; box-shadow: none !important; }
+.screen .scr-item .clip img { width: 100%; margin-left: 0; }
+.screen .scr-head, .screen .scr-item figcaption { opacity: 1 !important; filter: none !important; }
 .scr-num { margin-bottom: 10px; font-family: var(--mono); font-size: 9.5px; letter-spacing: .22em; color: var(--pink-3); }
 .scr-item figcaption { display: flex; align-items: baseline; gap: 12px; }
 .scr-item .scr-pl { margin-left: auto; padding-left: 12px; flex: none; font-family: var(--lab); font-size: 11px; letter-spacing: .012em; color: var(--pink-3); }
-.scr-foot { position: absolute; left: var(--gutter); right: var(--gutter); bottom: 4.5vh; display: flex; align-items: flex-end; gap: clamp(24px, 3vw, 48px); }
-.scr-bar { position: relative; flex: 1; height: 1px; margin-bottom: 4px; background: color-mix(in srgb, var(--pink) 22%, transparent); }
-.scr-bar i { position: absolute; inset: 0; background: var(--pink); transform-origin: left; transform: scaleX(var(--p, 0)); }
-.scr-map { position: relative; flex: none; display: flex; gap: 3px; height: 54px; padding: 5px; cursor: pointer;
-  outline: 1px solid color-mix(in srgb, var(--pink) 28%, transparent); }
-.scr-map b { display: grid; place-items: center; width: 26px; font-family: var(--serif); font-weight: 400; font-size: 15px; color: var(--accent); }
-.scr-map b.cjk { font-family: var(--song); font-style: normal; font-weight: 700; }
-.scr-map span { display: block; height: 100%; aspect-ratio: var(--ar, .67); }
-.scr-map img { display: block; width: 100%; height: 100%; object-fit: cover; }
-.scr-win { position: absolute; top: -1px; bottom: -1px; border: 1px solid var(--pink); pointer-events: none;
-  left: calc(var(--p, 0) * (1 - var(--vf, .3)) * 100%); width: calc(var(--vf, .3) * 100%); }
+.screen .stick { padding-bottom: 5vh; }
+.scr-num { transition: color .8s var(--ease); } .scr-item.now .scr-num { color: var(--accent); }
+.screen:not(.native) .scr-item figcaption { display: none; }   /* said below, one photograph at a time */
+/* the words of the photograph whose turn it is (Say in site.js); --c = a colour of that photograph */
+.scr-say { --soft: 190px; position: absolute; left: var(--gutter); right: var(--gutter); bottom: 4.5vh; display: grid; align-items: start; justify-items: start; pointer-events: none; }
+.ss { grid-area: 1 / 1; max-width: 100%; visibility: hidden; }
+.ss.on { visibility: visible; pointer-events: auto; }
+.ss-1 { margin: 0; font-family: var(--serif); font-size: clamp(24px, 2.3vw, 44px); line-height: 1.25; color: var(--pink); color: color-mix(in oklab, var(--pink) 68%, var(--c, var(--pink))); }
+.ss-1.cjk { font-family: var(--song); font-weight: 300; letter-spacing: .08em; }
+.ss-2 { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 18px; margin-top: 8px; font-family: var(--lab); font-size: 13px; line-height: 1.6; color: var(--pink-2); }
+.ss-2 b { font-weight: 400; color: var(--accent); font-variant-numeric: tabular-nums; }
+.ss.left { -webkit-mask: linear-gradient(90deg, #000 calc(var(--w) - var(--soft)), transparent calc(var(--w) - var(--soft) * .42)); mask: linear-gradient(90deg, #000 calc(var(--w) - var(--soft)), transparent calc(var(--w) - var(--soft) * .42)); }
+.ss.right { -webkit-mask: linear-gradient(90deg, transparent calc(var(--w) - var(--soft) * .58), #000 var(--w)); mask: linear-gradient(90deg, transparent calc(var(--w) - var(--soft) * .58), #000 var(--w)); }
 /* phones and reduced motion: the row is swiped by hand */
 .screen.native .stick { position: static; height: auto; padding: clamp(60px, 10vh, 110px) 0; }
 .screen.native .roll-track { width: 100%; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 18px; transform: none !important; }
 .screen.native .scr-item { transform: none !important; scroll-snap-align: center; }
 .screen.native .scr-head { scroll-snap-align: start; scroll-margin-left: var(--gutter); }
-.screen.native .scr-foot { display: none; }
+.screen.native .scr-say { display: none; }
 
 /* photos of different shapes side by side share one height (columns set from their ratios in site.js) */
 .spread.pair.even .frame { margin-top: 0 !important; }
@@ -690,7 +704,8 @@ body.ui-off .scroll-hint { opacity: 0; }
 
 /* two photographs that fill the screen one after the other keep a small gap between them */
 .panel.shot + .panel.shot, .panel.shot + .stack.full, .stack.full + .panel.shot, .stack.full + .stack.full,
-.panel.cover + .panel.shot { margin-top: clamp(8px, .9vw, 16px); }
+.panel.shot + .dawn, .dawn + .panel.shot,
+.panel.cover + .panel.shot { margin-top: clamp(36px, 12vw, 210px); }   /* what one sees between them is three times what it was (owner, Dec 31 2026) */
 
 /* ============================================================
    Chapter opening — a text block with style "chapter"
@@ -836,13 +851,6 @@ body[data-theme="indigo"] .next { background: #070a12; }
 .ytmodal iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
 .ytclose { position: absolute; top: 18px; right: 18px; z-index: 2; height: 36px; padding: 0 16px; border: 1px solid rgba(255, 255, 255, .5); border-radius: 999px; background: rgba(0, 0, 0, .4); color: #fff; cursor: pointer;
   font: 400 13px/1 var(--lab); letter-spacing: .012em; }
-
-/* ---------- big Chinese titles take their album's colour (gold only for 北京's palace) ---------- */
-.plate-big.cjk.t-plain  { --gold: linear-gradient(178deg, #fdfaf3 0%, #ece5d7 55%, #cdc3b1 100%); }
-.plate-big.cjk.t-huizhou { --gold: linear-gradient(178deg, #ffffff 0%, #eeede8 48%, #b8b7b0 100%); }
-.plate-big.cjk.t-caiyun, .plate-big.cjk.t-indigo { --gold: linear-gradient(178deg, #fdfcff 0%, #e3e6f3 46%, #a3aed6 100%); }
-.plate-big.cjk.t-yunnan { --gold: linear-gradient(178deg, #f6faf9 0%, #d6e5e2 50%, #8fb2b4 100%); }
-.plate-big.cjk.t-paris  { --gold: linear-gradient(178deg, #fbf6ec 0%, #e8dcc6 55%, #bba886 100%); }
 
 @media (max-width: 760px) {
   .next { height: 100svh; }
